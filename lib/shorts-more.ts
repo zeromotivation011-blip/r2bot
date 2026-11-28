@@ -59,7 +59,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     atlas: [{ label: 'Servo motor', href: '/atlas/concept/servo-motor' }], next: 'snake-robot',
   },
   {
-    slug: 'space-robot-arm', title: 'Robot Arms in Space: Moving Heavy Loads in Zero Gravity', course: 'work', ids: ['OCANIYuOmUQ'],
+    slug: 'space-robot-arm', title: 'Robot Arms in Space: Moving Heavy Loads in Zero Gravity', course: 'work', ids: ['E_vUbO9Sdk0'],
     summary: 'In orbit nothing falls, but heavy things still have a lot of momentum, so space arms move slowly and carefully.',
     what: [
       'In zero gravity a heavy satellite weighs nothing, but it still has mass. Push it and it keeps drifting, and stopping it takes just as much force.',
@@ -87,7 +87,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     atlas: [{ label: 'Computer vision', href: '/atlas/concept/computer-vision' }, { label: 'Motion planning', href: '/atlas/concept/motion-planning' }], next: 'safety-cages',
   },
   {
-    slug: 'stewart-platform', title: 'Stewart Platform: Six Legs for Precise Motion', course: 'motion', ids: ['oVsRKGAlh5Q'],
+    slug: 'stewart-platform', title: 'Stewart Platform: Six Legs for Precise Motion', course: 'motion', ids: ['f7XrFEc_KhE'],
     summary: 'A top plate on six adjustable legs can tilt, shift and rotate in every direction. Flight simulators and precision stages use it.',
     what: [
       'A Stewart platform, also called a hexapod, holds a plate on six legs whose lengths can change. Because the legs work together, the plate has six degrees of freedom: three positions and three rotations.',
@@ -115,7 +115,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     atlas: [{ label: 'Prosthetic hand', href: '/atlas/concept/prosthetic-hand' }], next: 'tendon-driven-hand',
   },
   {
-    slug: 'snake-robot', title: 'Snake Robots: How They Slither Through Tight Spaces', course: 'motion', ids: ['-VrgLxwusqI'],
+    slug: 'snake-robot', title: 'Snake Robots: How They Slither Through Tight Spaces', course: 'motion', ids: ['Vyj9Hw3BxTg'],
     summary: 'Many small joints in a row bend in a wave, so the robot can crawl, climb and squeeze through gaps wheels cannot.',
     what: [
       'A snake robot is a chain of joints. If each joint bends a little after the one before, a wave runs down the body and pushes the robot forward, like a real snake.',
@@ -283,7 +283,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     atlas: [{ label: 'PID controller', href: '/atlas/concept/pid-controller' }], next: 'drone-stays-level',
   },
   {
-    slug: 'slam', title: 'SLAM: How Robots Map a Room They Have Never Seen', course: 'senses', ids: ['6abgx7BTOjI'],
+    slug: 'slam', title: 'SLAM: How Robots Map a Room They Have Never Seen', course: 'senses', ids: ['ZQtmONcoHk4'],
     summary: 'SLAM builds a map and works out the robot’s place in it at the same time, using what the sensors see as it moves.',
     what: [
       'To know where it is, a robot needs a map. To make a map, it needs to know where it is. SLAM solves both together.',

@@ -1,0 +1,76 @@
+---
+title: 'ROS 2 में MoveIt 2: आर्किटेक्चर, प्लानर और सेटअप'
+summary: >-
+  MoveIt 2, MoveIt का ROS 2 वर्ज़न है, जो रोबोट आर्म के लिए मोशन प्लानिंग का फ़्रेमवर्क है। एक केंद्रीय
+  नोड, move_group, आपके रोबोट की URDF और SRDF, एक प्लानिंग सीन, एक प्लानर (डिफ़ॉल्ट रूप से OMPL), एक
+  इनवर्स काइनेमैटिक्स प्लगइन (डिफ़ॉल्ट रूप से KDL) और आपके जॉइंट कंट्रोलरों को जोड़कर किसी लक्ष्य को
+  आर्म की ऐसी गति में बदलता है जो किसी चीज़ से न टकराए।
+laymanExplanation: >-
+  MoveIt 2, ROS 2 के लिए रोबोट आर्म का प्लानर है। बीच में एक प्रोग्राम बैठता है: उसे पता है कि आपका
+  आर्म कैसा दिखता है, उसके आसपास क्या है, और किसी लक्ष्य के लिए जॉइंट्स के कोण कैसे निकालने हैं। उससे
+  ग्रिपर को कहीं ले जाने को कहिए, और वह एक सुरक्षित रास्ता प्लान करता है, उसकी टाइमिंग तय करता है, और
+  वह गति आर्म के मोटर कंट्रोलरों को सौंप देता है।
+sourceLastReviewed: 2026-11-22
+reviewed: 2026-11-29
+---
+
+**MoveIt 2**, [MoveIt](/atlas/concept/moveit) का [ROS 2](/atlas/concept/ros2) वर्ज़न है, जो रोबोट आर्म (robot arm) के लिए मोशन प्लानिंग (motion planning) का फ़्रेमवर्क (framework) है। इसके डॉक्यूमेंटेशन में इसे "ROS 2 के लिए रोबोटिक मैनिपुलेशन (manipulation) प्लेटफ़ॉर्म" कहा गया है; यह पहली बार 2019 में रिलीज़ हुआ था ([MoveIt 2 डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/index.html))। यह पेज व्यावहारिक नज़रिया देता है: MoveIt 2 के अंदर क्या-क्या चलता है, यह डिफ़ॉल्ट (default) रूप से कौन-से प्लानर और सॉल्वर (solver) इस्तेमाल करता है, और आप अपना पहला आर्म कैसे चलाते हैं। MoveIt क्या है और क्यों बना, इसका शुरुआती परिचय चाहिए तो [MoveIt](/atlas/concept/moveit) वाली प्रविष्टि से शुरू कीजिए।
+
+## आर्किटेक्चर: बीच में एक नोड
+
+सब कुछ एक ही नोड (node) से होकर जाता है: **`move_group`**। MoveIt डॉक्यूमेंटेशन इसे एक इंटीग्रेटर (integrator) बताता है: यह सारे हिस्सों को एक साथ जोड़ता है और उन्हें ROS ऐक्शन (actions) और सर्विस (services) के रूप में आपके कोड को उपलब्ध कराता है ([MoveIt कॉन्सेप्ट्स: move_group](https://moveit.picknik.ai/main/doc/concepts/move_group.html))।
+
+```diagram
+{ "type": "flow", "title": "MoveIt 2 के अंदर", "nodes": ["आपका कोड / RViz", "move_group", "प्लानर + IK + कोलिज़न चेक", "टाइम पैरामीटराइज़ेशन", "FollowJointTrajectory", "ros2_control → आर्म"], "caption": "आपका प्रोग्राम move_group को एक लक्ष्य भेजता है; यह प्लानिंग सीन के हिसाब से प्लान करता है, टाइमिंग जोड़ता है, और ट्रैजेक्टरी को आर्म के कंट्रोलरों को भेज देता है।" }
+```
+
+| हिस्सा | यह क्या करता है | MoveIt 2 में डिफ़ॉल्ट |
+|---|---|---|
+| **रोबोट मॉडल (robot model)** | लिंक (links), जॉइंट (joints) और मेश (meshes) [URDF](/atlas/concept/urdf) से; प्लानिंग ग्रुप (planning groups), नाम वाले पोज़ (named poses) और कोलिज़न चेकिंग से छूटी लिंक-जोड़ियाँ SRDF से | आपके रोबोट की फ़ाइलें; SRDF, Setup Assistant से बनती है |
+| **प्लानिंग सीन (planning scene)** | रोबोट की मौजूदा स्थिति के साथ उसके आसपास की दुनिया: रुकावटें, सेंसर डेटा, ग्रिपर से जुड़ी वस्तुएँ | प्लानिंग सीन मॉनिटर (planning scene monitor) इसे अप-टू-डेट रखता है |
+| **मोशन प्लानर (motion planner)** | किसी प्लानिंग ग्रुप के लिए बिना टक्कर वाला रास्ता ढूँढता है | OMPL; Pilz industrial motion planner और CHOMP भी उपलब्ध हैं ([डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/doc/concepts/motion_planning.html)) |
+| **काइनेमैटिक्स (kinematics)** | इनवर्स काइनेमैटिक्स: ग्रिपर का पोज़ → जॉइंट्स के कोण | KDL, जैकोबियन (Jacobian) पर आधारित एक न्यूमेरिकल (numerical) सॉल्वर ([डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/doc/concepts/kinematics.html)) |
+| **टाइम पैरामीटराइज़ेशन (time parameterisation)** | ज्यामितीय (geometric) रास्ते को वेग (velocity) और त्वरण (acceleration) की सीमाओं के भीतर टाइमिंग वाली [ट्रैजेक्टरी (trajectory)](/atlas/concept/trajectory) में बदलता है | TOTG (Time-Optimal Trajectory Generation), जो जनवरी 2023 की स्थिति के अनुसार डॉक्यूमेंटेशन में अनुशंसित (recommended) एल्गोरिदम है ([डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/doc/concepts/trajectory_processing.html)) |
+| **एक्ज़ीक्यूशन (execution)** | ट्रैजेक्टरी आर्म को भेजता है और उस पर नज़र रखता है | `FollowJointTrajectory` ऐक्शन ([डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/doc/concepts/move_group.html)), जिसे आमतौर पर ros2_control के कंट्रोलर सँभालते हैं |
+
+हर प्लानर और सॉल्वर एक **प्लगइन (plugin)** है, इसलिए आप कोड नहीं, सिर्फ़ कॉन्फ़िगरेशन (configuration) बदलकर OMPL की जगह कोई दूसरा प्लानर लगा सकते हैं, या KDL की जगह अपने आर्म के लिए कोई तेज़ एनालिटिक (analytic) सॉल्वर।
+
+## प्लानर चुनना
+
+- **OMPL** (Open Motion Planning Library) सैंपलिंग-आधारित (sampling-based) प्लानरों का संग्रह है, जिनमें [RRT](/atlas/concept/rrt) परिवार भी शामिल है। `move_group` में यही डिफ़ॉल्ट प्लानिंग लाइब्रेरी है ([डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/doc/concepts/motion_planning.html))। सैंपलिंग-आधारित रास्ते स्वभाव से ही रैंडम (random) होते हैं, इसलिए एक ही लक्ष्य के लिए बने दो प्लान अलग-अलग हो सकते हैं।
+- **Pilz industrial motion planner** ऐसी गतियाँ बनाता है जिनका पहले से अंदाज़ा लगाया जा सके (predictable), जैसी इंडस्ट्री के यूज़र उम्मीद करते हैं: जॉइंट स्पेस (joint space) में पॉइंट-टू-पॉइंट (PTP) गति, और कार्टेशियन स्पेस (Cartesian space) में टूल की सीधी रेखा वाली (LIN) और गोल चाप वाली (CIRC) गतियाँ ([Pilz गाइड](https://moveit.picknik.ai/main/doc/how_to_guides/pilz_industrial_motion_planner/pilz_industrial_motion_planner.html))।
+- **CHOMP** प्लानिंग को [ट्रैजेक्टरी ऑप्टिमाइज़ेशन (trajectory optimisation)](/atlas/concept/trajectory-optimization) की तरह लेता है: यह एक शुरुआती रास्ते को स्मूद (smooth) रखते हुए रुकावटों से दूर मोड़ता है।
+
+एक STOMP प्लानर पैकेज (`moveit_planners_stomp`) भी MoveIt 2 के साथ रिलीज़ होता है ([ROS Index](https://index.ros.org/r/moveit/))।
+
+## शून्य से चलते हुए आर्म तक
+
+1. **रोबोट का वर्णन कीजिए।** आपको ठीक से काम करने वाली URDF चाहिए; उसे [RViz](/atlas/concept/rviz2) में जाँच लीजिए।
+2. **MoveIt Setup Assistant चलाइए।** यह SRDF बनाता है (`arm` और `gripper` जैसे प्लानिंग ग्रुप, नाम वाले पोज़, और वे कोलिज़न जोड़ियाँ जिन्हें अनदेखा किया जा सकता है), साथ ही प्लानर, काइनेमैटिक्स और कंट्रोलर की सेटिंग्स वाला एक कॉन्फ़िगरेशन पैकेज भी ([Northwestern के ROS नोट्स](https://nu-msr.github.io/ros_notes/ros2/moveit.html))।
+3. **कंट्रोलर जोड़िए।** MoveIt ट्रैजेक्टरी को लो-लेवल (low-level) कंट्रोलरों के ज़रिए चलाता है, जो आमतौर पर ros2_control देता है ([Northwestern के ROS नोट्स](https://nu-msr.github.io/ros_notes/ros2/moveit.html))। सिम्युलेशन (simulation) में असली मोटरों की जगह ros2_control का मॉक हार्डवेयर (mock hardware) या [Gazebo](/atlas/concept/gazebo-simulator) (gz_ros2_control) काम करता है।
+4. **इंटरैक्टिव ढंग से प्लान कीजिए।** डेमो लॉन्च कीजिए, RViz के MotionPlanning पैनल में लक्ष्य वाले मार्कर को खींचिए, *Plan* दबाइए, प्रीव्यू जाँचिए, फिर *Execute* दबाइए।
+5. **कोड पर आइए।** C++ या Python से `move_group` के इंटरफ़ेस (interfaces) के ज़रिए लक्ष्य भेजिए, प्लानिंग सीन में रुकावटें जोड़िए, और पकड़ी हुई वस्तुओं को ग्रिपर से अटैच (attach) कीजिए, ताकि प्लानर उस चीज़ से भी टक्कर बचाए जिसे आर्म उठाए हुए है।
+
+आधिकारिक ट्यूटोरियल एक डेमो आर्म के साथ स्टेप 1–5 करवाते हैं ([MoveIt 2 डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/index.html))।
+
+## वर्ज़न और डिस्ट्रीब्यूशन
+
+MoveIt 2, ROS Index पर दिए ROS 2 डिस्ट्रीब्यूशन (distributions) के लिए रिलीज़ होता है, जिनमें Humble और Jazzy शामिल हैं; डॉक्यूमेंटेशन की *main* ब्रांच (branch) Rolling के साथ चलती है ([ROS Index](https://index.ros.org/r/moveit/); [डॉक्यूमेंटेशन](https://moveit.picknik.ai/main/index.html))। Humble डॉक्यूमेंटेशन पर लिखा है कि यह एक स्थिर (stable) वर्ज़न है जिस पर अब आगे डेवलपमेंट नहीं होता, और यह पाठकों को *main* की ओर भेजता है ([Humble डॉक्यूमेंटेशन](https://moveit.picknik.ai/humble/))। ट्यूटोरियल की ब्रांच अपने ROS 2 डिस्ट्रीब्यूशन से मिलाकर चुनिए: लॉन्च फ़ाइलें और API एक रिलीज़ से दूसरी रिलीज़ में बदल जाती हैं। ROS 1 वाला MoveIt 1 एक अलग रिपॉज़िटरी (repository) में है।
+
+## अक्सर पूछे जाने वाले सवाल
+
+### MoveIt और MoveIt 2 में क्या फ़र्क है?
+
+MoveIt 2, MoveIt की ROS 2 वाली पीढ़ी है। कॉन्सेप्ट्स (move_group, प्लानिंग सीन, प्लानिंग ग्रुप, प्लगइन के रूप में प्लानर) वही हैं; कोड, लॉन्च फ़ाइलें और API ROS 2 के हैं। MoveIt 1 ROS 1 के लिए है। नए काम के लिए MoveIt 2 इस्तेमाल कीजिए।
+
+### MoveIt 2 डिफ़ॉल्ट रूप से कौन-सा प्लानर इस्तेमाल करता है?
+
+OMPL, यानी Open Motion Planning Library, जो RRT जैसे सैंपलिंग-आधारित प्लानर देती है। Pilz industrial motion planner और CHOMP भी डिफ़ॉल्ट रूप से उपलब्ध हैं, और प्लानर ऐसे प्लगइन हैं जिन्हें आप कॉन्फ़िगरेशन में बदल सकते हैं।
+
+### क्या MoveIt 2 को ros2_control चाहिए?
+
+MoveIt 2 को हर आर्म के लिए कुछ ऐसा चाहिए जो `FollowJointTrajectory` ऐक्शन स्वीकार करे। व्यवहार में यह आमतौर पर ros2_control का एक जॉइंट ट्रैजेक्टरी कंट्रोलर (joint trajectory controller) होता है, चाहे असली रोबोट पर हो या सिम्युलेशन में।
+
+## संबंधित
+
+[MoveIt (परिचय)](/atlas/concept/moveit) · [ROS 2](/atlas/concept/ros2) · [URDF](/atlas/concept/urdf) · [RViz 2](/atlas/concept/rviz2) · [इनवर्स काइनेमैटिक्स](/atlas/concept/inverse-kinematics)
