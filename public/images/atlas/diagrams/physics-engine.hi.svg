@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">फ़िज़िक्स इंजन के अंदर एक टाइम स्टेप</title>
+  <desc id="d">पाँच चरणों का एक लूप, जिसे रोबोटिक्स का फ़िज़िक्स इंजन हर टाइम स्टेप पर दोहराता है। 1, समय t पर स्टेट: स्थितियाँ और वेग। 2, बल: गुरुत्वाकर्षण, मोटर टॉर्क और स्प्रिंग। 3, टक्कर का पता लगाना: पहले तेज़ ब्रॉड फ़ेज़ और फिर सटीक नैरो फ़ेज़ से पता करना कि कौन-से शेप एक-दूसरे को छू रहे हैं। 4, कॉन्टैक्ट हल करना: कॉन्टैक्ट और घर्षण के बल निकालना ताकि बॉडीज़ एक-दूसरे के आर-पार न निकलें; यही कठिन हिस्सा है। 5, इंटीग्रेट करना: त्वरण को पहले नए वेग में और फिर नई स्थितियों में बदलना। इसके बाद समय t से t जमा डेल्टा t पर पहुँचता है और लूप फिर से शुरू होता है।</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FC6818"/></marker>
+  </defs>
+  <rect width="640" height="380" rx="16" fill="#0f172a"/>
+  <text x="30" y="46" font-size="16" font-weight="700" fill="#e2e8f0">फ़िज़िक्स इंजन का एक टाइम स्टेप</text>
+  <text x="610" y="46" font-size="12" fill="#64748b" text-anchor="end">हर Δt पर दोहराया जाता है</text>
+
+  <!-- top row -->
+  <rect x="30" y="90" width="170" height="80" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="115" y="118" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan fill="#FC6818">1</tspan>  समय t पर स्टेट</text>
+  <text x="115" y="140" font-size="13" fill="#94a3b8" text-anchor="middle">स्थितियाँ और</text>
+  <text x="115" y="157" font-size="13" fill="#94a3b8" text-anchor="middle">वेग</text>
+
+  <rect x="235" y="90" width="170" height="80" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="320" y="118" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan fill="#FC6818">2</tspan>  बल</text>
+  <text x="320" y="140" font-size="13" fill="#94a3b8" text-anchor="middle">गुरुत्वाकर्षण, मोटर</text>
+  <text x="320" y="157" font-size="13" fill="#94a3b8" text-anchor="middle">टॉर्क, स्प्रिंग</text>
+
+  <rect x="440" y="90" width="170" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="525" y="118" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan fill="#FC6818">3</tspan>  टक्कर पहचानें</text>
+  <text x="525" y="140" font-size="13" fill="#94a3b8" text-anchor="middle">कौन-से शेप छू रहे हैं?</text>
+  <text x="525" y="157" font-size="13" fill="#94a3b8" text-anchor="middle">पहले ब्रॉड, फिर नैरो</text>
+
+  <!-- bottom row -->
+  <rect x="440" y="240" width="170" height="80" rx="10" fill="#1e293b" stroke="#FC6818" stroke-width="2"/>
+  <text x="525" y="268" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan fill="#FC6818">4</tspan>  कॉन्टैक्ट हल करें</text>
+  <text x="525" y="290" font-size="13" fill="#94a3b8" text-anchor="middle">कॉन्टैक्ट + घर्षण के</text>
+  <text x="525" y="307" font-size="13" fill="#94a3b8" text-anchor="middle">बल: कोई ओवरलैप नहीं</text>
+  <text x="525" y="340" font-size="13" font-weight="700" fill="#FC6818" text-anchor="middle">कठिन हिस्सा</text>
+
+  <rect x="235" y="240" width="170" height="80" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="320" y="268" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan fill="#FC6818">5</tspan>  इंटीग्रेट करें</text>
+  <text x="320" y="290" font-size="13" fill="#94a3b8" text-anchor="middle">त्वरण → नया</text>
+  <text x="320" y="307" font-size="13" fill="#94a3b8" text-anchor="middle">वेग → नई स्थिति</text>
+
+  <!-- arrows -->
+  <line x1="202" y1="130" x2="231" y2="130" stroke="#FC6818" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="407" y1="130" x2="436" y2="130" stroke="#FC6818" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="525" y1="172" x2="525" y2="236" stroke="#FC6818" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="438" y1="280" x2="409" y2="280" stroke="#FC6818" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M233 280 H115 V174" fill="none" stroke="#FC6818" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- loop label -->
+  <text x="127" y="222" font-size="13" fill="#94a3b8">समय आगे बढ़ाएँ</text>
+  <text x="127" y="242" font-size="14" font-weight="700" fill="#FC6818">t → t + Δt</text>
+  <text x="320" y="210" font-size="13" fill="#64748b" text-anchor="middle">फिर दोहराएँ</text>
+
+  <text x="30" y="360" font-size="13" fill="#94a3b8">Δt छोटा होता है: MuJoCo का डिफ़ॉल्ट 0.002 s है, यानी हर सिम्युलेटेड सेकंड में 500 स्टेप।</text>
+</svg>
