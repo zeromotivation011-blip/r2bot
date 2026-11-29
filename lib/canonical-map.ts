@@ -134,9 +134,19 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * calculate it, speed/torque/efficiency, choosing one). Each links the other.
  * /shorts/gears keeps the video "how do gears work" query.
  *
+ * 29 Nov 2026 (task 51): /atlas/concept/4-bar-linkage had ~8.5 average position
+ * and 2 clicks on ~164 impressions ("four bar linkage", "4 bar linkage gripper",
+ * "four bar linkage robot arm"). It owns the four-bar and Grashof queries;
+ * parallel-jaw-gripper and degrees-of-freedom link to it.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
+  'four bar linkage': '/atlas/concept/4-bar-linkage',
+  '4 bar linkage': '/atlas/concept/4-bar-linkage',
+  'four bar linkage gripper': '/atlas/concept/4-bar-linkage',
+  'four bar linkage robot arm': '/atlas/concept/4-bar-linkage',
+  'grashof condition': '/atlas/concept/4-bar-linkage',
   'denavit hartenberg': '/atlas/concept/denavit-hartenberg',
   'denavit-hartenberg parameters': '/atlas/concept/denavit-hartenberg',
   'dh parameters': '/atlas/concept/denavit-hartenberg',
