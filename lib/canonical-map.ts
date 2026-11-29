@@ -139,9 +139,20 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * "four bar linkage robot arm"). It owns the four-bar and Grashof queries;
  * parallel-jaw-gripper and degrees-of-freedom link to it.
  *
+ * 29 Nov 2026 (task 51): /atlas/concept/esp32-robotics had ~6.7 average position
+ * and 4 clicks on ~129 impressions as a 289-word stub. It owns the "ESP32 for
+ * robots" build queries (pins, motor PWM, encoders, micro-ROS on ESP32);
+ * microcontroller owns the general term and /compare/arduino-vs-esp32-vs-raspberry-pi
+ * owns the "vs" query.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
+  'esp32 robotics': '/atlas/concept/esp32-robotics',
+  'esp32 robot': '/atlas/concept/esp32-robotics',
+  'esp32 motor control': '/atlas/concept/esp32-robotics',
+  'esp32 encoder': '/atlas/concept/esp32-robotics',
+  'esp32 micro-ros': '/atlas/concept/esp32-robotics',
   'four bar linkage': '/atlas/concept/4-bar-linkage',
   '4 bar linkage': '/atlas/concept/4-bar-linkage',
   'four bar linkage gripper': '/atlas/concept/4-bar-linkage',

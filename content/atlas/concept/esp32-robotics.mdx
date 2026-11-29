@@ -1,66 +1,382 @@
 ---
-title: ESP32 for Robotics
-summary: >-
-  The ESP32 is a Wi-Fi/Bluetooth-enabled microcontroller. Cheap, powerful, and
-  perfect for IoT-connected robots and wireless robot control.
+title: 'ESP32 for Robotics: Pins, PWM, Encoders and micro-ROS'
+slug: esp32-robotics
+bucket: concept
 category: hardware
-lastReviewed: 2026-05-21T00:00:00.000Z
-sources:
-  - title: 'ESP32'
-    url: 'https://en.wikipedia.org/wiki/ESP32'
+summary: >-
+  The ESP32 is a low-cost Wi-Fi and Bluetooth microcontroller. For robots: which chip to pick,
+  safe pins, motor PWM, encoder counting, FreeRTOS and micro-ROS.
+difficulty: 3
+difficultyLabel: Classroom
+lastReviewed: 2026-11-29T00:00:00.000Z
 tags:
   - esp32
   - microcontroller
   - wifi
+  - bluetooth
+  - pwm
+  - encoder
+  - micro-ros
+  - freertos
 seeAlso:
   - microcontroller
+  - motor-driver
+  - encoder
+  - pwm
+  - micro-ros
+  - differential-drive
+  - arduino
+  - raspberry-pi-robotics
+  - real-time-operating-system
+  - i2c
   - embedded-system
   - arduino-control
-difficulty: 3
+relatedTerms:
+  - microcontroller
+  - motor-driver
+  - encoder
+  - pwm
+  - micro-ros
+prerequisiteTerms:
+  - microcontroller
+unlocksTerms:
+  - micro-ros
+  - pid-controller
+  - odometry
+sources:
+  - title: 'Espressif, ESP32 Series Datasheet (CPU, memory, peripherals, strapping pins, electrical ratings)'
+    url: 'https://documentation.espressif.com/esp32_datasheet_en.html'
+  - title: 'Espressif, ESP32-S3 Series Datasheet'
+    url: 'https://documentation.espressif.com/esp32-s3_datasheet_en.html'
+  - title: 'ESP-IDF Programming Guide (ESP32), Pulse Counter (PCNT)'
+    url: 'https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/pcnt.html'
+  - title: 'Arduino-ESP32 documentation, Migration from 2.x to 3.0 (LEDC: ledcAttach replaces ledcSetup and ledcAttachPin)'
+    url: 'https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html'
+  - title: 'ESP-IDF Programming Guide (ESP32), Maximizing Execution Speed (built-in task priorities and core pinning)'
+    url: 'https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/performance/speed.html'
+  - title: 'micro-ROS, micro-ROS component for ESP-IDF (README)'
+    url: 'https://github.com/micro-ROS/micro_ros_espidf_component'
+youtubeSearchQuery: ESP32 robot motor control encoder micro-ROS
 laymanExplanation: >-
-  The ESP32 is a dual-core 32-bit microcontroller from Espressif Systems with
-  built-in Wi-Fi and Bluetooth. It is inexpensive and has rapidly
-  become the go-to MCU for wireless robotics.
+  The ESP32 is a small, cheap chip that can run a robot's motors and read its sensors, and it has
+  Wi-Fi and Bluetooth built in, so the robot can talk to a phone, a laptop or a bigger computer
+  without extra parts. It is not a full computer like a Raspberry Pi: it runs one program, starts
+  in moments and reacts on a tight, predictable schedule, which is exactly what a motor needs. It
+  cannot power a motor by itself; it sends signals to a motor driver, which does the heavy lifting.
+technicalDefinition: >-
+  The ESP32 is a family of 32-bit system-on-chip microcontrollers from Espressif Systems with
+  integrated 2.4 GHz Wi-Fi and Bluetooth (or, on the ESP32-P4, no radio). The original ESP32 has up
+  to two Xtensa LX6 cores at up to 240 MHz, 520 KB of on-chip SRAM, 34 GPIOs with 3.3 V logic, and
+  robotics-relevant peripherals including a 16-channel LED PWM controller (LEDC), two motor-control
+  PWM units (MCPWM) with dead time and capture, eight hardware pulse-counter units (PCNT) usable as
+  quadrature decoders, 12-bit SAR ADCs, I2C, SPI, UART, RMT and a TWAI (ISO 11898-1-compatible)
+  controller. Firmware is written with ESP-IDF (C, FreeRTOS-based, SMP on dual-core parts) or the
+  Arduino-ESP32 core built on top of it, and can join a ROS 2 system as a micro-ROS client.
 realRobotsThatUseThis: []
 indianExample: ''
-relatedTerms: []
-prerequisiteTerms: []
-unlocksTerms: []
+industryApplications:
+  - Wi-Fi and Bluetooth controlled hobby and educational robots
+  - Low-level motor and sensor controllers under a Linux robot computer
+  - micro-ROS nodes that publish sensor data into a ROS 2 system
+mindBlowingFact: >-
+  The ESP32's pulse counter decodes a wheel encoder in hardware, with its own glitch filter, so a
+  wheel producing thousands of encoder edges a second costs the processor no time per edge: your
+  code just reads the running total whenever it wants it.
 quizQuestion:
-  q: ''
-  options: []
-  answer: 0
-  explanation: ''
-mindBlowingFact: ''
-industryApplications: []
-difficultyLabel: Classroom
-technicalDefinition: >-
-  The ESP32 is a Wi-Fi/Bluetooth-enabled microcontroller. Cheap, powerful, and
-  perfect for IoT-connected robots and wireless robot control.
-slug: esp32-robotics
-bucket: concept
+  q: >-
+    Your ESP32 robot reads its battery voltage through a divider on GPIO4. The reading works on the
+    bench, but becomes unreliable as soon as you turn Wi-Fi on. What is the best fix?
+  options:
+    - Raise the PWM frequency of the motors
+    - Move the divider to an ADC1 pin such as GPIO34, because GPIO4 is on ADC2, which Wi-Fi also uses
+    - Power the ESP32 from 5 V instead of 3.3 V
+    - Pin the Wi-Fi task to Core 1
+  answer: 1
+  explanation: >-
+    On the original ESP32, GPIO4 is ADC2 channel 0, and ESP-IDF's ADC documentation notes that ADC2
+    is also used by Wi-Fi. The ADC1 channels sit on GPIO32 to GPIO39 and are not shared with Wi-Fi,
+    so analog sensors belong there on a robot that uses Wi-Fi. Size the divider so the pin never
+    sees more than 3.3 V: an input is rated to VDD + 0.3 V, 3.6 V on a 3.3 V supply.
 ---
 
-# ESP32 for Robotics
+The **ESP32** is a family of low-cost microcontrollers from Espressif Systems with Wi-Fi and Bluetooth built in. In a robot it is the small, fast "spinal cord": it generates the PWM signals that set motor speed, counts encoder pulses to measure how far the wheels have turned, reads sensors over I2C, SPI and UART, and talks wirelessly to a phone, a laptop or a ROS 2 computer.
 
-## What is it?
+## Start here: what the ESP32 is, and what it is not
 
-The ESP32 is a dual-core 32-bit microcontroller from Espressif Systems with built-in Wi-Fi and Bluetooth. It is inexpensive and has rapidly become the go-to MCU for wireless robotics.
+A [microcontroller](/atlas/concept/microcontroller) is a whole small computer on one chip: processor, memory and input/output pins. It runs one program, starting within moments of power-up, with no general-purpose operating system to boot. That makes it good at jobs that must happen on time, every time, such as switching a motor driver thousands of times a second.
 
-## How it works
+The original ESP32 has two 32-bit Xtensa LX6 cores at up to 240 MHz, 520 KB of on-chip SRAM, 34 programmable GPIOs, 802.11b/g/n Wi-Fi in the 2.4 GHz band, and Bluetooth v4.2 BR/EDR (Classic) plus Bluetooth LE ([ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)). Single-core versions also exist. It is programmed from the Arduino IDE or with Espressif's own framework, ESP-IDF.
 
-The ESP32 has two Tensilica Xtensa LX6 cores at 240 MHz, 520 KB SRAM, 30+ GPIO pins, ADC, DAC, PWM, I2C, SPI, UART. It can act as a Wi-Fi station, access point, or Bluetooth host. Programming is via Arduino IDE, PlatformIO, or the official ESP-IDF framework.
+What it is not: a Linux computer. It cannot run full ROS 2, a desktop browser or a large vision model.
 
-## Real-world example
+## Which ESP32? The variants that matter for robots
 
-ESP32-based robots can be controlled from a phone over Wi-Fi. Cheap drones, security cameras, smart-home devices, and even some Indian IoT startups (Kaynes, Innoflo) build products around the ESP32.
+"ESP32" now names a family. These five are the ones a robot builder is most likely to meet. All figures are from Espressif's datasheets; peripheral counts marked † come from ESP-IDF's per-chip capability headers ([soc_caps.h](https://github.com/espressif/esp-idf/tree/release/v5.5/components/soc)).
 
-## Why it matters for robotics
+| Chip | CPU | On-chip SRAM | Wireless | GPIOs | Robot-relevant extras |
+|---|---|---|---|---|---|
+| **ESP32** (original) | 2 × Xtensa LX6, up to 240 MHz | 520 KB | Wi-Fi 802.11b/g/n; Bluetooth v4.2 Classic + LE | 34 | 16 LEDC PWM channels, 2 MCPWM units, 8 pulse-counter units, 18 ADC channels, 10 touch pins, 2 DACs |
+| **ESP32-S3** | 2 × Xtensa LX7, up to 240 MHz, with vector instructions for AI/DSP | 512 KB | Wi-Fi 802.11b/g/n; Bluetooth 5 (LE only) | 45 | 8 LEDC channels, 2 MCPWM units, 4 pulse-counter units†, 20 ADC channels, 14 touch pins, USB OTG, camera (DVP) interface |
+| **ESP32-C3** | 1 × RISC-V, up to 160 MHz | 400 KB | Wi-Fi 802.11b/g/n; Bluetooth 5 (LE) | 22 (16 on some versions) | 6 LEDC channels, 6 ADC channels; **no MCPWM and no pulse counter** |
+| **ESP32-C6** | RISC-V at up to 160 MHz, plus a low-power RISC-V core at up to 20 MHz | 512 KB | Wi-Fi 6 (802.11ax) at 2.4 GHz; Bluetooth 5.3 LE; IEEE 802.15.4 (Thread, Zigbee) | 30 or 22 | 6 LEDC channels, 1 MCPWM unit†, 4 pulse-counter units, 7 ADC channels, 2 TWAI controllers |
+| **ESP32-P4** | 2 × RISC-V, up to 400 MHz, plus a low-power core at up to 40 MHz | 768 KB | **None built in** | 55 | MIPI-CSI camera and MIPI-DSI display interfaces, image signal processor, H.264 encoder, USB 2.0 high-speed OTG, Ethernet MAC, 2 MCPWM units†, 4 pulse-counter units† |
 
-If you want to build a wireless, internet-connected robot on a small budget, ESP32 is the answer. It's also the gateway to industrial-grade IoT robotics.
+Sources: [ESP32](https://documentation.espressif.com/esp32_datasheet_en.html), [ESP32-S3](https://documentation.espressif.com/esp32-s3_datasheet_en.html), [ESP32-C3](https://documentation.espressif.com/esp32-c3_datasheet_en.html), [ESP32-C6](https://documentation.espressif.com/esp32-c6_datasheet_en.html), [ESP32-P4](https://documentation.espressif.com/esp32-p4_datasheet_en.html) datasheets (Features and functional description sections).
 
-## See also
+How to read the table for a robot:
 
-- [Microcontroller](/atlas/concept/microcontroller)
-- [Embedded System](/atlas/concept/embedded-system)
-- [Arduino Control](/atlas/concept/arduino-control)
+- **Wheeled robot with encoders: original ESP32 or ESP32-S3.** Both have the motor-control PWM and the hardware pulse counters. The original has more pulse-counter units (eight against four), enough for eight encoders; the S3 has newer cores, native USB and more GPIOs.
+- **Bluetooth Classic** (needed for serial-over-Bluetooth links and some older controllers) means the original ESP32. The S3, C3 and C6 have Bluetooth LE only.
+- **ESP32-C3 for simple jobs:** a sensor node or a robot without encoders, not a closed-loop drive base.
+- **ESP32-P4 for cameras and displays.** With no radio, a robot that uses it needs a separate chip or module for Wi-Fi or Bluetooth.
+
+## ESP32 vs Arduino Uno vs Raspberry Pi
+
+These are different kinds of computer, so "better" depends on the job. R2BOT's [Arduino vs ESP32 vs Raspberry Pi comparison](/compare/arduino-vs-esp32-vs-raspberry-pi) has the full spec table; in short:
+
+- **vs [Arduino Uno](/atlas/concept/arduino):** the classic Uno is built on the 8-bit ATmega328P, runs 5 V logic and has no radio. The ESP32 is a 32-bit dual-core chip with far more memory and Wi-Fi and Bluetooth on board. The Uno's 5 V pins are more forgiving for beginners; the ESP32's 3.3 V pins are not (see below).
+- **vs [Raspberry Pi](/atlas/concept/raspberry-pi-robotics):** a Pi is a Linux computer. It can run ROS 2, a camera pipeline and a map, but Linux shares the processor among many programs, so it does not guarantee that a motor update happens at an exact moment. The ESP32 runs one program under a [real-time operating system](/atlas/concept/real-time-operating-system) and does.
+
+The common pattern in real robots is **both**: a Raspberry Pi or similar runs ROS 2 and the high-level software, and an ESP32 underneath drives the motors and reads the encoders and IMU.
+
+## How it works: the peripherals that do robot work
+
+A microcontroller's real strength is its **peripherals**: hardware blocks that keep running on their own once configured, so the processor does not have to toggle pins in software.
+
+### PWM for motors and servos: LEDC and MCPWM
+
+Motor speed is set with [PWM](/atlas/concept/pwm): switching the full supply on and off quickly and varying the fraction of time it is on. The ESP32 has two PWM peripherals:
+
+- **LEDC (LED PWM controller).** Despite the name, this is the general-purpose PWM output. The original ESP32 has 16 channels in two groups of eight ([ESP-IDF LEDC docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html)). Frequency and resolution trade against each other: Espressif's example is 5 kHz with up to 13 bits of duty resolution, and higher frequencies leave fewer bits. It is the simplest way to drive a DC motor driver or a hobby [servo](/atlas/concept/servo-motor).
+- **MCPWM (motor control PWM).** Each MCPWM unit has three timers, three operators and six PWM outputs, and the original ESP32 has two units ([ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)). It adds what power electronics need: complementary outputs with **dead time** (so both transistors of a half-bridge are never on at once), fault inputs that shut outputs down, and a **capture** unit that timestamps pulses on a pin to measure pulse width precisely ([ESP-IDF MCPWM docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/mcpwm.html)). Espressif ships examples that use it for brushed DC speed control with PID and for six-step brushless control with Hall sensors.
+
+### Encoders: the pulse counter (PCNT)
+
+A wheel [encoder](/atlas/concept/encoder) produces two square waves, A and B, a quarter-cycle apart; which one leads tells you the direction. Counting those edges in software means one interrupt per edge, which adds up fast. The ESP32's **pulse counter** does it in hardware. The original ESP32 has eight independent units, each with two channels ([ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)), and ESP-IDF states that by combining edge and level signals "a PCNT unit can act as a quadrature decoder" ([PCNT docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/pcnt.html)). Each unit has a glitch filter that ignores pulses shorter than a threshold you set, and a signed count whose sign gives direction. The hardware counter is at most 16 bits, so the driver offers an `accum_count` option that carries the count past its limits.
+
+### Analog inputs: ADC, and the ADC2-versus-Wi-Fi catch
+
+The original ESP32 has a 12-bit SAR ADC with up to 18 channels: 8 on ADC1 and 10 on ADC2 ([datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)). On that chip, **ADC2 is also used by Wi-Fi** ([ESP-IDF ADC docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html)), so on a Wi-Fi robot put analog sensors (battery voltage, potentiometers, current sense) on ADC1, which is GPIO32 to GPIO39 ([ESP-IDF GPIO docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html)). Raw readings should be converted to millivolts with ESP-IDF's calibration functions rather than assumed linear.
+
+### Buses for sensors: I2C, SPI, UART
+
+The original ESP32 has two [I2C](/atlas/concept/i2c) interfaces, four [SPI](/atlas/concept/spi) controllers (two free for your devices) and three [UART](/atlas/concept/uart)s ([datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)). Typical robot use: an [IMU](/atlas/concept/imu) or distance sensor on I2C, a fast display or IMU on SPI, and a [lidar](/atlas/concept/lidar) or GPS module streaming on a UART.
+
+### The rest: RMT, touch, TWAI
+
+- **RMT** (eight channels on the original ESP32) sends and receives precisely timed pulse trains; Espressif designed it for infrared remote signals.
+- **Capacitive touch** (ten pins) turns a bare metal pad into a button, for example a "pet me" sensor on a companion robot.
+- **TWAI** is Espressif's controller for the two-wire bus used in vehicles, compatible with the frame structure of ISO 11898-1; it needs an external transceiver chip ([ESP-IDF TWAI docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/twai.html)). Some robot motor controllers use this kind of bus.
+
+## The electrical rules: 3.3 V, safe pins and current
+
+### 3.3 V logic, not 5 V
+
+The ESP32 chip runs from 2.3 V to 3.6 V (3.0 V minimum for versions with 3.3 V flash or PSRAM in the package), 3.6 V is the absolute maximum on its supply pins, and an input pin is rated up to VDD + 0.3 V, which is 3.6 V on the usual 3.3 V supply ([datasheet, §2.5.3, Tables 5-1 to 5-3](https://documentation.espressif.com/esp32_datasheet_en.html)). A 5 V sensor output connected straight to a pin exceeds that rating. Use a level shifter, a resistor divider, or a sensor that runs at 3.3 V. Outputs are 3.3 V too, so check that your [motor driver](/atlas/concept/motor-driver) accepts that as a logic high (most modern MOSFET drivers do).
+
+### Pins to avoid or treat with care (original ESP32)
+
+| Pins | Why | Source |
+|---|---|---|
+| GPIO0, GPIO2, GPIO5, GPIO12, GPIO15 | **Strapping pins**: sampled at reset to choose boot mode and other settings. GPIO0 and GPIO2 low together put the chip into download mode; GPIO12 high selects 1.8 V for the flash supply, which can stop a module with 3.3 V flash from booting. Do not let a motor driver or sensor pull these at power-up. | Datasheet §3 |
+| GPIO6 to GPIO11 (and GPIO16, GPIO17 on modules with PSRAM) | Wired to the on-module flash (and PSRAM). Do not use. | ESP-IDF GPIO docs |
+| GPIO34 to GPIO39 | Input only, with no internal pull-up or pull-down resistors. Good for ADC1 and switches with external pull-ups; cannot drive anything. | Datasheet Appendix A |
+| GPIO1, GPIO3 | UART0 TX and RX, used for flashing and the serial monitor. | ESP-IDF GPIO docs |
+| GPIO12 to GPIO15 | Also the JTAG debug pins. | ESP-IDF GPIO docs |
+
+Other variants have different strapping and flash pins; always check the datasheet for your exact chip and module.
+
+### Current: why a motor driver is not optional
+
+An ESP32 pin's drive strength is configurable from about 5 mA to about 40 mA, with about 20 mA as the default ([datasheet, Appendix A](https://documentation.espressif.com/esp32_datasheet_en.html)). A small gearmotor can draw an ampere or more at stall, and it is an inductive load that kicks back when switched off. The pin should only ever send a logic signal to a [motor driver](/atlas/concept/motor-driver), which switches the motor's current from a separate supply.
+
+## Two cores and FreeRTOS: running a control loop on time
+
+ESP-IDF, and the Arduino core built on it, run **FreeRTOS**. On dual-core chips, ESP-IDF's version of FreeRTOS schedules tasks across Core 0 and Core 1, and `xTaskCreatePinnedToCore()` fixes a task to one core ([ESP-IDF FreeRTOS docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html)).
+
+That matters for robots because the radio stacks are busy. By default the Wi-Fi task runs at priority 23 pinned to Core 0, and the Bluetooth controller is pinned to Core 0 too. Espressif's own guidance: most built-in tasks are pinned to Core 0, so a task on **Core 1 at priority 19 or higher** will not be pre-empted by any built-in task ([ESP-IDF speed guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/performance/speed.html), task priorities; the Core 1 advice is in the guide's [source text](https://github.com/espressif/esp-idf/blob/release/v5.5/docs/en/api-guides/performance/speed.rst)). The practical recipe:
+
+- Put the motor control loop (read encoders, run the [PID controller](/atlas/concept/pid-controller), write PWM) in its own task, pinned to Core 1, at priority 19 or above.
+- Run it at a fixed period with `xTaskDelayUntil()`, not `delay()`, so timing errors do not accumulate.
+- Leave Wi-Fi, Bluetooth, micro-ROS and logging on Core 0 or at lower priority.
+
+## Worked example: a differential-drive robot
+
+A two-wheeled [differential-drive](/atlas/concept/differential-drive) robot: two brushed gearmotors with quadrature encoders, a 6 V battery pack, a DRV8833 dual motor driver (the best fit for this robot in R2BOT's [motor driver worked example](/atlas/concept/motor-driver)) and an original ESP32 development board.
+
+### Wiring
+
+| Signal | ESP32 pin | Connects to | Why this pin |
+|---|---|---|---|
+| Left motor IN1 / IN2 | GPIO25 / GPIO26 | DRV8833 AIN1 / AIN2 | Ordinary output pins, not strapping pins |
+| Right motor IN1 / IN2 | GPIO32 / GPIO33 | DRV8833 BIN1 / BIN2 | Ordinary output pins |
+| Left encoder A / B | GPIO18 / GPIO19 | Encoder outputs | Any input-capable pin can feed the pulse counter |
+| Right encoder A / B | GPIO4 / GPIO13 | Encoder outputs | Avoids strapping and flash pins |
+| IMU SDA / SCL | GPIO21 / GPIO22 | I2C IMU | Free, ordinary pins, not strapping pins |
+| Battery sense | GPIO34 | Resistor divider from the battery | ADC1, so it works with Wi-Fi on |
+
+Power and ground:
+
+1. The battery feeds the DRV8833's motor supply, with the capacitors TI recommends next to the chip. Its nSLEEP pin has an internal pull-down, so it must be pulled high (most breakout boards do this) or the driver stays asleep.
+2. The ESP32 gets 3.3 V from a regulator (the one on the development board, or a separate one), never from the motor rail directly.
+3. **All grounds join**: battery negative, driver ground, ESP32 ground and encoder ground.
+4. Power the encoders at 3.3 V if they support it. If they need 5 V, make sure their outputs reach the ESP32 at no more than 3.3 V.
+5. Size the battery divider so the pin never sees more than 3.3 V even with a fully charged pack.
+
+### Code (Arduino-ESP32 core 3.x)
+
+This drives the left motor with LEDC PWM and reads the left encoder with the hardware pulse counter. In core 3.x, `ledcAttach(pin, freq, resolution)` replaced the old `ledcSetup()` and `ledcAttachPin()`, and `ledcWrite()` takes a pin instead of a channel ([migration guide](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html)). Because the core is built on ESP-IDF 5, the ESP-IDF pulse-counter driver can be included directly.
+
+```cpp
+#include <Arduino.h>
+#include "driver/pulse_cnt.h"
+
+const int L_IN1 = 25, L_IN2 = 26;   // DRV8833 AIN1, AIN2
+const int ENC_A = 18, ENC_B = 19;   // left encoder channels
+const uint32_t PWM_HZ = 20000;      // above most people's hearing; check your driver's limit
+const uint8_t PWM_BITS = 10;        // duty 0..1023
+const int DUTY_MAX = (1 << PWM_BITS) - 1;
+
+pcnt_unit_handle_t enc = nullptr;
+
+// duty: -DUTY_MAX (full reverse) .. +DUTY_MAX (full forward)
+void setLeftMotor(int duty) {
+  duty = constrain(duty, -DUTY_MAX, DUTY_MAX);
+  if (duty >= 0) { ledcWrite(L_IN1, duty); ledcWrite(L_IN2, 0); }   // forward, fast decay
+  else           { ledcWrite(L_IN1, 0);    ledcWrite(L_IN2, -duty); } // reverse
+}
+
+void setupEncoder() {
+  pcnt_unit_config_t ucfg = {};
+  ucfg.low_limit = -30000;
+  ucfg.high_limit = 30000;
+  ucfg.flags.accum_count = 1;            // keep counting past the 16-bit limits
+  ESP_ERROR_CHECK(pcnt_new_unit(&ucfg, &enc));
+
+  pcnt_glitch_filter_config_t filt = {};
+  filt.max_glitch_ns = 1000;             // ignore pulses shorter than 1 us
+  ESP_ERROR_CHECK(pcnt_unit_set_glitch_filter(enc, &filt));
+
+  pcnt_chan_config_t a = {};  a.edge_gpio_num = ENC_A;  a.level_gpio_num = ENC_B;
+  pcnt_chan_config_t b = {};  b.edge_gpio_num = ENC_B;  b.level_gpio_num = ENC_A;
+  pcnt_channel_handle_t ca = nullptr, cb = nullptr;
+  ESP_ERROR_CHECK(pcnt_new_channel(enc, &a, &ca));
+  ESP_ERROR_CHECK(pcnt_new_channel(enc, &b, &cb));
+
+  // Full quadrature decoding, as in Espressif's rotary_encoder example
+  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(ca, PCNT_CHANNEL_EDGE_ACTION_DECREASE, PCNT_CHANNEL_EDGE_ACTION_INCREASE));
+  ESP_ERROR_CHECK(pcnt_channel_set_level_action(ca, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));
+  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(cb, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_DECREASE));
+  ESP_ERROR_CHECK(pcnt_channel_set_level_action(cb, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));
+
+  // accum_count needs the limits registered as watch points
+  ESP_ERROR_CHECK(pcnt_unit_add_watch_point(enc, ucfg.low_limit));
+  ESP_ERROR_CHECK(pcnt_unit_add_watch_point(enc, ucfg.high_limit));
+
+  ESP_ERROR_CHECK(pcnt_unit_enable(enc));
+  ESP_ERROR_CHECK(pcnt_unit_clear_count(enc));
+  ESP_ERROR_CHECK(pcnt_unit_start(enc));
+}
+
+void controlTask(void *) {
+  const TickType_t period = pdMS_TO_TICKS(10);   // 100 Hz control loop
+  TickType_t last = xTaskGetTickCount();
+  int prev = 0;
+  for (;;) {
+    int now = 0;
+    pcnt_unit_get_count(enc, &now);
+    int ticks = now - prev;                       // encoder counts in the last 10 ms
+    prev = now;
+    // Speed control goes here, e.g. a PID loop from target ticks to duty:
+    // setLeftMotor(pid(targetTicks - ticks));
+    (void)ticks;
+    xTaskDelayUntil(&last, period);
+  }
+}
+
+void setup() {
+  ledcAttach(L_IN1, PWM_HZ, PWM_BITS);
+  ledcAttach(L_IN2, PWM_HZ, PWM_BITS);
+  setLeftMotor(0);
+  setupEncoder();
+  // Core 1, priority 20: not pre-empted by Wi-Fi or other built-in tasks
+  xTaskCreatePinnedToCore(controlTask, "control", 4096, nullptr, 20, nullptr, 1);
+}
+
+void loop() {
+  vTaskDelay(pdMS_TO_TICKS(1000));   // Wi-Fi, telemetry or micro-ROS can live here
+}
+```
+
+Notes on the code:
+
+- The PCNT setup follows Espressif's `rotary_encoder` example for ESP-IDF: two channels, each using one signal as the edge and the other as the level, which counts every edge of both channels ([PCNT docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/pcnt.html)). If the count goes the wrong way, swap A and B.
+- The right wheel is the same code with a second pulse-counter unit and two more LEDC pins. The original ESP32 has enough of both for four wheels.
+- **Arduino-ESP32 4.0** (built on ESP-IDF 6.1) keeps `ledcAttach()` and `ledcWrite()`, but full-on duty is now `1 << resolution` (1024 at 10 bits) instead of `(1 << resolution) - 1` ([3.x to 4.0 migration guide](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/3.x_to_4.0.html)). The code above still works; at 1023 the output is one step short of 100%.
+- From the tick counts you get wheel speeds, and from two wheel speeds you get the robot's [odometry](/atlas/concept/odometry).
+
+## Connecting the ESP32 to ROS 2 with micro-ROS
+
+An ESP32 cannot run ROS 2 itself, but it can run [micro-ROS](/atlas/concept/micro-ros), which puts a ROS 2 client on the microcontroller. The ESP32 talks to a **micro-ROS Agent** running on the ROS 2 computer, and the Agent makes the ESP32's publishers and subscribers appear as ordinary ROS 2 topics. The default middleware is eProsima Micro XRCE-DDS.
+
+- **ESP-IDF:** the `micro_ros_espidf_component` has been tested with ESP-IDF v5.2 to v6.0 on the ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 and ESP32-P4. Its default transport is **UDP over Wi-Fi**, with Wi-Fi credentials set in `idf.py menuconfig`; a serial transport over UART 0, 1 or 2 is available through a custom transport. For ROS 2 Jazzy it is published as version 24.x in the ESP Component Registry ([micro-ROS ESP-IDF component](https://github.com/micro-ROS/micro_ros_espidf_component)).
+- **Arduino framework:** `micro_ros_platformio` supports the `esp32dev` board with `serial`, `wifi` and `ethernet` transports, for ROS 2 Humble, Jazzy and Kilted. A Wi-Fi link is one call, `set_microros_wifi_transports(ssid, psk, agent_ip, agent_port)` ([micro_ros_platformio](https://github.com/micro-ROS/micro_ros_platformio)). The older `micro_ros_arduino` library lists the ESP32 Dev Module as supported, with Arduino core 2.0.2 as its reference ([micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino)).
+
+On the ROS 2 computer, the Agent for a Wi-Fi robot can be started with Docker, as the component's README shows:
+
+```bash
+docker run -it --rm --net=host microros/micro-ros-agent:jazzy udp4 --port 8888 -v6
+```
+
+For a USB cable instead, replace `udp4 --port 8888` with `serial --dev /dev/ttyUSB0` (your port name may differ), and add `-v /dev:/dev --privileged` so the container can see the device. The micro-ROS READMEs state plainly that the software is not ready for production use, so treat a micro-ROS link as a development tool and keep safety functions (motor timeouts, emergency stop) on the ESP32 itself.
+
+## Common mistakes
+
+- **Brownouts.** Motors starting or stalling pull the supply down; if the ESP32's 3.3 V dips, its brownout detector prints "Brownout detector was triggered" and resets the chip ([ESP-IDF fatal errors guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html)). Power motors from their own supply through the driver, give the ESP32 a regulator with headroom, and add bulk capacitance.
+- **No common ground.** A 3.3 V signal means nothing unless the ESP32 and the driver share ground.
+- **5 V into a pin.** Inputs are rated to VDD + 0.3 V, 3.6 V on a 3.3 V supply.
+- **A peripheral on a strapping pin.** A driver input or sensor that holds GPIO0, 2, 5, 12 or 15 at the wrong level can stop the robot booting or put it into download mode.
+- **Analog sensors on ADC2 with Wi-Fi on.** Use GPIO32 to GPIO39 on the original ESP32.
+- **Counting encoders with interrupts.** It works at low speed, but at full speed it can swamp the processor. Use the pulse counter.
+- **Control code in `loop()` with `delay()`.** Use a pinned FreeRTOS task with `xTaskDelayUntil()`.
+- **Old tutorials.** Code with `ledcSetup()` or `ledcAttachPin()` was written for core 2.x and will not compile on 3.x or later.
+- **No failsafe.** If Wi-Fi or the ROS 2 link drops, the last speed command keeps running. Stop the motors when commands stop arriving for a short time.
+
+## Where you'll see it
+
+- **Wi-Fi and Bluetooth controlled robots**: rovers driven from a phone or a web page served by the ESP32 itself.
+- **The motor and sensor layer of bigger robots**, under a Raspberry Pi or similar computer running ROS 2, connected by USB serial or by micro-ROS over Wi-Fi.
+- **Classrooms and robotics courses**, because one board covers motors, sensors and wireless.
+- **Sensor nodes** around a workshop or warehouse, publishing data to a robot or a server.
+- **Small robot arms and pan-tilt heads** using servos on LEDC PWM.
+
+## Why it matters
+
+One inexpensive chip drives the motors on a fixed schedule, counts encoders in hardware and joins a Wi-Fi network or a ROS 2 system, jobs that otherwise take a microcontroller plus a separate radio module. Its peripherals, pin rules and two-core scheduling are the low-level half of most small mobile robots.
+
+## Common questions
+
+### Is the ESP32 good for robotics?
+
+Yes, for the low-level work: motor PWM, encoder counting, sensor buses and wireless links. The original ESP32's eight hardware pulse counters cover a four-wheel robot with encoders. It does not replace a Linux computer for full ROS 2, mapping or heavy vision; use it underneath one.
+
+### Can an ESP32 run ROS 2?
+
+Not full ROS 2. It runs micro-ROS, a ROS 2 client for microcontrollers, which joins the ROS 2 graph through a micro-ROS Agent on a computer, over Wi-Fi (UDP) by default or over a serial link.
+
+### Can I connect a motor or a 5 V sensor directly to an ESP32?
+
+No to both. A pin sources about 40 mA at most, far less than a motor draws, so a motor needs a driver. And the pins are 3.3 V, rated to 3.6 V at most, so a 5 V signal needs a level shifter or a divider first.
+
+### Which ESP32 should I choose for my first robot?
+
+An original ESP32 development board: the most pulse-counter units, MCPWM, Bluetooth Classic and LE, and the largest body of tutorials. Choose an ESP32-S3 for native USB, more GPIOs or a camera. Avoid the ESP32-C3 for a closed-loop drive base: it has no pulse counter.
+
+## Related
+
+- [Microcontroller](/atlas/concept/microcontroller): the class of chip the ESP32 belongs to
+- [Motor driver](/atlas/concept/motor-driver): the power stage between an ESP32 pin and a motor
+- [Encoder](/atlas/concept/encoder): the sensor the ESP32's pulse counter decodes
+- [PWM](/atlas/concept/pwm): how duty cycle sets motor speed
+- [micro-ROS](/atlas/concept/micro-ros): how a microcontroller joins a ROS 2 system
+- [Differential drive](/atlas/concept/differential-drive): the drive layout in the worked example
