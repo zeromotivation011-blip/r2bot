@@ -42,6 +42,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/atlas/concept/raspberry-pi-robotics': '2026-11-08T00:00:00.000Z',
   '/atlas/concept/behavior-trees': '2026-11-08T00:00:00.000Z',
   '/atlas/concept/finite-state-machine': '2026-11-25T00:00:00.000Z',
+  '/atlas/concept/4-bar-linkage': '2026-11-29T00:00:00.000Z',
   '/atlas/concept/chassis': '2026-11-26T00:00:00.000Z',
   '/atlas/concept/colcon': '2026-11-27T00:00:00.000Z',
   '/atlas/concept/depth-sensor': '2026-11-27T00:00:00.000Z',

@@ -4,78 +4,215 @@ slug: 4-bar-linkage
 bucket: concept
 category: actuators
 summary: >-
-  A four-bar linkage is the simplest and most useful mechanical linkage — four rigid bars and four joints
-  arranged so one input motion produces a specific, repeatable output path, the building block behind
-  countless robot and machine motions.
+  A four-bar linkage is four rigid links and four pins: how it works, the Grashof rule, linkage
+  types, a worked example, and its use in robot grippers and arms.
 difficulty: 2
+difficultyLabel: Classroom
+lastReviewed: 2026-11-29T00:00:00.000Z
 tags:
   - mechanism
   - kinematics
   - design
+  - gripper
 seeAlso:
   - degrees-of-freedom
+  - parallel-jaw-gripper
+  - gripper
   - forward-kinematics
   - compliant-mechanism
   - robot-arm
-lastReviewed: 2026-07-10T00:00:00.000Z
+  - quadruped-robot
+relatedTerms:
+  - degrees-of-freedom
+  - parallel-jaw-gripper
+  - forward-kinematics
+  - robot-arm
+prerequisiteTerms:
+  - degrees-of-freedom
+unlocksTerms:
+  - parallel-jaw-gripper
+  - forward-kinematics
 sources:
-  - title: 'Four-bar linkage (Wikipedia)'
-    url: 'https://en.wikipedia.org/wiki/Four-bar_linkage'
-  - title: 'Mechanisms and linkages'
-    url: 'https://en.wikipedia.org/wiki/Linkage_(mechanical)'
+  - title: 'K. M. Lynch and F. C. Park, Modern Robotics, section 2.2, Degrees of Freedom of a Robot (Grübler''s formula, four-bar example)'
+    url: 'https://modernrobotics.northwestern.edu/?p=30'
+  - title: 'M. J. D. Hayes, Carleton University, Chapter 6: Four-Bar Linkage Analysis (Grashof condition, transmission angle, mechanical advantage, toggle)'
+    url: 'https://carleton.ca/johnhayes/wp-content/uploads/Ch6-Analysis.pdf'
+  - title: 'UC Davis Integration Engineering Laboratory, Grashof Linkages'
+    url: 'https://iel.ucdavis.edu/design/fourbar/fourbarGrashof.html'
+  - title: 'W. Harwin (course page, University of Reading), An introduction to four bar linkages'
+    url: 'https://www.personal.reading.ac.uk/~shshawin/teaching/mrp/fourbarlinkages.html'
+  - title: 'Carnegie Mellon University, Rapid Design through Virtual and Physical Prototyping, Chapter 5: Mechanisms (four-bar types, Table 5-1; parallelogram)'
+    url: 'https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html'
+  - title: 'Middle East Technical University OpenCourseWare, ME 301 Theory of Machines, 7.1 Four-bar mechanism (transmission angle, dead centres)'
+    url: 'https://ocw.metu.edu.tr/pluginfile.php/6466/mod_resource/content/6/ch7/7-1.htm'
+  - title: 'Wikipedia, Balanced-arm lamp (parallelogram arms keep the shade orientation)'
+    url: 'https://en.wikipedia.org/wiki/Balanced-arm_lamp'
+  - title: 'Robotiq, 2F-85 and 2F-140 Instruction Manual, 1. General Presentation'
+    url: 'https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/1.%20General_Presentation.htm'
+  - title: 'G. Kenneally, A. De and D. E. Koditschek, "Design Principles for a Family of Direct-Drive Legged Robots", IEEE Robotics and Automation Letters, 2016'
+    url: 'https://doi.org/10.1109/LRA.2016.2528294'
+youtubeSearchQuery: four bar linkage explained
 laymanExplanation: >-
-  A four-bar linkage is four stiff bars pinned together in a loop. Turn one bar and the others follow a fixed,
-  repeatable motion. This simple arrangement can turn rotation into all sorts of useful paths — the workhorse
-  of mechanical design.
+  Take four stiff sticks and pin their ends together in a loop. Hold one stick still on the table and
+  turn another: the remaining two can only move one way. That loop is a four-bar linkage, and by
+  choosing the four lengths you decide exactly what motion comes out. It is how a gripper's fingers
+  stay parallel, how some desk lamps keep their shade pointing the same way and how one motor can drive a complicated path.
 technicalDefinition: >-
-  A four-bar linkage is a one-degree-of-freedom mechanism of four rigid links connected by four revolute
-  joints, converting an input rotation into a determined output motion.
+  A planar four-bar linkage is a closed kinematic chain of four rigid links (one fixed as ground)
+  connected by four revolute joints. By Grübler's formula it has one degree of freedom, so one input
+  angle determines the whole configuration. The link lengths decide, through the Grashof condition,
+  whether the input and output can rotate fully (crank) or only oscillate (rocker), and set the
+  output angle, the coupler curve, the transmission angle and the mechanical advantage.
+realRobotsThatUseThis: []
+indianExample: ''
+industryApplications:
+  - Parallel-jaw and adaptive robot grippers
+  - Robot legs and exoskeletons
+  - Desk lamps and positioning arms
+  - Clamps and presses
+mindBlowingFact: >-
+  Near a "toggle" position, where two links line up, a four-bar linkage's mechanical advantage
+  grows without limit in theory: a small input torque can hold back a very large output load. That
+  is why clamps and some grippers lock tight when two of their links become straight.
 quizQuestion:
-  q: A four-bar linkage has how many degrees of freedom?
+  q: >-
+    A four-bar linkage has a 100 mm ground link, a 30 mm crank, a 90 mm coupler and an 80 mm rocker.
+    Can the 30 mm crank turn all the way round?
   options:
-    - Zero
-    - One
-    - Four
-    - Eight
+    - No, a four-bar linkage can never turn fully
+    - Yes, because 30 + 100 is less than 90 + 80
+    - Only if the ground link is the shortest
+    - Yes, because every link is longer than 20 mm
   answer: 1
   explanation: >-
-    With four links and four revolute joints, a planar four-bar linkage has a single degree of freedom — one
-    input fully determines the motion.
+    The Grashof condition says the shortest link can rotate fully relative to its neighbours when
+    shortest + longest is less than the sum of the other two: 30 + 100 = 130 < 90 + 80 = 170. With
+    the shortest link as the input next to the ground, it is a crank-rocker: the crank turns fully,
+    the rocker swings back and forth.
 ---
 
-The most useful mechanism in all of mechanical engineering is also one of the simplest: four bars and four pins. The **four-bar linkage** turns a single input motion into a precise, repeatable output — and it's everywhere, including inside robots.
+A four-bar linkage is four rigid links joined in a loop by four pin joints, with one link held fixed. Because it has exactly one degree of freedom, turning one link moves all the others in a single, repeatable way, so the choice of four lengths decides what motion comes out. It is the simplest movable closed-loop linkage and one of the most widely used mechanisms in machines, and in robots it keeps gripper fingers parallel, drives legs and moves an output with one motor.
 
-## What it is
+![A crank-rocker four-bar linkage drawn to scale: a 100 mm fixed ground link with a pivot at each end, a 30 mm crank on the left pivot that turns all the way round, a 90 mm coupler, and an 80 mm rocker on the right pivot that swings back and forth through about 46 degrees. A point on a plate fixed to the coupler is marked; as the crank turns it traces a closed coupler curve (not drawn). A footer shows the Grashof check, 30 + 100 = 130 is less than 90 + 80 = 170.](/images/atlas/diagrams/4-bar-linkage.svg)
 
-A four-bar linkage is a closed loop of **four rigid links** connected by **four revolute (pin) joints**. One link is fixed (the "ground"), one is the **input** (driven by a motor), one is the **output**, and one **couples** them. It has exactly **one [degree of freedom](/atlas/concept/degrees-of-freedom)**: turn the input, and every other link follows a single, fully-determined motion. That constraint is the point — you get a specific, repeatable path for free from the geometry.
+## Start here: four sticks and four pins
 
-```diagram
-{ "type": "flow", "title": "One input, a determined output", "nodes": ["Fixed ground link", "Input link (driven)", "Coupler link", "Output link follows a set path"], "caption": "Four links, four pins, one degree of freedom: drive one link and the geometry dictates exactly how the output moves — a designed, repeatable motion." }
-```
+Lay four stiff sticks on a table and pin their ends together so they form a loop. Hold one stick down. Now turn the stick on the left: the other two have no choice about where to go. That is the whole idea. A loop of four bars removes all freedom except one, so one input gives one output.
 
-## Why it's so useful
+The four links have names:
 
-By choosing the four link lengths, a designer can make the four-bar do wildly different, useful things:
+- **Ground** (or frame): the fixed link. In a robot it is whatever the linkage is mounted on.
+- **Input**: the link a motor or hand drives.
+- **Output**: the other link pinned to the ground.
+- **Coupler** (also called the floater): the floating link that joins input to output. It is the only link not pinned to the ground ([Harwin](https://www.personal.reading.ac.uk/~shshawin/teaching/mrp/fourbarlinkages.html)).
 
-- **Convert rotation to rotation** at a changed ratio or range (a **crank-rocker** turns continuous rotation into a back-and-forth swing).
-- **Trace specific paths** — the coupler point can follow approximate straight lines, arcs, or figure-eights (used historically in engines and machines).
-- **Amplify or reduce force and motion**, and reach around obstacles.
+A link that can turn all the way round is a **crank**; one that can only swing back and forth is a **rocker**.
 
-This makes four-bars the go-to for **cheap, reliable, motor-free-except-one-input** motion: no complex control, just geometry doing the work.
+## How it works: one degree of freedom
 
-## Where you'll see it in robots
+Why exactly one? Grübler's formula counts it. Each free body in the plane has 3 degrees of freedom (move left-right, up-down, rotate), and each pin joint removes 2 of them. For *N* links (ground included) and *J* joints that each allow 1 motion, the mechanism has 3(*N* − 1 − *J*) + *J* degrees of freedom. For a four-bar linkage, *N* = 4 and *J* = 4, so 3(4 − 1 − 4) + 4 = **1** ([Lynch and Park, §2.2](https://modernrobotics.northwestern.edu/?p=30)).
 
-- **Parallel-motion joints.** Four-bar (and parallelogram) linkages keep a robot's end-effector or a gripper's fingers **parallel or level** as the arm moves — common in [pick-and-place](/atlas/concept/pick-and-place) arms (SCARA/delta-adjacent designs) and grippers.
-- **Legged robots.** Linkages transmit motor motion to legs and keep feet oriented, and reduce the number of actuators needed.
-- **Grippers.** Parallel-jaw grippers often use a linkage to keep the jaws parallel as they close.
-- **Suspensions and mechanisms** throughout mobile robots.
+One degree of freedom is the useful number. Zero would be a rigid frame that cannot move; two or more would need two motors, or would flop about. With one, a single motor sets the whole linkage, and the geometry does the rest without extra control.
 
-Linkage design (and its computed [kinematics](/atlas/concept/forward-kinematics)) is a whole discipline; the four-bar is its foundation.
+## The Grashof rule: which links can turn fully
+
+Call the shortest link *s*, the longest *l*, and the other two *p* and *q*. The **Grashof condition** is:
+
+> *s* + *l* < *p* + *q*
+
+When it holds, the shortest link can rotate fully relative to the others ([UC Davis](https://iel.ucdavis.edu/design/fourbar/fourbarGrashof.html)). Which kind of linkage you get then depends on which link is fixed ([Hayes, §6.1.2](https://carleton.ca/johnhayes/wp-content/uploads/Ch6-Analysis.pdf); [CMU, Table 5-1](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html)):
+
+| Shortest link is… | Type | What it does |
+|---|---|---|
+| the input (next to ground) | **Crank-rocker** | the input turns fully, the output swings |
+| the output (next to ground) | **Rocker-crank** | the input swings, the output turns fully |
+| the ground | **Double-crank** | both input and output turn fully |
+| the coupler | **Double-rocker** | both input and output only swing |
+
+If *s* + *l* > *p* + *q*, no link can turn fully, whichever is fixed: input, output and coupler all only swing (a triple-rocker, which Hayes calls a non-Grashof double rocker). If *s* + *l* = *p* + *q*, it is a **change-point** linkage that can flip between two configurations when its links line up. A **parallelogram** linkage, with opposite links equal, is a special change-point case: the coupler keeps the same orientation, parallel to the ground link, as it moves, unless it passes through the change point, where it can flip into the crossed "antiparallelogram" form ([CMU](https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html)).
+
+### Worked example: a crank-rocker
+
+Take the linkage in the diagram: ground *d* = 100 mm, crank *a* = 30 mm, coupler *b* = 90 mm, rocker *c* = 80 mm.
+
+1. **Grashof check.** *s* = 30, *l* = 100: 30 + 100 = 130, and 90 + 80 = 170. Since 130 < 170, the 30 mm link can turn fully, and because it is the input next to the ground, this is a crank-rocker.
+2. **How far does the rocker swing?** The rocker reaches its ends when the crank and coupler line up. Stretched out, the distance from the crank pivot to the rocker tip is *b* + *a* = 120 mm; folded, it is *b* − *a* = 60 mm. The law of cosines in the triangle formed with the ground and the rocker gives the rocker's angle from the ground line, cos γ = (*d*² + *c*² − *r*²) ⁄ (2*dc*):
+   - *r* = 120 mm: cos γ = (10,000 + 6,400 − 14,400) ⁄ 16,000 = 0.125, so γ ≈ 82.8°.
+   - *r* = 60 mm: cos γ = (10,000 + 6,400 − 3,600) ⁄ 16,000 = 0.8, so γ ≈ 36.9°.
+   - The rocker swings through 82.8° − 36.9° ≈ **46°** for every full turn of the crank.
+3. **Transmission angle.** The angle between coupler and rocker, μ, reaches its extremes when the crank lines up with the ground (distance *d* ± *a* = 70 or 130 mm). With cos μ = (*b*² + *c*² − *r*²) ⁄ (2*bc*): at 70 mm, μ ≈ 48.2°; at 130 mm, μ ≈ 99.6°. The worst case is about 42° from a right angle, inside the usual rule of thumb (stay within roughly 40–50° of 90°) but not by much, so the linkage drives the rocker adequately throughout the crank's turn ([METU](https://ocw.metu.edu.tr/pluginfile.php/6466/mod_resource/content/6/ch7/7-1.htm); see below).
+
+So one motor turning continuously makes the output wave back and forth through 46°, with no reversing, no sensor and no code. That is the trick behind windscreen-wiper-style motions and many walking and flapping mechanisms.
+
+## Transmission angle and mechanical advantage
+
+The coupler can only push the output along its own length. The **transmission angle** μ is the angle between the coupler and the output link. Only the part of the coupler's force proportional to sin μ turns the output; the rest, proportional to cos μ, just loads the pins. The best linkage keeps μ as close to 90° as possible, and as μ heads towards 0° or 180° the linkage pushes poorly and can jam from friction or slight misalignment ([Hayes, §6.3.1](https://carleton.ca/johnhayes/wp-content/uploads/Ch6-Analysis.pdf)).
+
+The **mechanical advantage** is output torque over input torque, which, ignoring friction and inertia, equals input speed over output speed. Where the output barely moves while the input turns, the torque is multiplied. At a **toggle** position, when the input link and coupler line up, the mechanical advantage tends to infinity in theory ([Hayes, §6.3.2](https://carleton.ca/johnhayes/wp-content/uploads/Ch6-Analysis.pdf)). Clamps and some grippers use this to lock: once two links are straight, the load cannot push them back.
+
+## Coupler curves: drawing a path with one motor
+
+Every point on the coupler, including points on a plate fixed to it, traces a closed curve as the crank turns: the **coupler curve**. Depending on the lengths and the point chosen, the curve can be an oval, a teardrop, a figure-eight or a path with a nearly straight section.
+
+Engineers have used this for more than two centuries. [Watt's linkage](https://en.wikipedia.org/wiki/Watt%27s_linkage) and [Chebyshev's linkage](https://en.wikipedia.org/wiki/Chebyshev_linkage) are four-bars whose coupler point runs along an almost straight line, which was valuable before accurate straight guides were cheap to make. In robots, a coupler curve can give a leg a foot path (lift, swing, plant, push) from a single rotating motor.
+
+## Four-bar linkages in robots
+
+### Grippers
+
+A common robot use is in [grippers](/atlas/concept/gripper). In a [parallel-jaw gripper](/atlas/concept/parallel-jaw-gripper) built from a **parallelogram** linkage, each finger is the coupler of a parallelogram: two equal links pivot on the gripper body, so the finger stays parallel to itself as it swings in and out. The fingertips close face-to-face instead of rotating, which makes gripping a box or a part much more reliable. (One detail to design for: because the links swing on arcs, the fingertips also rise or fall slightly as they close.)
+
+Linkage fingers can also **adapt**. Robotiq's 2F-85 has "two articulated fingers that each have two joints" and "a single actuator for opening and closing the fingers": the fingers are underactuated, with fewer motors than joints. Depending on where the object touches, the fingers settle into either a parallel grasp at the fingertips or an encompassing grasp that wraps round the object ([Robotiq manual](https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/1.%20General_Presentation.htm)).
+
+### Robot arms and positioning arms
+
+A parallelogram linkage keeps one part level while another moves, the same reason a balanced-arm desk lamp with a parallelogram in each arm (the Luxo L-1 type) keeps its shade pointing the same way as you raise the arm ([Balanced-arm lamp](https://en.wikipedia.org/wiki/Balanced-arm_lamp)). In a [robot arm](/atlas/concept/robot-arm), a parallelogram can keep a tool or a tray level without a separate wrist motor, or let a motor mounted near the base drive a joint further out, which keeps the moving arm lighter.
+
+### Legs and exoskeletons
+
+Some legged robots drive each leg through a closed linkage rather than a motor at the knee. The Minitaur [quadruped](/atlas/concept/quadruped-robot) used a close cousin: each leg is a symmetric five-bar linkage with two direct-drive motors, so the knee has no motor of its own ([Kenneally et al., 2016](https://doi.org/10.1109/LRA.2016.2528294)). Linkages also appear in arm-support exoskeletons such as the WREX ([Harwin](https://www.personal.reading.ac.uk/~shshawin/teaching/mrp/fourbarlinkages.html)).
+
+## Designing a four-bar linkage: a working checklist
+
+1. **Decide the motion.** Full rotation in, swing out (crank-rocker)? Rotation in, rotation out at a varying speed (double-crank)? A part kept parallel (parallelogram)? A path for a point (coupler curve)?
+2. **Pick lengths that pass or fail Grashof on purpose.** If the input must turn fully, make it the shortest link, next to the ground, and check *s* + *l* < *p* + *q*.
+3. **Check the transmission angle over the whole cycle**, not just one pose. Keep it as close to 90° as the motion allows.
+4. **Find the toggle positions.** Use them if you want a lock or a big force; avoid them if the linkage must keep moving under load.
+5. **Simulate before building.** Sketch it in a 2D CAD tool or a few lines of code, sweep the input angle and plot the output. Then add the pins' clearance: real joints have play, and it adds up.
+
+## Common mistakes
+
+- **Assuming any four bars will turn fully.** Without the Grashof condition, the input locks partway and the motor stalls.
+- **Driving through a dead point.** At a change point, or when a crank-rocker is driven from the rocker and the crank and coupler line up, the motion can go either way. Real machines use a flywheel, a stop or a second linkage to carry it through.
+- **Ignoring the fingertip arc** in parallelogram grippers: the jaws stay parallel but do not move in a straight line.
+- **Forgetting joint play and link flex.** The ideal geometry assumes rigid links and perfect pins; loose holes add backlash at the output.
+
+## Where you'll see it
+
+Robot grippers and hands, robot legs and exoskeletons, desk lamps and monitor arms, windscreen wipers, clamps and locking pliers, folding pushchairs, and countless machines that turn one motor's rotation into a swing or a path.
 
 ## Why it matters
 
-The four-bar linkage is the atom of mechanism design — the simplest way to sculpt a precise, repeatable motion from a single input using nothing but rigid bars and pins. Understanding it is fundamental to mechanical robot design, where clever linkages often replace extra motors and control with elegant, reliable geometry.
+The four-bar linkage is the building block of mechanism design: the simplest way to get a precise, repeatable motion from one input using only rigid links and pins. For a robot designer, a well-chosen linkage can replace a motor, a sensor and a control loop with geometry that cannot drift, crash or run out of battery.
+
+## Common questions
+
+### What is a four-bar linkage?
+
+A mechanism made of four rigid links connected in a loop by four pin joints, with one link fixed. It has one degree of freedom, so turning one link moves all the others in one predictable way.
+
+### How does a four-bar linkage gripper work?
+
+In the simplest design each finger is the coupler of a parallelogram linkage, so it stays parallel to itself as it opens and closes, and the two fingers close face-to-face. One motor, often through a screw or gears, drives both fingers. Adaptive versions, such as Robotiq's 2F-85, use underactuated linkage fingers with two joints each, so the same single motor gives either a fingertip pinch or a grasp that wraps round the object.
+
+### How many degrees of freedom does a four-bar linkage have?
+
+One. By Grübler's formula for planar mechanisms, 3(*N* − 1 − *J*) + *J* with *N* = 4 links and *J* = 4 pin joints gives 3(4 − 1 − 4) + 4 = 1.
+
+### What is the Grashof condition?
+
+The rule that tells you whether any link of a four-bar can turn all the way round: if shortest + longest < the sum of the other two, the shortest link can rotate fully. Which link you fix then decides whether you get a crank-rocker, a double-crank or a double-rocker.
 
 ## Related
 
-[Degrees of freedom](/atlas/concept/degrees-of-freedom) · [Forward kinematics](/atlas/concept/forward-kinematics) · [Compliant mechanism](/atlas/concept/compliant-mechanism) · [Robot arm](/atlas/concept/robot-arm)
+[Degrees of freedom](/atlas/concept/degrees-of-freedom) · [Parallel-jaw gripper](/atlas/concept/parallel-jaw-gripper) · [Gripper](/atlas/concept/gripper) · [Forward kinematics](/atlas/concept/forward-kinematics) · [Compliant mechanism](/atlas/concept/compliant-mechanism) · [Robot arm](/atlas/concept/robot-arm)

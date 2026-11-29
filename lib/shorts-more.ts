@@ -73,7 +73,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     atlas: [{ label: 'Space robotics', href: '/atlas/concept/space-robotics' }, { label: 'Teleoperation', href: '/atlas/concept/teleoperation' }], next: 'mars-rover-delay',
   },
   {
-    slug: 'weld-seam-tracking', title: 'Welding Robots: How Seam Tracking Follows the Joint', course: 'work', ids: ['dMgl9YeHK4o'],
+    slug: 'weld-seam-tracking', title: 'Welding Robots: How Seam Tracking Follows the Joint', course: 'work', ids: ['d9sjDc8Prl4'],
     summary: 'Parts never sit in exactly the same spot, so a welding robot senses the seam as it goes and corrects its path.',
     what: [
       'A welding robot that only replays a fixed path will miss the joint if the parts are a few millimetres out. Seam tracking adds a sensor, often a laser line or a camera, that finds the seam just ahead of the torch.',
@@ -129,7 +129,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     atlas: [{ label: 'Degrees of freedom', href: '/atlas/concept/degrees-of-freedom' }], next: 'wheels-vs-legs',
   },
   {
-    slug: 'wheels-vs-legs', title: 'Wheels vs Legs: Which Is Better for a Robot?', course: 'work', ids: ['gnN62boWCDU'],
+    slug: 'wheels-vs-legs', title: 'Wheels vs Legs: Which Is Better for a Robot?', course: 'work', ids: ['cyB8EUctP_E'],
     summary: 'Wheels are fast and simple on flat ground. Legs are harder to build, but they step over obstacles and climb stairs.',
     what: [
       'Wheels roll with very little wasted energy and are easy to control, which is why most warehouse and home robots use them.',
