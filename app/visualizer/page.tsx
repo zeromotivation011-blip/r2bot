@@ -19,15 +19,15 @@ import { URDFViewerWrapper } from '@/components/visuals/URDFViewerWrapper';
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
 
 const SIMULATOR_LESSONS: Record<string, { href: string; title: string }> = {
-  'pid': { href: '/academy/wire/w-03-pid-control-practice', title: 'W-03: PID Control in Practice' },
-  'sensor-fusion': { href: '/academy/wire/w-02-sensor-integration', title: 'W-02: Sensor Integration' },
-  'slam': { href: '/academy/forge/f-01-ros2-nav2', title: 'F-01: ROS2 Navigation Stack' },
-  'astar': { href: '/academy/forge/f-01-ros2-nav2', title: 'F-01: ROS2 Navigation Stack' },
-  'ik': { href: '/academy/forge/f-02-moveit2-manipulation', title: 'F-02: Robot Manipulation' },
-  'sense-think-act': { href: '/academy/spark/s-01-what-is-a-robot', title: 'S-01: What is a Robot?' },
-  'robot-types': { href: '/academy/spark/s-02-types-of-robots', title: 'S-02: Types of Robots' },
-  'motor': { href: '/academy/spark/s-04-how-robots-move', title: 'S-04: How Robots Move' },
-  'playground': { href: '/academy/wire/w-06-capstone-navigator', title: 'W-06: Capstone Navigator' },
+  'pid': { href: '/academy/wire/03', title: 'W-03: PID Control in Practice' },
+  'sensor-fusion': { href: '/academy/wire/02', title: 'W-02: Sensor Integration' },
+  'slam': { href: '/academy/forge/01', title: 'F-01: ROS2 Navigation Stack' },
+  'astar': { href: '/academy/forge/01', title: 'F-01: ROS2 Navigation Stack' },
+  'ik': { href: '/academy/forge/02', title: 'F-02: Robot Manipulation' },
+  'sense-think-act': { href: '/academy/spark/01', title: 'S-01: What is a Robot?' },
+  'robot-types': { href: '/courses/robotics-foundations/03-kinds-of-robots', title: 'Robotics Foundations 03: Kinds of Robots' },
+  'motor': { href: '/academy/spark/02', title: 'S-02: How Robots Move' },
+  'playground': { href: '/academy/wire/06', title: 'W-06: Capstone Navigator' },
 };
 
 import { VisualizerActions } from '@/components/visualizer/VisualizerActions';
