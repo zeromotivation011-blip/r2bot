@@ -45,6 +45,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/atlas/concept/4-bar-linkage': '2026-11-29T00:00:00.000Z',
   '/atlas/concept/esp32-robotics': '2026-11-29T00:00:00.000Z',
   '/atlas/concept/timed-elastic-band': '2026-11-30T00:00:00.000Z',
+  '/atlas/concept/a-star-algorithm': '2026-11-30T00:00:00.000Z',
   '/atlas/concept/chassis': '2026-11-26T00:00:00.000Z',
   '/atlas/concept/colcon': '2026-11-27T00:00:00.000Z',
   '/atlas/concept/depth-sensor': '2026-11-27T00:00:00.000Z',

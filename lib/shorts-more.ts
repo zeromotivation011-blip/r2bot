@@ -350,7 +350,7 @@ export const SHORTS_MORE: ShortLesson[] = [
     limit: 'It needs a map, and a good cost estimate. In a huge or changing space, faster or lighter methods are needed.',
     demo: 'loop', loop: ['Pick the most promising square', 'Add its neighbours', 'Repeat until the goal is reached'],
     quiz: { q: 'What does A* use to choose the next square?', options: ['Cost so far plus an estimate of cost to go', 'A random choice', 'Only the colour of the square'], answer: 0, why: 'The total of the real cost and a heuristic estimate directs the search.' },
-    atlas: [{ label: 'Path planning', href: '/atlas/concept/path-planning' }, { label: 'Motion planning', href: '/atlas/concept/motion-planning' }], next: 'robot-lawn-mower',
+    atlas: [{ label: 'A* algorithm', href: '/atlas/concept/a-star-algorithm' }, { label: 'Path planning', href: '/atlas/concept/path-planning' }, { label: 'Motion planning', href: '/atlas/concept/motion-planning' }], next: 'robot-lawn-mower',
   },
   {
     slug: 'torque-vs-speed', title: 'Torque vs Speed: Why Robots Are Strong but Slow', course: 'motion', ids: ['8Av8w77Ywk8'],

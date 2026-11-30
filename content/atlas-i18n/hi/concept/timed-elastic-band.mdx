@@ -1,0 +1,170 @@
+---
+title: टाइम्ड इलास्टिक बैंड (Timed Elastic Band, TEB)
+summary: >-
+  टाइम्ड इलास्टिक बैंड (timed elastic band, TEB) एक लोकल प्लानर (local planner) है जो रोबोट की
+  अगले कुछ सेकंड की गति को पोज़ (poses) की एक शृंखला में बदल देता है, जिसमें हर दो पोज़ के बीच
+  एक समय-अंतराल होता है, और फिर उसे रफ़्तार, ऑब्स्टेकल से दूरी और चलाए जा सकने की क्षमता
+  (drivability) के लिए ऑप्टिमाइज़ करता है।
+laymanExplanation: >-
+  रोबोट की अगले कुछ सेकंड की ड्राइविंग को उसके रास्ते पर बिछी मोतियों की एक माला की तरह सोचिए।
+  हर मोती वह जगह है जहाँ से रोबोट गुज़रेगा, और यह भी कि उस समय उसका मुँह किस ओर होगा; दो मोतियों
+  के बीच का फ़ासला बताता है कि रोबोट को एक से अगले तक पहुँचने में कितना समय लगेगा। ऑब्स्टेकल
+  मोतियों को दूर धकेलते हैं, जल्दी पहुँचने की इच्छा माला को कसकर खींचती है, और रोबोट की सीमाएँ
+  (वह कितनी तेज़ चल सकता है, कितनी तेज़ी से रफ़्तार बढ़ा सकता है, कितना तीखा मुड़ सकता है) माला को
+  ऐसे मोड़ लेने से रोकती हैं जिन पर रोबोट चल ही न सके। एक कंप्यूटर हर मोती और हर फ़ासले को थोड़ा-थोड़ा
+  खिसकाता है जब तक माला जितनी अच्छी हो सकती है उतनी अच्छी न हो जाए, रोबोट उसके पहले छोटे-से
+  हिस्से पर चलता है, और यह पूरा काम हर सेकंड में कई बार दोहराया जाता है।
+sourceLastReviewed: 2026-11-30
+reviewed: 2026-11-30
+---
+
+**टाइम्ड इलास्टिक बैंड (timed elastic band, TEB)** मोबाइल रोबोटों (mobile robots) के लिए एक लोकल प्लानर (local planner) है। यह अगले कुछ सेकंड की गति को रोबोट के पोज़ (poses) की एक शृंखला के रूप में लिखता है, जिसमें हर दो पोज़ के बीच एक समय-अंतराल (time interval) होता है, और फिर पोज़ और समय, दोनों को एक साथ ऑप्टिमाइज़ (optimise) करता है, ताकि रोबोट जल्दी अपने लक्ष्य (goal) तक पहुँचे, ऑब्स्टेकल (obstacles) से दूर रहे, और अपनी रफ़्तार, त्वरण (acceleration) और मुड़ने की सीमाओं का पालन करे। इसे Christoph Rösmann और उनके साथियों ने TU Dortmund में, Siemens Corporate Technology के साथ मिलकर, 2012 में विकसित करना शुरू किया ([ROBOTIK 2012](https://vde-verlag.de/proceedings-en/453418014.html))। यह ROS 1 के लिए ओपन-सोर्स `teb_local_planner` के रूप में उपलब्ध है, और ROS 2 के [Nav2](/atlas/concept/nav2) के लिए एक कंट्रोलर प्लगइन (controller plugin) के रूप में भी, जिसे सोर्स से बिल्ड (build from source) करना पड़ता है।
+
+![ऑब्स्टेकल के इर्द-गिर्द मुड़ता एक टाइम्ड इलास्टिक बैंड: रोबोट के पोज़ की एक शृंखला, जिसमें हर पोज़ के साथ दिशा (heading) दिखाने वाला एक तीर है और अगले पोज़ तक एक समय-अंतराल ΔT है, एक ऐसे ऑब्स्टेकल के ऊपर से धनुष की तरह मुड़कर निकलती है जो सीधे ग्लोबल प्लान (global plan) के रास्ते में पड़ा है, और min_obstacle_dist वाले घेरे से बाहर रहती है। मोड़ पर, जहाँ रोबोट धीमा होता है, पोज़ एक-दूसरे के ज़्यादा पास हैं। ऑप्टिमाइज़र (optimiser) हर पोज़ और हर समय-अंतराल को एक साथ खिसकाता है।](/images/atlas/diagrams/timed-elastic-band.hi.svg)
+
+## शुरुआत यहाँ से: स्टॉपवॉच वाला रबर बैंड
+
+रास्ता ढूँढकर चलने वाले (navigating) रोबोट में आमतौर पर दो प्लानर होते हैं। एक **ग्लोबल प्लानर (global planner)** पूरे मैप पर एक रूट (route) बनाता है, अक्सर [A\*](/atlas/concept/a-star-algorithm) या उससे मिलते-जुलते किसी एल्गोरिद्म से (इसे काम करते देखने के लिए [A\* Pathfinder](/visualizer/astar) आज़माइए)। फिर एक **लोकल प्लानर (local planner)** हर सेकंड कई बार तय करता है कि पहियों को इसी पल क्या करना है: उस रूट पर चलो, लेकिन गलियारे (corridor) में अभी-अभी किसी के छोड़े डिब्बे के बग़ल से निकल जाओ, और मोटरों से कभी उनकी क्षमता से ज़्यादा मत माँगो। TEB एक लोकल प्लानर है। Nav2 की शब्दावली में लोकल प्लानर को "कंट्रोलर (controller)" कहा जाता है।
+
+सोचिए कि आपने रूट के पहले कुछ मीटर पर एक रबर बैंड बिछा दिया। ऑब्स्टेकल उसे दूर धकेलते हैं; उसका अपना खिंचाव (tension) उसे छोटा और सीधा खींचता है। यही **इलास्टिक बैंड (elastic band)** है, 1993 का एक विचार। अब बैंड पर हर दो बिंदुओं के बीच के फ़ासले को एक स्टॉपवॉच रीडिंग दे दीजिए: "रोबोट को यहाँ से वहाँ पहुँचने में 0.3 सेकंड लगते हैं।" दूरी को समय से भाग देने पर रफ़्तार मिलती है, इसलिए प्लानर देख सकता है कि रोबोट हर बिंदु पर कितनी तेज़ चलेगा, कितनी तेज़ी से रफ़्तार बढ़ाएगा (accelerate) और पूरे सफ़र में कितना समय लगेगा। तब वह सफ़र को जितना हो सके उतना तेज़ बना सकता है, और साथ ही ऐसी हर गति को ठुकरा सकता है जो रोबोट कर ही नहीं सकता। "टाइम्ड (timed)" यही जोड़ता है।
+
+## इलास्टिक बैंड से टाइम्ड इलास्टिक बैंड तक
+
+**1993, इलास्टिक बैंड।** Sean Quinlan और Oussama Khatib ने ग्लोबल पाथ प्लानिंग (global path planning) और रियल-टाइम, सेंसर-आधारित कंट्रोल (real-time sensor-based control) के बीच की खाई पाटने के लिए इलास्टिक बैंड का प्रस्ताव रखा। इलास्टिक बैंड एक ऐसा टकराव-मुक्त (collision-free) पाथ है जिसका आकार बदला जा सकता है (deformable): उसका शुरुआती आकार किसी प्लानर से आता है, और कृत्रिम बलों (artificial forces), यानी एक अंदरूनी संकुचन बल (internal contraction force) और ऑब्स्टेकल से आने वाले एक बाहरी प्रतिकर्षण बल (external repulsive force), के असर में वह रियल टाइम में बदलकर एक छोटा, स्मूद (smooth) पाथ बन जाता है जो ऑब्स्टेकल से दूरी बनाए रखता है। उनके इम्प्लीमेंटेशन (implementation) ने पाथ को खाली जगह के एक-दूसरे पर चढ़े (overlapping) "बबल्स (bubbles)" से ढक दिया था ([Quinlan and Khatib, ICRA 1993](https://doi.org/10.1109/ROBOT.1993.291936); सारांश [Macenski et al., 2023](https://arxiv.org/abs/2307.15236), §III-B में)। यह एक *पाथ* को, यानी एक आकार को, मोड़ता था; उस पर कितनी तेज़ चलना है, यह एक अलग चरण पर छोड़ दिया गया था।
+
+**2012–2013, समय जोड़ना।** Rösmann, Feiten, Wösch, Hoffmann और Bertram ने म्यूनिख (Munich) में ROBOTIK 2012 में टाइम्ड इलास्टिक बैंड पेश किया ([ROBOTIK 2012](https://vde-verlag.de/proceedings-en/453418014.html))। उनके अगले पेपर में दिए सारांश के अनुसार, इसमें समय को स्पष्ट रूप से (explicitly) शामिल किया जाता है, ताकि रोबोट की डायनेमिक सीमाओं (dynamic limits) का पालन हो सके, और समस्या एक वेटेड मल्टी-ऑब्जेक्टिव ऑप्टिमाइज़ेशन (weighted multi-objective optimisation) बन जाती है, जिसके ज़्यादातर ऑब्जेक्टिव लोकल (local) होने की वजह से वह स्पार्स (sparse) होती है ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF), §I)। ECMR 2013 वाले उस पेपर ने इसे ओपन-सोर्स g2o फ़्रेमवर्क से हल किया, जो एक स्पार्स सॉल्वर (sparse solver) है और विज़ुअल SLAM (visual SLAM) पर पहले ही खरा उतर चुका था ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF))।
+
+**2015–2017, टोपोलॉजी और कारें।** ऑब्स्टेकल के इर्द-गिर्द एक साथ कई ट्रैजेक्टरी (trajectories) प्लान करने का तरीका ECMR 2015 में और *Robotics and Autonomous Systems* के 2017 के एक जर्नल पेपर में आया ([ECMR 2015](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF); [RAS 2017](https://doi.org/10.1016/j.robot.2016.11.007)); कार जैसे (car-like) रोबोटों का सपोर्ट इसके बाद IROS 2017 में आया ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF))।
+
+## TEB कैसे काम करता है
+
+### ट्रैजेक्टरी: पोज़ और समय-अंतराल
+
+पोज़ (pose) का मतलब है एक पोज़ीशन और एक दिशा (heading), sᵢ = (xᵢ, yᵢ, βᵢ)। बैंड पोज़ का एक क्रम Q = (s₀, s₁, …, sₙ) है, साथ में उनके बीच के n समय-अंतराल τ = (ΔT₀, …, ΔTₙ₋₁), जहाँ हर ΔTᵢ वह समय है जो रोबोट को एक पोज़ से अगले पोज़ तक पहुँचने में लगता है। TEB यही जोड़ी B = (Q, τ) है ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF), समीकरण 1–3)। पोज़ और समय-अंतराल, दोनों वेरिएबल (variables) हैं: ऑप्टिमाइज़र किसी पोज़ को बग़ल में खिसका सकता है, उसे घुमा सकता है, या रोबोट को दो पोज़ के बीच ज़्यादा समय लेने दे सकता है।
+
+### कॉस्ट: हर इच्छा एक पेनल्टी बन जाती है
+
+TEB वह बैंड ढूँढता है जो कई टर्म (terms) के वेटेड योग f(B) = Σₖ γₖ fₖ(B) को न्यूनतम (minimise) करे। कुछ टर्म ऑब्जेक्टिव (objectives) हैं (तेज़ चलो, छोटे रास्ते से चलो, वाया-पॉइंट्स से होकर गुज़रो); बाक़ी कंस्ट्रेंट (constraints) हैं (रफ़्तार की सीमा पार मत करो), जिन्हें **पेनल्टी फ़ंक्शन (penalty functions)** के रूप में लिखा जाता है: जब तक सीमा का पालन होता है, ये शून्य रहते हैं, और सीमा टूटते ही बढ़ने लगते हैं ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF))। `teb_local_planner` के सोर्स कोड में हर टर्म एक अलग g2o "एज (edge)" है ([optimal_planner.cpp](https://github.com/rst-tu-dortmund/teb_local_planner/tree/ros2-master/teb_local_planner/src)):
+
+- **वेग (velocity)।** दो पड़ोसी पोज़ और उनके बीच का समय मिलकर एक रफ़्तार देते हैं; उसे `max_vel_x`, `max_vel_x_backwards` और `max_vel_theta` के भीतर रहना चाहिए।
+- **त्वरण (acceleration)।** तीन पड़ोसी पोज़ और दो समय-अंतराल मिलकर रफ़्तार में बदलाव देते हैं; उसे `acc_lim_x` और `acc_lim_theta` के भीतर रहना चाहिए।
+- **नॉन-होलोनॉमिक काइनेमेटिक्स (non-holonomic kinematics)।** पहियों वाला रोबोट बग़ल की ओर फिसलकर नहीं चल सकता, इसलिए लगातार दो पोज़ स्थिर वक्रता (constant curvature) वाले एक ही चाप (arc) पर होने चाहिए ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), समीकरण 4)। देखें [नॉन-होलोनॉमिक कंस्ट्रेंट](/atlas/concept/nonholonomic-constraint)।
+- **ऑब्स्टेकल।** हर पोज़ पर रोबोट के फ़ुटप्रिंट (footprint) से पास के ऑब्स्टेकल तक की दूरी `min_obstacle_dist` से ज़्यादा रहनी चाहिए; एक नरम "इन्फ़्लेशन (inflation)" टर्म रोबोट को `inflation_dist` के भीतर आने से बचाने की कोशिश करता है। चलते हुए ऑब्स्टेकल की गति का अनुमान स्थिर-वेग मॉडल (constant-velocity model) से लगाया जा सकता है।
+- **वाया-पॉइंट्स (via-points)।** वैकल्पिक बिंदु, जैसे ग्लोबल प्लान से चुने गए बिंदु, जिनके पास से बैंड को गुज़रना चाहिए।
+- **टाइम-ऑप्टिमैलिटी (time-optimality)।** हर समय-अंतराल अपने आप में एक एरर टर्म (error term) है, इसलिए ऑप्टिमाइज़र हमेशा ΔT को छोटा करना चाहता है: यही वह बल है जो सफ़र को तेज़ बनाता है।
+- **सबसे छोटा पाथ (shortest path)।** छोटी ज्यामिति (geometry) की ओर एक वैकल्पिक खिंचाव; इसका वेट (weight) डिफ़ॉल्ट रूप से 0 है।
+
+पेनल्टी से समस्या हल करना आसान हो जाता है, लेकिन सीमाओं का पालन सिर्फ़ लगभग (approximately) होता है: पेनल्टी वाला हल असली कंस्ट्रेंट वाले हल से तभी मेल खाता है जब वेट अनंत की ओर जाएँ, और बहुत बड़े वेट समस्या को इल-कंडीशंड (ill-conditioned) बना देते हैं, इसलिए TEB उपयोगकर्ता के तय किए वेट के साथ थोड़े कम-इष्टतम (suboptimal) जवाब से संतोष कर लेता है। शुरुआत के लिए यूनिट वेट (unit weights), यानी सभी वेट 1, ठीक काम करते हैं, सिवाय नॉन-होलोनॉमिक वेट के, जिसे कुछ ऑर्डर ऑफ़ मैग्नीट्यूड (orders of magnitude) बड़ा, लगभग 1000, होना चाहिए ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-C)। इसी के अनुरूप `weight_kinematics_nh` का डिफ़ॉल्ट 1000 है, जबकि बाक़ी कई वेट 1 या 2 हैं। कोड हर आउटर इटरेशन (outer iteration) के बाद ऑब्स्टेकल वेट को `weight_adapt_factor` (डिफ़ॉल्ट 2) से गुणा भी करता है, क्योंकि शुरू से ही बहुत बड़ा वेट रखने के बजाय उसे क़दम-दर-क़दम बढ़ाने से समस्या बेहतर कंडीशंड (conditioned) रहती है ([teb_config.h](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h))।
+
+### तेज़ी से हल करना: एक स्पार्स हाइपरग्राफ़ और g2o
+
+लगभग हर टर्म सिर्फ़ कुछ पड़ोसी वेरिएबल को छूता है: वेग टर्म में दो पोज़ और एक समय-अंतराल होते हैं, त्वरण टर्म में तीन पोज़ और दो अंतराल, और ऑब्स्टेकल टर्म में एक पोज़ और उसके कुछ पड़ोसी। 2013 के पेपर के उदाहरण में सिस्टम मैट्रिक्स (system matrix) की सिर्फ़ 15% एंट्री नॉन-ज़ीरो (non-zero) हैं ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF), Fig. 4)।
+
+यह बनावट एक **हाइपरग्राफ़ (hypergraph)** है: पोज़ और समय-अंतराल नोड (nodes) हैं, और हर कॉस्ट टर्म एक एज है जो दो से ज़्यादा नोड को जोड़ सकता है। यह उसी आकार की समस्या है जैसी SLAM में [फ़ैक्टर ग्राफ़](/atlas/concept/factor-graph) या [पोज़ ग्राफ़ ऑप्टिमाइज़ेशन](/atlas/concept/pose-graph-optimization), इसलिए TEB **g2o** का इस्तेमाल करता है, जो ग्राफ़ के रूप में लिखी जा सकने वाली नॉन-लीनियर लीस्ट-स्क्वेयर्स (nonlinear least-squares) समस्याओं के लिए एक ओपन-सोर्स C++ फ़्रेमवर्क है ([g2o](https://github.com/RainerKuemmerle/g2o))। TEB इसे g2o में Levenberg–Marquardt विधि और स्पार्स Cholesky फ़ैक्टराइज़ेशन (sparse Cholesky factorisation) से हल करता है। 2013 के सिमुलेशन में एक रिफ़ाइनमेंट साइकिल (refinement cycle) में 2.1 ± 0.4 ms लगे, और लेखकों ने हर कंट्रोल साइकिल (control cycle) में कई ऑप्टिमाइज़ेशन लूप चलाने की सलाह दी; उन्होंने पाँच-पाँच Levenberg–Marquardt इटरेशन वाले चार लूप इस्तेमाल किए ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF)), और यही आज भी डिफ़ॉल्ट है (`no_outer_iterations` 4, `no_inner_iterations` 5)।
+
+इस तरह TEB [ट्रैजेक्टरी ऑप्टिमाइज़ेशन](/atlas/concept/trajectory-optimization) का ही एक रूप है, और चूँकि यह एक खिसकते हुए होराइज़न (moving horizon) पर बार-बार हल निकालता है और सिर्फ़ पहला कमांड लागू करता है, इसके लेखक इसे एक प्रेडिक्टिव कंट्रोलर (predictive controller) बताते हैं। Nav2 की प्लगइन सूची इसे "MPC जैसा कंट्रोलर" ("a MPC-like controller") कहती है ([Nav2 docs](https://docs.nav2.org/jazzy/configuration_and_development/navigation_plugins/)); देखें [मॉडल प्रेडिक्टिव कंट्रोल](/atlas/concept/model-predictive-control)।
+
+### बैंड को सही आकार में रखना
+
+ऑप्टिमाइज़ेशन के बीच-बीच में प्लानर पोज़ जोड़ता और हटाता रहता है। एक संदर्भ अंतराल (reference interval) ΔT_ref और एक हिस्टेरिसिस (hysteresis) ΔT_hyst के साथ, जब कोई अंतराल ΔT_ref − ΔT_hyst से नीचे गिरता है तो एक पोज़ हटा दिया जाता है, और जब कोई अंतराल ΔT_ref + ΔT_hyst से ऊपर जाता है तो एक नया पोज़ डाल दिया जाता है; यह सब पोज़ की एक न्यूनतम और अधिकतम संख्या के भीतर होता है ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-D)। कोड में ये हैं `dt_ref` (डिफ़ॉल्ट 0.3 s), `dt_hysteresis` (डिफ़ॉल्ट 0.1 s, "आमतौर पर dt_ref का 10%"), `min_samples` (3) और `max_samples` (500)। चूँकि अंतराल `dt_ref` के आसपास बने रहते हैं, पोज़ के बीच का फ़ासला आपको रफ़्तार बताता है: जहाँ रोबोट धीमा होता है, वहाँ पोज़ पास-पास सिमट जाते हैं।
+
+### हर कंट्रोल साइकिल में
+
+हर साइकिल में प्लानर: रोबोट का मौजूदा पोज़ और ग्लोबल प्लान का अगला हिस्सा लेता है; पिछली साइकिल के बैंड से वॉर्म-स्टार्ट (warm-start) करता है; उसका आकार बदलता है; मौजूदा ऑब्स्टेकल जोड़ता है; ऑप्टिमाइज़ करता है; शुरुआती कुछ पोज़ में टकराव की जाँच करता है (`feasibility_check_no_poses`, डिफ़ॉल्ट 5); और शुरुआती पोज़ को एक वेलोसिटी कमांड (velocity command) में बदलता है ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-D; [teb_config.h](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h))। अगर नतीजा इस जाँच में फ़ेल हो जाए, तो रोबोट रुक जाता है या मोशन प्लानर (motion planner) को फिर से चलाया जाता है ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF))। ताज़ा सेंसर डेटा के साथ लगातार दोबारा हल निकालना ही TEB की डायनेमिक रीप्लानिंग (dynamic replanning) है: 2013 के असली रोबोट वाले टेस्ट में, Hokuyo लेज़र स्कैनर वाले एक Pioneer 2 ने अपनी ट्रैजेक्टरी को उस व्यक्ति से दूर मोड़ लिया जो उसके रास्ते को पार करते हुए सामने से गुज़रा।
+
+## लोकल मिनिमा और होमोटोपी क्लास
+
+एक अकेले बैंड की एक कमज़ोरी (blind spot) है। अगर वह किसी खंभे (pillar) के बाईं ओर से शुरू होता है, तो ऑप्टिमाइज़ेशन उसे बाईं ओर का एक बेहतर रास्ता तो बना सकता है, लेकिन उसे खंभे के आर-पार दाईं ओर कभी नहीं ले जा सकता, भले ही दाईं ओर का रास्ता कहीं छोटा हो। लेखकों के शब्दों में, पारंपरिक लोकल प्लानर "अक्सर किसी लोकल इष्टतम ट्रैजेक्टरी (local optimal trajectory) में अटक जाते हैं, क्योंकि वे ऑब्स्टेकल के आर-पार नहीं जा सकते" ([ECMR 2015](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF))।
+
+एक ही शुरुआत और लक्ष्य वाली दो ट्रैजेक्टरी **होमोटोपिक (homotopic)** कहलाती हैं, अगर किसी ऑब्स्टेकल को पार किए बिना एक को लगातार मोड़-मरोड़कर (continuously deformed) दूसरी में बदला जा सके; ऐसी ट्रैजेक्टरी का समूह एक होमोटोपी क्लास (homotopy class) है। हर क्लास में आमतौर पर उसका अपना एक लोकल मिनिमम (local minimum) होता है। इसलिए TEB ऑब्स्टेकल के इर्द-गिर्द संभावित रास्ते (candidate routes) खोजता है, उन्हें **H-सिग्नेचर (H-signature)** की मदद से क्लासों में बाँटता है (यह ट्रैजेक्टरी और ऑब्स्टेकल की पोज़ीशन से निकाली गई एक कॉम्प्लेक्स संख्या (complex number) है, जो Bhattacharya और उनके साथियों के काम से आई है), हर क्लास से एक कैंडिडेट (candidate) रखता है, सभी कैंडिडेट को समानांतर (parallel) में ऑप्टिमाइज़ करता है, और सबसे अच्छे पर स्विच कर जाता है ([ECMR 2015](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF))। सख़्ती से कहें तो H-सिग्नेचर होमोलॉजी क्लासों (homology classes) को अलग-अलग पहचानता है, जो होमोटोपी का एक क़रीबी विकल्प है और जिस पर पेपर में चर्चा की गई है।
+
+पैकेज में यह `enable_homotopy_class_planning` (डिफ़ॉल्ट true) है, जिसकी ऊपरी सीमा `max_number_classes` (डिफ़ॉल्ट 5) तय करता है। `enable_multithreading` (डिफ़ॉल्ट true) के साथ हर कैंडिडेट अपने अलग थ्रेड (thread) पर ऑप्टिमाइज़ होता है, और `selection_cost_hysteresis` (डिफ़ॉल्ट 1.0) तय करता है कि प्लानर किसी नए कैंडिडेट पर स्विच करे, उससे पहले वह कितना सस्ता होना चाहिए: नया कैंडिडेट तभी चुना जाता है जब उसकी कॉस्ट मौजूदा कैंडिडेट की कॉस्ट गुणा इस फ़ैक्टर से कम हो, इसलिए 1 से कम मान स्विच करना कठिन बनाते हैं ([teb_config.h](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h))। इसकी क़ीमत CPU है: इस पैरामीटर की अपनी टिप्पणी (comment) चेतावनी देती है कि इसमें एक अकेले बैंड की प्लानिंग से "कहीं ज़्यादा संसाधन (resources) लगते हैं"। 2013 के पेपर के उस टेस्ट में, जिसमें 12 ट्रैजेक्टरी समानांतर थ्रेडों में ऑप्टिमाइज़ की गईं, पहले दो अपडेट के बाद हर अपडेट में 48 ± 4 ms लगे ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF))।
+
+## कार जैसे रोबोट
+
+डिफ़रेंशियल-ड्राइव (differential-drive) रोबोट अपनी जगह पर घूम सकता है, इसलिए अकेला नॉन-होलोनॉमिक कंस्ट्रेंट उसका पूरा वर्णन कर देता है। कार ऐसा नहीं कर सकती: व्हीलबेस (wheelbase) L और स्टीयरिंग कोण (steering angle) φ के साथ, वह ρ = L / tan φ त्रिज्या वाले वृत्त पर चलती है, और अधिकतम स्टीयरिंग कोण एक न्यूनतम टर्निंग रेडियस (minimum turning radius) तय कर देता है ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-A)। 2017 का फ़ॉर्मूलेशन (formulation) इस त्रिज्या को एक कंस्ट्रेंट के रूप में जोड़ता है और बैंड में गति की दिशा उलटने (motion reversals) की इजाज़त देता है, जिसकी पार्किंग में ज़रूरत पड़ती है। ऑब्स्टेकल-रहित टेस्ट में (त्वरण की सीमाएँ बंद रखकर), इसकी ट्रैजेक्टरी 12 में से 8 मामलों में इष्टतम (optimal) Reeds–Shepp कर्व से मेल खा गई; बाक़ी चार में सॉल्वर उतनी ही लंबाई और उतने ही समय वाले एक दर्पण-प्रतिबिंब (mirror-image) लोकल मिनिमम पर जा टिका। 100 से ज़्यादा पोज़ वाले 25 m के पाथ के लिए सॉल्वर 3.4 GHz Intel i7 पर 40 ms से कम में कन्वर्ज (converge) हो गया। लेखक इसे ROS नेविगेशन स्टैक (navigation stack) का पहला ऐसा लोकल प्लानर बताते हैं जो कार जैसे रोबोटों को सपोर्ट करता है। देखें [एकरमैन स्टीयरिंग](/atlas/concept/ackermann-steering)।
+
+कोड में `min_turning_radius` को 0 से ऊपर रखने पर काइनेमेटिक टर्म डिफ़रेंशियल-ड्राइव वाले संस्करण से कार जैसे संस्करण में बदल जाता है। `wheelbase` (डिफ़ॉल्ट 1.0 m) और `cmd_angle_instead_rotvel` की मदद से प्लानर घूमने की दर (rotation rate) की जगह स्टीयरिंग कोण भेज सकता है। टकराव की जाँच के लिए रोबोट का आकार `footprint_model` से तय होता है: point, circular, two_circles, line या polygon ([teb_local_planner](https://github.com/rst-tu-dortmund/teb_local_planner/tree/ros2-master/teb_local_planner))। Nav2 के मेंटेनर (maintainers) कार जैसे रोबोटों के कंट्रोलरों को Smac [Hybrid-A\*](/atlas/concept/hybrid-a-star) ग्लोबल प्लानर के साथ जोड़ते हैं, और एकरमैन (Ackermann) रोबोटों के लिए कंट्रोलर के रूप में TEB, MPPI और Regulated Pure Pursuit गिनाते हैं ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236), Appendix I)।
+
+## TEB बनाम DWA बनाम MPPI बनाम Regulated Pure Pursuit
+
+| | TEB | [DWA](/atlas/concept/dynamic-window-approach) (Nav2: DWB) | MPPI | Regulated Pure Pursuit |
+|---|---|---|---|---|
+| **कमांड कैसे चुनता है** | पोज़ और समय-अंतरालों को Levenberg–Marquardt से ऑप्टिमाइज़ करता है | वेग की जोड़ियों (velocity pairs) के सैंपल लेता है, छोटे चापों का सिमुलेशन करता है, उन्हें स्कोर देता है | शोर-भरे (noisy) कई कंट्रोल सीक्वेंस (control sequences) के सैंपल लेता है, और कॉस्ट के हिसाब से उन्हें वेट देता है | पाथ पर आगे के एक लुक-अहेड पॉइंट (look-ahead point) की ओर स्टीयर करता है, और ऑब्स्टेकल के पास रफ़्तार नियंत्रित (regulated) रखता है |
+| **प्रकार** | प्रेडिक्टिव (predictive) | रिएक्टिव (reactive) | प्रेडिक्टिव | ज्यामितीय (geometric) |
+| **Nav2 सर्वे में अधिकतम दर** | 130 Hz | 250 Hz | 125 Hz | 4,000 Hz से ज़्यादा |
+| **ऑब्स्टेकल से बचने के लिए पाथ छोड़ता है** | हाँ, और ऑब्स्टेकल के एक तरफ़ से दूसरी तरफ़ स्विच भी कर सकता है | हाँ, एक छोटे होराइज़न तक | हाँ | नहीं: रुककर इंतज़ार करता है |
+| **कार जैसे (एकरमैन) रोबोट** | हाँ | DWB में नहीं | हाँ | हाँ |
+| **कहाँ मिलता है** | बाहरी पैकेज, सोर्स से बिल्ड करना पड़ता है | Nav2 | Nav2 (Jazzy के उदाहरण कॉन्फ़िग में डिफ़ॉल्ट) | Nav2 |
+
+स्रोत: [Macenski et al., 2023](https://arxiv.org/abs/2307.15236), Table II और §III; [Fox, Burgard and Thrun, 1997](https://doi.org/10.1109/100.580977); Nav2 के [MPPI](https://github.com/ros-navigation/navigation2/tree/main/nav2_mppi_controller) और [Regulated Pure Pursuit](https://github.com/ros-navigation/navigation2/tree/main/nav2_regulated_pure_pursuit_controller) README। दरें वैसी ही दी गई हैं जैसी सर्वे की Table II में हैं; असली दरें हार्डवेयर और सेटिंग पर निर्भर करती हैं।
+
+व्यवहार में: DWB उन स्थिर दृश्यों (static scenes) के लिए उपयुक्त है जहाँ पाथ से थोड़ा हटना मददगार हो; Regulated Pure Pursuit लगभग बिना CPU ख़र्च किए पाथ पर ठीक-ठीक चलने के लिए उपयुक्त है; TEB और MPPI बदलते दृश्यों (dynamic scenes) और तंग जगहों के लिए उपयुक्त हैं, लेकिन ज़्यादा कंप्यूटिंग क़ीमत पर। सर्वे की सारांश तालिका MPPI को "बदलते दृश्यों और सीमित जगहों के लिए सबसे अच्छा प्रेडिक्टिव विकल्प" और TEB को "ऐतिहासिक प्रेडिक्टिव विकल्प" कहती है, और उसका टेक्स्ट MPPI के सॉफ़्टवेयर आर्किटेक्चर, टेस्ट कवरेज (test coverage), आसान कॉन्फ़िगरेशन और सक्रिय मेंटेनरों की सराहना करता है ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236))।
+
+## ROS 1 और ROS 2 में TEB
+
+**ROS 1।** `teb_local_planner` ROS नेविगेशन स्टैक के `base_local_planner` इंटरफ़ेस के लिए एक प्लगइन है। यह ROS Noetic के लिए संस्करण 0.9.1 के रूप में रिलीज़ हुआ है ([Noetic distribution file](https://github.com/ros/rosdistro/blob/master/noetic/distribution.yaml) में), और ROS 1 में ज़्यादातर पैरामीटर रनटाइम (runtime) पर `dynamic_reconfigure` से बदले जा सकते हैं ([noetic-devel](https://github.com/rst-tu-dortmund/teb_local_planner/tree/noetic-devel))।
+
+**ROS 2।** `ros2-master` ब्रांच `teb_local_planner::TebLocalPlannerROS` को एक `nav2_core::Controller` प्लगइन के रूप में रजिस्टर करती है, इसलिए यह Nav2 के कंट्रोलर सर्वर (controller server) में किसी भी दूसरे कंट्रोलर की तरह लोड हो जाता है। इसका README अब भी बताता है कि यह पोर्ट ROS 2 Dashing और Nav2 के एक ख़ास, शुरुआती कमिट (commit) को लक्ष्य करके बना है, और यह पैकेज ROS 2 Humble, Jazzy, Kilted या Rolling की डिस्ट्रिब्यूशन फ़ाइलों में नहीं है, इसलिए इसका कोई बाइनरी पैकेज (binary package) नहीं है: आपको इसे इसकी डिपेंडेंसी (dependencies) के साथ, जिनमें `costmap_converter` और `libg2o` शामिल हैं, सोर्स से बिल्ड करना पड़ता है ([ros2-master](https://github.com/rst-tu-dortmund/teb_local_planner/tree/ros2-master))। Nav2 का डॉक्यूमेंटेशन अपने कंट्रोलर प्लगइनों में Christoph Rösmann के "TEB Controller" को गिनाता है ([Nav2 docs](https://docs.nav2.org/jazzy/configuration_and_development/navigation_plugins/))। Nav2 के अपने कंट्रोलर, उसकी Humble, Jazzy और Kilted ब्रांचों में, DWB, MPPI, Regulated Pure Pursuit, Graceful और Rotation Shim हैं; Nav2 का उदाहरण कॉन्फ़िगरेशन Humble में DWB और Jazzy से आगे MPPI इस्तेमाल करता है ([nav2_params.yaml](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_bringup/params/nav2_params.yaml))।
+
+ROS 2 में पैरामीटर कंट्रोलर के नाम के नीचे रहते हैं, जैसे `FollowPath.dt_ref`, जैसा कि पैकेज की उदाहरण फ़ाइल में है ([teb_params.yaml](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/params/teb_params.yaml))। README एक TurtleBot3 सिमुलेशन लॉन्च कमांड भी देता है, लेकिन जिस लॉन्च फ़ाइल का वह नाम लेता है, वह `ros2-master` ब्रांच में नहीं है।
+
+## मुख्य पैरामीटर
+
+नाम और डिफ़ॉल्ट मान `ros2-master` ब्रांच की `teb_config.h` से लिए गए हैं। ROS 1 की `noetic-devel` ब्रांच के डिफ़ॉल्ट यहाँ की हर पंक्ति के लिए वही हैं, सिवाय इसके कि उसकी `dynamic_reconfigure` फ़ाइल `max_global_plan_lookahead_dist` को 3.0 m रखती है।
+
+| पैरामीटर | डिफ़ॉल्ट | क्या करता है |
+|---|---|---|
+| `dt_ref` | 0.3 s | पोज़ के बीच का लक्षित समय; छोटा मान यानी ज़्यादा पोज़ और ज़्यादा CPU |
+| `dt_hysteresis` | 0.1 s | `dt_ref` के आसपास का वह दायरा जिसके बाहर जाने पर पोज़ जोड़े या हटाए जाते हैं |
+| `max_global_plan_lookahead_dist` | 1 m (ROS 2 कोड), 3.0 m (ROS 1 reconfigure) | ग्लोबल प्लान का कितना हिस्सा बैंड में आता है; लोकल [कॉस्टमैप](/atlas/concept/costmap) से भी सीमित |
+| `max_vel_x` / `max_vel_x_backwards` | 0.4 / 0.2 m/s | आगे और पीछे चलने की रफ़्तार की सीमाएँ |
+| `max_vel_theta` | 0.3 rad/s | घूमने की दर (turning rate) की सीमा |
+| `acc_lim_x` / `acc_lim_theta` | 0.5 m/s² / 0.5 rad/s² | त्वरण की सीमाएँ |
+| `min_obstacle_dist` | 0.5 m | फ़ुटप्रिंट और ऑब्स्टेकल के बीच न्यूनतम दूरी |
+| `inflation_dist` | 0.6 m | नरम बफ़र (buffer); तभी काम करता है जब `min_obstacle_dist` से बड़ा हो |
+| `weight_kinematics_nh` | 1000 | "बग़ल में न फिसलने" का वेट |
+| `weight_optimaltime` | 1 | बैंड को तेज़ सफ़र की ओर कितनी ज़ोर से खींचा जाए |
+| `weight_obstacle` | 50 | `min_obstacle_dist` बनाए रखने का वेट |
+| `min_turning_radius` | 0 | डिफ़रेंशियल ड्राइव के लिए 0; 0 से ऊपर होने पर कार जैसी काइनेमेटिक्स चालू हो जाती है |
+| `enable_homotopy_class_planning` | true | एक साथ कई टोपोलॉजी (topologies) में प्लानिंग |
+| `max_number_classes` | 5 | समानांतर कैंडिडेट ट्रैजेक्टरी की ऊपरी सीमा |
+| `no_inner_iterations` / `no_outer_iterations` | 5 / 4 | हर रीसाइज़ (resize) पर सॉल्वर इटरेशन, और हर साइकिल में रीसाइज़ |
+
+## आम समस्याएँ और उनके हल
+
+- **यह ऑब्स्टेकल को छूता हुआ निकलता है या कोने काटता है।** कंस्ट्रेंट पेनल्टी हैं, इसलिए "कोई गारंटी नहीं दी जा सकती": हो सकता है कि काइनेमेटिक सीमाएँ ठीक-ठीक पूरी न हों, और ऑब्स्टेकल का वेट बहुत कम हो तो बैंड ऑब्स्टेकल के किनारे-किनारे निकल जाता है ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236))। `min_obstacle_dist` या `weight_obstacle` बढ़ाइए, `inflation_dist` को `min_obstacle_dist` से बड़ा रखिए, और `footprint_model` को रोबोट के असली आकार पर सेट कीजिए।
+- **यह दोलन (oscillate) करता है, यानी बाएँ-दाएँ या आगे-पीछे पलटता रहता है।** `oscillation_recovery` (डिफ़ॉल्ट true) इसे तब पकड़ता है जब औसत नॉर्मलाइज़्ड (normalised) लीनियर और एंगुलर रफ़्तारें `oscillation_v_eps` और `oscillation_omega_eps` (दोनों 0.1) से नीचे बनी रहती हैं। `selection_cost_hysteresis` को 1 से नीचे करने या `switching_blocking_period` (सेकंड में) सेट करने से प्लानर कैंडिडेट रास्तों के बीच स्विच करने को लेकर कम उतावला रहता है।
+- **CPU 100% पर पहुँच जाता है या कंट्रोल दर गिर जाती है।** `enable_homotopy_class_planning` बंद कीजिए या `max_number_classes` घटाइए, `max_global_plan_lookahead_dist` छोटा कीजिए, या `dt_ref` बढ़ाइए ताकि पोज़ कम हों। कन्वर्टर (converter) के बिना हर लीथल (lethal) कॉस्टमैप सेल अपने आप में एक पॉइंट ऑब्स्टेकल बन जाता है; एक `costmap_converter` प्लगइन (`costmap_converter_plugin`) इन सेलों को पॉइंट, लाइन और पॉलीगॉन (polygons) में बदल देता है, यानी वह वेक्टर रूप (vector representation) जिसे Nav2 के मेंटेनर ऑप्टिमाइज़र की दूरी की गणनाओं के लिए उपयुक्त बताते हैं ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236))।
+- **यह किसी ऑब्स्टेकल के पीछे अटक जाता है।** एक अकेला बैंड ऑब्स्टेकल को पार नहीं कर सकता; होमोटोपी क्लास प्लानिंग चालू रखिए। प्लानर को कोई समस्या दिखने पर `shrink_horizon_backup` (डिफ़ॉल्ट true) प्लानिंग होराइज़न को कुछ समय के लिए आधा कर देता है, और Nav2 में बिहेवियर ट्री (behaviour tree) के रिकवरी बिहेवियर (recovery behaviours) वह सँभालते हैं जो कंट्रोलर नहीं सँभाल पाता ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236))।
+- **डिफ़रेंशियल-ड्राइव रोबोट तब पीछे की ओर चलता है जब उसे नहीं चलना चाहिए।** `weight_kinematics_forward_drive` बढ़ाइए या `max_vel_x_backwards` घटाइए।
+
+## यह आपको कहाँ दिखेगा
+
+ROS पर चलने वाले पहियों वाले रोबोटों पर, चाहे डिफ़रेंशियल-ड्राइव हों या कार जैसे, जहाँ CPU से ज़्यादा मायने एक ऑप्टिमाइज़ किए हुए, समय का ध्यान रखने वाले (time-aware) लोकल प्लान का है: रिसर्च प्लेटफ़ॉर्म, MPPI और DWA के साथ तुलना वाले बेंचमार्क (benchmarks), और मूल पेपरों पर आधारित प्रकाशित वैरिएंट (variants), जैसे 2024 का Resilient TEB ([arXiv:2412.03174](https://arxiv.org/abs/2412.03174))।
+
+## यह क्यों मायने रखता है
+
+TEB ने दिखाया कि कुछ स्थिर-वेग वाले चापों को स्कोर देने के बजाय, रोबोट की सीमाओं के भीतर एक पूरी समयबद्ध (timed) ट्रैजेक्टरी को रियल टाइम में ऑप्टिमाइज़ किया जा सकता है, और इसकी होमोटोपी क्लास प्लानिंग लोकल मिनिमम के जाल से निपटती है। Nav2 के मेंटेनर इसे "ROS (1) के सबसे लोकप्रिय ट्रैजेक्टरी प्लानरों में से एक" कहते हैं ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236))। नए ROS 2 प्रोजेक्टों के लिए MPPI, Nav2 के भीतर ही, इसका काफ़ी काम कर देता है, लेकिन TEB आज भी इस बात का साफ़ उदाहरण है कि स्पार्स नॉन-लीनियर लीस्ट स्क्वेयर्स, यानी SLAM के पीछे की मशीनरी, रियल टाइम में एक रोबोट को कैसे चला सकती है। अगला क़दम: Academy का पाठ [F-01: ROS 2 Navigation Stack](/academy/forge/01)।
+
+## अक्सर पूछे जाने वाले सवाल
+
+### क्या TEB, ROS 2 के Nav2 में उपलब्ध है?
+
+हाँ, लेकिन Nav2 के हिस्से के रूप में नहीं, एक बाहरी प्लगइन के रूप में। `rst-tu-dortmund/teb_local_planner` की `ros2-master` ब्रांच Nav2 का `nav2_core::Controller` इंटरफ़ेस इम्प्लीमेंट करती है, और Nav2 का डॉक्यूमेंटेशन इसे "TEB Controller" के रूप में सूचीबद्ध करता है। Humble, Jazzy, Kilted या Rolling में इसका कोई बाइनरी पैकेज नहीं है, इसलिए आपको इसे सोर्स से बिल्ड करना पड़ता है। Nav2 के अपने कंट्रोलर DWB, MPPI, Regulated Pure Pursuit, Graceful और Rotation Shim हैं।
+
+### TEB बनाम DWA: मुझे कौन-सा इस्तेमाल करना चाहिए?
+
+DWA संभावित वेगों के सैंपल लेता है, हर एक का थोड़ी देर का सिमुलेशन करता है और सबसे अच्छा चुन लेता है: सरल और तेज़, लेकिन दूर तक नहीं देखता। TEB एक पूरी समयबद्ध ट्रैजेक्टरी ऑप्टिमाइज़ करता है, इसलिए वह कार जैसे रोबोटों को सँभाल लेता है और चुन सकता है कि ऑब्स्टेकल के किस ओर से निकलना है, लेकिन ज़्यादा CPU ख़र्च और ट्यून करने के लिए ज़्यादा पैरामीटरों की क़ीमत पर। ROS 2 पर MPPI पर भी विचार कीजिए, जिसे Nav2 के मेंटेनर अब अपने प्रेडिक्टिव विकल्प के रूप में सुझाते हैं।
+
+### "टाइम्ड" शब्द इलास्टिक बैंड में क्या जोड़ता है?
+
+मूल इलास्टिक बैंड (Quinlan और Khatib, 1993) एक पाथ को मोड़ता था, यानी एक ऐसे आकार को जिसमें समय की कोई जानकारी नहीं थी। टाइम्ड इलास्टिक बैंड हर दो पोज़ के बीच एक समय-अंतराल ΔT रखता है और उन अंतरालों को पोज़ के साथ-साथ ऑप्टिमाइज़ करता है। इससे प्लानर ट्रैजेक्टरी पर हर जगह रफ़्तार और त्वरण निकाल सकता है, ऐसी गति पर पेनल्टी लगा सकता है जो रोबोट कर ही नहीं सकता, और लक्ष्य तक पहुँचने का कुल समय न्यूनतम कर सकता है।
+
+### TEB डायनेमिक रीप्लानिंग कैसे करता है?
+
+हर कंट्रोल साइकिल में दोबारा हल निकालकर। हर साइकिल में यह ऑब्स्टेकल का ताज़ा डेटा लेता है, पिछले बैंड से वॉर्म-स्टार्ट करता है, फिर से ऑप्टिमाइज़ करता है और सिर्फ़ पहला कमांड भेजता है, इसलिए लोग और चीज़ें जैसे-जैसे चलते-फिरते हैं, ट्रैजेक्टरी उनसे दूर मुड़ती जाती है। चलते हुए ऑब्स्टेकल की गति का अनुमान स्थिर-वेग मॉडल से भी लगाया जा सकता है। यह तरीका ख़ुद नीचे दिए गए ROBOTIK 2012, ECMR 2013, ECMR 2015, RAS 2017 और IROS 2017 पेपरों में बताया गया है। 2024 का एक प्रीप्रिंट (preprint), "Resilient Timed Elastic Band Planner for Collision-Free Navigation in Unknown Environments", उस स्थिति के लिए एक फ़ॉलबैक (fallback) रीप्लानिंग चरण जोड़ता है जब TEB का हल अव्यवहार्य (infeasible) हो जाता है (arXiv:2412.03174)।
+
+## संबंधित
+
+[डायनेमिक विंडो अप्रोच](/atlas/concept/dynamic-window-approach) · [मॉडल प्रेडिक्टिव कंट्रोल](/atlas/concept/model-predictive-control) · [ट्रैजेक्टरी ऑप्टिमाइज़ेशन](/atlas/concept/trajectory-optimization) · [नॉन-होलोनॉमिक कंस्ट्रेंट](/atlas/concept/nonholonomic-constraint) · [Nav2](/atlas/concept/nav2) · [Hybrid A\*](/atlas/concept/hybrid-a-star)

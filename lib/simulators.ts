@@ -72,7 +72,7 @@ export const SIMULATORS: Simulator[] = [
       'Watch what happens when D is too high and the system starts chattering',
       'Find the difference between a fast-but-unstable and a slow-but-safe tune',
     ],
-    lesson: { href: '/academy/wire/w-03-pid-control-practice', title: 'W-03: PID Control in Practice' },
+    lesson: { href: '/academy/wire/03', title: 'W-03: PID Control in Practice' },
     related: [
       { href: '/atlas/concept/pid-controller', label: 'PID Controller' },
       { href: '/atlas/concept/feedback-loop', label: 'Feedback Loop (Closed-Loop Control)' },
@@ -98,7 +98,7 @@ export const SIMULATORS: Simulator[] = [
       'Watch the open and closed sets grow so the heuristic stops being abstract',
       'See why A* explores far fewer nodes than a naive breadth-first search',
     ],
-    lesson: { href: '/academy/forge/f-01-ros2-nav2', title: 'F-01: ROS2 Navigation Stack' },
+    lesson: { href: '/academy/forge/01', title: 'F-01: ROS2 Navigation Stack' },
     related: [
       { href: '/atlas/concept/a-star-algorithm', label: 'A* Algorithm' },
       { href: '/atlas/concept/path-planning', label: 'Path Planning' },
@@ -129,7 +129,7 @@ export const SIMULATORS: Simulator[] = [
       'Change the speed, pause, and see how much of the room each lap uncovers',
       'See the mapping half of SLAM; the demo knows the robot\'s position, which real SLAM must estimate at the same time',
     ],
-    lesson: { href: '/academy/forge/f-01-ros2-nav2', title: 'F-01: ROS2 Navigation Stack' },
+    lesson: { href: '/academy/forge/01', title: 'F-01: ROS2 Navigation Stack' },
     related: [
       { href: '/atlas/concept/slam', label: 'SLAM' },
       { href: '/atlas/concept/occupancy-grid', label: 'Occupancy Grid' },
@@ -156,7 +156,7 @@ export const SIMULATORS: Simulator[] = [
       'Push the gripper outside the arm’s reach and see the solver fail — and why',
       'Feel the difference between forward and inverse kinematics in a few seconds',
     ],
-    lesson: { href: '/academy/forge/f-02-moveit2-manipulation', title: 'F-02: Robot Manipulation' },
+    lesson: { href: '/academy/forge/02', title: 'F-02: Robot Manipulation' },
     related: [
       { href: '/atlas/concept/inverse-kinematics', label: 'Inverse Kinematics' },
       { href: '/atlas/concept/forward-kinematics', label: 'Forward Kinematics' },
@@ -182,7 +182,7 @@ export const SIMULATORS: Simulator[] = [
       'Let the IMU drift alone and see how fast dead reckoning falls apart',
       'See why neither sensor alone is good enough for a real robot',
     ],
-    lesson: { href: '/academy/wire/w-02-sensor-integration', title: 'W-02: Sensor Integration' },
+    lesson: { href: '/academy/wire/02', title: 'W-02: Sensor Integration' },
     related: [
       { href: '/atlas/concept/sensor-fusion', label: 'Sensor Fusion' },
       { href: '/atlas/concept/kalman-filter', label: 'Kalman Filter' },
@@ -208,7 +208,7 @@ export const SIMULATORS: Simulator[] = [
       'See why a motor stalls under load even at high duty cycle',
       'Build intuition for what your Arduino analogWrite() is actually doing',
     ],
-    lesson: { href: '/academy/spark/s-04-how-robots-move', title: 'S-04: How Robots Move' },
+    lesson: { href: '/academy/spark/02', title: 'S-02: How Robots Move' },
     related: [
       { href: '/atlas/concept/pwm', label: 'PWM' },
       { href: '/atlas/concept/dc-motor', label: 'DC Motor' },
@@ -238,7 +238,7 @@ export const SIMULATORS: Simulator[] = [
       'Break it, fix it, re-run it — nothing to install and nothing to damage',
       'Plan a route around the obstacles one command at a time, then compare it with the built-in examples',
     ],
-    lesson: { href: '/academy/wire/w-06-capstone-navigator', title: 'W-06: Capstone Navigator' },
+    lesson: { href: '/academy/wire/06', title: 'W-06: Capstone Navigator' },
     related: [
       { href: '/atlas/concept/robot-programming-basics', label: 'Robot Programming Basics' },
       { href: '/atlas/concept/python-robotics', label: 'Python for Robotics' },
@@ -292,7 +292,7 @@ export const SIMULATORS: Simulator[] = [
       'Break one stage and watch the whole behaviour fall over',
       'Understand the loop that underpins every robot ever built',
     ],
-    lesson: { href: '/academy/spark/s-01-what-is-a-robot', title: 'S-01: What is a Robot?' },
+    lesson: { href: '/academy/spark/01', title: 'S-01: What is a Robot?' },
     related: [
       { href: '/atlas/concept/sense-think-act-loop', label: 'Sense–Think–Act Loop' },
       { href: '/atlas/concept/feedback-loop', label: 'Closed-Loop Control' },
@@ -315,7 +315,7 @@ export const SIMULATORS: Simulator[] = [
       'Compare robot classes side by side on the properties that actually differ',
       'See which type suits which job, and why the wrong choice fails',
     ],
-    lesson: { href: '/academy/spark/s-02-types-of-robots', title: 'S-02: Types of Robots' },
+    lesson: { href: '/courses/robotics-foundations/03-kinds-of-robots', title: 'Robotics Foundations 03: Kinds of Robots' },
     related: [
       { href: '/atlas/concept/mobile-robot', label: 'Mobile Robots' },
       { href: '/atlas/concept/redundant-manipulator', label: 'Manipulators' },

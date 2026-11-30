@@ -149,9 +149,21 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * position for "timed elastic band" / "time elastic band" as a 391-word stub.
  * It owns the TEB queries; dynamic-window-approach keeps DWA and nav2 the stack.
  *
+ * 30 Nov 2026 (task 51): /atlas/concept/a-star-algorithm had ~7.3 average
+ * position and 2 clicks on ~97 impressions ("a* algorithm", "a star algorithm
+ * robotics") as an ~890-word entry with one source. It owns the A* definition
+ * and reference queries (heuristics, admissibility, A* vs Dijkstra); the
+ * Quick Lesson /shorts/a-star keeps the 60-second video query, hybrid-a-star
+ * and d-star own their variants, and each links back.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
+  'a* algorithm': '/atlas/concept/a-star-algorithm',
+  'a star algorithm': '/atlas/concept/a-star-algorithm',
+  'a* search algorithm': '/atlas/concept/a-star-algorithm',
+  'a star algorithm robotics': '/atlas/concept/a-star-algorithm',
+  'a* heuristic': '/atlas/concept/a-star-algorithm',
   'timed elastic band': '/atlas/concept/timed-elastic-band',
   'time elastic band': '/atlas/concept/timed-elastic-band',
   'timed elastic band algorithm': '/atlas/concept/timed-elastic-band',

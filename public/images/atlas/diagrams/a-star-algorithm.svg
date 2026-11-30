@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">A* worked example on a 6 by 5 grid</title>
+  <desc id="d">A grid of 6 columns, A to F, and 5 rows, 1 to 5. The start S is square A1, top left; the goal G is square F2, at the right end of row 2. A wall fills D2, E2, C3, D3, E3, D4 and E4, so the straight line from start to goal is blocked. Moves are up, down, left or right, each costing 1, and the heuristic h is the Manhattan distance to the goal. Each square that A* expanded shows its expansion order and g plus h equals f: 1 A1 0+6=6; 2 A2 1+5=6; 3 B2 2+4=6; 4 C2 3+3=6, a dead end against the wall; 5 B1 1+5=6; 6 C1 2+4=6; 7 D1 3+3=6; 8 E1 4+2=6; 9 F1 5+1=6; 10 F2 6+0=6, the goal. C1 was first reached from C2 with g equal to 4, then improved to g equal to 2 from B1. Squares A3 and B3 were still on the open list with f equal to 8 when the goal was popped. The shortest path, highlighted in amber, runs along the top row from A1 to F1 and down to F2: 6 steps. On the same grid, Dijkstra, which is A* with h equal to 0, expanded 18 squares to find a 6-step path, and greedy best-first search, which uses h alone, expanded 9 squares but returned a longer 8-step path through B2 and C2.</desc>
+  <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+  <rect width="640" height="500" rx="16" fill="#0f172a"/>
+  <text x="30" y="42" font-size="16" font-weight="700" fill="#e2e8f0">A* on a small grid, step by step</text>
+  <text x="610" y="42" font-size="12" fill="#64748b" letter-spacing="1.5" text-anchor="end">WORKED EXAMPLE</text>
+  <text x="30" y="64" font-size="12" fill="#94a3b8">4-way moves, cost 1 each · h = Manhattan distance to G · each square: g + h = f</text>
+  <text x="76" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">A</text>
+  <text x="132" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">B</text>
+  <text x="188" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">C</text>
+  <text x="244" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">D</text>
+  <text x="300" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">E</text>
+  <text x="356" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">F</text>
+  <text x="36" y="132" font-size="12" fill="#94a3b8" text-anchor="middle">1</text>
+  <text x="36" y="188" font-size="12" fill="#94a3b8" text-anchor="middle">2</text>
+  <text x="36" y="244" font-size="12" fill="#94a3b8" text-anchor="middle">3</text>
+  <text x="36" y="300" font-size="12" fill="#94a3b8" text-anchor="middle">4</text>
+  <text x="36" y="356" font-size="12" fill="#94a3b8" text-anchor="middle">5</text>
+  <rect x="49" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="105" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="161" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="217" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="273" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="329" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="49" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="105" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="161" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="217" y="157" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="273" y="157" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="329" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="50" y="214" width="52" height="52" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="106" y="214" width="52" height="52" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="161" y="213" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="217" y="213" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="273" y="213" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="329" y="213" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="49" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="105" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="161" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="217" y="269" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="273" y="269" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="329" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="49" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="105" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="161" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="217" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="273" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="329" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="50.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="106.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="162.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="218.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="274.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="330.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="330.5" y="158.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="244" y="244" font-size="12" fill="#e2e8f0" text-anchor="middle">wall</text>
+  <circle cx="60" cy="112" r="8" fill="#38bdf8"/>
+  <text x="60" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="76" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">0+6=6</text>
+  <circle cx="60" cy="168" r="8" fill="#38bdf8"/>
+  <text x="60" y="171.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">2</text>
+  <text x="76" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">1+5=6</text>
+  <circle cx="116" cy="168" r="8" fill="#38bdf8"/>
+  <text x="116" y="171.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+  <text x="132" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">2+4=6</text>
+  <circle cx="172" cy="168" r="8" fill="#38bdf8"/>
+  <text x="172" y="171.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="188" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">3+3=6</text>
+  <circle cx="116" cy="112" r="8" fill="#38bdf8"/>
+  <text x="116" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">5</text>
+  <text x="132" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">1+5=6</text>
+  <circle cx="172" cy="112" r="8" fill="#38bdf8"/>
+  <text x="172" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">6</text>
+  <text x="188" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">2+4=6</text>
+  <circle cx="228" cy="112" r="8" fill="#38bdf8"/>
+  <text x="228" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">7</text>
+  <text x="244" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">3+3=6</text>
+  <circle cx="284" cy="112" r="8" fill="#38bdf8"/>
+  <text x="284" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">8</text>
+  <text x="300" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">4+2=6</text>
+  <circle cx="340" cy="112" r="8" fill="#38bdf8"/>
+  <text x="340" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">9</text>
+  <text x="356" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">5+1=6</text>
+  <circle cx="340" cy="168" r="8" fill="#38bdf8"/>
+  <text x="340" y="171.5" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">10</text>
+  <text x="356" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">6+0=6</text>
+  <text x="76" y="254" font-size="12" fill="#c4b5fd" text-anchor="middle">2+6=8</text>
+  <text x="132" y="254" font-size="12" fill="#c4b5fd" text-anchor="middle">3+5=8</text>
+  <text x="95" y="116" font-size="12" font-weight="700" fill="#7dd3fc" text-anchor="middle">S</text>
+  <text x="375" y="172" font-size="12" font-weight="700" fill="#86efac" text-anchor="middle">G</text>
+  <rect x="412" y="99" width="14" height="14" rx="3" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+  <text x="434" y="110" font-size="12" fill="#cbd5e1">Shortest path: 6 steps</text>
+  <rect x="412" y="123" width="14" height="14" rx="3" fill="#1e293b" stroke="#64748b"/>
+  <text x="434" y="134" font-size="12" fill="#cbd5e1">Expanded (closed); badge = order</text>
+  <rect x="412" y="147" width="14" height="14" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-dasharray="3 2"/>
+  <text x="434" y="158" font-size="12" fill="#cbd5e1">Still open when G was popped</text>
+  <rect x="412" y="171" width="14" height="14" rx="3" fill="#475569"/>
+  <text x="434" y="182" font-size="12" fill="#cbd5e1">Wall</text>
+  <text x="412" y="216" font-size="12" fill="#e2e8f0">Ties on f: lower h first,</text>
+  <text x="412" y="233" font-size="12" fill="#e2e8f0">then whichever was added first.</text>
+  <text x="412" y="267" font-size="12" fill="#fcd34d">Steps 2 to 4 (A2, B2, C2) head</text>
+  <text x="412" y="284" font-size="12" fill="#fcd34d">for the wall: they also score</text>
+  <text x="412" y="301" font-size="12" fill="#fcd34d">f = 6. C2 is a dead end.</text>
+  <text x="412" y="335" font-size="12" fill="#fcd34d">C1 is first reached via C2 at g = 4.</text>
+  <text x="412" y="352" font-size="12" fill="#fcd34d">Step 5 (B1) finds it at g = 2,</text>
+  <text x="412" y="369" font-size="12" fill="#fcd34d">so its parent and f are updated.</text>
+  <rect x="24" y="404" width="592" height="76" rx="10" fill="#1e293b"/>
+  <text x="40" y="428" font-size="12" fill="#e2e8f0">A*: 10 squares expanded, 6-step path, provably the shortest (h never overestimates).</text>
+  <text x="40" y="447" font-size="12" fill="#cbd5e1">Dijkstra (A* with h = 0) on the same grid: 18 squares expanded for the same 6 steps.</text>
+  <text x="40" y="466" font-size="12" fill="#cbd5e1">Greedy best-first (h only): 9 squares expanded, but an 8-step path via B2 and C2.</text>
+</svg>
