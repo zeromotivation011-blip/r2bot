@@ -1,112 +1,387 @@
 ---
-title: A* (A-Star) Pathfinding
-summary: >-
-  A* finds the shortest path between two points on a grid or graph. It is the
-  most-used pathfinding algorithm in robotics — from Roomba to delivery robots.
+title: 'A* Algorithm Explained: A-Star Search, Step by Step'
+slug: a-star-algorithm
+bucket: concept
 category: ai-and-perception
-lastReviewed: 2026-05-21T00:00:00.000Z
-sources:
-  - title: 'A* search algorithm'
-    url: 'https://en.wikipedia.org/wiki/A*_search_algorithm'
+summary: >-
+  A* finds the shortest path by always expanding the node with the lowest f = g + h. A worked grid
+  example, heuristics, A* vs Dijkstra, and A* in robots.
+difficulty: 3
+difficultyLabel: Classroom
+lastReviewed: 2026-11-30T00:00:00.000Z
 tags:
   - pathfinding
   - search
   - algorithm
+  - path-planning
+  - heuristic-search
+  - navigation
+  - nav2
 seeAlso:
   - path-planning
-  - motion-planning
+  - hybrid-a-star
+  - d-star
   - occupancy-grid
-difficulty: 3
+  - costmap
+  - nav2
+  - motion-planning
+  - state-lattice-planner
+  - rrt
+relatedTerms:
+  - path-planning
+  - hybrid-a-star
+  - d-star
+  - occupancy-grid
+prerequisiteTerms:
+  - occupancy-grid
+  - path-planning
+unlocksTerms:
+  - hybrid-a-star
+  - d-star
+  - state-lattice-planner
+sources:
+  - title: 'P. E. Hart, N. J. Nilsson and B. Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths", IEEE Transactions on Systems Science and Cybernetics SSC-4(2), July 1968'
+    url: 'https://doi.org/10.1109/TSSC.1968.300136'
+  - title: 'E. W. Dijkstra, "A note on two problems in connexion with graphs", Numerische Mathematik, 1959'
+    url: 'https://doi.org/10.1007/BF01386390'
+  - title: 'A. Patel, Red Blob Games: Introduction to the A* Algorithm (BFS, Dijkstra, greedy best-first and A* compared)'
+    url: 'https://www.redblobgames.com/pathfinding/a-star/introduction.html'
+  - title: 'A. Patel, Amit''s A* Pages: Heuristics (Manhattan, diagonal/octile, Euclidean, tie-breaking)'
+    url: 'http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html'
+  - title: 'A. Patel, Amit''s A* Pages: Variants of A* (weighted A*, IDA*, D* and LPA*)'
+    url: 'http://theory.stanford.edu/~amitp/GameProgramming/Variations.html'
+  - title: 'A. Patel, Amit''s A* Pages: Implementation notes (open set data structures)'
+    url: 'http://theory.stanford.edu/~amitp/GameProgramming/ImplementationNotes.html'
+  - title: 'D. Dolgov, S. Thrun, M. Montemerlo and J. Diebel, "Practical Search Techniques in Path Planning for Autonomous Driving", AAAI 2008 workshop (authors'' PDF)'
+    url: 'https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf'
+  - title: 'S. Koenig and M. Likhachev, "D* Lite", AAAI 2002 (authors'' PDF)'
+    url: 'https://idm-lab.org/bib/abstracts/papers/aaai02b.pdf'
+  - title: 'M. Likhachev, G. Gordon and S. Thrun, "ARA*: Anytime A* with Provable Bounds on Sub-Optimality", NIPS 2003'
+    url: 'https://papers.nips.cc/paper_files/paper/2003/hash/ee8fe9093fbbb687bef15a38facc44d2-Abstract.html'
+  - title: 'K. Daniel, A. Nash, S. Koenig and A. Felner, "Theta*: Any-Angle Path Planning on Grids", Journal of Artificial Intelligence Research 39 (2010)'
+    url: 'https://arxiv.org/abs/1401.3843'
+  - title: 'D. Harabor and A. Grastien, "Online Graph Pruning for Pathfinding on Grid Maps" (Jump Point Search), AAAI 2011, pp. 1114–1119'
+    url: 'https://ojs.aaai.org/index.php/AAAI/article/view/7994'
+  - title: 'ros-navigation/navigation2: nav2_smac_planner README (Smac 2D A*, Hybrid-A*, State Lattice)'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner'
+  - title: 'ros-navigation/navigation2: nav2_navfn_planner README (A* or Dijkstra expansions)'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_navfn_planner'
+  - title: 'ros-navigation/navigation2: nav2_theta_star_planner README (Lazy Theta* P)'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_theta_star_planner'
+  - title: 'ros-navigation/navigation2, jazzy branch: nav2_bringup/params/nav2_params.yaml (example planner_server configuration)'
+    url: 'https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_bringup/params/nav2_params.yaml'
+youtubeSearchQuery: a star pathfinding algorithm explained
 laymanExplanation: >-
-  A* (pronounced 'A-star') is a graph search algorithm that finds the shortest
-  path between two nodes by combining the actual cost so far (g) with a
-  heuristic estimate to the goal (h). Its evaluation function is f(n) = g(n) +
-  h(n).
+  Imagine finding your way across a city on foot. At every street corner you know two things: how
+  far you have already walked, and roughly how far is left, because the straight-line distance to
+  where you are going is a distance you can never beat. A* keeps a list of corners it could continue
+  from and always carries on from the one where "walked so far plus distance left" is smallest. It
+  heads towards the goal like a sensible person would, but it never forgets what each route has
+  already cost, so when a wall forces a detour it still ends up with a shortest route.
+technicalDefinition: >-
+  A* is a best-first graph search that expands nodes in order of f(n) = g(n) + h(n), where g(n) is
+  the cost of the cheapest path from the start to n found so far and h(n) is a heuristic estimate of
+  the cost from n to the goal. It keeps an open set (a priority queue of generated but unexpanded
+  nodes) and a closed set, and terminates when the goal is selected for expansion. If h never
+  overestimates the true remaining cost (admissible), the path returned is a minimum-cost path; if h
+  is also consistent, h(n) ≤ c(n, n′) + h(n′) with h(goal) = 0, no closed node ever needs to be
+  reopened. With h = 0 it reduces to Dijkstra's algorithm; with f = g + w·h for w > 1 (weighted A*)
+  it is usually faster and returns a path costing at most w times the optimum.
 realRobotsThatUseThis: []
 indianExample: ''
-relatedTerms: []
-prerequisiteTerms: []
-unlocksTerms: []
+industryApplications:
+  - Global path planning for mobile robots on 2D costmaps (Nav2 NavFn, Smac 2D and Theta* planners)
+  - Kinematically feasible planning for car-like robots and vehicles (Hybrid A*, state lattice planners)
+  - Pathfinding for characters and units in video games
+  - Route search on road and transport graphs
+mindBlowingFact: >-
+  In the 1968 paper that introduced A*, Hart, Nilsson and Raphael did not just show that it finds
+  a shortest path whenever the estimate never overestimates. Under one extra "consistency"
+  assumption they showed it is optimal in a stronger sense, "in the sense that no other admissible
+  algorithm expands fewer nodes". Their running example
+  for the estimate was the airline distance between two cities, the same idea a robot uses today
+  when it measures straight-line distance to its goal.
 quizQuestion:
-  q: ''
-  options: []
-  answer: 0
-  explanation: ''
-mindBlowingFact: ''
-industryApplications: []
-difficultyLabel: Classroom
-technicalDefinition: >-
-  A* finds the shortest path between two points on a grid or graph. It is the
-  most-used pathfinding algorithm in robotics — from Roomba to delivery robots.
-slug: a-star-algorithm
-bucket: concept
+  q: >-
+    A robot moves on a grid in 8 directions (diagonal steps cost √2). Which heuristic keeps A*
+    guaranteed to find a shortest path while guiding it as well as possible?
+  options:
+    - Manhattan distance, dx + dy
+    - Octile distance, (dx + dy) + (√2 − 2)·min(dx, dy)
+    - Squared Euclidean distance, dx² + dy²
+    - The number of obstacles between the cell and the goal
+  answer: 1
+  explanation: >-
+    Octile distance is the exact cost of the shortest obstacle-free 8-direction route, so it never
+    overestimates and is as tight as a geometric estimate can be. Manhattan distance overestimates
+    a diagonal step (it counts 2 where the true cost is about 1.41), so it can lose optimality.
+    Squared distance is in the wrong units and overestimates badly, which turns A* into greedy
+    best-first search.
 ---
 
-# A* (A-Star) Pathfinding in Robotics
+**A\*** (said "A-star") is a search algorithm that finds the shortest path between two points on a map by always exploring next the place whose *cost so far plus estimated cost still to go* is lowest. Peter Hart, Nils Nilsson and Bertram Raphael of the Stanford Research Institute published it in 1968 ([Hart, Nilsson and Raphael, 1968](https://doi.org/10.1109/TSSC.1968.300136)). If the estimate never overestimates, A\* is guaranteed to return a shortest path while usually exploring far less of the map than an even, all-directions search. Versions of it plan routes for mobile robots, including global planners in ROS 2's [Nav2](/atlas/concept/nav2), and for video-game characters.
 
-## What is it?
+![A* worked example on a 6 by 5 grid. The start S is at A1 and the goal G at F2, with a wall between them. Each expanded square shows its expansion order and g + h = f. A* expands 10 squares and finds the 6-step path along the top row; Dijkstra expands 18 for the same path; greedy best-first expands 9 but returns an 8-step path.](/images/atlas/diagrams/a-star-algorithm.svg)
 
-A* (pronounced 'A-star') is a graph search algorithm that finds the shortest path between two nodes by combining the actual cost so far (g) with a heuristic estimate to the goal (h). Its evaluation function is f(n) = g(n) + h(n).
+## Start here: a search with a good guess
 
-## How it works
+Picture a map divided into squares, as a robot sees the world in an [occupancy grid](/atlas/concept/occupancy-grid): each square is free or blocked. Trying every route is far too slow; walking straight at the goal fails when a wall is in the way. A\* does something in between. For every square it has reached, it keeps three numbers:
 
-A* maintains an **open set** of frontier nodes (a priority queue keyed by `f`) and a **closed set** of nodes already finalized. At each step it pops the open node with the lowest `f = g + h`, relaxes its neighbours (updating their `g` if a cheaper route is found), and stops when it pops the goal. It's best understood as Dijkstra's algorithm plus a heuristic that biases the search toward the goal instead of expanding uniformly in all directions.
+- **g**, the cost of the best route found so far from the start to this square (for example, the number of steps).
+- **h**, a *heuristic*: a quick estimate of the cost from this square to the goal, such as the straight-line distance, worked out without searching.
+- **f = g + h**, the estimated cost of the whole trip if it goes through this square.
 
-```python
-def a_star(start, goal, neighbors, cost, h):
-    from heapq import heappush, heappop
-    open = [(h(start), 0, start)]        # (f, g, node)
-    came_from, g_score = {}, {start: 0}
-    while open:
-        f, g, node = heappop(open)
-        if node == goal:
-            return reconstruct(came_from, goal)
-        for nxt in neighbors(node):
-            tentative = g + cost(node, nxt)
-            if tentative < g_score.get(nxt, float('inf')):
-                came_from[nxt] = node
-                g_score[nxt] = tentative
-                heappush(open, (tentative + h(nxt), tentative, nxt))
-    return None                          # no path
+It keeps a to-do list of squares and always continues from the one with the smallest **f**. Squares towards the goal get small h, so the search leans that way; but g keeps counting the real cost, so a wandering route gets expensive and the search returns to a better one. Hart and colleagues explained it with cities and roads: the road distance between two cities can never be less than the airline distance, so the airline distance is a safe estimate to steer the search ([Hart et al., 1968](https://doi.org/10.1109/TSSC.1968.300136), §I).
+
+You can watch this happen: draw walls in R2BOT's [A\* Pathfinder](/visualizer/astar), or run A\* and Dijkstra on the same maze in the [side-by-side comparison](/visualizer/compare).
+
+## How A* works
+
+### The open set and the closed set
+
+A\* keeps two collections:
+
+- The **open set**: squares (in general, *nodes* of a graph) that have been reached but not yet expanded. It is a priority queue ordered by f, so the lowest f comes out first.
+- The **closed set**: nodes that have already been expanded.
+
+Each node also stores its g value and a **parent** pointer to the node it was reached from. The path is never stored as a whole; at the end, A\* follows the parent pointers back from the goal to the start ([Hart et al., 1968](https://doi.org/10.1109/TSSC.1968.300136), §I-C).
+
+### The loop
+
+1. Put the start node on the open set with g = 0 and f = h(start).
+2. Take the node with the lowest f off the open set. If it is the goal, stop: follow the parents back to read off the path.
+3. Otherwise, move it to the closed set and look at each neighbour. The cost of reaching a neighbour this way is g(current) + the cost of the step. If that is lower than any cost recorded for the neighbour so far, record the new g, set its parent to the current node, and put it on the open set with f = g + h.
+4. Go back to step 2. If the open set becomes empty, there is no path.
+
+Note that A\* stops when the goal is **selected for expansion**, not when it is first seen as a neighbour: the first route to reach the goal is not necessarily the cheapest. Hart and colleagues let ties be broken arbitrarily, "but always in favor of" a goal node, and allowed a closed node to be reopened if a cheaper route to it turned up ([Hart et al., 1968](https://doi.org/10.1109/TSSC.1968.300136), §II-A); with a *consistent* heuristic (below) that never happens.
+
+## Worked example: A* on a 6 × 5 grid
+
+Here is a small map. Columns are A to F, rows 1 to 5. S is the start (A1), G the goal (F2), and # is a wall that blocks the direct route:
+
+```
+     A  B  C  D  E  F
+  1  S  .  .  .  .  .
+  2  .  .  .  #  #  G
+  3  .  .  #  #  #  .
+  4  .  .  .  #  #  .
+  5  .  .  .  .  .  .
 ```
 
-## The heuristic is everything
+The rules: the robot moves up, down, left or right, one square at a time, and every step costs 1. The heuristic is the **Manhattan distance** to the goal, h = (columns apart) + (rows apart), which can never overestimate when only four directions are allowed. Neighbours are added in the order up, down, left, right. When two squares have the same f, A\* takes the one with the lower h (the one closer to the goal); if h is also equal, the one added to the open set first.
 
-A* is only as good as `h(n)`, and two properties decide its behaviour:
+At the start, h(A1) = 5 columns + 1 row = 6, so f = 0 + 6 = 6. Here is every expansion:
 
-- **Admissible** — `h` never *overestimates* the true remaining cost. This guarantees A* returns the **optimal** path. On a grid, straight-line (Euclidean) distance is admissible; for 4-connected movement, Manhattan distance is the right admissible choice; for 8-connected, use octile distance.
-- **Consistent (monotone)** — `h(n) ≤ cost(n, n′) + h(n′)` for every edge. Consistency is stronger than admissibility and guarantees you never need to re-open a closed node, so A* stays efficient.
+| Step | Square expanded | g | h | f = g + h | What happens |
+|---|---|---|---|---|---|
+| 1 | A1 (start) | 0 | 6 | 6 | Adds A2 (1 + 5 = 6) and B1 (1 + 5 = 6) |
+| 2 | A2 | 1 | 5 | 6 | Tie with B1 on f and h; A2 was added first. Adds B2 (2 + 4 = 6) and A3 (2 + 6 = 8) |
+| 3 | B2 | 2 | 4 | 6 | Lowest h among the f = 6 squares. Adds C2 (3 + 3 = 6) and B3 (3 + 5 = 8) |
+| 4 | C2 | 3 | 3 | 6 | Dead end: C3 and D2 are walls. Adds C1 with g = 4 (4 + 4 = 8) |
+| 5 | B1 | 1 | 5 | 6 | Reaches C1 more cheaply: C1's g drops from 4 to 2, f from 8 to 6, parent becomes B1 |
+| 6 | C1 | 2 | 4 | 6 | Adds D1 (3 + 3 = 6) |
+| 7 | D1 | 3 | 3 | 6 | Adds E1 (4 + 2 = 6); D2 below is a wall |
+| 8 | E1 | 4 | 2 | 6 | Adds F1 (5 + 1 = 6); E2 below is a wall |
+| 9 | F1 | 5 | 1 | 6 | Adds F2, the goal (6 + 0 = 6) |
+| 10 | F2 (goal) | 6 | 0 | 6 | Goal taken off the open set: stop |
 
-Tuning the heuristic trades optimality for speed. If `h = 0`, A* degenerates into **Dijkstra** (optimal, slow). If `h` overestimates — **Weighted A***, `f = g + ε·h` with `ε > 1` — the search is far faster and finds a path at most `ε×` longer than optimal, a trade real robots make constantly. Good **tie-breaking** (nudging `f` to prefer nodes closer to the goal) dramatically cuts the number of nodes expanded on open grids.
+Following the parents back from F2 gives **A1 → B1 → C1 → D1 → E1 → F1 → F2: 6 steps**, the shortest possible, since the wall forces any route to reach the goal from row 1 or from row 5.
 
-## Real-world example
+What to notice:
 
-A robot vacuum uses A* (or a variant) to plan a route around your room. Web mapping and routing services use A*-family search over the road graph. Warehouse fleets run A* on a grid representation of the floor to route hundreds of robots without collisions.
+- **The estimate was perfect along the winning route.** Every square on the path has f = 6, the true length, so A\* finished all the f = 6 squares before touching any f = 8 square.
+- **A\* still wandered a little.** Steps 2 to 4 went into A2, B2 and C2, because from there the goal also *looks* 6 steps away until the wall is found: the price of an estimate that ignores walls.
+- **A\* corrected itself.** C1 was first reached through C2 at cost 4; one step later B1 found a 2-step route, so C1's g, f and parent were updated. That update is what keeps A\* exact.
+- **Most of the map was never touched.** A3 and B3 were still open at f = 8, and rows 4 and 5 were never reached.
 
-## When A* isn't the right tool
+On the same grid, **Dijkstra's algorithm** (A\* with h = 0) expanded 18 of the 23 free squares for the same 6-step path, and **breadth-first search** also took 18. **Greedy best-first search**, ordering by h alone, expanded 9 but returned an 8-step path through B2 and C2, because it never compared what routes had cost. These counts come from the Python code below run on this grid (with h = 0 for Dijkstra and h alone as the priority for greedy), using the same neighbour order and first-in tie-breaks. Another order changes them: A\* stays at 10 or fewer squares and 6 steps, Dijkstra at 17 or 18, but greedy search can get lucky and find the 6-step path if it tries right before down.
 
-A* shines on **discrete, low-dimensional** spaces (2D/3D grids, road graphs). It struggles when:
+## Heuristics: the estimate that makes A* fast
 
-- **The map keeps changing.** Re-running A* from scratch every tick is wasteful — incremental replanners **D\*** and **D\* Lite** repair only the affected part of the path. This is what mobile robots use for dynamic obstacles.
-- **The configuration space is high-dimensional.** A 7-DOF arm can't be gridded — sampling-based planners like **RRT / RRT\*** and **PRM** take over.
-- **The robot has motion constraints.** A car can't turn in place; **Hybrid A\*** searches over feasible (kinematically valid) motions instead of grid cells — it's what powers many self-driving and parking planners.
+### Which heuristic for which grid
 
-In ROS2's Nav2, the default planners (**Smac Planner**: 2D A\*, Hybrid-A\*, and State Lattice variants) are exactly these ideas in production.
+The heuristic has to match how the robot is allowed to move. With D the cost of a straight step and D2 the cost of a diagonal step, and dx, dy the column and row differences to the goal ([Patel, Heuristics](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)):
 
-## Why it matters for robotics
+| Movement allowed | Heuristic | Formula | Notes |
+|---|---|---|---|
+| 4 directions | Manhattan | D·(dx + dy) | Exact on an empty 4-way grid |
+| 8 directions, diagonal costs √2 | Octile | D·(dx + dy) + (D2 − 2D)·min(dx, dy) | With D = 1 and D2 = √2. With D2 = 1 it is the Chebyshev distance |
+| Any angle | Euclidean | D·√(dx² + dy²) | Never overestimates on a grid either, but is lower than the grid distance, so A\* expands more nodes |
 
-A* is the canonical pathfinding algorithm taught in essentially every robotics and AI course worldwide. Understanding it — and precisely *why* the heuristic must be admissible — is the gateway to D\*, RRT, and every modern motion planner.
+Two mistakes to avoid. Manhattan distance on an 8-way grid *overestimates*: one diagonal step has dx = dy = 1, so Manhattan says 2 where the true cost is about 1.41. And squared Euclidean distance, used to skip the square root, is in the wrong units: for long distances it swamps g and turns A\* into greedy best-first search ([Patel, Heuristics](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)). g and h must also be in the same units.
 
-## Check your understanding
+### Admissible and consistent
 
-**1.** What happens to A* if you set `h(n) = 0` everywhere? It becomes **Dijkstra's algorithm** — still optimal, but it expands uniformly outward with no pull toward the goal, so it's much slower.
+- A heuristic is **admissible** if it never overestimates: h(n) is at most the true cheapest cost from n to the goal. Hart and colleagues proved that A\* then always finds a minimum-cost path (their Theorem 1); in their wording it is the *algorithm* that is "admissible", meaning guaranteed to find an optimal path ([Hart et al., 1968](https://doi.org/10.1109/TSSC.1968.300136), §I-C, §II-C).
+- A heuristic is **consistent** (or monotone) if, for every node n and neighbour n′ reached by a step of cost c(n, n′), h(n) ≤ c(n, n′) + h(n′), and h(goal) = 0: the estimate cannot drop by more than the step you take. Consistency implies admissibility ([Likhachev, Gordon and Thrun, 2003](https://papers.nips.cc/paper_files/paper/2003/hash/ee8fe9093fbbb687bef15a38facc44d2-Abstract.html), §2.1).
 
-**2.** Why does an *overestimating* heuristic break the optimality guarantee? A* can pop the goal before a cheaper path has been fully explored, because an inflated `h` made the better route look worse. You get a valid path, just not necessarily the shortest (the basis of Weighted A*).
+Under this "consistency assumption", Hart and colleagues showed that when A\* closes a node it has already found the cheapest route to it, so reopening closed nodes "is vacuous and may be eliminated" ([Hart et al., 1968](https://doi.org/10.1109/TSSC.1968.300136), §III-C). It also means f never decreases along a path: f(n′) = g(n) + c(n, n′) + h(n′) ≥ g(n) + h(n) = f(n). Manhattan, octile and Euclidean distance are all consistent on the grids they are meant for.
 
-**3.** Your robot navigates a warehouse where obstacles appear and move — why is plain A* a poor fit and what's used instead? Re-planning the whole path each cycle is expensive; **D\* Lite** incrementally repairs only the portion of the path affected by the change.
+### What the size of h does
 
-## See also
+How large h is relative to the true remaining cost sets A\*'s behaviour ([Patel, Heuristics](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)). With h = 0 it becomes Dijkstra's algorithm and spreads evenly in every direction. The closer an admissible h gets to the true cost, the fewer nodes it expands; if h were exact, A\* would expand almost nothing off the best path. If h sometimes overestimates, A\* can run faster but loses the guarantee, and if h dwarfs g it becomes greedy best-first search.
 
-- [Path Planning](/atlas/concept/path-planning)
-- [Motion Planning](/atlas/concept/motion-planning)
-- [Occupancy Grid](/atlas/concept/occupancy-grid)
+### When h overestimates: weighted A*
+
+When a good path found quickly beats a perfect one found late, **weighted A\*** multiplies the heuristic by a weight w greater than 1, f = g + w·h, and the search pushes harder towards the goal ([Patel, Variants of A\*](http://theory.stanford.edu/~amitp/GameProgramming/Variations.html)). The cost is bounded: with a consistent h inflated by a factor ε, the path found costs at most ε times the optimal ([Likhachev, Gordon and Thrun, 2003](https://papers.nips.cc/paper_files/paper/2003/hash/ee8fe9093fbbb687bef15a38facc44d2-Abstract.html), §1). On the example grid, w = 2 still found the 6-step path in 10 expansions; w = 5 expanded 9 squares and returned the same 8-step detour as greedy search, inside its bound of 5 × 6 = 30.
+
+### Tie-breaking
+
+On open grids many squares share the same f, and A\* may explore them all. Preferring the smaller h, as in the example, or scaling h up slightly, h × (1 + p) with p = 0.001, makes A\* favour squares nearer the goal and can sharply cut the explored area. Patel advises keeping p below (cost of one step) ÷ (longest expected path); the nudge slightly breaks admissibility, which in practice rarely matters ([Patel, Heuristics](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html), "Breaking ties"). The flip side: preferring low h is what pulled A\* into the dead end at C2.
+
+## A* vs Dijkstra vs greedy best-first vs BFS
+
+All four use the same loop; they differ only in what decides which node comes off the queue next ([Patel, Introduction to A\*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)).
+
+| | Breadth-first search (BFS) | Dijkstra's algorithm | Greedy best-first | A\* |
+|---|---|---|---|---|
+| **Takes next** | The oldest node in a plain queue | Lowest g (cost so far) | Lowest h (estimate to go) | Lowest g + h |
+| **Step costs** | All equal | Can differ (positive) | Ignored when choosing | Can differ (positive) |
+| **Shortest path guaranteed?** | Yes, when all steps cost the same | Yes | No | Yes, if h never overestimates |
+| **Example grid: squares expanded** | 18 | 18 | 9 | 10 |
+| **Example grid: path length** | 6 | 6 | 8 | 6 |
+| **Best for** | Distance maps and paths to everywhere, equal costs | Paths from one start to many or all goals | A fast, good-enough path | One start, one goal |
+
+Dijkstra published his shortest-path method in 1959 ([Dijkstra, 1959](https://doi.org/10.1007/BF01386390)); A\* adds the heuristic to it. When greedy search finds a longer path, A\* finds the right one like Dijkstra while exploring less than Dijkstra ([Patel, Introduction to A\*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)), exactly as on the example grid.
+
+## Complexity and memory
+
+**Time.** A\*'s running time is mostly the number of nodes it expands times the cost of the priority queue; with a binary heap, inserting a node and removing the best one each take O(log F), where F is the size of the open set ([Patel, Implementation notes](http://theory.stanford.edu/~amitp/GameProgramming/ImplementationNotes.html)). The number of expansions depends on the heuristic, from only the path itself with a perfect estimate to everything Dijkstra would visit with h = 0. Two cases are always expensive: with no path, A\* expands every reachable node before reporting failure; and an obstacle the heuristic ignores makes it fill the area in front, like the C2 pocket on a bigger scale. In Nav2's Smac Planner documentation, a gap left by an imperfect SLAM map, nearly but not quite wide enough for the robot, made the planner spend its whole 1,000,000-iteration budget trying to fit through; once a slightly larger footprint marked the gap as impassable, it found a path in under 10,000 iterations, about 110 ms ([nav2_smac_planner README](https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner)). That is why robot planners cap iterations.
+
+**Memory.** A\* stores every node it has reached, with its g value and parent. On a 2D grid that is at most one entry per cell, but cells add up: a 50 m × 50 m floor at 5 cm resolution is 1,000 × 1,000 = 1,000,000 cells. Adding heading multiplies it: Hybrid A\* on Stanford's Urban Challenge car searched a 160 m × 160 m area at 0.5 m resolution with 5° heading steps ([Dolgov et al., 2008](https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf)), or 320 × 320 × 72 = 7,372,800 cells. Variants such as IDA\* trade computation for memory, but on grid maps, where a node is just a coordinate, the saving is rarely worth it ([Patel, Variants of A\*](http://theory.stanford.edu/~amitp/GameProgramming/Variations.html)); a smaller graph (coarser grid, navigation mesh or hierarchical map) usually helps more ([Patel, Implementation notes](http://theory.stanford.edu/~amitp/GameProgramming/ImplementationNotes.html)).
+
+## Variants used in robotics
+
+Plain A\* assumes a fixed map, a robot that can step to any neighbouring cell, and time to finish. Each variant relaxes one of those.
+
+| Variant | What it changes | Still finds the optimum? |
+|---|---|---|
+| [Hybrid A\*](/atlas/concept/hybrid-a-star) | Searches over (x, y, heading) with drivable car motions | No, but the path is drivable and usually near-optimal |
+| Theta\* | Lets the path cut across cells in any direction | Basic Theta\*: not guaranteed |
+| LPA\* and [D\* Lite](/atlas/concept/d-star) | Reuse the previous search when the map changes | Yes, for the current map |
+| ARA\* | Finds a quick bounded path, then improves it while time allows | Yes, given enough time |
+| Jump Point Search | Skips over runs of identical cells on uniform-cost grids | Yes |
+
+**Hybrid A\*.** A car cannot turn on the spot, so a path through grid-cell centres may be undrivable. Hybrid A\* searches (x, y, θ), expands each node by simulating the car for a short time under a few steering actions, and stores the car's exact continuous state in each cell. Because states in one cell are merged, it is "not guaranteed to find the minimal-cost solution", but its path is drivable. From some nodes it tries an analytic Reeds–Shepp path straight to the goal, and it takes the larger of two admissible heuristics: one respecting the car's turning limits but ignoring obstacles, one using the obstacle map but ignoring kinematics, which steers it away from dead ends. Stanford's Junior used it in the 2007 DARPA Urban Challenge to navigate parking lots and make U-turns on blocked roads, with typical full replanning cycles of 50–300 ms ([Dolgov et al., 2008](https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf)). The [state lattice planner](/atlas/concept/state-lattice-planner) is a related idea built on precomputed drivable motions.
+
+**Theta\*.** Grid-edge paths are longer than true shortest paths because their headings are limited. Theta\* propagates information along grid edges without forcing the path onto them. Basic Theta\* is "not guaranteed to find true shortest paths", but in its authors' experiments it found shorter paths than A\* with post-smoothing, in comparable time ([Daniel et al., 2010](https://arxiv.org/abs/1401.3843)).
+
+**LPA\* and D\* Lite.** A robot in unknown terrain keeps discovering obstacles, and re-running A\* from scratch wastes work. Lifelong Planning A\* reuses the previous search; D\* Lite applies it to navigation, searching from the goal back towards the robot, and implements the same strategy as Stentz's Focussed D\* while being simpler and "at least as efficient" ([Koenig and Likhachev, 2002](https://idm-lab.org/bib/abstracts/papers/aaai02b.pdf)). The price is memory: the whole search state is kept between plans ([Patel, Variants of A\*](http://theory.stanford.edu/~amitp/GameProgramming/Variations.html)).
+
+**ARA\*.** When planning time is limited, Anytime Repairing A\* finds a path quickly under a loose sub-optimality bound, then tightens the bound while time allows, reusing earlier work; given enough time the path is provably optimal. Its authors tested it on a simulated robot arm and an outdoor rover ([Likhachev, Gordon and Thrun, 2003](https://papers.nips.cc/paper_files/paper/2003/hash/ee8fe9093fbbb687bef15a38facc44d2-Abstract.html)).
+
+**Jump Point Search.** On grids where every step costs the same, JPS expands only selected "jump points", never the cells between them, stays optimal with no memory overhead, and in its authors' experiments sped A\* up "by an order of magnitude and more" ([Harabor and Grastien, 2011](https://ojs.aaai.org/index.php/AAAI/article/view/7994)). It does not directly apply to costmaps whose cells have different costs.
+
+## Where you'll see A*
+
+**ROS 2 navigation.** Nav2's planner server loads global planners as plugins, and several are A\*:
+
+- **NavFn** implements the Navigation Function planner "with either A\* or Dij. expansions" on a weighted costmap, assuming a circular robot ([nav2_navfn_planner README](https://github.com/ros-navigation/navigation2/tree/main/nav2_navfn_planner)). Nav2's Jazzy example configuration loads it with `use_astar: false`, so out of the box it expands like Dijkstra ([nav2_params.yaml](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_bringup/params/nav2_params.yaml)).
+- **Smac Planner** builds three plugins on one templated A\* library: `SmacPlanner2D`, a cost-aware 8-connected grid A\* for circular differential-drive and omnidirectional robots; `SmacPlannerHybrid`, Dolgov's Hybrid-A\* with modified heuristics; and `SmacPlannerLattice`. Its README lists users on delivery robots, industrial robots, vertical farms and solar farms ([nav2_smac_planner README](https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner)).
+- **Theta\* Planner** implements the Lazy Theta\* P variant, A\* with line-of-sight checks, to avoid grid zig-zags ([nav2_theta_star_planner README](https://github.com/ros-navigation/navigation2/tree/main/nav2_theta_star_planner)).
+
+They search the [costmap](/atlas/concept/costmap), where obstacles are inflated by the robot's size; a local controller then follows the plan and dodges what the map did not show.
+
+**Autonomous vehicles.** Hybrid A\* guided Junior through the parking-lot tasks of the 2007 DARPA Urban Challenge, many involving driving in reverse ([Dolgov et al., 2008](https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf)).
+
+**Games.** Much practical A\* know-how comes from game pathfinding: Amit Patel's A\* pages were written for game programmers, and the Jump Point Search paper names "robotics and video games" as where grid pathfinding is needed.
+
+**Where it is not the tool.** A robot arm with six or seven joints has a configuration space too large to grid finely, so arms usually use sampling-based planners such as [RRT](/atlas/concept/rrt); see [motion planning](/atlas/concept/motion-planning) and [path planning](/atlas/concept/path-planning) for how the families fit together.
+
+## A* in Python
+
+A complete, runnable version for a 4-way grid, matching the worked example. It uses Python's `heapq` as the open set and breaks ties on lower h, then first-in.
+
+```python
+import heapq
+from itertools import count
+
+def a_star(grid, start, goal):
+    """grid: list of strings, '#' = wall. start, goal: (row, col)."""
+    rows, cols = len(grid), len(grid[0])
+
+    def h(cell):                       # Manhattan distance: admissible for 4-way moves
+        return abs(cell[0] - goal[0]) + abs(cell[1] - goal[1])
+
+    def neighbours(cell):
+        r, c = cell
+        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != '#':
+                yield (nr, nc)
+
+    tie = count()                      # last resort: first in, first out
+    open_heap = [(h(start), h(start), next(tie), start)]   # (f, h, order, cell)
+    g = {start: 0}
+    came_from = {}
+    closed = set()
+
+    while open_heap:
+        f, _, _, cell = heapq.heappop(open_heap)
+        if cell in closed:
+            continue                   # stale copy: a cheaper one was already expanded
+        if cell == goal:               # stop when the goal is popped, not when it is first seen
+            path = [cell]
+            while cell in came_from:
+                cell = came_from[cell]
+                path.append(cell)
+            return path[::-1], g[goal]
+        closed.add(cell)
+        for nxt in neighbours(cell):
+            new_g = g[cell] + 1        # every step costs 1 here
+            if new_g < g.get(nxt, float('inf')):
+                g[nxt] = new_g
+                came_from[nxt] = cell
+                heapq.heappush(open_heap, (new_g + h(nxt), h(nxt), next(tie), nxt))
+    return None, float('inf')          # open set empty: no path exists
+
+grid = ["......",
+        "...##.",
+        "..###.",
+        "...##.",
+        "......"]
+path, cost = a_star(grid, start=(0, 0), goal=(1, 5))
+print(cost, path)   # 6 [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 5)]
+```
+
+Two implementation choices are worth knowing. `heapq` cannot lower the priority of an item already in the heap, so when a cheaper route is found the code pushes a second copy and skips the stale one when it comes out; this is the C1 update from step 5. And for 8-way movement, change `neighbours` to include diagonals, make diagonal steps cost √2, and switch `h` to octile distance.
+
+## Common pitfalls
+
+- **Stopping too early.** Return when the goal comes off the open set, not when it first appears as a neighbour.
+- **A heuristic that does not match the moves.** Manhattan with diagonal moves, squared distances, or h in other units than g overestimate somewhere and quietly lose the shortest-path guarantee.
+- **Diagonal corner-cutting.** On an 8-way grid, a diagonal step between two blocked cells that touch only at a corner squeezes through a gap no robot fits. A common rule is to allow a diagonal only when both straight neighbours it passes are free, and to plan on an inflated [costmap](/atlas/concept/costmap).
+- **The wrong grid resolution.** Halving the cell size quadruples the cells on a 2D map; cells too coarse close narrow doorways. Nav2's Smac Planner offers a costmap downsampler and multi-resolution search for this trade-off ([nav2_smac_planner README](https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner)).
+- **A path the robot cannot drive.** Grid paths have sharp corners. Smooth them, use Theta\*, or use Hybrid A\* or a state lattice for robots with a turning radius.
+
+## Why it matters
+
+A\* is where heuristic search starts: one loop, a cost so far and an honest guess of the cost to go, with a 1968 proof that the answer is a shortest path. Hybrid A\*, D\* Lite, Theta\* and the Smac and NavFn planners in Nav2 keep that loop and change the graph, the heuristic or what gets reused. Knowing why the heuristic must not overestimate, and what you buy by letting it, is what lets you choose and tune them.
+
+Next step: the 60-second Quick Lesson [A\* Pathfinding: How Robots Navigate Around Obstacles](/shorts/a-star).
+
+## Common questions
+
+### Is A* always guaranteed to find the shortest path?
+
+Only if its heuristic never overestimates the true remaining cost (an admissible heuristic) and every step costs more than zero, as Hart, Nilsson and Raphael proved in 1968. With an overestimating heuristic, as in weighted A*, it still finds a path if one exists, but not necessarily the shortest; a consistent heuristic inflated by a factor w gives a path costing at most w times the optimum.
+
+### What is the difference between A* and Dijkstra's algorithm?
+
+Dijkstra's algorithm expands the node with the lowest cost so far (g), so it spreads evenly in all directions. A* expands the lowest g + h, where h estimates the cost still to go, so it leans towards the goal and usually expands fewer nodes. Both return a shortest path when h never overestimates, and with h = 0 A* is Dijkstra. Dijkstra is the better choice for paths from one start to many destinations.
+
+### Which heuristic should I use for A* on a grid?
+
+Manhattan distance for 4-direction moves, octile distance for 8-direction moves with diagonals costing √2, and straight-line (Euclidean) distance for any-angle moves. Keep h in the same units as the step costs and never use squared distance.
+
+### Does ROS 2 Nav2 use A*?
+
+Yes. NavFn can expand with A* or Dijkstra (the Jazzy example configuration chooses Dijkstra); the Smac Planner's 2D, Hybrid-A* and State Lattice plugins are built on a templated A* search; and the Theta* Planner is an any-angle A* variant.
+
+### When should I not use A*?
+
+When the space is too big to discretise, such as a 7-joint arm (use sampling-based planners like RRT); when the map keeps changing (incremental planners such as D* Lite reuse earlier work); and when the robot needs a drivable path with a turning radius (Hybrid A* or a state lattice).
+
+## Related
+
+[Path planning](/atlas/concept/path-planning) · [Hybrid A\*](/atlas/concept/hybrid-a-star) · [D\* and D\* Lite](/atlas/concept/d-star) · [Occupancy grid](/atlas/concept/occupancy-grid) · [Nav2](/atlas/concept/nav2)

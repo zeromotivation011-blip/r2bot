@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">फ़ाइनाइट स्टेट मशीन के रूप में बना एक रोबोट वैक्यूम क्लीनर</title>
+  <desc id="d">पाँच स्टेटों वाला स्टेट डायग्राम। रोबोट चार्जिंग (CHARGING) स्टेट से शुरू होता है, जिसे एक बिंदु से आते तीर से दिखाया गया है। स्टार्ट इवेंट, अगर बैटरी कम से कम 80 प्रतिशत हो, उसे सफ़ाई (CLEANING) में ले जाता है। सफ़ाई में बम्पर टकराने पर वह बचाव (AVOIDING) में जाता है, और मुड़ना पूरा होने पर वापस आ जाता है। बैटरी 15 प्रतिशत से नीचे जाने पर सफ़ाई से वापसी (RETURNING) में, और डॉक पर पहुँचने पर वापसी से चार्जिंग में। पहिए 3 सेकंड तक अटके रहने पर सफ़ाई से फँसा हुआ (STUCK) में, और बटन दबाने पर फँसा हुआ से वापस सफ़ाई में। हर स्टेट में उसका एंट्री एक्शन लिखा है। एक टिप्पणी बताती है कि बैटरी कम होने पर बचाव से भी निकलना होता है, और पहिए अटकने पर बचाव और वापसी से भी, जो डायग्राम में नहीं दिखाया गया: हर नई शर्त कई स्टेटों से तीर जोड़ती है।</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" rx="16" fill="#0f172a"/>
+  <text x="30" y="44" font-size="16" font-weight="700" fill="#e2e8f0">रोबोट वैक्यूम, एक स्टेट मशीन के रूप में</text>
+  <text x="610" y="44" font-size="12" fill="#64748b" text-anchor="end">स्टेट डायग्राम</text>
+  <g fill="#1e293b" stroke="#475569" stroke-width="1.5">
+    <rect x="55" y="167" width="140" height="60" rx="12" stroke="#f59e0b" stroke-width="2.5"/>
+    <rect x="250" y="87" width="140" height="60" rx="12"/>
+    <rect x="465" y="87" width="140" height="60" rx="12"/>
+    <rect x="250" y="247" width="140" height="60" rx="12"/>
+    <rect x="465" y="247" width="140" height="60" rx="12" stroke="#ef4444"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">
+    <text x="125" y="186">चार्जिंग</text>
+    <text x="320" y="106">सफ़ाई</text>
+    <text x="535" y="106">बचाव</text>
+    <text x="320" y="266">वापसी</text>
+    <text x="535" y="266">फँसा हुआ</text>
+  </g>
+  <g font-size="9.5" fill="#64748b" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" letter-spacing="0.5">
+    <text x="125" y="200">CHARGING</text>
+    <text x="320" y="120">CLEANING</text>
+    <text x="535" y="120">AVOIDING</text>
+    <text x="320" y="280">RETURNING</text>
+    <text x="535" y="280">STUCK</text>
+  </g>
+  <g font-size="10.5" fill="#94a3b8" text-anchor="middle">
+    <text x="125" y="217">एंट्री: चार्ज करो</text>
+    <text x="320" y="137">एंट्री: ब्रश चालू, आगे चलो</text>
+    <text x="535" y="137">एंट्री: पीछे हटो, मुड़ो</text>
+    <text x="320" y="297">एंट्री: डॉक खोजो</text>
+    <text x="535" y="297">एंट्री: रुको, बीप करो</text>
+  </g>
+  <circle cx="24" cy="197" r="6" fill="#e2e8f0"/>
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="30" y1="197" x2="53" y2="197"/>
+    <line x1="170" y1="167" x2="248" y2="121"/>
+    <line x1="390" y1="104" x2="463" y2="104"/>
+    <line x1="465" y1="128" x2="392" y2="128"/>
+    <line x1="320" y1="147" x2="320" y2="245"/>
+    <line x1="380" y1="147" x2="494" y2="246"/>
+    <line x1="480" y1="247" x2="366" y2="148"/>
+    <line x1="250" y1="285" x2="172" y2="229"/>
+  </g>
+  <g font-size="11.5" fill="#cbd5e1">
+    <text x="200" y="118" text-anchor="end">स्टार्ट</text>
+    <text x="200" y="133" text-anchor="end" fill="#fbbf24">[बैटरी ≥ 80%]</text>
+    <text x="427" y="97" text-anchor="middle">बम्पर टकराया</text>
+    <text x="427" y="143" text-anchor="middle">मुड़ना पूरा</text>
+    <text x="312" y="196" text-anchor="end">बैटरी &lt; 15%</text>
+    <text x="448" y="186">पहिए 3 s अटके</text>
+    <text x="446" y="230" text-anchor="end">बटन दबा</text>
+    <text x="196" y="270" text-anchor="end">डॉक पर पहुँचा</text>
+  </g>
+  <text x="30" y="340" font-size="11" fill="#64748b">एम्बर किनारा: शुरुआती स्टेट (बिंदु से आता तीर)। लेबल: इवेंट, और [कोष्ठक] में गार्ड की शर्त।</text>
+  <text x="30" y="358" font-size="11" fill="#64748b">नहीं दिखाया: बैटरी कम होने पर बचाव से भी तीर जाता है; पहिए अटकने पर बचाव और वापसी से भी।</text>
+  <text x="30" y="374" font-size="11" fill="#64748b">हर नई शर्त कई स्टेटों से तीर जोड़ती है: छोटे रूप में स्टेट-एक्सप्लोज़न की समस्या।</text>
+</svg>
