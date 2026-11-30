@@ -1,0 +1,297 @@
+---
+title: 'रोबोटिक्स के लिए ESP32: पिन, PWM, एनकोडर और micro-ROS'
+summary: >-
+  ESP32 एक सस्ता माइक्रोकंट्रोलर है जिसमें Wi-Fi और Bluetooth पहले से बने होते हैं। रोबोट के लिए:
+  कौन-सी चिप चुनें, कौन-से पिन सुरक्षित हैं, मोटर का PWM, एनकोडर की गिनती, FreeRTOS और micro-ROS।
+laymanExplanation: >-
+  ESP32 एक छोटी, सस्ती चिप है जो रोबोट की मोटरें चला सकती है और उसके सेंसर पढ़ सकती है। इसमें
+  Wi-Fi और Bluetooth पहले से बने होते हैं, इसलिए रोबोट बिना किसी अतिरिक्त पुर्ज़े के फ़ोन, लैपटॉप या
+  किसी बड़े कंप्यूटर से बात कर सकता है। यह Raspberry Pi जैसा पूरा कंप्यूटर नहीं है: यह चिप एक ही
+  प्रोग्राम चलाती है, पल भर में चालू हो जाती है और एक कसी हुई, पहले से पता रहने वाली समय-सारिणी पर
+  प्रतिक्रिया देती है, और मोटर को ठीक यही चाहिए। यह अपने दम पर मोटर को बिजली नहीं दे सकती; यह मोटर
+  ड्राइवर को सिग्नल भेजती है, और भारी काम ड्राइवर करता है।
+sourceLastReviewed: 2026-11-29
+reviewed: 2026-12-01
+---
+
+**ESP32** Espressif Systems के सस्ते माइक्रोकंट्रोलरों (microcontrollers) का एक परिवार है, जिनमें Wi-Fi और Bluetooth पहले से बने होते हैं। रोबोट में यह एक छोटी, तेज़ "मेरुरज्जु (spinal cord)" की तरह काम करता है: यह वे PWM सिग्नल बनाता है जो मोटर की रफ़्तार तय करते हैं, पहिये कितना घूम चुके हैं, यह नापने के लिए एनकोडर (encoder) की पल्स गिनता है, I2C, SPI और UART पर सेंसर पढ़ता है, और फ़ोन, लैपटॉप या ROS 2 कंप्यूटर से बिना तार के बात करता है।
+
+## शुरुआत यहाँ से: ESP32 क्या है, और क्या नहीं
+
+[माइक्रोकंट्रोलर](/atlas/concept/microcontroller) एक ही चिप पर बना पूरा छोटा कंप्यूटर है: प्रोसेसर, मेमोरी और इनपुट/आउटपुट पिन। यह एक ही प्रोग्राम चलाता है, बिजली मिलते ही पल भर में शुरू हो जाता है, और इसमें बूट होने के लिए कोई सामान्य-उपयोग (general-purpose) ऑपरेटिंग सिस्टम नहीं होता। इसलिए यह उन कामों में अच्छा है जो हर बार ठीक समय पर होने चाहिए, जैसे मोटर ड्राइवर को एक सेकंड में हज़ारों बार चालू-बंद करना।
+
+मूल ESP32 में 240 MHz तक चलने वाले दो 32-बिट Xtensa LX6 कोर (cores), चिप पर 520 KB SRAM, 34 प्रोग्राम किए जा सकने वाले GPIO, 2.4 GHz बैंड में 802.11b/g/n Wi-Fi, और Bluetooth v4.2 BR/EDR (Classic) के साथ Bluetooth LE है ([ESP32 डेटाशीट](https://documentation.espressif.com/esp32_datasheet_en.html))। सिंगल-कोर (single-core) संस्करण भी मिलते हैं। इसे Arduino IDE से, या Espressif के अपने फ़्रेमवर्क ESP-IDF से प्रोग्राम किया जाता है।
+
+यह क्या नहीं है: Linux कंप्यूटर। यह पूरा ROS 2, डेस्कटॉप ब्राउज़र या कोई बड़ा विज़न मॉडल (vision model) नहीं चला सकता।
+
+## कौन-सा ESP32? रोबोट के लिए मायने रखने वाले संस्करण
+
+"ESP32" अब एक पूरे परिवार का नाम है। रोबोट बनाने वाले का सामना सबसे ज़्यादा इन पाँच से होगा। सारे आँकड़े Espressif की डेटाशीटों से हैं; † वाली पेरिफ़ेरल (peripheral) संख्याएँ ESP-IDF के हर चिप के क्षमता हेडरों ([soc_caps.h](https://github.com/espressif/esp-idf/tree/release/v5.5/components/soc)) से ली गई हैं।
+
+| चिप | CPU | चिप पर SRAM | वायरलेस | GPIO | रोबोट के काम की अतिरिक्त चीज़ें |
+|---|---|---|---|---|---|
+| **ESP32** (मूल) | 2 × Xtensa LX6, 240 MHz तक | 520 KB | Wi-Fi 802.11b/g/n; Bluetooth v4.2 Classic + LE | 34 | 16 LEDC PWM चैनल, 2 MCPWM यूनिट, 8 पल्स-काउंटर यूनिट, 18 ADC चैनल, 10 टच पिन, 2 DAC |
+| **ESP32-S3** | 2 × Xtensa LX7, 240 MHz तक, AI/DSP के लिए वेक्टर निर्देशों (vector instructions) के साथ | 512 KB | Wi-Fi 802.11b/g/n; Bluetooth 5 (सिर्फ़ LE) | 45 | 8 LEDC चैनल, 2 MCPWM यूनिट, 4 पल्स-काउंटर यूनिट†, 20 ADC चैनल, 14 टच पिन, USB OTG, कैमरा (DVP) इंटरफ़ेस |
+| **ESP32-C3** | 1 × RISC-V, 160 MHz तक | 400 KB | Wi-Fi 802.11b/g/n; Bluetooth 5 (LE) | 22 (कुछ संस्करणों में 16) | 6 LEDC चैनल, 6 ADC चैनल; **न MCPWM, न पल्स काउंटर** |
+| **ESP32-C6** | 160 MHz तक का RISC-V, साथ में 20 MHz तक का एक लो-पावर (low-power) RISC-V कोर | 512 KB | 2.4 GHz पर Wi-Fi 6 (802.11ax); Bluetooth 5.3 LE; IEEE 802.15.4 (Thread, Zigbee) | 30 या 22 | 6 LEDC चैनल, 1 MCPWM यूनिट†, 4 पल्स-काउंटर यूनिट, 7 ADC चैनल, 2 TWAI कंट्रोलर |
+| **ESP32-P4** | 2 × RISC-V, 400 MHz तक, साथ में 40 MHz तक का एक लो-पावर कोर | 768 KB | **चिप में कोई रेडियो नहीं** | 55 | MIPI-CSI कैमरा और MIPI-DSI डिस्प्ले इंटरफ़ेस, इमेज सिग्नल प्रोसेसर, H.264 एनकोडर, USB 2.0 हाई-स्पीड OTG, Ethernet MAC, 2 MCPWM यूनिट†, 4 पल्स-काउंटर यूनिट† |
+
+स्रोत: [ESP32](https://documentation.espressif.com/esp32_datasheet_en.html), [ESP32-S3](https://documentation.espressif.com/esp32-s3_datasheet_en.html), [ESP32-C3](https://documentation.espressif.com/esp32-c3_datasheet_en.html), [ESP32-C6](https://documentation.espressif.com/esp32-c6_datasheet_en.html), [ESP32-P4](https://documentation.espressif.com/esp32-p4_datasheet_en.html) की डेटाशीटें (Features और functional description वाले खंड)।
+
+रोबोट के लिहाज़ से टेबल को ऐसे पढ़िए:
+
+- **एनकोडर वाला पहियों का रोबोट: मूल ESP32 या ESP32-S3।** दोनों में मोटर-कंट्रोल PWM और हार्डवेयर पल्स काउंटर हैं। मूल चिप में पल्स-काउंटर यूनिटें ज़्यादा हैं (चार के मुक़ाबले आठ), आठ एनकोडरों के लिए काफ़ी; S3 में नए कोर, नेटिव USB (native USB) और ज़्यादा GPIO हैं।
+- **Bluetooth Classic** (जो सीरियल-ओवर-Bluetooth लिंक और कुछ पुराने कंट्रोलरों के लिए चाहिए) का मतलब है मूल ESP32। S3, C3 और C6 में सिर्फ़ Bluetooth LE है।
+- **सादे कामों के लिए ESP32-C3:** सेंसर नोड (sensor node) या बिना एनकोडर वाला रोबोट, क्लोज़्ड-लूप ड्राइव बेस (closed-loop drive base) नहीं।
+- **कैमरा और डिस्प्ले के लिए ESP32-P4।** इसमें रेडियो नहीं है, इसलिए इसे इस्तेमाल करने वाले रोबोट को Wi-Fi या Bluetooth के लिए अलग चिप या मॉड्यूल चाहिए।
+
+## ESP32 बनाम Arduino Uno बनाम Raspberry Pi
+
+ये अलग-अलग तरह के कंप्यूटर हैं, इसलिए "बेहतर" कौन है, यह काम पर निर्भर करता है। पूरी स्पेक टेबल R2BOT की [Arduino बनाम ESP32 बनाम Raspberry Pi तुलना](/compare/arduino-vs-esp32-vs-raspberry-pi) में है; संक्षेप में:
+
+- **[Arduino Uno](/atlas/concept/arduino) से तुलना:** क्लासिक Uno 8-बिट ATmega328P पर बना है, 5 V लॉजिक (logic) पर चलता है और उसमें कोई रेडियो नहीं है। ESP32 एक 32-बिट डुअल-कोर (dual-core) चिप है, जिसमें कहीं ज़्यादा मेमोरी है और Wi-Fi व Bluetooth बोर्ड पर ही हैं। Uno के 5 V पिन शुरुआत करने वालों की छोटी-मोटी ग़लतियाँ ज़्यादा आसानी से झेल लेते हैं; ESP32 के 3.3 V पिन नहीं झेलते (नीचे देखिए)।
+- **[Raspberry Pi](/atlas/concept/raspberry-pi-robotics) से तुलना:** Pi एक Linux कंप्यूटर है। वह ROS 2, कैमरा पाइपलाइन (camera pipeline) और नक़्शे (map) का काम चला सकता है, पर Linux प्रोसेसर को कई प्रोग्रामों में बाँटता है, इसलिए वह यह गारंटी नहीं देता कि मोटर का अपडेट ठीक किसी तय पल पर होगा। ESP32 एक [रियल-टाइम ऑपरेटिंग सिस्टम (real-time operating system)](/atlas/concept/real-time-operating-system) के तहत एक ही प्रोग्राम चलाता है, और यह गारंटी देता है।
+
+असली रोबोटों में आम तरीक़ा है **दोनों**: Raspberry Pi या वैसा ही कोई कंप्यूटर ROS 2 और ऊपरी स्तर (high-level) का सॉफ़्टवेयर चलाता है, और उसके नीचे एक ESP32 मोटरें चलाता है और एनकोडर व IMU पढ़ता है।
+
+## यह कैसे काम करता है: रोबोट का काम करने वाले पेरिफ़ेरल
+
+किसी माइक्रोकंट्रोलर की असली ताक़त उसके **पेरिफ़ेरल (peripherals)** हैं: ऐसे हार्डवेयर ब्लॉक जो एक बार सेट हो जाने के बाद अपने आप चलते रहते हैं, ताकि प्रोसेसर को सॉफ़्टवेयर में पिन चालू-बंद न करने पड़ें।
+
+### मोटर और सर्वो के लिए PWM: LEDC और MCPWM
+
+मोटर की रफ़्तार [PWM](/atlas/concept/pwm) से तय होती है: पूरी सप्लाई को तेज़ी से चालू-बंद करना और यह बदलना कि कुल समय के कितने हिस्से में वह चालू रहे। ESP32 में दो PWM पेरिफ़ेरल हैं:
+
+- **LEDC (LED PWM कंट्रोलर)।** नाम के बावजूद यही आम काम का PWM आउटपुट है। मूल ESP32 में आठ-आठ के दो समूहों में 16 चैनल हैं ([ESP-IDF LEDC दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html))। फ़्रीक्वेंसी (frequency) और रेज़ोल्यूशन (resolution) एक-दूसरे की क़ीमत पर आते हैं: Espressif का उदाहरण 5 kHz पर 13 बिट तक का ड्यूटी रेज़ोल्यूशन (duty resolution) है, और ज़्यादा फ़्रीक्वेंसी पर बिट कम बचते हैं। DC मोटर ड्राइवर या हॉबी [सर्वो (servo)](/atlas/concept/servo-motor) चलाने का यह सबसे आसान तरीक़ा है।
+- **MCPWM (मोटर कंट्रोल PWM)।** हर MCPWM यूनिट में तीन टाइमर, तीन ऑपरेटर और छह PWM आउटपुट होते हैं, और मूल ESP32 में दो यूनिटें हैं ([ESP32 डेटाशीट](https://documentation.espressif.com/esp32_datasheet_en.html))। यह वे चीज़ें जोड़ता है जो पावर इलेक्ट्रॉनिक्स को चाहिए: **डेड टाइम (dead time)** वाले पूरक (complementary) आउटपुट (ताकि हाफ़-ब्रिज (half-bridge) के दोनों ट्रांज़िस्टर कभी एक साथ चालू न हों), फ़ॉल्ट इनपुट (fault inputs) जो आउटपुट बंद कर देते हैं, और एक **कैप्चर (capture)** यूनिट जो किसी पिन पर आई पल्सों का समय दर्ज करके पल्स की चौड़ाई ठीक-ठीक नापती है ([ESP-IDF MCPWM दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/mcpwm.html))। Espressif इसके उदाहरण भी देता है: PID के साथ ब्रश्ड DC मोटर (brushed DC motor) की रफ़्तार का नियंत्रण, और हॉल सेंसरों (Hall sensors) के साथ सिक्स-स्टेप ब्रशलेस नियंत्रण (six-step brushless control)।
+
+### एनकोडर: पल्स काउंटर (PCNT)
+
+पहिये का [एनकोडर](/atlas/concept/encoder) दो चौकोर तरंगें (square waves), A और B, देता है, जिनमें एक चौथाई चक्र का अंतर होता है; कौन-सी आगे है, इससे दिशा पता चलती है। इन एज (edges) को सॉफ़्टवेयर में गिनने का मतलब है हर एज पर एक इंटरप्ट (interrupt), और यह बोझ बहुत जल्दी बढ़ जाता है। ESP32 का **पल्स काउंटर (pulse counter)** यही काम हार्डवेयर में करता है। मूल ESP32 में आठ स्वतंत्र यूनिटें हैं, हर एक में दो चैनल ([ESP32 डेटाशीट](https://documentation.espressif.com/esp32_datasheet_en.html)), और ESP-IDF के अनुसार एज और लेवल सिग्नलों (edge and level signals) को मिलाकर एक PCNT यूनिट क्वाड्रेचर डिकोडर (quadrature decoder) का काम कर सकती है ([PCNT दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/pcnt.html))। हर यूनिट में एक ग्लिच फ़िल्टर (glitch filter) होता है, जो आपकी तय की गई सीमा से छोटी पल्सों को अनदेखा करता है, और धन-ऋण चिह्न वाली (signed) एक गिनती होती है, जिसका चिह्न (+ या −) दिशा बताता है। हार्डवेयर काउंटर अधिकतम 16 बिट का है, इसलिए ड्राइवर में `accum_count` विकल्प है, जो इन सीमाओं के पार भी गिनती जारी रखता है।
+
+### एनालॉग इनपुट: ADC, और ADC2 बनाम Wi-Fi की अड़चन
+
+मूल ESP32 में 18 चैनलों तक का एक 12-बिट SAR ADC है: ADC1 पर 8 और ADC2 पर 10 ([डेटाशीट](https://documentation.espressif.com/esp32_datasheet_en.html))। उस चिप पर **ADC2 को Wi-Fi भी इस्तेमाल करता है** ([ESP-IDF ADC दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/adc_oneshot.html)), इसलिए Wi-Fi वाले रोबोट में एनालॉग सेंसर (बैटरी वोल्टेज, पोटेंशियोमीटर, करंट सेंस) ADC1 पर लगाइए, जो GPIO32 से GPIO39 तक है ([ESP-IDF GPIO दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html))। कच्ची रीडिंग को रैखिक (linear) मान लेने के बजाय ESP-IDF के कैलिब्रेशन (calibration) फ़ंक्शनों से मिलीवोल्ट में बदलना चाहिए।
+
+### सेंसरों के लिए बस: I2C, SPI, UART
+
+मूल ESP32 में दो [I2C](/atlas/concept/i2c) इंटरफ़ेस, चार [SPI](/atlas/concept/spi) कंट्रोलर (जिनमें से दो आपके उपकरणों के लिए ख़ाली हैं) और तीन [UART](/atlas/concept/uart) हैं ([डेटाशीट](https://documentation.espressif.com/esp32_datasheet_en.html))। रोबोट में आम इस्तेमाल: I2C पर [IMU](/atlas/concept/imu) या दूरी सेंसर, SPI पर तेज़ डिस्प्ले या IMU, और UART पर लगातार डेटा भेजता [लिडार (lidar)](/atlas/concept/lidar) या GPS मॉड्यूल।
+
+### बाक़ी: RMT, टच, TWAI
+
+- **RMT** (मूल ESP32 में आठ चैनल) सटीक समय वाली पल्सों की शृंखलाएँ (pulse trains) भेजता और प्राप्त करता है; Espressif ने इसे इन्फ़्रारेड रिमोट सिग्नलों के लिए बनाया था।
+- **कैपेसिटिव टच (capacitive touch)** (दस पिन) धातु के एक नंगे पैड को बटन बना देता है, जैसे किसी साथी रोबोट (companion robot) पर "मुझे सहलाओ" वाला सेंसर।
+- **TWAI** वाहनों में इस्तेमाल होने वाली दो-तार की बस (two-wire bus) के लिए Espressif का कंट्रोलर है, जो ISO 11898-1 की फ़्रेम संरचना के अनुकूल है; इसके लिए एक बाहरी ट्रांसीवर चिप (transceiver chip) चाहिए ([ESP-IDF TWAI दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/twai.html))। रोबोटों के कुछ मोटर कंट्रोलर इसी तरह की बस इस्तेमाल करते हैं।
+
+## बिजली के नियम: 3.3 V, सुरक्षित पिन और करंट
+
+### 3.3 V लॉजिक, 5 V नहीं
+
+ESP32 चिप 2.3 V से 3.6 V पर चलती है (जिन संस्करणों के पैकेज में 3.3 V फ़्लैश या PSRAM है, उनके लिए न्यूनतम 3.0 V), उसके सप्लाई पिनों पर 3.6 V परम अधिकतम (absolute maximum) सीमा है, और किसी इनपुट पिन की रेटिंग VDD + 0.3 V तक है, जो आम 3.3 V सप्लाई पर 3.6 V बनती है ([डेटाशीट, §2.5.3, टेबल 5-1 से 5-3](https://documentation.espressif.com/esp32_datasheet_en.html))। 5 V सेंसर का आउटपुट सीधे पिन से जोड़ने पर यह रेटिंग पार हो जाती है। लेवल शिफ़्टर (level shifter), रेज़िस्टर डिवाइडर (resistor divider), या 3.3 V पर चलने वाला सेंसर इस्तेमाल कीजिए। आउटपुट भी 3.3 V के होते हैं, इसलिए जाँच लीजिए कि आपका [मोटर ड्राइवर](/atlas/concept/motor-driver) इसे लॉजिक हाई (logic high) मानता है (ज़्यादातर आधुनिक MOSFET ड्राइवर मानते हैं)।
+
+### किन पिनों से बचें या सावधानी से बरतें (मूल ESP32)
+
+| पिन | क्यों | स्रोत |
+|---|---|---|
+| GPIO0, GPIO2, GPIO5, GPIO12, GPIO15 | **स्ट्रैपिंग पिन (strapping pins)**: रीसेट के समय इन्हें पढ़कर बूट मोड और कुछ दूसरी सेटिंग तय होती हैं। GPIO0 और GPIO2 दोनों लो (low) हों, तो चिप डाउनलोड मोड में चली जाती है; GPIO12 हाई हो, तो फ़्लैश सप्लाई के लिए 1.8 V चुना जाता है, जिसकी वजह से 3.3 V फ़्लैश वाला मॉड्यूल बूट होने से रुक सकता है। पावर-अप के समय किसी मोटर ड्राइवर या सेंसर को इन्हें हाई या लो पर खींचने (pull) न दें। | डेटाशीट §3 |
+| GPIO6 से GPIO11 (और PSRAM वाले मॉड्यूलों पर GPIO16, GPIO17) | मॉड्यूल पर लगे फ़्लैश (और PSRAM) से जुड़े हैं। इस्तेमाल न करें। | ESP-IDF GPIO दस्तावेज़ |
+| GPIO34 से GPIO39 | सिर्फ़ इनपुट, बिना अंदरूनी पुल-अप (pull-up) या पुल-डाउन (pull-down) रेज़िस्टर के। ADC1 और बाहरी पुल-अप वाले स्विचों के लिए अच्छे; आउटपुट बनकर कुछ भी ड्राइव नहीं कर सकते। | डेटाशीट परिशिष्ट A |
+| GPIO1, GPIO3 | UART0 TX और RX, जो फ़्लैश करने और सीरियल मॉनिटर (serial monitor) के लिए इस्तेमाल होते हैं। | ESP-IDF GPIO दस्तावेज़ |
+| GPIO12 से GPIO15 | ये JTAG डीबग (debug) पिन भी हैं। | ESP-IDF GPIO दस्तावेज़ |
+
+दूसरे संस्करणों के स्ट्रैपिंग और फ़्लैश पिन अलग हैं; अपनी ठीक-ठीक चिप और मॉड्यूल की डेटाशीट हमेशा देखिए।
+
+### करंट: मोटर ड्राइवर ज़रूरी क्यों है
+
+ESP32 पिन की ड्राइव क्षमता (drive strength) लगभग 5 mA से लगभग 40 mA तक सेट की जा सकती है, और डिफ़ॉल्ट लगभग 20 mA है ([डेटाशीट, परिशिष्ट A](https://documentation.espressif.com/esp32_datasheet_en.html))। एक छोटी गियरमोटर (gearmotor) अटकने (stall) पर एक एम्पियर या उससे ज़्यादा खींच सकती है, और वह एक इंडक्टिव लोड (inductive load) है जो बंद किए जाने पर उल्टा झटका देता है। पिन को सिर्फ़ [मोटर ड्राइवर](/atlas/concept/motor-driver) को लॉजिक सिग्नल भेजना चाहिए, और ड्राइवर अलग सप्लाई से मोटर का करंट चालू-बंद करता है।
+
+## दो कोर और FreeRTOS: कंट्रोल लूप को समय पर चलाना
+
+ESP-IDF, और उस पर बना Arduino कोर, **FreeRTOS** चलाते हैं। डुअल-कोर चिपों पर ESP-IDF का FreeRTOS संस्करण टास्कों (tasks) को Core 0 और Core 1 पर बाँटता है, और `xTaskCreatePinnedToCore()` किसी टास्क को एक कोर से बाँध देता है ([ESP-IDF FreeRTOS दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html))।
+
+रोबोटों के लिए यह इसलिए मायने रखता है, क्योंकि रेडियो स्टैक (radio stacks) व्यस्त रहते हैं। डिफ़ॉल्ट रूप से Wi-Fi टास्क Core 0 से बँधा हुआ प्राथमिकता (priority) 23 पर चलता है, और Bluetooth कंट्रोलर भी Core 0 से बँधा है। Espressif की अपनी सलाह: ज़्यादातर बिल्ट-इन टास्क Core 0 से बँधे हैं, इसलिए **Core 1 पर प्राथमिकता 19 या उससे ऊपर** वाले टास्क को कोई बिल्ट-इन टास्क बीच में नहीं रोकेगा (pre-empt नहीं करेगा) ([ESP-IDF स्पीड गाइड](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/performance/speed.html), टास्क प्राथमिकताएँ; Core 1 वाली सलाह गाइड के [मूल पाठ](https://github.com/espressif/esp-idf/blob/release/v5.5/docs/en/api-guides/performance/speed.rst) में है)। व्यावहारिक नुस्ख़ा:
+
+- मोटर कंट्रोल लूप (एनकोडर पढ़ना, [PID कंट्रोलर](/atlas/concept/pid-controller) चलाना, PWM लिखना) को उसके अपने टास्क में रखिए, Core 1 से बँधा, प्राथमिकता 19 या उससे ऊपर।
+- उसे `delay()` से नहीं, `xTaskDelayUntil()` से एक तय अवधि (period) पर चलाइए, ताकि समय की ग़लतियाँ जुड़ती न जाएँ।
+- Wi-Fi, Bluetooth, micro-ROS और लॉगिंग (logging) को Core 0 पर या कम प्राथमिकता पर रहने दीजिए।
+
+## हल किया हुआ उदाहरण: एक डिफ़रेंशियल-ड्राइव रोबोट
+
+दो पहियों वाला एक [डिफ़रेंशियल-ड्राइव (differential-drive)](/atlas/concept/differential-drive) रोबोट: क्वाड्रेचर एनकोडर (quadrature encoders) वाली दो ब्रश्ड गियरमोटरें, 6 V का बैटरी पैक, एक DRV8833 डुअल मोटर ड्राइवर (R2BOT के [मोटर ड्राइवर वाले हल किए हुए उदाहरण](/atlas/concept/motor-driver) में इस रोबोट के लिए सबसे उपयुक्त) और मूल ESP32 का एक डेवलपमेंट बोर्ड (development board)।
+
+### वायरिंग
+
+| सिग्नल | ESP32 पिन | किससे जुड़ता है | यही पिन क्यों |
+|---|---|---|---|
+| बाईं मोटर IN1 / IN2 | GPIO25 / GPIO26 | DRV8833 AIN1 / AIN2 | साधारण आउटपुट पिन, स्ट्रैपिंग पिन नहीं |
+| दाईं मोटर IN1 / IN2 | GPIO32 / GPIO33 | DRV8833 BIN1 / BIN2 | साधारण आउटपुट पिन |
+| बायाँ एनकोडर A / B | GPIO18 / GPIO19 | एनकोडर के आउटपुट | इनपुट ले सकने वाला कोई भी पिन पल्स काउंटर को सिग्नल दे सकता है |
+| दायाँ एनकोडर A / B | GPIO4 / GPIO13 | एनकोडर के आउटपुट | स्ट्रैपिंग और फ़्लैश पिनों से बचता है |
+| IMU SDA / SCL | GPIO21 / GPIO22 | I2C IMU | ख़ाली, साधारण पिन, स्ट्रैपिंग पिन नहीं |
+| बैटरी सेंस | GPIO34 | बैटरी से आता रेज़िस्टर डिवाइडर | ADC1, इसलिए Wi-Fi चालू होने पर भी काम करता है |
+
+पावर और ग्राउंड:
+
+1. बैटरी DRV8833 की मोटर सप्लाई को बिजली देती है, और चिप के पास वे कैपेसिटर (capacitors) लगते हैं जिनकी TI सलाह देता है। इसके nSLEEP पिन में अंदरूनी पुल-डाउन है, इसलिए इसे हाई खींचना ज़रूरी है (ज़्यादातर ब्रेकआउट बोर्ड (breakout boards) यह करते हैं), वरना ड्राइवर सोया रहता है।
+2. ESP32 को 3.3 V किसी रेगुलेटर (regulator) से मिलता है (डेवलपमेंट बोर्ड वाला, या कोई अलग), मोटर वाली लाइन (motor rail) से सीधे कभी नहीं।
+3. **सारे ग्राउंड आपस में जुड़ते हैं**: बैटरी का नेगेटिव, ड्राइवर का ग्राउंड, ESP32 का ग्राउंड और एनकोडर का ग्राउंड।
+4. एनकोडर अगर 3.3 V पर चल सकते हों, तो उन्हें 3.3 V दीजिए। अगर उन्हें 5 V चाहिए, तो पक्का कीजिए कि उनके आउटपुट ESP32 तक 3.3 V से ज़्यादा पर न पहुँचें।
+5. बैटरी डिवाइडर ऐसा रखिए कि पूरी चार्ज बैटरी पर भी पिन को 3.3 V से ज़्यादा न मिले।
+
+### कोड (Arduino-ESP32 कोर 3.x)
+
+यह कोड बाईं मोटर को LEDC PWM से चलाता है और बायाँ एनकोडर हार्डवेयर पल्स काउंटर से पढ़ता है। कोर 3.x में `ledcAttach(pin, freq, resolution)` ने पुराने `ledcSetup()` और `ledcAttachPin()` की जगह ले ली है, और `ledcWrite()` अब चैनल की जगह पिन लेता है ([माइग्रेशन गाइड](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html))। कोर ESP-IDF 5 पर बना है, इसलिए ESP-IDF का पल्स-काउंटर ड्राइवर सीधे शामिल किया जा सकता है।
+
+```cpp
+#include <Arduino.h>
+#include "driver/pulse_cnt.h"
+
+const int L_IN1 = 25, L_IN2 = 26;   // DRV8833 AIN1, AIN2
+const int ENC_A = 18, ENC_B = 19;   // left encoder channels
+const uint32_t PWM_HZ = 20000;      // above most people's hearing; check your driver's limit
+const uint8_t PWM_BITS = 10;        // duty 0..1023
+const int DUTY_MAX = (1 << PWM_BITS) - 1;
+
+pcnt_unit_handle_t enc = nullptr;
+
+// duty: -DUTY_MAX (full reverse) .. +DUTY_MAX (full forward)
+void setLeftMotor(int duty) {
+  duty = constrain(duty, -DUTY_MAX, DUTY_MAX);
+  if (duty >= 0) { ledcWrite(L_IN1, duty); ledcWrite(L_IN2, 0); }   // forward, fast decay
+  else           { ledcWrite(L_IN1, 0);    ledcWrite(L_IN2, -duty); } // reverse
+}
+
+void setupEncoder() {
+  pcnt_unit_config_t ucfg = {};
+  ucfg.low_limit = -30000;
+  ucfg.high_limit = 30000;
+  ucfg.flags.accum_count = 1;            // keep counting past the 16-bit limits
+  ESP_ERROR_CHECK(pcnt_new_unit(&ucfg, &enc));
+
+  pcnt_glitch_filter_config_t filt = {};
+  filt.max_glitch_ns = 1000;             // ignore pulses shorter than 1 us
+  ESP_ERROR_CHECK(pcnt_unit_set_glitch_filter(enc, &filt));
+
+  pcnt_chan_config_t a = {};  a.edge_gpio_num = ENC_A;  a.level_gpio_num = ENC_B;
+  pcnt_chan_config_t b = {};  b.edge_gpio_num = ENC_B;  b.level_gpio_num = ENC_A;
+  pcnt_channel_handle_t ca = nullptr, cb = nullptr;
+  ESP_ERROR_CHECK(pcnt_new_channel(enc, &a, &ca));
+  ESP_ERROR_CHECK(pcnt_new_channel(enc, &b, &cb));
+
+  // Full quadrature decoding, as in Espressif's rotary_encoder example
+  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(ca, PCNT_CHANNEL_EDGE_ACTION_DECREASE, PCNT_CHANNEL_EDGE_ACTION_INCREASE));
+  ESP_ERROR_CHECK(pcnt_channel_set_level_action(ca, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));
+  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(cb, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_DECREASE));
+  ESP_ERROR_CHECK(pcnt_channel_set_level_action(cb, PCNT_CHANNEL_LEVEL_ACTION_KEEP, PCNT_CHANNEL_LEVEL_ACTION_INVERSE));
+
+  // accum_count needs the limits registered as watch points
+  ESP_ERROR_CHECK(pcnt_unit_add_watch_point(enc, ucfg.low_limit));
+  ESP_ERROR_CHECK(pcnt_unit_add_watch_point(enc, ucfg.high_limit));
+
+  ESP_ERROR_CHECK(pcnt_unit_enable(enc));
+  ESP_ERROR_CHECK(pcnt_unit_clear_count(enc));
+  ESP_ERROR_CHECK(pcnt_unit_start(enc));
+}
+
+void controlTask(void *) {
+  const TickType_t period = pdMS_TO_TICKS(10);   // 100 Hz control loop
+  TickType_t last = xTaskGetTickCount();
+  int prev = 0;
+  for (;;) {
+    int now = 0;
+    pcnt_unit_get_count(enc, &now);
+    int ticks = now - prev;                       // encoder counts in the last 10 ms
+    prev = now;
+    // Speed control goes here, e.g. a PID loop from target ticks to duty:
+    // setLeftMotor(pid(targetTicks - ticks));
+    (void)ticks;
+    xTaskDelayUntil(&last, period);
+  }
+}
+
+void setup() {
+  ledcAttach(L_IN1, PWM_HZ, PWM_BITS);
+  ledcAttach(L_IN2, PWM_HZ, PWM_BITS);
+  setLeftMotor(0);
+  setupEncoder();
+  // Core 1, priority 20: not pre-empted by Wi-Fi or other built-in tasks
+  xTaskCreatePinnedToCore(controlTask, "control", 4096, nullptr, 20, nullptr, 1);
+}
+
+void loop() {
+  vTaskDelay(pdMS_TO_TICKS(1000));   // Wi-Fi, telemetry or micro-ROS can live here
+}
+```
+
+कोड पर कुछ बातें:
+
+- PCNT का सेटअप ESP-IDF के लिए Espressif के `rotary_encoder` उदाहरण के मुताबिक़ है: दो चैनल, जिनमें हर चैनल एक सिग्नल को एज और दूसरे को लेवल की तरह इस्तेमाल करता है, जिससे दोनों सिग्नलों का हर एज गिना जाता है ([PCNT दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/pcnt.html))। अगर गिनती उल्टी दिशा में जाए, तो A और B की अदला-बदली कर दीजिए।
+- दायाँ पहिया भी यही कोड है, बस एक दूसरी पल्स-काउंटर यूनिट और दो और LEDC पिनों के साथ। मूल ESP32 में चार पहियों के लिए दोनों चीज़ें काफ़ी हैं।
+- **Arduino-ESP32 4.0** (ESP-IDF 6.1 पर बना) `ledcAttach()` और `ledcWrite()` को बनाए रखता है, पर पूरी तरह चालू (full-on) ड्यूटी अब `(1 << resolution) - 1` की जगह `1 << resolution` है (10 बिट पर 1024) ([3.x से 4.0 माइग्रेशन गाइड](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/3.x_to_4.0.html))। ऊपर का कोड फिर भी काम करता है; 1023 पर आउटपुट 100% से बस एक क़दम कम रहता है।
+- टिक की गिनतियों से पहियों की रफ़्तार मिलती है, और दोनों पहियों की रफ़्तार से रोबोट की [ओडोमेट्री (odometry)](/atlas/concept/odometry)।
+
+## micro-ROS से ESP32 को ROS 2 से जोड़ना
+
+ESP32 ख़ुद ROS 2 नहीं चला सकता, पर वह [micro-ROS](/atlas/concept/micro-ros) चला सकता है, जो माइक्रोकंट्रोलर पर एक ROS 2 क्लाइंट (client) रख देता है। ESP32 ROS 2 कंप्यूटर पर चल रहे एक **micro-ROS Agent** से बात करता है, और Agent ESP32 के पब्लिशरों (publishers) और सब्सक्राइबरों (subscribers) को साधारण ROS 2 टॉपिक (topics) की तरह दिखाता है। डिफ़ॉल्ट मिडलवेयर (middleware) eProsima Micro XRCE-DDS है।
+
+- **ESP-IDF:** `micro_ros_espidf_component` को ESP-IDF v5.2 से v6.0 तक के साथ ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 और ESP32-P4 पर जाँचा गया है। इसका डिफ़ॉल्ट ट्रांसपोर्ट (transport) **Wi-Fi पर UDP** है, और Wi-Fi का नाम और पासवर्ड (credentials) `idf.py menuconfig` में भरे जाते हैं; UART 0, 1 या 2 पर सीरियल ट्रांसपोर्ट एक कस्टम ट्रांसपोर्ट (custom transport) के ज़रिए मिलता है। ROS 2 Jazzy के लिए यह ESP Component Registry में संस्करण 24.x के रूप में प्रकाशित है ([micro-ROS ESP-IDF कंपोनेंट](https://github.com/micro-ROS/micro_ros_espidf_component))।
+- **Arduino फ़्रेमवर्क:** `micro_ros_platformio` ROS 2 Humble, Jazzy और Kilted के लिए `esp32dev` बोर्ड को `serial`, `wifi` और `ethernet` ट्रांसपोर्ट के साथ सपोर्ट करता है। Wi-Fi लिंक बस एक कॉल है, `set_microros_wifi_transports(ssid, psk, agent_ip, agent_port)` ([micro_ros_platformio](https://github.com/micro-ROS/micro_ros_platformio))। पुरानी `micro_ros_arduino` लाइब्रेरी ESP32 Dev Module को समर्थित बताती है, और Arduino कोर 2.0.2 को अपना संदर्भ (reference) मानती है ([micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino))।
+
+ROS 2 कंप्यूटर पर, Wi-Fi वाले रोबोट का Agent Docker से शुरू किया जा सकता है, जैसा कंपोनेंट का README दिखाता है:
+
+```bash
+docker run -it --rm --net=host microros/micro-ros-agent:jazzy udp4 --port 8888 -v6
+```
+
+अगर USB केबल इस्तेमाल करनी हो, तो `udp4 --port 8888` की जगह `serial --dev /dev/ttyUSB0` लिखिए (आपके पोर्ट का नाम अलग हो सकता है), और `-v /dev:/dev --privileged` जोड़िए ताकि कंटेनर (container) उस डिवाइस को देख सके। micro-ROS के README साफ़ कहते हैं कि यह सॉफ़्टवेयर प्रोडक्शन (production) इस्तेमाल के लिए तैयार नहीं है, इसलिए micro-ROS लिंक को डेवलपमेंट का औज़ार मानिए, और सुरक्षा से जुड़े काम (मोटर टाइमआउट, इमरजेंसी स्टॉप) ESP32 पर ही रखिए।
+
+## आम ग़लतियाँ
+
+- **ब्राउनआउट (brownout)।** मोटरें चालू होते समय या अटकने (stall) पर सप्लाई को नीचे खींच लेती हैं; अगर ESP32 का 3.3 V गिर जाए, तो उसका ब्राउनआउट डिटेक्टर "Brownout detector was triggered" छापता है और चिप को रीसेट कर देता है ([ESP-IDF fatal errors गाइड](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html))। मोटरों को ड्राइवर के ज़रिए उनकी अपनी सप्लाई से बिजली दीजिए, ESP32 को गुंजाइश (headroom) वाला रेगुलेटर दीजिए, और बड़े कैपेसिटर (bulk capacitance) लगाइए।
+- **साझा ग्राउंड नहीं।** जब तक ESP32 और ड्राइवर का ग्राउंड एक न हो, 3.3 V सिग्नल का कोई मतलब नहीं।
+- **पिन में 5 V।** इनपुट की रेटिंग VDD + 0.3 V है, यानी 3.3 V सप्लाई पर 3.6 V।
+- **स्ट्रैपिंग पिन पर कोई पेरिफ़ेरल।** कोई ड्राइवर इनपुट या सेंसर जो GPIO0, 2, 5, 12 या 15 को ग़लत लेवल पर पकड़े रखे, रोबोट का बूट होना रोक सकता है या उसे डाउनलोड मोड में डाल सकता है।
+- **Wi-Fi चालू रहते ADC2 पर एनालॉग सेंसर।** मूल ESP32 पर GPIO32 से GPIO39 इस्तेमाल कीजिए।
+- **इंटरप्ट से एनकोडर गिनना।** धीमी रफ़्तार पर यह चल जाता है, पर पूरी रफ़्तार पर इंटरप्टों का बोझ प्रोसेसर को दबा सकता है। पल्स काउंटर इस्तेमाल कीजिए।
+- **`loop()` में `delay()` के साथ कंट्रोल कोड।** `xTaskDelayUntil()` वाला, कोर से बँधा FreeRTOS टास्क इस्तेमाल कीजिए।
+- **पुराने ट्यूटोरियल।** `ledcSetup()` या `ledcAttachPin()` वाला कोड कोर 2.x के लिए लिखा गया था और 3.x या उसके बाद के कोर पर कम्पाइल नहीं होगा।
+- **कोई फ़ेलसेफ़ (failsafe) नहीं।** अगर Wi-Fi या ROS 2 लिंक टूट जाए, तो आख़िरी रफ़्तार का आदेश चलता रहता है। जब थोड़ी देर तक आदेश आने बंद हो जाएँ, तो मोटरें रोक दीजिए।
+
+## यह आपको कहाँ दिखेगा
+
+- **Wi-Fi और Bluetooth से चलने वाले रोबोट**: ऐसे रोवर जिन्हें फ़ोन से, या ESP32 पर ही होस्ट किए गए (served) वेब पेज से चलाया जाता है।
+- **बड़े रोबोटों की मोटर और सेंसर वाली परत**, ROS 2 चलाने वाले Raspberry Pi या वैसे ही किसी कंप्यूटर के नीचे, USB सीरियल से या Wi-Fi पर micro-ROS से जुड़ी हुई।
+- **कक्षाएँ और रोबोटिक्स कोर्स**, क्योंकि एक ही बोर्ड मोटरें, सेंसर और वायरलेस, सब सँभाल लेता है।
+- किसी वर्कशॉप या गोदाम में फैले **सेंसर नोड**, जो किसी रोबोट या सर्वर को डेटा भेजते हैं।
+- LEDC PWM पर सर्वो इस्तेमाल करने वाले **छोटे रोबोट आर्म और पैन-टिल्ट हेड (pan-tilt heads)**।
+
+## यह क्यों मायने रखता है
+
+एक सस्ती चिप तय समय पर मोटरें चलाती है, हार्डवेयर में एनकोडर गिनती है और किसी Wi-Fi नेटवर्क या ROS 2 सिस्टम से जुड़ जाती है; वरना इन कामों के लिए एक माइक्रोकंट्रोलर और साथ में एक अलग रेडियो मॉड्यूल लगता। इसके पेरिफ़ेरल, पिनों के नियम और दो कोर वाली शेड्यूलिंग (scheduling) ज़्यादातर छोटे मोबाइल रोबोटों का निचले स्तर (low-level) वाला आधा हिस्सा हैं।
+
+## अक्सर पूछे जाने वाले सवाल
+
+### क्या ESP32 रोबोटिक्स के लिए अच्छा है?
+
+हाँ, निचले स्तर के काम के लिए: मोटर PWM, एनकोडर की गिनती, सेंसर बस और वायरलेस लिंक। मूल ESP32 के आठ हार्डवेयर पल्स काउंटर एनकोडर वाले चार पहियों के रोबोट के लिए काफ़ी हैं। पूरे ROS 2, मैपिंग (mapping) या भारी विज़न के लिए यह Linux कंप्यूटर की जगह नहीं ले सकता; इसे उसके नीचे इस्तेमाल कीजिए।
+
+### क्या ESP32 ROS 2 चला सकता है?
+
+पूरा ROS 2 नहीं। यह micro-ROS चलाता है, जो माइक्रोकंट्रोलरों के लिए एक ROS 2 क्लाइंट है। यह किसी कंप्यूटर पर चल रहे micro-ROS Agent के ज़रिए ROS 2 ग्राफ़ (graph) से जुड़ता है, डिफ़ॉल्ट रूप से Wi-Fi (UDP) पर, या सीरियल लिंक पर।
+
+### क्या मैं मोटर या 5 V सेंसर सीधे ESP32 से जोड़ सकता हूँ?
+
+दोनों का जवाब है नहीं। एक पिन ज़्यादा से ज़्यादा लगभग 40 mA देता है, जो मोटर की ज़रूरत से बहुत कम है, इसलिए मोटर को ड्राइवर चाहिए। और पिन 3.3 V के हैं, जिनकी अधिकतम रेटिंग 3.6 V है, इसलिए 5 V सिग्नल को पहले लेवल शिफ़्टर या डिवाइडर से गुज़ारना होगा।
+
+### अपने पहले रोबोट के लिए कौन-सा ESP32 चुनूँ?
+
+मूल ESP32 का डेवलपमेंट बोर्ड: इसमें सबसे ज़्यादा पल्स-काउंटर यूनिटें, MCPWM, Bluetooth Classic और LE, और सबसे ज़्यादा ट्यूटोरियल हैं। नेटिव USB, ज़्यादा GPIO या कैमरे के लिए ESP32-S3 चुनिए। क्लोज़्ड-लूप ड्राइव बेस के लिए ESP32-C3 से बचिए: उसमें पल्स काउंटर नहीं है।
+
+## संबंधित
+
+- [माइक्रोकंट्रोलर](/atlas/concept/microcontroller): चिपों का वह वर्ग जिसमें ESP32 आता है
+- [मोटर ड्राइवर](/atlas/concept/motor-driver): ESP32 के पिन और मोटर के बीच का पावर स्टेज
+- [एनकोडर](/atlas/concept/encoder): वह सेंसर जिसे ESP32 का पल्स काउंटर डिकोड करता है
+- [PWM](/atlas/concept/pwm): ड्यूटी साइकल (duty cycle) मोटर की रफ़्तार कैसे तय करता है
+- [micro-ROS](/atlas/concept/micro-ros): माइक्रोकंट्रोलर ROS 2 सिस्टम से कैसे जुड़ता है
+- [डिफ़रेंशियल ड्राइव](/atlas/concept/differential-drive): हल किए हुए उदाहरण वाला ड्राइव लेआउट
