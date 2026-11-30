@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 404" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">A timed elastic band bending round an obstacle</title>
+  <desc id="d">Schematic of a timed elastic band. A dashed grey line is the global plan, running straight from the robot on the left to a goal on the right, through an obstacle that the global plan did not know about. A dashed red ring around the obstacle marks the minimum obstacle distance. The timed elastic band is drawn in amber: a chain of robot poses, each a dot with a short arrow showing the heading, bowing up and over the obstacle while staying outside the ring. Each pose is s_i = (x_i, y_i, beta_i), position and heading. Between each pair of neighbouring poses is a time interval Delta T_i. The poses sit closer together on the bend, where the robot turns and slows down, and further apart on the straight parts, because the time gaps are all kept near the reference dt_ref, 0.3 seconds by default. Annotations say that the obstacle pushes the band away, that minimising total time pulls it tight towards the goal, and that the optimiser moves every pose and every time gap at once, with speed, acceleration, kinematic and clearance limits added as weighted penalties.</desc>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+  </defs>
+  <rect width="640" height="404" rx="16" fill="#0f172a"/>
+  <text x="30" y="42" font-size="16" font-weight="700" fill="#e2e8f0">A timed elastic band bending round an obstacle</text>
+  <text x="610" y="42" font-size="12" fill="#64748b" letter-spacing="1.5" text-anchor="end">SCHEMATIC</text>
+  <line x1="82" y1="222" x2="558" y2="222" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="436" y="246" font-size="12" fill="#94a3b8">global plan (made before</text>
+  <text x="436" y="261" font-size="12" fill="#94a3b8">the obstacle appeared)</text>
+  <circle cx="320" cy="236" r="72" fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 5" stroke-opacity="0.7"/>
+  <circle cx="320" cy="236" r="26" fill="#7f1d1d" fill-opacity="0.55" stroke="#f87171" stroke-width="2"/>
+  <text x="320" y="241" font-size="12" fill="#fecaca" text-anchor="middle">obstacle</text>
+  <text x="240" y="288" font-size="12" fill="#fca5a5" text-anchor="end">min_obstacle_dist</text>
+  <line x1="244" y1="282" x2="268.2" y2="280.6" stroke="#fca5a5" stroke-width="1"/>
+  <line x1="320" y1="206" x2="320" y2="144.0" stroke="#f87171" stroke-width="2" marker-end="url(#r)"/>
+  <text x="330" y="196" font-size="12" fill="#fca5a5">pushes</text>
+  <polyline points="82.0,222.0 129.7,221.3 175.1,216.5 212.3,202.4 244.0,178.9 276.8,148.9 308.3,129.7 327.5,128.7 347.1,136.9 373.2,157.9 406.6,187.9 438.7,208.0 471.1,217.7 509.7,221.3 558.0,222.0" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <line x1="82.0" y1="222.0" x2="96.0" y2="221.9" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="82.0" cy="222.0" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="129.7" y1="221.3" x2="143.7" y2="220.8" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="129.7" cy="221.3" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="175.1" y1="216.5" x2="188.8" y2="213.5" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="175.1" cy="216.5" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="212.3" y1="202.4" x2="224.4" y2="195.5" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="212.3" cy="202.4" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="244.0" y1="178.9" x2="254.5" y2="169.6" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="244.0" cy="178.9" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="276.8" y1="148.9" x2="287.5" y2="139.9" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="276.8" cy="148.9" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="308.3" y1="129.7" x2="321.7" y2="125.8" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="308.3" cy="129.7" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="327.5" y1="128.7" x2="341.2" y2="131.3" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="327.5" cy="128.7" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="347.1" y1="136.9" x2="359.0" y2="144.3" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="347.1" cy="136.9" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="373.2" y1="157.9" x2="383.5" y2="167.3" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="373.2" cy="157.9" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="406.6" y1="187.9" x2="417.6" y2="196.6" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="406.6" cy="187.9" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="438.7" y1="208.0" x2="451.4" y2="213.7" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="438.7" cy="208.0" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="471.1" y1="217.7" x2="484.9" y2="220.1" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="471.1" cy="217.7" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="509.7" y1="221.3" x2="523.7" y2="221.8" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="509.7" cy="221.3" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="558.0" y1="222.0" x2="572.0" y2="222.0" stroke="#f59e0b" stroke-width="2" marker-end="url(#h)"/>
+  <circle cx="558.0" cy="222.0" r="4" fill="#0f172a" stroke="#fcd34d" stroke-width="2"/>
+  <circle cx="82.0" cy="222.0" r="13" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <text x="72.0" y="256.0" font-size="12" fill="#7dd3fc">start s&#8320;</text>
+  <text x="72.0" y="271.0" font-size="12" fill="#7dd3fc">(robot now)</text>
+  <line x1="558.0" y1="222.0" x2="558.0" y2="188.0" stroke="#4ade80" stroke-width="2"/>
+  <path d="M558.0 188.0h20l-6 7l6 7h-20z" fill="#4ade80" fill-opacity="0.8"/>
+  <text x="544.0" y="180.0" font-size="12" fill="#86efac" text-anchor="middle">goal</text>
+  <text x="321.5" y="96.7" font-size="13" fill="#fcd34d" text-anchor="middle">pose s&#7522; = (x&#7522;, y&#7522;, &#946;&#7522;)</text>
+  <line x1="323.5" y1="102.7" x2="326.5" y2="120.7" stroke="#fcd34d" stroke-width="1"/>
+  <path d="M129.7 207.3v-6H175.1v6" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="152.4" y="195.3" font-size="13" fill="#e2e8f0" text-anchor="middle">&#916;T&#7522;</text>
+  <text x="152.4" y="179.3" font-size="11" fill="#94a3b8" text-anchor="middle">time gap</text>
+  <text x="484" y="114" font-size="12" fill="#86efac" text-anchor="middle">minimum total time</text>
+  <text x="484" y="129" font-size="12" fill="#86efac" text-anchor="middle">pulls the band tight</text>
+  <line x1="458" y1="138" x2="504" y2="170" stroke="#4ade80" stroke-width="2" marker-end="url(#g)"/>
+  <text x="150" y="114" font-size="12" fill="#fcd34d" text-anchor="middle">poses closer together</text>
+  <text x="150" y="129" font-size="12" fill="#fcd34d" text-anchor="middle">= slower on the bend</text>
+  <line x1="172" y1="138" x2="284.6" y2="133.3" stroke="#fcd34d" stroke-width="1"/>
+  <rect x="24" y="318" width="592" height="68" rx="10" fill="#1e293b"/>
+  <text x="40" y="340" font-size="12" fill="#e2e8f0">The optimiser moves every pose s&#7522; and every time gap &#916;T&#7522; at once.</text>
+  <text x="40" y="358" font-size="12" fill="#cbd5e1">Time gaps are kept near dt_ref (0.3 s by default), so pose spacing shows speed.</text>
+  <text x="40" y="376" font-size="12" fill="#cbd5e1">Speed, acceleration, kinematic and clearance limits enter as weighted penalties.</text>
+</svg>
