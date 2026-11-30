@@ -145,9 +145,17 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * microcontroller owns the general term and /compare/arduino-vs-esp32-vs-raspberry-pi
  * owns the "vs" query.
  *
+ * 30 Nov 2026 (task 51): /atlas/concept/timed-elastic-band sat at ~4-5 average
+ * position for "timed elastic band" / "time elastic band" as a 391-word stub.
+ * It owns the TEB queries; dynamic-window-approach keeps DWA and nav2 the stack.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
+  'timed elastic band': '/atlas/concept/timed-elastic-band',
+  'time elastic band': '/atlas/concept/timed-elastic-band',
+  'timed elastic band algorithm': '/atlas/concept/timed-elastic-band',
+  'teb local planner': '/atlas/concept/timed-elastic-band',
   'esp32 robotics': '/atlas/concept/esp32-robotics',
   'esp32 robot': '/atlas/concept/esp32-robotics',
   'esp32 motor control': '/atlas/concept/esp32-robotics',

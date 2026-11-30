@@ -1,82 +1,268 @@
 ---
-title: Timed Elastic Band (TEB)
+title: Timed Elastic Band (TEB) Explained
 slug: timed-elastic-band
 bucket: concept
 category: control
 summary: >-
-  The timed elastic band is a local planner that treats a robot's path like a stretchy band pulled taut by
-  the goal and pushed by obstacles — optimizing a smooth, time-optimal trajectory that respects the robot's
-  motion limits.
+  The timed elastic band (TEB) is a local planner that turns a robot's next few seconds of motion
+  into a chain of poses with time gaps, then optimises it for speed, clearance and drivability.
 difficulty: 4
+difficultyLabel: Advanced
+lastReviewed: 2026-11-30T00:00:00.000Z
 tags:
   - motion-planning
   - navigation
   - optimization
+  - local-planner
+  - nav2
+  - teb-local-planner
+  - trajectory-optimization
 seeAlso:
   - dynamic-window-approach
+  - model-predictive-control
   - trajectory-optimization
   - nonholonomic-constraint
+  - ackermann-steering
   - nav2
+  - costmap
+  - hybrid-a-star
+  - factor-graph
+  - path-planning
+  - differential-drive
   - proxemics
-lastReviewed: 2026-07-10T00:00:00.000Z
+relatedTerms:
+  - dynamic-window-approach
+  - model-predictive-control
+  - trajectory-optimization
+  - nav2
+prerequisiteTerms:
+  - path-planning
+  - nonholonomic-constraint
+  - costmap
+unlocksTerms:
+  - model-predictive-control
+  - hybrid-a-star
 sources:
-  - title: 'Rösmann et al. — Timed Elastic Band'
-    url: 'https://en.wikipedia.org/wiki/Motion_planning'
-  - title: 'TEB local planner (ROS)'
-    url: 'http://wiki.ros.org/teb_local_planner'
+  - title: 'S. Quinlan and O. Khatib, "Elastic Bands: Connecting Path Planning and Control", Proc. IEEE ICRA 1993, pp. 802–807'
+    url: 'https://doi.org/10.1109/ROBOT.1993.291936'
+  - title: 'C. Rösmann, W. Feiten, T. Wösch, F. Hoffmann and T. Bertram, "Trajectory modification considering dynamic constraints of autonomous robots", Proc. 7th German Conference on Robotics (ROBOTIK 2012), Munich, May 2012, pp. 74–79 (VDE Verlag)'
+    url: 'https://vde-verlag.de/proceedings-en/453418014.html'
+  - title: 'C. Rösmann et al., "Efficient Trajectory Optimization using a Sparse Model", ECMR 2013, Barcelona, pp. 138–143 (authors'' PDF)'
+    url: 'https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF'
+  - title: 'C. Rösmann, F. Hoffmann and T. Bertram, "Planning of Multiple Robot Trajectories in Distinctive Topologies", ECMR 2015, Lincoln (authors'' PDF)'
+    url: 'https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF'
+  - title: 'C. Rösmann, F. Hoffmann and T. Bertram, "Integrated online trajectory planning and optimization in distinctive topologies", Robotics and Autonomous Systems 88 (2017), pp. 142–153'
+    url: 'https://doi.org/10.1016/j.robot.2016.11.007'
+  - title: 'C. Rösmann, F. Hoffmann and T. Bertram, "Kinodynamic Trajectory Optimization and Control for Car-Like Robots", IEEE/RSJ IROS 2017, Vancouver (authors'' PDF)'
+    url: 'https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF'
+  - title: 'rst-tu-dortmund/teb_local_planner, ros2-master branch: teb_config.h (parameter names and defaults)'
+    url: 'https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h'
+  - title: 'rst-tu-dortmund/teb_local_planner, noetic-devel branch (ROS 1 package and dynamic_reconfigure defaults)'
+    url: 'https://github.com/rst-tu-dortmund/teb_local_planner/tree/noetic-devel'
+  - title: 'S. Macenski, T. Moore, D. V. Lu et al., "From the Desks of ROS Maintainers: A Survey of Modern & Capable Mobile Robotics Algorithms in the Robot Operating System 2" (2023)'
+    url: 'https://arxiv.org/abs/2307.15236'
+  - title: 'Nav2 documentation (Jazzy), Navigation Plugins: controllers'
+    url: 'https://docs.nav2.org/jazzy/configuration_and_development/navigation_plugins/'
+  - title: 'g2o: General Graph Optimization (README)'
+    url: 'https://github.com/RainerKuemmerle/g2o'
+  - title: 'D. Fox, W. Burgard and S. Thrun, "The Dynamic Window Approach to Collision Avoidance", IEEE Robotics & Automation Magazine 4(1), 1997, pp. 23–33'
+    url: 'https://doi.org/10.1109/100.580977'
+youtubeSearchQuery: timed elastic band teb local planner explained
 laymanExplanation: >-
-  The timed elastic band imagines the robot's path as a rubber band with timing built in. The goal pulls it,
-  obstacles push it away, and the robot's speed and turning limits shape it — the planner then relaxes the
-  band into a smooth, fast, drivable route.
+  Picture the robot's next few seconds of driving as a string of beads laid along its route. Each
+  bead is a spot the robot will pass through and which way it will face; the gap between two beads
+  says how long the robot takes to get from one to the next. Obstacles push the beads away, the wish
+  to arrive quickly pulls the string tight, and the robot's limits (how fast it can go, how hard it
+  can speed up, how tightly it can turn) stop the string bending in ways the robot cannot drive. A
+  computer nudges every bead and every gap until the string is as good as it can get, the robot
+  drives the first little bit, and the whole thing is redone many times a second.
 technicalDefinition: >-
-  TEB optimizes a time-parameterized sequence of robot poses by minimizing a multi-objective cost (path
-  length, time, clearance) subject to kinodynamic constraints, deforming the trajectory like an elastic band.
+  The timed elastic band represents a local trajectory as an ordered sequence of poses
+  s_i = (x_i, y_i, β_i) and the time intervals ΔT_i between them, B = (Q, τ). It minimises a
+  weighted sum of objectives (total transition time, optionally path length, distance to
+  via-points) in which velocity, acceleration, non-holonomic kinematic, minimum-turning-radius and
+  obstacle-clearance constraints are approximated by penalty terms (one-sided for the inequality
+  limits; the non-holonomic condition is an equality, penalised in both directions). Because each term
+  depends only on a few neighbouring poses and time intervals, the problem is a sparse nonlinear
+  least-squares problem, represented as a hypergraph and solved with the Levenberg–Marquardt
+  method in g2o. It runs in a receding-horizon loop, warm-started from the previous solution, and
+  can optimise several candidate trajectories in distinct homotopy classes in parallel.
+realRobotsThatUseThis: []
+indianExample: ''
+industryApplications:
+  - Local planning for differential-drive mobile robots on ROS
+  - Car-like robots that need manoeuvres with reversing, such as parking
+  - Research platforms comparing optimisation-based and sampling-based local planners
+mindBlowingFact: >-
+  With no obstacles in the way, the trajectory TEB found for a car-like robot coincided with the
+  Reeds–Shepp curve, the known analytic shortest path for a car that can drive forwards and
+  backwards, in 8 of 12 test cases in its authors' 2017 paper; the other four settled in a
+  mirror-image local minimum of the same length and time. The optimiser was never told about those
+  curves; it reaches them from its minimum-time objective and the car's kinematic constraints.
 quizQuestion:
-  q: What does the 'timed' in timed elastic band add over a plain elastic band?
+  q: >-
+    What does the "timed" in timed elastic band add to Quinlan and Khatib's original elastic
+    band?
   options:
-    - Nothing
-    - Timing/velocity, so it optimizes a time-optimal, feasible trajectory
-    - A clock display
-    - Slower planning only
+    - A timer that stops the robot if planning takes too long
+    - A time interval between every pair of poses, which the optimiser also adjusts, so speed and acceleration limits can be checked and total travel time minimised
+    - A fixed speed that the robot keeps for the whole path
+    - A timestamp on each obstacle so old obstacles can be deleted
   answer: 1
   explanation: >-
-    TEB adds time information to each pose, letting it optimize speed and respect velocity/acceleration
-    limits — producing a time-optimal, kinematically feasible trajectory, not just a shape.
+    The original elastic band deformed a path, a shape with no timing. TEB stores a time interval
+    ΔT_i between each pair of consecutive poses and optimises those intervals together with the
+    poses. Distance divided by ΔT gives speed and changes in speed give acceleration, so the
+    planner can penalise motion the robot cannot perform and minimise the total time to the goal.
 ---
 
-Imagine a robot's local path as a stretchy rubber band: the goal pulls it taut, obstacles push it out of the way, and the robot's own limits shape how it can bend. Optimizing that band into a smooth, fast, drivable motion is the **timed elastic band (TEB)**.
+The **timed elastic band (TEB)** is a local planner for mobile robots. It describes the next few seconds of motion as a chain of robot poses with a time interval between each pair, then optimises the poses and the times together so the robot reaches its goal quickly, keeps clear of obstacles and respects its speed, acceleration and turning limits. It was developed by Christoph Rösmann and colleagues at TU Dortmund, with Siemens Corporate Technology, starting in 2012 ([ROBOTIK 2012](https://vde-verlag.de/proceedings-en/453418014.html)), and is available as the open-source `teb_local_planner` for ROS 1 and, built from source, as a controller plugin for ROS 2's [Nav2](/atlas/concept/nav2).
 
-## The idea
+![A timed elastic band bending round an obstacle: a chain of robot poses, each with a heading arrow and a time gap ΔT to the next, bows up and over an obstacle that sits on the straight global plan, staying outside the min_obstacle_dist ring. Poses are packed closer together on the bend, where the robot slows down. The optimiser moves every pose and every time gap at once.](/images/atlas/diagrams/timed-elastic-band.svg)
 
-TEB represents the local trajectory as a sequence of robot **poses with timing** between them (the "band"). It then **optimizes** this band against several competing objectives at once:
+## Start here: a rubber band with a stopwatch
 
-- **Shortest / fastest** — pulled toward the goal, minimizing time (this is the "timed" part — it optimizes *speed*, not just shape).
-- **Obstacle clearance** — pushed away from obstacles.
-- **Kinodynamic feasibility** — respecting the robot's velocity and acceleration limits and, for cars, its [nonholonomic](/atlas/concept/nonholonomic-constraint) turning constraints.
+A robot that navigates usually has two planners. A **global planner** draws a route across the whole map, often with [A\*](/atlas/concept/a-star-algorithm) or a relative (try the [A\* Pathfinder](/visualizer/astar) to see one at work). A **local planner** then decides, many times a second, what the wheels should do right now: follow that route, but swerve round the box someone just left in the corridor, and never ask the motors for more than they can give. TEB is a local planner. In Nav2's vocabulary, a local planner is a "controller".
 
-The optimizer deforms the band until it settles into a smooth, feasible, time-optimal trajectory — essentially local [trajectory optimization](/atlas/concept/trajectory-optimization) framed as an elastic band.
+Imagine laying a rubber band along the first few metres of the route. Obstacles push it away; its own tension pulls it short and straight. That is the **elastic band**, an idea from 1993. Now give every gap between two points on the band a stopwatch reading: "the robot takes 0.3 seconds to get from here to there." Distance over time is speed, so the planner can see how fast the robot would go at every point, how hard it would accelerate and how long the trip takes, and make the trip as fast as possible while refusing any motion the robot cannot do. That is what "timed" adds.
 
-```diagram
-{ "type": "flow", "title": "Relax the band into a good trajectory", "nodes": ["Initial path (band)", "Goal pulls, obstacles push", "Enforce speed/turn limits", "Smooth, time-optimal trajectory"], "caption": "The band deforms under competing pulls and constraints until it reaches a smooth, fast, drivable local trajectory the robot can follow." }
-```
+## From elastic bands to timed elastic bands
 
-## TEB vs DWA
+**1993, the elastic band.** Sean Quinlan and Oussama Khatib proposed elastic bands to close the gap between global path planning and real-time sensor-based control. An elastic band is a deformable collision-free path: its initial shape comes from a planner, and under artificial forces, an internal contraction force and an external repulsive force from obstacles, it deforms in real time into a short, smooth path that keeps clearance from obstacles. Their implementation covered the path with overlapping "bubbles" of free space ([Quinlan and Khatib, ICRA 1993](https://doi.org/10.1109/ROBOT.1993.291936); summarised in [Macenski et al., 2023](https://arxiv.org/abs/2307.15236), §III-B). It deformed a *path*, a shape; how fast to drive along it was left to a separate step.
 
-Both are **local planners** that follow a global route while avoiding immediate obstacles, but they differ:
+**2012–2013, adding time.** Rösmann, Feiten, Wösch, Hoffmann and Bertram presented the timed elastic band at ROBOTIK 2012 in Munich ([ROBOTIK 2012](https://vde-verlag.de/proceedings-en/453418014.html)). As their follow-up paper summarises it, time is treated explicitly, so the robot's dynamic limits can be respected, and the problem is a weighted multi-objective optimisation whose mostly local objectives make it sparse ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF), §I). That ECMR 2013 paper solved it with the open-source g2o framework, a sparse solver already proven on visual SLAM ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF)).
 
-- **[Dynamic window approach](/atlas/concept/dynamic-window-approach)** — samples and scores short candidate velocities each cycle; simple, fast, short-horizon, reactive.
-- **TEB** — *optimizes* a longer trajectory, so it produces smoother, more anticipatory motion and can find its way through trickier situations (narrow gaps, tight maneuvers) that pure reactive scoring struggles with. It's also better at handling car-like kinematics.
+**2015–2017, topologies and cars.** Planning several trajectories round obstacles at once appeared at ECMR 2015 and in a 2017 journal paper in *Robotics and Autonomous Systems* ([ECMR 2015](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF); [RAS 2017](https://doi.org/10.1016/j.robot.2016.11.007)); support for car-like robots followed at IROS 2017 ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF)).
 
-The cost is more computation per cycle and more parameters to tune.
+## How TEB works
 
-## Where it's used
+### The trajectory: poses and time gaps
 
-TEB is a popular local planner in [Nav2](/atlas/concept/nav2) and the ROS navigation ecosystem, favored for **car-like and differential-drive robots** needing smooth, feasible, time-efficient local motion — warehouse robots, delivery robots, and vehicles maneuvering in tight or dynamic spaces.
+A pose is a position and a heading, sᵢ = (xᵢ, yᵢ, βᵢ). The band is a sequence of poses Q = (s₀, s₁, …, sₙ) plus the n time intervals τ = (ΔT₀, …, ΔTₙ₋₁) between them, where each ΔTᵢ is the time the robot needs to get from one pose to the next. The TEB is the pair B = (Q, τ) ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF), eqs. 1–3). Both the poses and the time intervals are variables: the optimiser can move a pose sideways, turn it, or make the robot take longer between two poses.
+
+### The cost: every wish becomes a penalty
+
+TEB finds the band that minimises a weighted sum of terms, f(B) = Σₖ γₖ fₖ(B). Some terms are objectives (go fast, go short, pass the via-points); others are constraints (do not exceed the speed limit) written as **penalty functions** that are zero while the limit is respected and grow once it is broken ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF)). Each term in the `teb_local_planner` source is a separate g2o "edge" ([optimal_planner.cpp](https://github.com/rst-tu-dortmund/teb_local_planner/tree/ros2-master/teb_local_planner/src)):
+
+- **Velocity.** Two neighbouring poses and the time between them give a speed; it must stay within `max_vel_x`, `max_vel_x_backwards` and `max_vel_theta`.
+- **Acceleration.** Three neighbouring poses and two time intervals give a change in speed; it must stay within `acc_lim_x` and `acc_lim_theta`.
+- **Non-holonomic kinematics.** A wheeled robot cannot slide sideways, so two consecutive poses must lie on a common arc of constant curvature ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), eq. 4). See [non-holonomic constraint](/atlas/concept/nonholonomic-constraint).
+- **Obstacles.** The distance from the robot's footprint at each pose to nearby obstacles must stay above `min_obstacle_dist`; a softer "inflation" term discourages coming within `inflation_dist`. Moving obstacles can be predicted with a constant-velocity model.
+- **Via-points.** Optional points, for example sampled from the global plan, that the band should pass close to.
+- **Time-optimality.** Each time interval is itself an error term, so the optimiser always wants the ΔTs smaller: this is the force that makes the trip fast.
+- **Shortest path.** An optional pull towards shorter geometry; its weight is 0 by default.
+
+Penalties make the problem easy to solve but only approximately enforce the limits: the penalised solution matches the truly constrained one only as the weights tend to infinity, and huge weights make the problem ill-conditioned, so TEB settles for a slightly suboptimal answer with user-set weights. Unit weights work as a starting point, except the non-holonomic weight, which needs to be a few orders of magnitude larger, around 1000 ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-C). Matching that, `weight_kinematics_nh` defaults to 1000 while many of the other weights are 1 or 2. The code also multiplies the obstacle weight by `weight_adapt_factor` (default 2) after each outer iteration, because raising a weight step by step conditions the problem better than starting huge ([teb_config.h](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h)).
+
+### Solving it fast: a sparse hypergraph and g2o
+
+Almost every term touches only a few neighbouring variables: a velocity term involves two poses and one time interval, an acceleration term three poses and two intervals, an obstacle term one pose and a few neighbours. In the 2013 paper's example, only 15% of the entries in the system matrix are non-zero ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF), Fig. 4).
+
+That structure is a **hypergraph**: poses and time intervals are nodes, and each cost term is an edge that can connect more than two nodes. It is the same shape of problem as a [factor graph](/atlas/concept/factor-graph) in SLAM or [pose-graph optimisation](/atlas/concept/pose-graph-optimization), so TEB uses **g2o**, an open-source C++ framework for nonlinear least-squares problems that can be written as graphs ([g2o](https://github.com/RainerKuemmerle/g2o)). TEB solves it in g2o with the Levenberg–Marquardt method and sparse Cholesky factorisation. In the 2013 simulation, one refinement cycle took 2.1 ± 0.4 ms, and the authors recommended several optimisation loops per control cycle, using four loops of five Levenberg–Marquardt iterations each ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF)), which is still the default (`no_outer_iterations` 4, `no_inner_iterations` 5).
+
+TEB is therefore a form of [trajectory optimisation](/atlas/concept/trajectory-optimization), and because it re-solves over a moving horizon and applies only the first command, its authors describe it as a predictive controller. Nav2's plugin list calls it "a MPC-like controller" ([Nav2 docs](https://docs.nav2.org/jazzy/configuration_and_development/navigation_plugins/)); see [model predictive control](/atlas/concept/model-predictive-control).
+
+### Keeping the band the right size
+
+Between optimisations, the planner adds and removes poses. With a reference interval ΔT_ref and a hysteresis ΔT_hyst, a pose is removed when an interval drops below ΔT_ref − ΔT_hyst, and a new pose is inserted when an interval grows above ΔT_ref + ΔT_hyst, within a minimum and maximum number of poses ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-D). In the code these are `dt_ref` (default 0.3 s), `dt_hysteresis` (default 0.1 s, "usually 10% of dt_ref"), `min_samples` (3) and `max_samples` (500). Because the intervals stay close to `dt_ref`, the spacing between poses tells you the speed: poses bunch up where the robot slows down.
+
+### Every control cycle
+
+Each cycle the planner: takes the robot's current pose and the next stretch of the global plan; warm-starts from the previous cycle's band; resizes it; attaches the current obstacles; optimises; checks the first few poses for collisions (`feasibility_check_no_poses`, default 5); and converts the first poses into a velocity command ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-D; [teb_config.h](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h)). If the result fails the check, the robot stops or the motion planner is invoked again ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF)). This constant re-solving with fresh sensor data is TEB's dynamic replanning: in the 2013 real-robot test, a Pioneer 2 with a Hokuyo laser scanner bent its trajectory away from a person who walked across its path.
+
+## Local minima and homotopy classes
+
+One band has a blind spot. If it starts on the left of a pillar, optimisation can make it a better left-hand route but can never move it through the pillar to the right-hand side, even when the right is much shorter. In the authors' words, conventional local planners "get often stuck in a local optimal trajectory as they are unable to transit across obstacles" ([ECMR 2015](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF)).
+
+Two trajectories with the same start and goal are **homotopic** if one can be continuously deformed into the other without crossing an obstacle; the set of such trajectories is a homotopy class. Each class tends to hold its own local minimum. TEB therefore explores candidate routes round the obstacles, sorts them into classes using the **H-signature**, a complex number computed from the trajectory and the obstacle positions that comes from Bhattacharya and colleagues' work, keeps one candidate per class, optimises the candidates in parallel and switches to the best ([ECMR 2015](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2015_Roesmann_ECMR.PDF)). Strictly, the H-signature tells homology classes apart, a close stand-in for homotopy that the paper discusses.
+
+In the package this is `enable_homotopy_class_planning` (default true), capped by `max_number_classes` (default 5). With `enable_multithreading` (default true) each candidate is optimised on its own thread, and `selection_cost_hysteresis` (default 1.0) sets how much cheaper a new candidate must be before the planner swaps to it: the new one is chosen only if its cost is below the current one's times this factor, so values under 1 make swapping harder ([teb_config.h](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/include/teb_local_planner/teb_config.h)). The cost is CPU: the parameter's own comment warns that it "requires much more resources" than planning a single band. In the 2013 paper's test of 12 trajectories optimised in parallel threads, each update after the first two took 48 ± 4 ms ([ECMR 2013](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2013_Roesmann_ECMR.PDF)).
+
+## Car-like robots
+
+A differential-drive robot can turn on the spot, so a non-holonomic constraint alone describes it. A car cannot: with wheelbase L and steering angle φ, it drives on a circle of radius ρ = L / tan φ, and the maximum steering angle sets a minimum turning radius ([IROS 2017](https://rst.etit.tu-dortmund.de/storages/rst-etit/r/Global/Paper/Roesmann/2017_Roesmann_IROS.PDF), §II-A). The 2017 formulation adds that radius as a constraint and allows the band to contain motion reversals, which parking needs. In obstacle-free tests (with acceleration limits switched off), its trajectory coincided with the optimal Reeds–Shepp curve in 8 of 12 cases; in the other four the solver settled in a mirror-image local minimum of the same length and time. For a 25 m path with more than 100 poses the solver converged in under 40 ms on a 3.4 GHz Intel i7. The authors describe it as the first local planner for the ROS navigation stack to support car-like robots. See [Ackermann steering](/atlas/concept/ackermann-steering).
+
+In the code, setting `min_turning_radius` above 0 switches the kinematic term from the differential-drive version to the car-like version. `wheelbase` (default 1.0 m) and `cmd_angle_instead_rotvel` let the planner send a steering angle instead of a rotation rate. The robot's shape for collision checks is set by `footprint_model`: point, circular, two_circles, line or polygon ([teb_local_planner](https://github.com/rst-tu-dortmund/teb_local_planner/tree/ros2-master/teb_local_planner)). Nav2's maintainers pair car-like controllers with the Smac [Hybrid-A\*](/atlas/concept/hybrid-a-star) global planner and list TEB, MPPI and Regulated Pure Pursuit as the controllers for Ackermann robots ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236), Appendix I).
+
+## TEB vs DWA vs MPPI vs Regulated Pure Pursuit
+
+| | TEB | [DWA](/atlas/concept/dynamic-window-approach) (Nav2: DWB) | MPPI | Regulated Pure Pursuit |
+|---|---|---|---|---|
+| **How it chooses a command** | Optimises poses and time gaps with Levenberg–Marquardt | Samples velocity pairs, simulates short arcs, scores them | Samples many noisy control sequences, weights them by cost | Steers towards a look-ahead point on the path, with speed regulated near obstacles |
+| **Type** | Predictive | Reactive | Predictive | Geometric |
+| **Max. rate in the Nav2 survey** | 130 Hz | 250 Hz | 125 Hz | over 4,000 Hz |
+| **Leaves the path to avoid obstacles** | Yes, and can switch sides of an obstacle | Yes, over a short horizon | Yes | No: it stops and waits |
+| **Car-like (Ackermann) robots** | Yes | Not in DWB | Yes | Yes |
+| **Where it lives** | External package, build from source | Nav2 | Nav2 (default in the Jazzy example config) | Nav2 |
+
+Sources: [Macenski et al., 2023](https://arxiv.org/abs/2307.15236), Table II and §III; [Fox, Burgard and Thrun, 1997](https://doi.org/10.1109/100.580977); Nav2's [MPPI](https://github.com/ros-navigation/navigation2/tree/main/nav2_mppi_controller) and [Regulated Pure Pursuit](https://github.com/ros-navigation/navigation2/tree/main/nav2_regulated_pure_pursuit_controller) READMEs. The rates are as listed in the survey's Table II; real rates depend on hardware and settings.
+
+In practice: DWB suits static scenes where small deviations from the path help; Regulated Pure Pursuit suits exact path following with almost no CPU; TEB and MPPI suit dynamic scenes and tight spots at a higher computing cost. The survey's summary table calls MPPI the "best predictive choice for dynamic scenes and confined areas" and TEB the "historical predictive choice", and its text credits MPPI's software architecture, test coverage, simpler configuration and active maintainers ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236)).
+
+## TEB in ROS 1 and ROS 2
+
+**ROS 1.** `teb_local_planner` is a plugin for the `base_local_planner` interface of the ROS navigation stack. It is released for ROS Noetic as version 0.9.1 (in the [Noetic distribution file](https://github.com/ros/rosdistro/blob/master/noetic/distribution.yaml)), and in ROS 1 most parameters can be changed at runtime with `dynamic_reconfigure` ([noetic-devel](https://github.com/rst-tu-dortmund/teb_local_planner/tree/noetic-devel)).
+
+**ROS 2.** The `ros2-master` branch registers `teb_local_planner::TebLocalPlannerROS` as a `nav2_core::Controller` plugin, so it loads into Nav2's controller server like any other controller. Its README still describes the port as targeting ROS 2 Dashing and one specific early Nav2 commit, and the package does not appear in the ROS 2 Humble, Jazzy, Kilted or Rolling distribution files, so there is no binary package: you build it from source with its dependencies, including `costmap_converter` and `libg2o` ([ros2-master](https://github.com/rst-tu-dortmund/teb_local_planner/tree/ros2-master)). Nav2's documentation lists the "TEB Controller" by Christoph Rösmann among its controller plugins ([Nav2 docs](https://docs.nav2.org/jazzy/configuration_and_development/navigation_plugins/)). Nav2's own controllers, in its Humble, Jazzy and Kilted branches, are DWB, MPPI, Regulated Pure Pursuit, Graceful and the Rotation Shim; Nav2's example configuration uses DWB in Humble and MPPI from Jazzy on ([nav2_params.yaml](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_bringup/params/nav2_params.yaml)).
+
+In ROS 2 the parameters sit under the controller's name, for example `FollowPath.dt_ref`, as in the package's example file ([teb_params.yaml](https://github.com/rst-tu-dortmund/teb_local_planner/blob/ros2-master/teb_local_planner/params/teb_params.yaml)). The README also gives a TurtleBot3 simulation launch command, but the launch file it names is not in the `ros2-master` branch.
+
+## Key parameters
+
+Names and defaults from `teb_config.h` on the `ros2-master` branch. The ROS 1 `noetic-devel` defaults are the same for every row here, except that its `dynamic_reconfigure` file sets `max_global_plan_lookahead_dist` to 3.0 m.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `dt_ref` | 0.3 s | Target time between poses; smaller means more poses and more CPU |
+| `dt_hysteresis` | 0.1 s | Band around `dt_ref` before poses are added or removed |
+| `max_global_plan_lookahead_dist` | 1 m (ROS 2 code), 3.0 m (ROS 1 reconfigure) | How much of the global plan the band covers; also bounded by the local [costmap](/atlas/concept/costmap) |
+| `max_vel_x` / `max_vel_x_backwards` | 0.4 / 0.2 m/s | Forward and reverse speed limits |
+| `max_vel_theta` | 0.3 rad/s | Turning-rate limit |
+| `acc_lim_x` / `acc_lim_theta` | 0.5 m/s² / 0.5 rad/s² | Acceleration limits |
+| `min_obstacle_dist` | 0.5 m | Minimum clearance between footprint and obstacles |
+| `inflation_dist` | 0.6 m | Softer buffer; only works if larger than `min_obstacle_dist` |
+| `weight_kinematics_nh` | 1000 | Weight on "no sideways sliding" |
+| `weight_optimaltime` | 1 | How hard the band is pulled towards a faster trip |
+| `weight_obstacle` | 50 | Weight on keeping `min_obstacle_dist` |
+| `min_turning_radius` | 0 | 0 for differential drive; above 0 switches on car-like kinematics |
+| `enable_homotopy_class_planning` | true | Plan in several topologies at once |
+| `max_number_classes` | 5 | Cap on parallel candidate trajectories |
+| `no_inner_iterations` / `no_outer_iterations` | 5 / 4 | Solver iterations per resize, and resizes per cycle |
+
+## Common problems and fixes
+
+- **It skims obstacles or cuts corners.** Constraints are penalties, so "no guarantees can be given": kinematic limits may not be met exactly, and too low an obstacle weight lets the band skirt obstacles ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236)). Raise `min_obstacle_dist` or `weight_obstacle`, set `inflation_dist` larger than `min_obstacle_dist`, and set the `footprint_model` to the robot's real shape.
+- **It oscillates, flipping left and right or forwards and backwards.** `oscillation_recovery` (default true) detects it when the average normalised linear and angular speeds stay under `oscillation_v_eps` and `oscillation_omega_eps` (both 0.1). Lowering `selection_cost_hysteresis` below 1 or setting `switching_blocking_period` (seconds) makes the planner less eager to swap between candidate routes.
+- **CPU is maxed out or the control rate drops.** Turn off `enable_homotopy_class_planning` or lower `max_number_classes`, shorten `max_global_plan_lookahead_dist`, or raise `dt_ref` so there are fewer poses. Without a converter, every lethal costmap cell becomes its own point obstacle; a `costmap_converter` plugin (`costmap_converter_plugin`) turns the cells into points, lines and polygons instead, the vector representation Nav2's maintainers describe as suitable for the optimiser's distance calculations ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236)).
+- **It gets stuck behind an obstacle.** A single band cannot cross an obstacle; keep homotopy class planning on. `shrink_horizon_backup` (default true) temporarily halves the planning horizon when the planner detects problems, and in Nav2 the behaviour tree's recovery behaviours handle what the controller cannot ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236)).
+- **A differential-drive robot reverses when it should not.** Raise `weight_kinematics_forward_drive` or lower `max_vel_x_backwards`.
+
+## Where you'll see it
+
+On ROS-based wheeled robots, differential-drive and car-like, where an optimised, time-aware local plan matters more than CPU: research platforms, benchmarks against MPPI and DWA, and published variants that build on the original papers, such as the 2024 Resilient TEB ([arXiv:2412.03174](https://arxiv.org/abs/2412.03174)).
 
 ## Why it matters
 
-The timed elastic band brought **trajectory optimization** thinking to real-time local navigation — producing smoother, faster, more capable local motion than reactive samplers, while still respecting the robot's physical limits. It's a widely-used, practical bridge between planning quality and real-time navigation.
+TEB showed that a whole timed trajectory can be optimised within the robot's limits in real time, instead of scoring a few constant-velocity arcs, and its homotopy class planning tackles the local-minimum trap. Nav2's maintainers call it "one of the most popular trajectory planners in ROS (1)" ([Macenski et al., 2023](https://arxiv.org/abs/2307.15236)). For new ROS 2 projects MPPI covers much of the same ground inside Nav2, but TEB remains a clear example of sparse nonlinear least squares, the machinery behind SLAM, driving a robot in real time. Next step: the Academy lesson [F-01: ROS 2 Navigation Stack](/academy/forge/f-01-ros2-nav2).
+
+## Common questions
+
+### Is TEB available in ROS 2 Nav2?
+
+Yes, as an external plugin rather than part of Nav2. The `ros2-master` branch of `rst-tu-dortmund/teb_local_planner` implements Nav2's `nav2_core::Controller` interface, and Nav2's documentation lists it as the "TEB Controller". It has no binary package in Humble, Jazzy, Kilted or Rolling, so you build it from source. Nav2's own controllers are DWB, MPPI, Regulated Pure Pursuit, Graceful and the Rotation Shim.
+
+### TEB vs DWA: which should I use?
+
+DWA samples possible velocities, simulates each briefly and picks the best: simple and fast, but short-sighted. TEB optimises a whole timed trajectory, so it handles car-like robots and can choose which side of an obstacle to pass, at a higher CPU cost and with more parameters to tune. On ROS 2, also consider MPPI, which Nav2's maintainers now recommend as their predictive choice.
+
+### What does "timed" add to the elastic band?
+
+The original elastic band (Quinlan and Khatib, 1993) deformed a path, a shape with no timing. The timed elastic band puts a time interval ΔT between every pair of poses and optimises those intervals along with the poses. That lets the planner compute speed and acceleration everywhere on the trajectory, penalise motion the robot cannot perform, and minimise the total time to the goal.
+
+### How does TEB do dynamic replanning?
+
+By re-solving every control cycle. Each cycle it takes fresh obstacle data, warm-starts from the previous band, re-optimises and sends only the first command, so the trajectory bends away from people and objects as they move. Moving obstacles can also be predicted with a constant-velocity model. The method itself is described in the ROBOTIK 2012, ECMR 2013, ECMR 2015, RAS 2017 and IROS 2017 papers listed below. A 2024 preprint, "Resilient Timed Elastic Band Planner for Collision-Free Navigation in Unknown Environments", adds a fallback replanning step for when TEB's solution becomes infeasible (arXiv:2412.03174).
 
 ## Related
 
-[Dynamic window approach](/atlas/concept/dynamic-window-approach) · [Trajectory optimization](/atlas/concept/trajectory-optimization) · [Nonholonomic constraint](/atlas/concept/nonholonomic-constraint) · [Nav2](/atlas/concept/nav2)
+[Dynamic window approach](/atlas/concept/dynamic-window-approach) · [Model predictive control](/atlas/concept/model-predictive-control) · [Trajectory optimisation](/atlas/concept/trajectory-optimization) · [Non-holonomic constraint](/atlas/concept/nonholonomic-constraint) · [Nav2](/atlas/concept/nav2) · [Hybrid A\*](/atlas/concept/hybrid-a-star)
