@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">मोटर ड्राइवर माइक्रोकंट्रोलर और मोटर के बीच कैसे लगता है</title>
+  <desc id="d">ब्लॉक डायग्राम। एक माइक्रोकंट्रोलर दो कम करंट वाले लॉजिक सिग्नल, रफ़्तार के लिए PWM और दिशा के लिए DIR, एक मोटर ड्राइवर को भेजता है। मोटर ड्राइवर के अंदर एक H-ब्रिज और सुरक्षा सर्किट (थर्मल शटडाउन, ओवरकरंट और अंडरवोल्टेज लॉकआउट) हैं। एक अलग मोटर पावर सप्लाई बाइपास और बल्क कैपेसिटर के ज़रिए ड्राइवर के मोटर-सप्लाई पिन को बिजली देती है, और ड्राइवर उस सप्लाई के करंट को दो आउटपुट तारों से होकर मोटर में चालू-बंद करता है। माइक्रोकंट्रोलर का ग्राउंड, ड्राइवर का ग्राउंड और मोटर सप्लाई का नेगेटिव टर्मिनल, तीनों एक ही साझा ग्राउंड लाइन से जुड़े हैं, जिसकी लॉजिक सिग्नलों को संदर्भ के रूप में ज़रूरत होती है।</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+  </defs>
+  <rect width="640" height="400" rx="16" fill="#0f172a"/>
+  <text x="30" y="44" font-size="16" font-weight="700" fill="#e2e8f0">मोटर ड्राइवर की वायरिंग</text>
+  <text x="610" y="44" font-size="12" fill="#64748b" text-anchor="end">लॉजिक अंदर, पावर बाहर</text>
+  <rect x="250" y="66" width="160" height="46" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="330" y="86" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">मोटर की पावर सप्लाई</text>
+  <text x="330" y="103" font-size="11" fill="#94a3b8" text-anchor="middle">बैटरी या बेंच सप्लाई</text>
+  <text x="290" y="126" font-size="12" font-weight="700" fill="#f59e0b" text-anchor="end">+</text>
+  <text x="420" y="82" font-size="12" font-weight="700" fill="#94a3b8">−</text>
+  <path d="M300 112V150" stroke="#f59e0b" stroke-width="3"/>
+  <text x="308" y="134" font-size="11" fill="#fdba74">VM, बल्क कैपेसिटर के साथ</text>
+  <path d="M410 89H612V300" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="30" y="150" width="160" height="110" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="110" y="176" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle">माइक्रोकंट्रोलर</text>
+  <text x="110" y="196" font-size="11" fill="#94a3b8" text-anchor="middle">Arduino, ESP32, Pico…</text>
+  <text x="110" y="216" font-size="11" fill="#94a3b8" text-anchor="middle">3.3 V या 5 V लॉजिक</text>
+  <text x="110" y="236" font-size="11" fill="#cbd5e1" text-anchor="middle">पिन: सिर्फ़ मिलीएम्पियर</text>
+  <path d="M190 182H246" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="218" y="176" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">PWM</text>
+  <path d="M190 226H246" stroke="#38bdf8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="218" y="220" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">DIR</text>
+  <rect x="250" y="150" width="160" height="110" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="330" y="176" font-size="14" font-weight="700" fill="#e2e8f0" text-anchor="middle">मोटर ड्राइवर</text>
+  <text x="330" y="198" font-size="12" fill="#f59e0b" text-anchor="middle">H-ब्रिज</text>
+  <text x="330" y="220" font-size="11" fill="#94a3b8" text-anchor="middle">सुरक्षा: थर्मल,</text>
+  <text x="330" y="236" font-size="11" fill="#94a3b8" text-anchor="middle">ओवरकरंट, अंडरवोल्टेज</text>
+  <path d="M410 180H470V188M410 230H470V222" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <text x="440" y="172" font-size="11" fill="#fdba74" text-anchor="middle">OUT1</text>
+  <text x="440" y="248" font-size="11" fill="#fdba74" text-anchor="middle">OUT2</text>
+  <circle cx="510" cy="205" r="40" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M470 188H478M470 222H478" stroke="#f59e0b" stroke-width="3"/>
+  <text x="510" y="212" font-size="20" font-weight="700" fill="#e2e8f0" text-anchor="middle">M</text>
+  <text x="510" y="266" font-size="12" fill="#cbd5e1" text-anchor="middle">मोटर: एम्पियर</text>
+  <path d="M110 260V300M330 260V300M28 300H612" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="110" cy="300" r="4" fill="#94a3b8"/>
+  <circle cx="330" cy="300" r="4" fill="#94a3b8"/>
+  <circle cx="612" cy="300" r="4" fill="#94a3b8"/>
+  <text x="120" y="290" font-size="11" fill="#94a3b8">GND</text>
+  <text x="340" y="290" font-size="11" fill="#94a3b8">GND</text>
+  <text x="604" y="290" font-size="11" fill="#94a3b8" text-anchor="end">सप्लाई −</text>
+  <text x="320" y="322" font-size="12" font-weight="700" fill="#e2e8f0" text-anchor="middle">साझा ग्राउंड: तीनों आपस में जुड़े</text>
+  <text x="30" y="358" font-size="11" fill="#64748b">नीला: लॉजिक सिग्नल, 3.3 V या 5 V पर कुछ मिलीएम्पियर। नारंगी: मोटर का करंट, एम्पियर में, जो अलग मोटर सप्लाई</text>
+  <text x="30" y="374" font-size="11" fill="#64748b">से आता है, माइक्रोकंट्रोलर से कभी नहीं। साझा ग्राउंड के बिना लॉजिक सिग्नलों का कोई संदर्भ (reference) नहीं रहता।</text>
+</svg>
