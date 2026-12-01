@@ -48,7 +48,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Brushless motor', href: '/atlas/concept/brushless-motor' }, { label: 'DC motor', href: '/atlas/concept/dc-motor' }, { label: 'Motor driver', href: '/atlas/concept/motor-driver' }], next: 'backdrivability',
   },
   {
-    slug: 'depth-camera', title: 'Depth Camera: How a Robot Sees in 3D', course: 'senses', ids: ['W5hkalnn-vc'], publishAt: '2026-12-06T18:00:00Z',
+    slug: 'depth-camera', title: 'Depth Camera: How a Robot Sees in 3D', course: 'senses', ids: ['vpmVMwYAaFw'], publishAt: '2026-12-06T18:00:00Z',
     summary: 'A depth camera gives every pixel a distance as well as a colour, so the robot gets the shape of the scene, not just a flat picture.',
     what: [
       'A normal camera tells a robot that a red patch is there, but not whether it is a small cup close by or a big box far away. A depth camera adds a distance to every pixel, so the robot can measure size, find the edge of a table and work out where to put its hand.',
@@ -62,7 +62,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Depth camera', href: '/atlas/concept/depth-sensor' }, { label: 'Stereo vision', href: '/atlas/concept/stereo-vision' }, { label: 'Structured light', href: '/atlas/concept/structured-light' }, { label: 'Time-of-flight sensor', href: '/atlas/concept/time-of-flight-sensor' }], next: 'sunlight-camera',
   },
   {
-    slug: 'emergency-stop', title: 'Emergency Stop: Why the Red Button Does Not Rely on the Main Software', course: 'work', ids: ['ie_-lNGlXQc'], publishAt: '2026-12-07T15:00:00Z',
+    slug: 'emergency-stop', title: 'Emergency Stop: Why the Red Button Does Not Rely on the Main Software', course: 'work', ids: ['cXJD8ah4KAw'], publishAt: '2026-12-07T15:00:00Z',
     summary: 'The emergency stop is wired into a separate safety circuit that cuts motor power, at once or right after a controlled stop, so it works even if the robot’s main software has frozen.',
     what: [
       'Software can crash, hang or have a bug. If the only way to stop a robot were to ask its software nicely, a frozen program would also be a robot you cannot stop. So the emergency stop, a red mushroom button on a yellow background, is wired into a separate safety circuit, often through a safety relay or a certified safety controller, that feeds the motors.',
