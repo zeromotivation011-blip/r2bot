@@ -225,7 +225,7 @@ Tune at a slow speed, then raise it and retune: that is how Pololu ran its 3pi a
 
 A reflectance sensor measures *all* the infrared reaching it. Vishay: "any light that reaches the detector will cause unwanted current and falsify the results", and "Daylight filters are insufficient" where "stable, accurate results" are needed ([Vishay application note](https://www.vishay.com/docs/80229/highresolutiondetection.pdf)). A visible-light filter must still pass infrared, or the sensor could not see its own LED.
 
-- **Sunlight and lamps** raise the floor reading. Push the left sensor's white reading from 60 to 500 and that patch is above the 480 threshold: it looks like line.
+- **Sunlight and some lamps** add infrared, and on the QTR-1A more light means a *lower* reading. If sunlight pulls the left sensor's reading over black tape down from 900 to 400, the line now sits below the 480 threshold: Pip takes it for floor and drives off the line.
 - **Emitters off, then on.** Pololu's library can combine readings with the LEDs on and off to "reduce the amount of interference from uneven ambient lighting" ([Pololu QTR library](https://www.pololu.com/docs/0J19/all), §3). The QTR-8A's LEDs can be switched off through a control pin ([Pololu](https://www.pololu.com/product/960)).
 - **Gloss.** A rough surface scatters light in all directions (**diffuse** reflection); a smooth one reflects it at one angle, like a mirror (**specular** reflection) ([The Physics Classroom](https://www.physicsclassroom.com/tutorial/reflection-and-mirrors/reflection/specular-vs-diffuse-reflection)). So a shiny patch, such as vinyl tape or a polished floor, can send the LED's light straight back or away from the detector, and read paler or darker than it looks.
 
@@ -236,7 +236,7 @@ The first defence is to **calibrate where you run**, in the light you run in. Le
 | What you see | Likely cause | Fix |
 |---|---|---|
 | Turns away from the line | Sensors swapped, or a module that reads *low* on dark | Tape under the left sensor should stop the left wheel; flip `>` to `<` for that module |
-| Fine at the desk, lost by the window | Sunlight raising the floor reading | Recalibrate there; shade the sensors; read emitters off and on |
+| Fine at the desk, lost by the window | Sunlight pulling the line's reading below the threshold | Recalibrate there; shade the sensors; read emitters off and on |
 | Runs off on tight curves | Too fast for the curve, or a radius below *l*/2 | Slow down; widen the curve |
 | P control swings wider and wider | *Kp* too high, or a sign wrong | Halve *Kp*; check the sign; add a little *Kd* |
 

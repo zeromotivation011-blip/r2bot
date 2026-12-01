@@ -20,7 +20,7 @@ import type { ShortLesson } from '@/lib/shorts'
 
 export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
   {
-    slug: 'bumper-switch', title: 'Bumper Switch: How a Robot Feels a Collision', course: 'senses', ids: ['j2yOjgWMThA'], publishAt: '2026-12-05T18:00:00Z',
+    slug: 'bumper-switch', title: 'Bumper Switch: How a Robot Feels a Collision', course: 'senses', ids: ['bP42P7KcPOQ'], publishAt: '2026-12-05T18:00:00Z',
     summary: 'A soft shell around the robot presses a switch when it touches something. One click tells the robot it has hit an obstacle, and which side.',
     what: [
       'A bumper is a movable shell on the front or around the edge of a robot, with one or more small switches behind it. When the shell touches a chair leg, it moves a few millimetres and presses a switch, which closes a circuit. The controller reads that as a simple yes: I have hit something.',
@@ -34,7 +34,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Tactile sensor', href: '/atlas/concept/tactile-sensor' }, { label: 'Mobile robot', href: '/atlas/concept/mobile-robot' }, { label: 'Finite state machine', href: '/atlas/concept/finite-state-machine' }], next: 'dead-reckoning',
   },
   {
-    slug: 'brushless-vs-brushed', title: 'Brushless vs Brushed Motors: Why Brushless Needs a Controller', course: 'motion', ids: ['EdDodrWvZQY'], publishAt: '2026-12-06T15:00:00Z',
+    slug: 'brushless-vs-brushed', title: 'Brushless vs Brushed Motors: Why Brushless Needs a Controller', course: 'motion', ids: ['otUSxT81Yr0'], publishAt: '2026-12-06T15:00:00Z',
     summary: 'A brushed motor switches its own current with sliding contacts, so it spins as soon as you connect a battery. A brushless motor needs electronics to do that switching.',
     what: [
       'Every DC motor has to keep reversing the current in its coils at the right moment, or it would turn half a turn and stop. A brushed motor does this mechanically: carbon brushes rub on a split ring (the commutator) on the shaft, and the contacts swap over as it turns. Connect a battery and it spins.',

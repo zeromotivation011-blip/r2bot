@@ -156,6 +156,12 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * Quick Lesson /shorts/a-star keeps the 60-second video query, hybrid-a-star
  * and d-star own their variants, and each links back.
  *
+ * 1 Dec 2026 (task 51): /atlas/concept/screw-theory held 32% of R2BOT's 28-day
+ * impressions (6,244 for "screw theory" at ~8.2 average position, 1 click) as a
+ * ~980-word entry. It owns the screw theory / twist / wrench / product of
+ * exponentials queries; denavit-hartenberg keeps DH, forward-kinematics and
+ * jacobian keep their own terms and link back.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -164,6 +170,11 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'a* search algorithm': '/atlas/concept/a-star-algorithm',
   'a star algorithm robotics': '/atlas/concept/a-star-algorithm',
   'a* heuristic': '/atlas/concept/a-star-algorithm',
+  'screw theory': '/atlas/concept/screw-theory',
+  'screw theory robotics': '/atlas/concept/screw-theory',
+  'screw motion': '/atlas/concept/screw-theory',
+  'twist and wrench': '/atlas/concept/screw-theory',
+  'product of exponentials': '/atlas/concept/screw-theory',
   'timed elastic band': '/atlas/concept/timed-elastic-band',
   'time elastic band': '/atlas/concept/timed-elastic-band',
   'timed elastic band algorithm': '/atlas/concept/timed-elastic-band',

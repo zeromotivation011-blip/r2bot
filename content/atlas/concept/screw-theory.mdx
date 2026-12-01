@@ -1,31 +1,54 @@
 ---
-title: Screw Theory
+title: 'Screw Theory Explained: Twists, Wrenches and a Worked Example'
 slug: screw-theory
 bucket: concept
 category: fundamentals
 summary: >-
-  Screw theory describes every movement of a rigid object as one screw motion (turning about a
-  single axis while sliding along it) and every force on it as a matching screw of force and
-  torque. Robotics uses it to write a robot arm's motion, speed and forces in one compact language.
+  Screw theory describes any rigid-body move as a turn about an axis plus a slide along it
+  (a twist), and any force as a wrench, with a worked robot arm example.
 difficulty: 4
+difficultyLabel: Advanced
 tags:
   - math
   - kinematics
   - fundamentals
+  - product-of-exponentials
+  - twist
+  - wrench
 seeAlso:
   - homogeneous-transformation
   - forward-kinematics
   - jacobian
   - denavit-hartenberg
   - angular-velocity
-lastReviewed: 2026-11-21T00:00:00.000Z
+  - rotation-matrix
+  - singularity
+  - force-closure
+relatedTerms:
+  - forward-kinematics
+  - jacobian
+  - denavit-hartenberg
+  - homogeneous-transformation
+prerequisiteTerms:
+  - rotation-matrix
+  - homogeneous-transformation
+unlocksTerms:
+  - jacobian
+  - forward-kinematics
+lastReviewed: 2026-12-01T00:00:00.000Z
 sources:
-  - title: 'Modern Robotics: Mechanics, Planning, and Control — Lynch & Park (Cambridge University Press, 2017; free preprint)'
+  - title: 'Modern Robotics: Mechanics, Planning, and Control — Lynch & Park (Cambridge University Press, 2017; free updated preprint, Dec 2019)'
     url: 'https://hades.mech.northwestern.edu/index.php/Modern_Robotics'
   - title: 'A Mathematical Introduction to Robotic Manipulation — Murray, Li & Sastry (CRC Press, 1994; free PDF)'
     url: 'https://pages.github.berkeley.edu/EECS-106/fa24-site/assets/MLS.pdf'
   - title: 'A Treatise on the Theory of Screws — Robert Stawell Ball (Cambridge, 1900; scanned original)'
     url: 'https://archive.org/download/theoryscrews00ballrich/theoryscrews00ballrich.pdf'
+  - title: 'A geometrical introduction to screw theory — E. Minguzzi (European Journal of Physics, 2013; arXiv:1201.4497)'
+    url: 'https://arxiv.org/abs/1201.4497'
+  - title: 'Modern Robotics code library (Python, MATLAB, Mathematica) — NxRLab'
+    url: 'https://github.com/NxRLab/ModernRobotics'
+  - title: 'geometry_msgs/Twist and Wrench message definitions — ROS 2 common_interfaces'
+    url: 'https://github.com/ros2/common_interfaces/tree/rolling/geometry_msgs/msg'
 laymanExplanation: >-
   Think of a screw going into wood: it turns and moves forward at the same time. Screw theory says
   any way a solid object can move, however complicated, can be described as one movement like that
@@ -33,11 +56,13 @@ laymanExplanation: >-
   Forces work the same way: a push plus a twist along one line. Robot arms are built from hinges
   and sliders, so this one idea describes the whole arm.
 technicalDefinition: >-
-  Screw theory represents a rigid body's velocity as a twist (a 6-vector of angular and linear
-  velocity) and a force as a wrench (a 6-vector of moment and force), both expressed about a screw
-  axis with a pitch. By the Chasles–Mozzi theorem every rigid-body displacement is a rotation about
-  and translation along one screw axis; in robotics this gives the product-of-exponentials form of
-  forward kinematics and a Jacobian whose columns are the joints' screw axes.
+  Screw theory represents a rigid body's velocity as a twist V = (ω, v) and a force as a wrench
+  F = (m, f), both 6-vectors that can be read as a magnitude about a screw axis with a pitch. By
+  the Chasles–Mozzi theorem every rigid-body displacement is a rotation about, and translation
+  along, one screw axis, written as the matrix exponential e^[S]θ in SE(3). Chaining one such
+  exponential per joint gives the product-of-exponentials forward kinematics, the joints' current
+  screw axes are the columns of the Jacobian, and the twist–wrench dot product is power, which
+  gives the statics law τ = Jᵀ F.
 quizQuestion:
   q: In screw theory, what is the pitch of an ordinary hinge (revolute) joint?
   options:
@@ -52,7 +77,17 @@ quizQuestion:
     translation, treated as infinite pitch.
 ---
 
-**Screw theory** is a way of describing motion and force in which every movement of a solid object is a single **screw motion**: a turn about one axis combined with a slide along that same axis. Every force on the object, including any twisting effect, is described the same way. Robotics uses it because it lets one compact set of numbers describe what a robot arm's joints do, how fast the hand moves, and what forces it can push with.
+**Screw theory** is a way of describing motion and force in which every movement of a solid object is a single **screw motion**: a turn about one axis combined with a slide along that same axis. Every force on the object, including any twisting effect, is described the same way, as a push along a line plus a twist about it. Robotics uses screw theory because one compact set of six numbers then describes what a joint does, how fast a robot's hand moves, and how hard it can push.
+
+This page starts from a screw in your hand and ends at the product-of-exponentials formula, the Jacobian and joint torques, with every number worked out on a real two-link arm. Skip to the level you need:
+
+| If you want… | Read the section |
+|---|---|
+| the idea in plain words | **Start here** |
+| twists, wrenches and pitch | **The two screws** |
+| forward kinematics without Denavit–Hartenberg frames | **Product of exponentials** |
+| every number checked on a real arm | **Worked example** |
+| SE(3), se(3) and the research view | **Going deeper** |
 
 ## Start here: the screw in your hand
 
@@ -61,49 +96,180 @@ Drive a screw into wood. It turns and moves forward at the same time, along one 
 - A **door on its hinge** turns but never slides along the hinge line. That is a screw with no forward motion.
 - A **drawer** slides but never turns. That is a screw that is all forward motion.
 
-The surprising part is that *every* way a rigid object can move, however twisted the path looks, can be described as one screw motion about one line in space. This result is known as the **Chasles–Mozzi theorem** ([Lynch & Park, ch. 3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). So instead of tracking a jumble of rotations and translations, you only need the screw's axis, how much it turned, and how far it slid.
+The surprising part is that *every* way a rigid object can move from one place to another, however twisted the path looks, can be reproduced by one screw motion about one line in space. This is the **Chasles–Mozzi theorem**: every rigid-body displacement is a rotation about some axis together with a translation along that same axis ([Lynch & Park, §3.3.3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). So instead of tracking a jumble of rotations and translations, you need only three things: where the screw's axis is, how far it turned, and how far it slid.
 
-## How it works: twists, wrenches and pitch
+In a flat (planar) world the idea is even simpler: any move of a flat object is a single rotation about one fixed point, and a pure slide is the special case where that point is infinitely far away ([Lynch & Park, §3.1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). The diagram below shows a robot arm whose hand travels from one pose to another. However the two joints got it there, the hand's whole move equals one 90° turn about a single point.
 
-Screw theory gives two matching objects, each a list of six numbers ([Lynch & Park, ch. 3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)):
+![Left: three joints drawn as screws. A hinge only turns (pitch zero), a slider only slides (pitch infinite), a lead screw turns and advances together, for example 0.1 metres per radian. Right, to scale: a two-link arm with 0.5 m and 0.4 m links. From its home pose along the x axis, joint angles of 30 and 60 degrees move the hand to (0.433, 0.65), pointing up. The same move is one 90-degree turn about the point (0.342, 0.092).](/images/atlas/diagrams/screw-theory.svg)
 
-| Object | Describes | Six numbers made of | Everyday picture |
+## The two screws: twists and wrenches
+
+Screw theory gives two matching objects, each a list of six numbers ([Lynch & Park, §3.3.2 and §3.4](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)):
+
+| Object | Describes | Six numbers | Everyday picture |
 |---|---|---|---|
-| **Twist** | How a body is moving right now | angular velocity (3) + linear velocity (3) | a spinning, advancing screw |
-| **Wrench** | The force acting on a body | moment, i.e. twisting effect (3) + force (3) | turning a screwdriver while pushing |
+| **Twist** V = (ω, v) | how a body is moving right now | angular velocity ω (3) + linear velocity v (3) | a screw spinning and advancing |
+| **Wrench** F = (m, f) | the force acting on a body | moment m, the twisting effect (3) + force f (3) | turning a screwdriver while pushing it |
 
-The **pitch** of a screw is how far it slides along its axis for each unit of rotation. Robot joints fall neatly into this picture:
+**Pitch** is the ratio of sliding to turning along the screw axis: how many metres the motion advances per radian of rotation ([Lynch & Park, §3.3.2.2](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). Every common robot joint is a screw with a particular pitch:
 
-| Joint | What it does | Pitch |
-|---|---|---|
-| Revolute (hinge) | rotates only | zero |
-| Prismatic (slider) | translates only | infinite (pure translation) |
-| Helical (lead screw) | rotates and translates together | a fixed, finite value |
+| Joint | What it does | Pitch h | Screw axis S = (ω, v) |
+|---|---|---|---|
+| Revolute (hinge) | rotates only | 0 | ω = unit axis direction, v = −ω × q |
+| Prismatic (slider) | translates only | infinite | ω = 0, v = unit direction of travel |
+| Helical (screw joint) | rotates and translates together | finite, e.g. 0.1 m/rad | ω = unit axis, v = −ω × q + hω |
 
-Twists and wrenches fit together: the dot product of a twist and a wrench (multiply matching entries and add them up) gives **power**, the rate at which the force does work on the moving body ([Lynch & Park, ch. 3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). This is why one framework can handle both "where is the hand going?" and "how hard can it push?".
+Here q is any point on the joint's axis. A screw joint with pitch 0.1 m/rad, an example used in *Modern Robotics*, advances 0.1 × 2π ≈ 0.63 m per full turn ([Lynch & Park, Exercise 4.14](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
 
-```diagram
-{ "type": "flow", "title": "From one axis to a whole robot arm", "nodes": ["Each joint = a screw axis", "Joint moves → twist", "Chain the joints (product of exponentials)", "Hand pose + Jacobian"], "caption": "A hinge is a zero-pitch screw, a slider an infinite-pitch one. Chaining each joint's screw motion gives the position of the robot's hand, and the joints' screw axes form the columns of its Jacobian." }
+### Why the v part is not "the speed of the hand"
+
+The linear half of a twist is the part that confuses almost everyone. In a twist written in a fixed (space) frame, v is **not** the velocity of the robot's hand. It is the velocity of the point on the moving body (imagined as infinitely large) that is passing through the origin of the fixed frame at that instant ([Lynch & Park, eq. 3.73](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). For a hinge through point q, that point swings around q, which is exactly why the formula is v = −ω × q. To get the velocity of any point p on the body, use p-dot = v + ω × p.
+
+### A screw axis is a "unit" twist
+
+A **screw axis** S is a twist scaled so that either ‖ω‖ = 1 (any joint that turns) or, when ω = 0, ‖v‖ = 1 (a pure slide). Any twist is then a screw axis times a speed: V = S θ̇, where θ̇ is the turning rate in rad/s or, for a pure slide, the sliding speed in m/s ([Lynch & Park, §3.3.2.2](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). Given any twist with ω ≠ 0, you can recover its screw: direction ŝ = ω/‖ω‖, rate θ̇ = ‖ω‖, and pitch h = ω̂ᵀv/θ̇, where ω̂ = ω/‖ω‖ ([Lynch & Park, §3.3.2.2](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+
+### Twist · wrench = power
+
+The two screws fit together: multiply a twist and a wrench written in the same frame entry by entry and add the results, and you get **power**, the rate at which the force does work on the moving body ([Lynch & Park, eq. 3.94](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). Power cannot depend on which coordinate frame you chose, and that single fact is what lets wrenches be converted between frames and gives the statics law τ = Jᵀ F used below. If the product is zero, the force does no work on that motion; the twist and wrench are called **reciprocal**, which is how contact and grasp constraints are written ([Lynch & Park, §12.1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+
+## From one joint to a whole arm: the product of exponentials
+
+Moving a body a distance θ along a screw axis S is a 4×4 transformation written as a **matrix exponential**, e^[S]θ. For a joint that turns (‖ω‖ = 1) it has a closed form ([Lynch & Park, Proposition 3.25](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)):
+
+```text
+            ┌ e^[ω]θ    (Iθ + (1 − cos θ)[ω] + (θ − sin θ)[ω]²) v ┐
+e^[S]θ  =   │                                                    │
+            └ 0                              1                     ┘
+```
+
+where e^[ω]θ is the ordinary rotation by θ about ω (Rodrigues' formula) and [ω] is the 3×3 skew-symmetric matrix of ω. For a pure slide (ω = 0, ‖v‖ = 1) it is just a translation by vθ.
+
+The key idea of the **product of exponentials (PoE)** formula is to treat each joint as applying a screw motion to everything beyond it ([Lynch & Park, §4.1.1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)):
+
+1. Put the robot in its **home** (zero) position and write down **M**, the pose of the hand in that position.
+2. For each joint i, write its **screw axis Sᵢ** in the fixed base frame, with the robot at home.
+3. For joint values θ₁…θₙ, the hand's pose is
+
+```text
+T(θ) = e^[S₁]θ₁ · e^[S₂]θ₂ · … · e^[Sₙ]θₙ · M
+```
+
+That is the whole recipe. Unlike [Denavit–Hartenberg](/atlas/concept/denavit-hartenberg), no frame has to be attached to each link; you need only M and the joint axes, which you can read straight off a drawing of the robot ([Lynch & Park, §4.1.1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). The same chain can also be written in the hand's own frame, T(θ) = M · e^[B₁]θ₁ ⋯ e^[Bₙ]θₙ, the "body form", where each Bᵢ is joint i's screw axis seen from the hand at home ([Lynch & Park, §4.1.3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+
+## Worked example: a two-link arm, step by step
+
+Take a planar arm with two hinge joints: link 1 is 0.5 m long and link 2 is 0.4 m. Both joints turn about the z axis (out of the page). Every number below was computed and then checked against plain trigonometry and against the `FKinSpace` and `JacobianSpace` functions of the *Modern Robotics* code library ([NxRLab](https://github.com/NxRLab/ModernRobotics)).
+
+**Step 1 — Home pose M.** With both joints at zero the arm lies flat along x, so the hand sits at (0.9, 0, 0) with no rotation:
+
+```text
+      ┌ 1 0 0 0.9 ┐
+M  =  │ 0 1 0 0   │
+      │ 0 0 1 0   │
+      └ 0 0 0 1   ┘
+```
+
+**Step 2 — Screw axes.** Joint 1 is at the origin: ω₁ = (0, 0, 1), q₁ = (0, 0, 0), so v₁ = −ω₁ × q₁ = (0, 0, 0). Joint 2 is at q₂ = (0.5, 0, 0): v₂ = −(0, 0, 1) × (0.5, 0, 0) = (0, −0.5, 0).
+
+| Joint | ω | q (a point on the axis) | v = −ω × q | S = (ω, v) |
+|---|---|---|---|---|
+| 1 | (0, 0, 1) | (0, 0, 0) | (0, 0, 0) | (0, 0, 1, 0, 0, 0) |
+| 2 | (0, 0, 1) | (0.5, 0, 0) | (0, −0.5, 0) | (0, 0, 1, 0, −0.5, 0) |
+
+**Step 3 — Apply the joints.** Set θ₁ = 30° and θ₂ = 60°. The PoE formula gives
+
+```text
+T = e^[S₁]θ₁ · e^[S₂]θ₂ · M  =  ┌ 0 −1  0  0.433 ┐
+                                │ 1  0  0  0.650 │
+                                │ 0  0  1  0     │
+                                └ 0  0  0  1     ┘
+```
+
+**Step 4 — Check it with trigonometry.** The hand's x = 0.5 cos 30° + 0.4 cos 90° = 0.433 m and y = 0.5 sin 30° + 0.4 sin 90° = 0.25 + 0.4 = 0.65 m. The hand has rotated by 30° + 60° = 90°, which is what the top-left 2×2 block of T says. Screw theory and schoolbook trigonometry agree, as they must.
+
+**Step 5 — See Chasles–Mozzi in action.** The displacement from home to the new pose is T · M⁻¹. Taking its matrix logarithm (the reverse of the exponential) gives one screw: ω = (0, 0, 1), θ = 90°, pitch 0, with its axis through the point (0.342, 0.092). In words, the hand's entire move equals a single 90° turn about that one point, the dashed arc in the diagram. Rotate the home hand position (0.9, 0) by 90° about (0.342, 0.092) and you land on (0.433, 0.65).
+
+**Step 6 — The Jacobian is just the joints' current screw axes.** The space [Jacobian](/atlas/concept/jacobian) maps joint speeds to the hand's twist, and its i-th column is joint i's screw axis *after* the joints before it have moved ([Lynch & Park, Definition 5.1](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). Joint 1 never moves, so column 1 is S₁. Joint 2's axis has been carried by joint 1 to q = (0.433, 0.25, 0), so column 2 is (0, 0, 1, −ω × q) = (0, 0, 1, 0.25, −0.433, 0):
+
+```text
+        ┌ 0     0     ┐
+        │ 0     0     │
+Js  =   │ 1     1     │
+        │ 0     0.25  │
+        │ 0    −0.433 │
+        └ 0     0     ┘
+```
+
+Check one column physically: spin only joint 2 at 1 rad/s and the hand, 0.4 m straight above joint 2, should move at 0.4 m/s to the left. From the twist, hand velocity = v + ω × p = (0.25, −0.433, 0) + (0, 0, 1) × (0.433, 0.65, 0) = (−0.4, 0, 0) m/s. It does.
+
+**Step 7 — From force at the hand to joint torques.** Because twist · wrench is power, the joint torques needed to apply a wrench F at the hand are τ = Jᵀ F ([Lynch & Park, §5.2](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). Suppose the arm works in a vertical plane (gravity along −y) and its hand must hold up a 2 kg load. The hand must push up with f = (0, 2 × 9.81, 0) = (0, 19.62, 0) N at p = (0.433, 0.65, 0). The moment of that force about the space origin is m = p × f = (0, 0, 8.50) N·m, so F = (0, 0, 8.50, 0, 19.62, 0) and
+
+```text
+τ = Jsᵀ F = (8.50, 0) N·m
+```
+
+That matches intuition: joint 1 carries the load 0.433 m out horizontally, 0.433 × 19.62 ≈ 8.50 N·m, and joint 2 needs no torque at all because link 2 is vertical, so the load hangs straight down through it. (This counts only the load. The links' own weight would add to joint 1's torque; joint 2 would still need none in this pose, because link 2's weight also acts straight down through its axis.)
+
+The same calculation in Python, with the free *Modern Robotics* library (`pip install modern_robotics`):
+
+```python
+import numpy as np
+import modern_robotics as mr
+
+M = np.array([[1, 0, 0, 0.9], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+Slist = np.array([[0, 0, 1, 0, 0, 0],        # joint 1 screw axis
+                  [0, 0, 1, 0, -0.5, 0]]).T  # joint 2 screw axis (columns)
+theta = np.radians([30, 60])
+
+T = mr.FKinSpace(M, Slist, theta)       # hand pose: x 0.433, y 0.65
+Js = mr.JacobianSpace(Slist, theta)     # 6x2 space Jacobian
+p, f = T[:3, 3], np.array([0, 19.62, 0])
+F = np.r_[np.cross(p, f), f]            # wrench (moment, force) in the space frame
+print(T.round(3), (Js.T @ F).round(3))  # torques: [8.496 0.   ]
 ```
 
 ## Where you'll see it
 
-- **Robot arm kinematics.** In the *product of exponentials* formulation, [forward kinematics](/atlas/concept/forward-kinematics) is written by taking the hand's pose with every joint at zero, then applying each joint's screw motion in turn. You need only the joint axes and that one "home" pose, not a coordinate frame on every link ([Lynch & Park, ch. 4](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
-- **The Jacobian.** The [Jacobian](/atlas/concept/jacobian), which turns joint speeds into hand speed, has the joints' screw axes (in the current pose) as its columns ([Lynch & Park, ch. 5](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
-- **Grasping and contact.** When fingers hold an object, each contact can push only in certain directions; describing those forces as wrenches lets you check whether a grasp can resist any push ([Murray, Li & Sastry, ch. 5](https://pages.github.berkeley.edu/EECS-106/fa24-site/assets/MLS.pdf)).
-- **Teaching.** The textbook *Modern Robotics* (Lynch & Park, 2017), whose preprint is free to read online, builds its whole treatment of kinematics on screws.
+- **Robot arm kinematics.** The PoE formula above is how [forward kinematics](/atlas/concept/forward-kinematics) is taught in *Modern Robotics* (Lynch & Park) and *A Mathematical Introduction to Robotic Manipulation* (Murray, Li & Sastry), and it is the formulation behind the textbook's free code library ([NxRLab](https://github.com/NxRLab/ModernRobotics)).
+- **Velocity and singularities.** Because the Jacobian's columns are screw axes, a [singularity](/atlas/concept/singularity) is a pose where those axes stop spanning independent directions and the Jacobian loses rank: the hand cannot move in some direction, however the joints turn. In exchange, it can resist forces in that lost direction ([Lynch & Park, §5.3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). The example arm needs a slightly different view. Its 6×2 space Jacobian keeps rank 2 in every pose, because the two joint axes never coincide. The singularity shows up in the 2×2 Jacobian that maps joint speeds to the hand point's velocity (ẋ, ẏ): its determinant is 0.5 × 0.4 × sin θ₂, which is zero at θ₂ = 0° and 180°. The arm is then straight or folded, both joints can only push the hand at right angles to the arm, and it cannot move along it.
+- **Grasping and contact.** Each finger contact can only push, never pull, so it applies wrenches from a limited set. Writing them as wrenches lets you test whether a grasp can resist any disturbance, which is [force closure](/atlas/concept/force-closure) ([Murray, Li & Sastry, ch. 5](https://pages.github.berkeley.edu/EECS-106/fa24-site/assets/MLS.pdf); [Lynch & Park, ch. 12](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+- **ROS 2 messages.** A velocity command in ROS 2 is a `geometry_msgs/msg/Twist` (a `linear` and an `angular` vector) and a measured force is a `geometry_msgs/msg/Wrench` (`force` and `torque`) ([ROS 2 common_interfaces](https://github.com/ros2/common_interfaces/tree/rolling/geometry_msgs/msg)). They carry the same ingredients as a twist and a wrench, but linear first, and which frame and point they refer to is a convention of the topic, not part of the message.
 
-## Going deeper
+## Screw theory vs Denavit–Hartenberg
 
-For readers comfortable with linear algebra: the set of rigid-body poses forms the group **SE(3)**, and twists live in its Lie algebra **se(3)**. A screw motion of angle θ about axis S is the matrix exponential e^[S]θ, so a chain of joints is a product of exponentials: T(θ) = e^[S₁]θ₁ · e^[S₂]θ₂ ⋯ e^[Sₙ]θₙ · M, where M is the home pose ([Lynch & Park, ch. 3–4](https://hades.mech.northwestern.edu/index.php/Modern_Robotics); [Murray, Li & Sastry, ch. 2–3](https://pages.github.berkeley.edu/EECS-106/fa24-site/assets/MLS.pdf)).
+Both describe the same robot and give the same hand pose; they differ in what you have to write down ([Lynch & Park, §4.1 and Appendix C](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
 
-Compared with [Denavit-Hartenberg parameters](/atlas/concept/denavit-hartenberg), this avoids the rules for placing a frame on every link, and the joint axes can be read straight off a drawing of the robot. The cost is more mathematics up front.
+| | Product of exponentials (screw theory) | Denavit–Hartenberg |
+|---|---|---|
+| What you write | one 6-number screw axis per joint + the home pose M | 4 parameters per joint |
+| Link frames | none needed, only a base frame and a hand frame | one frame per link, placed by strict rules |
+| Revolute and prismatic joints | same form, just ω = 0 for a slider | different parameter is the variable |
+| Jacobian | columns are the joints' screw axes, read off directly | built from the chain of link frames |
+| Numbers per joint | 6 (more than the minimum) | 4 (the minimum) |
+| Where you meet it | *Modern Robotics*, Murray–Li–Sastry, PoE-based code | most of the robotics literature and many published robot models |
 
-The theory itself is much older than robots: Robert Stawell Ball's *A Treatise on the Theory of Screws* (Cambridge, 1900) set out screws, twists and wrenches for mechanics long before anyone applied them to robot arms ([Ball, 1900](https://archive.org/download/theoryscrews00ballrich/theoryscrews00ballrich.pdf)).
+If a datasheet gives you DH parameters, you can convert them to screw axes; *Modern Robotics* Appendix C shows how.
+
+## Going deeper: SE(3), Lie algebra and reciprocity
+
+For readers comfortable with linear algebra: the set of all rigid-body poses forms the Lie group **SE(3)**, and twists live in its Lie algebra **se(3)**. The 4×4 matrix [S] of a screw axis is an element of se(3); the exponential map takes it to a pose in SE(3), and the matrix logarithm goes back, which is exactly the constructive proof of the Chasles–Mozzi theorem ([Lynch & Park, §3.3.3](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). The identification of classical screw theory with this Lie-group structure, and the product-of-exponentials form of forward kinematics, are credited to Roger Brockett's 1983 paper "Robotic manipulators and the product of exponentials formula" ([Lynch & Park, §3.7 and §4.5](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+
+Three details that trip up students moving between books:
+
+- **Coordinate order.** *Modern Robotics* writes a twist as (ω, v) and a wrench as (m, f); Murray, Li & Sastry write twist coordinates as ξ = (v, ω) ([Murray, Li & Sastry, ch. 2](https://pages.github.berkeley.edu/EECS-106/fa24-site/assets/MLS.pdf)). The physics is identical; the matrices are permuted.
+- **Changing frames.** A twist moves between frames with the 6×6 adjoint matrix, V_a = [Ad_T_ab] V_b. A wrench uses the transpose of the adjoint taken the other way round, F_a = [Ad_T_ba]ᵀ F_b (equivalently F_b = [Ad_T_ab]ᵀ F_a). This is forced by power being frame-independent ([Lynch & Park, §3.3.2 and Proposition 3.27](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+- **Space vs body form.** Space-form screw axes are fixed in the base frame; body-form screw axes are fixed in the hand frame. They are related by Bᵢ = [Ad_M⁻¹] Sᵢ ([Lynch & Park, §4.1.3, eq. 4.16](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+
+Some authors build the subject from vectors and applied forces first, without coordinates, and bring in the Lie-group view only at the end. Minguzzi's open-access introduction takes this route and argues the theory is still too little known for how useful it is ([Minguzzi, 2013](https://arxiv.org/abs/1201.4497)).
+
+## A short history
+
+The screw axis of a rigid motion was described by the Italian mathematician Giulio Mozzi in 1763, and the result later became known after Michel Chasles, who reached it independently ([Minguzzi, 2013](https://arxiv.org/abs/1201.4497); [Lynch & Park, §3.7](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)). Robert Stawell Ball developed the full theory of screws, twists and wrenches in *The Theory of Screws* (1876) and the expanded *A Treatise on the Theory of Screws* (Cambridge, 1900), which is still cited as the classical reference ([Ball, 1900](https://archive.org/download/theoryscrews00ballrich/theoryscrews00ballrich.pdf)). After that it was largely forgotten, and fully rediscovered only in the second half of the 20th century ([Minguzzi, 2013](https://arxiv.org/abs/1201.4497)). Today it is the basis of leading robotics textbooks such as *Modern Robotics* and Murray–Li–Sastry, though most of the kinematics literature still uses Denavit–Hartenberg parameters ([Lynch & Park, §4.5](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
 
 ## Why it matters
 
-Screw theory turns robot motion into geometry you can see: every joint is a line in space, and every motion and force is measured along those lines. That makes kinematics, velocity and force one subject instead of three, which is why modern robotics courses teach it.
+Screw theory turns robot motion into geometry you can see: every joint is a line in space, and every motion and force is measured along those lines. Position (the PoE formula), velocity (the Jacobian) and force (τ = Jᵀ F) become one subject instead of three, using the same six numbers per joint. That is why textbooks such as *Modern Robotics* build on it, and why it is worth learning even if the robot you use is described in Denavit–Hartenberg parameters.
 
 ## Common questions
 
@@ -113,12 +279,20 @@ It is the idea that any movement of a solid object can be described as one screw
 
 ### What is the difference between a twist and a wrench?
 
-A twist describes motion: how fast the body is turning and moving. A wrench describes force: how hard it is being pushed and twisted. Both are six numbers built around a screw axis, and their dot product gives power.
+A twist describes motion: how fast the body is turning (ω) and moving (v). A wrench describes force: the twisting moment (m) and the push (f). Both are six numbers that can be pictured around a screw axis, and their dot product is power.
 
-### Is screw theory better than Denavit-Hartenberg?
+### What is the pitch of a screw in screw theory?
 
-Neither is wrong; both give the same robot pose. Screw theory (product of exponentials) needs no frame on each link and its joint axes are easy to read from a drawing. Denavit-Hartenberg uses only four numbers per joint, but each link needs a frame placed by strict rules ([Lynch & Park, appendix C](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
+Pitch is how far the motion slides along its axis per radian of rotation. A hinge has pitch zero, a slider has infinite pitch, and a screw joint has a fixed finite pitch such as 0.1 m/rad.
+
+### What is the product of exponentials formula?
+
+It is forward kinematics written with screws: T(θ) = e^[S₁]θ₁ ⋯ e^[Sₙ]θₙ M, where M is the hand's pose at home and each Sᵢ is a joint's screw axis. You need no frame on each link, only the joint axes and the home pose.
+
+### Is screw theory better than Denavit–Hartenberg?
+
+Neither is wrong; both give the same robot pose. Screw theory needs no frame on each link, treats sliders and hinges the same way and hands you the Jacobian almost for free. Denavit–Hartenberg uses the minimum of four numbers per joint and is the convention most of the robotics literature is written in ([Lynch & Park, §4.5](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)).
 
 ## Related
 
-[Forward kinematics](/atlas/concept/forward-kinematics) · [Jacobian](/atlas/concept/jacobian) · [Denavit-Hartenberg](/atlas/concept/denavit-hartenberg) · [Homogeneous transformation](/atlas/concept/homogeneous-transformation) · [Angular velocity](/atlas/concept/angular-velocity)
+[Forward kinematics](/atlas/concept/forward-kinematics) · [Jacobian](/atlas/concept/jacobian) · [Denavit–Hartenberg](/atlas/concept/denavit-hartenberg) · [Homogeneous transformation](/atlas/concept/homogeneous-transformation) · [Rotation matrix](/atlas/concept/rotation-matrix) · [Singularity](/atlas/concept/singularity) · [Force closure](/atlas/concept/force-closure)
