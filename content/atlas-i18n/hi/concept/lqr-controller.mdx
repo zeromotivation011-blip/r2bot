@@ -32,7 +32,7 @@ reviewed: 2026-11-28
 
 LQR को तीन चीज़ें चाहिए ([Tedrake, अध्याय 8](https://underactuated.mit.edu/lqr.html); [MathWorks `lqr`](https://www.mathworks.com/help/control/ref/lti.lqr.html)):
 
-1. रोबोट का **एक लीनियर (linear) मॉडल**, जो [स्टेट-स्पेस रूप](/atlas/concept/state-space-control) में लिखा हो: ẋ = Ax + Bu। यहाँ *x* स्टेट है (कोण, स्थितियाँ, वेग) और *u* इनपुट (input) है (टॉर्क, थ्रस्ट)।
+1. रोबोट का **एक लीनियर (linear) मॉडल**, जो स्टेट-स्पेस रूप में लिखा हो: ẋ = Ax + Bu। यहाँ *x* स्टेट है (कोण, स्थितियाँ, वेग) और *u* इनपुट (input) है (टॉर्क, थ्रस्ट)।
 2. **एक कॉस्ट (cost)** जो पूरे भविष्य के समय में त्रुटि और प्रयास को जोड़ती है: J = ∫ (xᵀQx + uᵀRu) dt। xᵀQx पद लक्ष्य से दूर होने की कीमत है; uᵀRu वापस लौटने में लगे प्रयास की कीमत है।
 3. **वेट (weight)**: Q पॉज़िटिव सेमी-डेफ़िनिट (positive semi-definite) होना चाहिए और R पॉज़िटिव डेफ़िनिट (positive definite) (व्यवहार में, आमतौर पर क्रमशः ग़ैर-ऋणात्मक और धनात्मक संख्याओं वाले डायगोनल (diagonal) मैट्रिक्स)।
 
@@ -130,4 +130,4 @@ Q तय करता है कि ड्रोन को हर त्रु�
 
 ## संबंधित
 
-[PID कंट्रोलर](/atlas/concept/pid-controller) · [मॉडल प्रेडिक्टिव कंट्रोल](/atlas/concept/model-predictive-control) · [स्टेट-स्पेस कंट्रोल](/atlas/concept/state-space-control) · [स्टेट ऑब्ज़र्वर](/atlas/concept/state-observer) · [पोल प्लेसमेंट](/atlas/concept/pole-placement)
+[PID कंट्रोलर](/atlas/concept/pid-controller) · [मॉडल प्रेडिक्टिव कंट्रोल](/atlas/concept/model-predictive-control) · [स्टेट ऑब्ज़र्वर](/atlas/concept/state-observer) · [पोल प्लेसमेंट](/atlas/concept/pole-placement) · [कालमैन फ़िल्टर](/atlas/concept/kalman-filter)

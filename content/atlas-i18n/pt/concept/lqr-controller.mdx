@@ -32,7 +32,7 @@ Reaja com suavidade demais e a vassoura cai. Reaja com violência demais e você
 
 O LQR precisa de três ingredientes ([Tedrake, cap. 8](https://underactuated.mit.edu/lqr.html); [MathWorks `lqr`](https://www.mathworks.com/help/control/ref/lti.lqr.html)):
 
-1. **Um modelo linear** do robô, escrito na [forma de espaço de estados](/atlas/concept/state-space-control) (*state-space*): ẋ = Ax + Bu. Aqui *x* é o estado (ângulos, posições, velocidades) e *u* é a entrada (torques, empuxo).
+1. **Um modelo linear** do robô, escrito na forma de espaço de estados (*state-space*): ẋ = Ax + Bu. Aqui *x* é o estado (ângulos, posições, velocidades) e *u* é a entrada (torques, empuxo).
 2. **Um custo** que soma erro e esforço ao longo de todo o tempo futuro: J = ∫ (xᵀQx + uᵀRu) dt. O termo xᵀQx é o preço de estar longe do alvo; uᵀRu é o preço do esforço usado para voltar.
 3. **Os pesos**: Q deve ser semidefinida positiva e R definida positiva (na prática, geralmente matrizes diagonais de números não negativos e positivos).
 
@@ -130,4 +130,4 @@ Nem sempre. O LQR lida com muitos estados acoplados ao mesmo tempo e calcula os 
 
 ## Relacionados
 
-[Controlador PID](/atlas/concept/pid-controller) · [Controle preditivo baseado em modelo](/atlas/concept/model-predictive-control) · [Controle no espaço de estados](/atlas/concept/state-space-control) · [Observador de estados](/atlas/concept/state-observer) · [Alocação de polos](/atlas/concept/pole-placement)
+[Controlador PID](/atlas/concept/pid-controller) · [Controle preditivo baseado em modelo](/atlas/concept/model-predictive-control) · [Observador de estados](/atlas/concept/state-observer) · [Alocação de polos](/atlas/concept/pole-placement) · [Filtro de Kalman](/atlas/concept/kalman-filter)
