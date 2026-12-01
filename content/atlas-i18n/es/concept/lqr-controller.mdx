@@ -32,7 +32,7 @@ Por eso el LQR es el controlador clásico para los problemas de «equilibrio»: 
 
 El LQR necesita tres ingredientes ([Tedrake, cap. 8](https://underactuated.mit.edu/lqr.html); [MathWorks `lqr`](https://www.mathworks.com/help/control/ref/lti.lqr.html)):
 
-1. **Un modelo lineal** del robot, escrito en [forma de espacio de estados](/atlas/concept/state-space-control): ẋ = Ax + Bu. Aquí *x* es el estado (ángulos, posiciones, velocidades) y *u* es la entrada (pares, empuje).
+1. **Un modelo lineal** del robot, escrito en forma de espacio de estados: ẋ = Ax + Bu. Aquí *x* es el estado (ángulos, posiciones, velocidades) y *u* es la entrada (pares, empuje).
 2. **Un costo** que suma el error y el esfuerzo a lo largo de todo el tiempo futuro: J = ∫ (xᵀQx + uᵀRu) dt. El término xᵀQx es el precio de estar lejos del objetivo; uᵀRu es el precio del esfuerzo empleado para volver.
 3. **Los pesos**: Q debe ser semidefinida positiva y R definida positiva (en la práctica, suelen ser matrices diagonales de números no negativos y positivos, respectivamente).
 
@@ -130,4 +130,4 @@ No siempre. El LQR maneja a la vez muchos estados acoplados y calcula sus gananc
 
 ## Relacionado
 
-[Controlador PID](/atlas/concept/pid-controller) · [Control predictivo basado en modelo](/atlas/concept/model-predictive-control) · [Control en espacio de estados](/atlas/concept/state-space-control) · [Observador de estado](/atlas/concept/state-observer) · [Asignación de polos](/atlas/concept/pole-placement)
+[Controlador PID](/atlas/concept/pid-controller) · [Control predictivo basado en modelo](/atlas/concept/model-predictive-control) · [Observador de estado](/atlas/concept/state-observer) · [Asignación de polos](/atlas/concept/pole-placement) · [Filtro de Kalman](/atlas/concept/kalman-filter)
