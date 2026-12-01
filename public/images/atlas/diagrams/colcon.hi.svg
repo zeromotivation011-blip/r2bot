@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">colcon build किसी ROS 2 वर्कस्पेस के साथ क्या करता है</title>
+  <desc id="d">colcon build से पहले और बाद में एक ROS 2 वर्कस्पेस। बाईं ओर src फ़ोल्डर में तीन पैकेज हैं: my_msgs, my_driver और my_app। तीर दिखाते हैं कि my_driver, my_msgs पर निर्भर है और my_app इन दोनों पर। बीच में colcon build हर package.xml से ये डिपेंडेंसी पढ़ता है और पैकेजों को क्रम से बिल्ड करता है: पहले my_msgs, फिर my_driver, फिर my_app। दाईं ओर src के बगल में तीन नए फ़ोल्डर बनते हैं: बीच की फ़ाइलों के लिए build, तैयार पैकेजों और उनकी सेटअप स्क्रिप्टों के लिए install, और बिल्ड लॉग के लिए log। नीचे वह चक्र है जिसे हर ROS 2 डेवलपर बार-बार दोहराता है: colcon build, फिर source install/setup.bash, फिर ros2 run या ros2 launch, फिर कोड बदलकर दोबारा बिल्ड।</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect width="640" height="420" rx="16" fill="#0f172a"/>
+  <text x="30" y="44" font-size="16" font-weight="700" fill="#e2e8f0">colcon build क्या करता है</text>
+  <text x="610" y="44" font-size="12" fill="#64748b" text-anchor="end">ROS 2 वर्कस्पेस</text>
+
+  <!-- left: src with packages -->
+  <rect x="30" y="66" width="176" height="226" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="46" y="90" font-size="13" font-weight="700" fill="#e2e8f0">ros2_ws/src/</text>
+  <text x="46" y="107" font-size="10.5" fill="#64748b">आपके पैकेज (आप लिखते हैं)</text>
+
+  <rect x="56" y="124" width="124" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="118" y="145" font-size="12" fill="#bae6fd" text-anchor="middle">my_msgs</text>
+  <rect x="56" y="184" width="124" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="118" y="205" font-size="12" fill="#bae6fd" text-anchor="middle">my_driver</text>
+  <rect x="56" y="244" width="124" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="118" y="265" font-size="12" fill="#bae6fd" text-anchor="middle">my_app</text>
+  <!-- dependency arrows (depends on) -->
+  <path d="M118 184 L118 160" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M118 244 L118 220" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M56 260 C36 240 36 160 52 144" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="126" y="175" font-size="10" fill="#94a3b8">निर्भर है</text>
+  <text x="126" y="235" font-size="10" fill="#94a3b8">निर्भर है</text>
+
+  <!-- middle: colcon -->
+  <rect x="236" y="66" width="168" height="226" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="320" y="90" font-size="13" font-weight="700" fill="#fde68a" text-anchor="middle">colcon build</text>
+  <text x="320" y="107" font-size="10.5" fill="#94a3b8" text-anchor="middle">हर package.xml पढ़कर</text>
+  <text x="320" y="122" font-size="10.5" fill="#94a3b8" text-anchor="middle">डिपेंडेंसी का क्रम तय करता है</text>
+  <circle cx="264" cy="148" r="11" fill="#f59e0b"/><text x="264" y="152" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="284" y="152" font-size="12" fill="#e2e8f0">my_msgs</text>
+  <circle cx="264" cy="190" r="11" fill="#f59e0b"/><text x="264" y="194" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">2</text>
+  <text x="284" y="194" font-size="12" fill="#e2e8f0">my_driver</text>
+  <circle cx="264" cy="232" r="11" fill="#f59e0b"/><text x="264" y="236" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+  <text x="284" y="236" font-size="12" fill="#e2e8f0">my_app</text>
+  <text x="320" y="270" font-size="10" fill="#94a3b8" text-anchor="middle">हर पैकेज अपने ही टूल से बिल्ड होता है</text>
+  <text x="320" y="284" font-size="10" fill="#94a3b8" text-anchor="middle">(CMake, setuptools)</text>
+  <path d="M208 178 L230 178" stroke="#f59e0b" stroke-width="2" marker-end="url(#b)"/>
+  <path d="M406 178 L428 178" stroke="#f59e0b" stroke-width="2" marker-end="url(#b)"/>
+
+  <!-- right: output folders -->
+  <rect x="434" y="66" width="176" height="226" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="450" y="90" font-size="13" font-weight="700" fill="#e2e8f0">नए, src/ के बगल में</text>
+  <text x="450" y="107" font-size="10.5" fill="#64748b">colcon इन्हें बनाता है</text>
+  <rect x="450" y="120" width="144" height="44" rx="6" fill="#1e293b" stroke="#94a3b8"/>
+  <text x="462" y="139" font-size="12" font-weight="600" fill="#e2e8f0">build/</text>
+  <text x="462" y="155" font-size="10" fill="#94a3b8">बीच की फ़ाइलें</text>
+  <rect x="450" y="172" width="144" height="56" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="462" y="191" font-size="12" font-weight="600" fill="#fde68a">install/</text>
+  <text x="462" y="206" font-size="10" fill="#94a3b8">तैयार पैकेज +</text>
+  <text x="462" y="220" font-size="10" fill="#94a3b8">source के लिए setup.bash</text>
+  <rect x="450" y="236" width="144" height="44" rx="6" fill="#1e293b" stroke="#94a3b8"/>
+  <text x="462" y="255" font-size="12" font-weight="600" fill="#e2e8f0">log/</text>
+  <text x="462" y="271" font-size="10" fill="#94a3b8">हर रन में क्या हुआ</text>
+
+  <!-- bottom loop -->
+  <text x="30" y="324" font-size="12" font-weight="700" fill="#e2e8f0">रोज़ का चक्र</text>
+  <rect x="30" y="336" width="150" height="40" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="105" y="361" font-size="12" fill="#fde68a" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">colcon build</text>
+  <rect x="214" y="336" width="200" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="314" y="361" font-size="12" fill="#bae6fd" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">source install/setup.bash</text>
+  <rect x="448" y="336" width="162" height="40" rx="8" fill="#1e293b" stroke="#94a3b8"/>
+  <text x="529" y="361" font-size="12" fill="#e2e8f0" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">ros2 run / launch</text>
+  <path d="M182 356 L208 356" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M416 356 L442 356" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M529 378 C529 404 105 404 105 382" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a)"/>
+  <text x="317" y="409" font-size="10.5" fill="#94a3b8" text-anchor="middle">कोड बदलिए, दोबारा बिल्ड कीजिए (हर नए टर्मिनल में एक बार source)</text>
+</svg>
