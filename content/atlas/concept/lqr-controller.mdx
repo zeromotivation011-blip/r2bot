@@ -1,13 +1,11 @@
 ---
-title: LQR Controller (Linear Quadratic Regulator)
+title: 'LQR Controller Explained: Q, R and a Cart-Pole Example'
 slug: lqr-controller
 bucket: concept
 category: control
 summary: >-
-  An LQR controller (linear quadratic regulator) is a feedback controller that computes the optimal
-  gains for the weights you choose: you say how much you care about errors (the Q matrix) and how
-  much you care about effort (the R matrix), and it returns the gains that balance the two. Drones,
-  balancing robots and cart-poles use it.
+  An LQR controller computes the best feedback gains for two weights you choose, Q for errors and
+  R for effort, shown here with a worked cart-pole example.
 difficulty: 4
 tags:
   - control
@@ -17,20 +15,26 @@ tags:
 seeAlso:
   - pid-controller
   - model-predictive-control
-  - state-space-control
   - state-observer
   - pole-placement
   - feedback-loop
-lastReviewed: 2026-11-22T00:00:00.000Z
+  - kalman-filter
+lastReviewed: 2026-12-01T00:00:00.000Z
 sources:
   - title: 'Underactuated Robotics, ch. 8 "Linear Quadratic Regulators" — Russ Tedrake (MIT course notes)'
     url: 'https://underactuated.mit.edu/lqr.html'
+  - title: 'Underactuated Robotics, ch. 3 "Acrobots, Cart-Poles, and Quadrotors" — Russ Tedrake (MIT course notes)'
+    url: 'https://underactuated.csail.mit.edu/acrobot.html'
   - title: 'lqr — Linear-Quadratic Regulator design (MathWorks Control System Toolbox reference)'
     url: 'https://www.mathworks.com/help/control/ref/lti.lqr.html'
   - title: 'Feedback Systems, ch. 6 "State Feedback" — Åström & Murray (free chapter PDF)'
     url: 'https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-statefbk_28Sep12.pdf'
+  - title: 'Guaranteed Margins for LQG Regulators — J. C. Doyle, IEEE Transactions on Automatic Control AC-23(4), 756–757, 1978 (author PDF)'
+    url: 'https://doyle.caltech.edu/images/doyle/6/62/GuaranteedMarginsLQGRegs.pdf'
   - title: 'Development, Implementation, and Experimental Outdoor Evaluation of Quadcopter Controllers for Computationally Limited Embedded Systems — Paredes et al. (arXiv 2105.14231)'
     url: 'https://arxiv.org/abs/2105.14231'
+  - title: 'scipy.linalg.solve_continuous_are — SciPy reference'
+    url: 'https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve_continuous_are.html'
 laymanExplanation: >-
   Imagine balancing a broom on your hand. You want the broom to stay upright (small error), but you
   do not want to fling your arm around wildly (small effort). An LQR controller turns that trade-off
@@ -59,6 +63,8 @@ quizQuestion:
 
 An **LQR controller** (short for **linear quadratic regulator**) is a feedback controller that works out its own gains. You describe the robot with a model, then state two preferences: how much you dislike each kind of **error** (the **Q** matrix) and how much you dislike using **effort** such as motor torque or thrust (the **R** matrix). LQR returns the one set of gains that best balances the two, and the robot applies them continuously: *control = −K × state*.
 
+This page goes from the idea to a working design: what Q and R mean, how the gain is computed, a **worked cart-pole example** with every number reproducible in a few lines of Python, how to run it on a microcontroller, and where LQR stops being enough.
+
 ## Start here: balancing a broom
 
 Balance a broom upright on your palm. Two things matter at once:
@@ -74,13 +80,17 @@ That is why LQR is the classic controller for "balancing" problems: Tedrake's MI
 
 LQR needs three ingredients ([Tedrake, ch. 8](https://underactuated.mit.edu/lqr.html); [MathWorks `lqr`](https://www.mathworks.com/help/control/ref/lti.lqr.html)):
 
-1. **A linear model** of the robot, written in [state-space form](/atlas/concept/state-space-control): ẋ = Ax + Bu. Here *x* is the state (angles, positions, velocities) and *u* is the input (torques, thrust).
+1. **A linear model** of the robot, written in state-space form: ẋ = Ax + Bu. Here *x* is the state (angles, positions, velocities) and *u* is the input (torques, thrust).
 2. **A cost** that adds up error and effort over all future time: J = ∫ (xᵀQx + uᵀRu) dt. The term xᵀQx is the price of being away from the target; uᵀRu is the price of the effort used to get back.
 3. **The weights**: Q must be positive semi-definite and R positive definite (in practice, usually diagonal matrices of non-negative and positive numbers).
 
 Solving the **algebraic Riccati equation**, SA + AᵀS − SBR⁻¹BᵀS + Q = 0, gives a matrix S, and from it the gain **K = R⁻¹BᵀS**. The controller is then simply **u = −Kx**: multiply the measured state by K, and that is the command. The expensive part (solving the Riccati equation) happens once, offline; running the controller is one matrix multiplication per time step.
 
-A solution exists when two conditions hold: the system is *stabilizable* (the inputs can influence every unstable part of the motion), and Q does not leave any unstable or marginally stable motion completely unpenalised (formally, (Q, A) has no unobservable mode on the imaginary axis) ([MathWorks `lqr`, Limitations](https://www.mathworks.com/help/control/ref/lti.lqr.html)). With Q = 0, for example, LQR has no reason to stabilise anything.
+A solution exists when two conditions hold: the system is *stabilizable* (the inputs can influence every unstable part of the motion), and Q does not leave any motion that neither grows nor dies away on its own completely unpenalised (formally, (Q, A) has no unobservable mode on the imaginary axis) ([MathWorks `lqr`, Limitations](https://www.mathworks.com/help/control/ref/lti.lqr.html)). With Q = 0, for example, LQR has no reason to stabilise anything.
+
+### Where K = R⁻¹BᵀS comes from
+
+For a linear model and a quadratic cost, the best possible remaining cost from any state turns out to be a quadratic too: **J\*(x) = xᵀSx**. Tedrake derives LQR this way, from the Hamilton–Jacobi–Bellman equation ([ch. 8](https://underactuated.mit.edu/lqr.html)). The HJB equation says that, at every instant, the best u minimises "error and effort now plus the rate at which the remaining cost changes", xᵀQx + uᵀRu + 2xᵀS(Ax + Bu), and that this minimum is zero. Setting the derivative with respect to u to zero gives 2Ru + 2BᵀSx = 0, so **u = −R⁻¹BᵀSx**. Putting that u back in and requiring the minimum to be zero for every x is exactly the Riccati equation above. So S is not an arbitrary intermediate: **xᵀSx is the total cost the controller will pay from state x**, which the worked example below uses.
 
 ## What Q and R mean on a drone
 
@@ -99,9 +109,9 @@ So, in the case of a drone, **Q defines which flight errors matter most** (drift
 
 A common starting point is **Bryson's rule**: set each diagonal entry of Q to 1 divided by the square of the largest error you can accept in that state, and each entry of R to 1 divided by the square of the largest input you can accept. MathWorks notes that this usually gives a reasonable first design but is "often just the starting point of a trial-and-error iterative design procedure" ([MathWorks `lqr`](https://www.mathworks.com/help/control/ref/lti.lqr.html)). Åström and Murray credit the rule to Bryson and Ho ([Feedback Systems, ch. 6](https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-statefbk_28Sep12.pdf)).
 
-## Try it: the gains change with Q and R
+## Warm-up: the gains change with Q and R
 
-The simplest system with a position and a velocity is the *double integrator*: a block on a frictionless track pushed by a force (ẋ₁ = x₂, ẋ₂ = u). This Python snippet computes its LQR gain with SciPy:
+The simplest system with a position and a velocity is the *double integrator*: a block on a frictionless track pushed by a force (ẋ₁ = x₂, ẋ₂ = u). This Python snippet computes its LQR gain with SciPy's Riccati solver ([SciPy `solve_continuous_are`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve_continuous_are.html)):
 
 ```python
 import numpy as np
@@ -125,6 +135,114 @@ Change the weights and watch the gains move (values computed with the code above
 | Q = diag(10, 1), R = 1 | 3.16, 2.71 | Position error is now expensive → stiffer, faster correction |
 | Q = diag(1, 1), R = 10 | 0.32, 0.86 | Force is now expensive → softer, slower correction |
 
+## Worked example: balancing a cart-pole
+
+The cart-pole is the "hello world" of balancing robots and the same problem as a two-wheeled self-balancing robot seen from the side: a cart on a track carries a pole on a free hinge, and the only way to keep the pole up is to push the cart. Every number below was computed with the code in this section, so you can reproduce it.
+
+![Left: a cart on a track carrying a pole that leans 10 degrees to the right; a motor force u pushes the cart, and the controller sets u to minus K times the state (cart position x, pole tilt phi and their speeds). Right, simulated with the full nonlinear model: the pole angle falls from 10 degrees to zero in about 0.15 seconds, overshoots to about minus 2.7 degrees and settles; the cart darts about 14.8 centimetres in the direction of the lean at 0.42 seconds and then returns to zero, all within about 2.5 seconds.](/images/atlas/diagrams/lqr-controller.svg)
+
+### Step 1: the model
+
+Tedrake gives the cart-pole's equations of motion for a cart of mass m_c and a mass m_p on a pole of length l, with no friction, measuring the angle θ from hanging straight down ([Underactuated Robotics, ch. 3](https://underactuated.csail.mit.edu/acrobot.html)):
+
+- ẍ = [f + m_p sin θ (l θ̇² + g cos θ)] / (m_c + m_p sin² θ)
+- θ̈ = [−f cos θ − m_p l θ̇² cos θ sin θ − (m_c + m_p) g sin θ] / [l (m_c + m_p sin² θ)]
+
+Take **m_c = 1 kg, m_p = 0.1 kg, l = 0.5 m, g = 9.81 m/s²**. For balancing, measure the tilt from upright instead: φ = π − θ, so φ = 0 is straight up and **positive φ means the pole leans towards +x**. Near upright, sin φ ≈ φ and cos φ ≈ 1, and the equations become linear. With state **z = (x, φ, ẋ, φ̇)** and input u = f:
+
+| | x | φ | ẋ | φ̇ |
+|---|---|---|---|---|
+| **A**, row ẋ | 0 | 0 | 1 | 0 |
+| **A**, row φ̇ | 0 | 0 | 0 | 1 |
+| **A**, row ẍ | 0 | −m_p g / m_c = **−0.981** | 0 | 0 |
+| **A**, row φ̈ | 0 | (m_c + m_p) g / (l m_c) = **21.58** | 0 | 0 |
+
+and **B = (0, 0, 1/m_c, −1/(l m_c)) = (0, 0, 1, −2)**. The eigenvalues of A are 0, 0 and **±4.65**: the +4.65 is the pole falling over, its tilt growing by a factor of e roughly every 0.2 s. (A sympy linearisation of Tedrake's full equations gives the same A and B.)
+
+### Step 2: the weights, by Bryson's rule
+
+Say we accept the cart up to **0.5 m** from its target, the pole up to **5°** (0.0873 rad) from upright, and a motor force up to **10 N**, and leave the two speeds free:
+
+- Q = diag(1/0.5², 1/0.0873², 0, 0) = **diag(4, 131.3, 0, 0)**
+- R = 1/10² = **0.01**
+
+### Step 3: solve and read the gains
+
+```python
+import numpy as np
+from scipy.linalg import solve_continuous_are
+
+mc, mp, l, g = 1.0, 0.1, 0.5, 9.81
+A = np.array([[0, 0, 1, 0],
+              [0, 0, 0, 1],
+              [0, -mp*g/mc, 0, 0],
+              [0, (mc + mp)*g/(l*mc), 0, 0]])
+B = np.array([[0], [0], [1/mc], [-1/(l*mc)]])
+Q = np.diag([1/0.5**2, 1/np.radians(5)**2, 0, 0])
+R = np.array([[1/10**2]])
+
+S = solve_continuous_are(A, B, Q, R)
+K = np.linalg.solve(R, B.T @ S)
+print(K)                              # [[ -20.  -158.73  -24.56  -24.48]]
+print(np.linalg.eigvals(A - B @ K))   # -11.24 ± 10.24j, -0.96 ± 0.88j
+```
+
+So the controller is **u = 20 x + 158.7 φ + 24.6 ẋ + 24.5 φ̇** (newtons, with x in metres and φ in radians). All four closed-loop poles now have negative real parts: the fast pair (−11.2 ± 10.2j) catches the pole, the slow pair (−0.96 ± 0.88j) brings the cart home.
+
+Read the signs, because they hold the whole idea of balancing:
+
+- **Pole leans towards +x → push towards +x.** At a 5° lean the controller pushes with 13.9 N: the cart drives *under* the pole, like your hand under the broom.
+- **Cart is 0.1 m past its target → push it *further* away**, with 2 N. This looks backwards, and it is the clever part: pushing the cart away tips the pole back towards the target, and only a pole leaning that way lets the cart return without dropping it. LQR found this "wrong way first" move by itself, from nothing but the model and the weights. A controller that simply pushed the cart towards its target would tip the pole away from the target instead.
+
+### Step 4: test it on the real (nonlinear) equations
+
+The gains came from the linear model, so check them on Tedrake's full equations. Starting 10° from upright, at rest:
+
+- The first push is **27.7 N**, the largest of the run. The cart darts **14.8 cm** towards the lean, reaching it at 0.42 s.
+- The pole is back at upright after about **0.15 s**, overshoots to about **−2.7°** so that it leans back towards the target, and the cart returns.
+- Everything is within 1° and 2 cm of the target after about **2.5 s**.
+
+Notice the 27.7 N: we "allowed" 10 N, but we also started at twice the 5° tilt we said we would accept. Bryson's rule is a starting point, not a promise. That is why every LQR design is checked in simulation, and why a real motor's force limit has to be tested (see *Limits* below).
+
+### Step 5: compare designs
+
+Same robot, same 10° start: the Bryson design against three designs that keep Q = identity and change only R (computed with the same code and the same nonlinear test):
+
+| Weights | Gain K (x, φ, ẋ, φ̇) | Slowest closed-loop pole | What you see |
+|---|---|---|---|
+| Bryson: Q = diag(4, 131.3, 0, 0), R = 0.01 | −20.0, −158.7, −24.6, −24.5 | −0.96 ± 0.88j | Hard first push (27.7 N), cart moves 14.8 cm, settled in 2.5 s |
+| Q = I, R = 0.1 | −3.16, −44.2, −5.62, −10.2 | −1.08 | Gentler, more cart travel |
+| Q = I, R = 1 | −1.00, −30.3, −2.23, −6.69 | −0.81 ± 0.50j | First push only 5.3 N, but the cart wanders 45 cm |
+| Q = I, R = 10 | −0.32, −25.7, −1.03, −5.58 | −0.41 ± 0.35j | Very gentle; the cart wanders 73 cm and takes 8.5 s to settle |
+
+Effort is cheap → strong, fast correction. Effort is dear → soft correction that needs more room and more time. The trade-off is now a dial you set on purpose instead of a side effect of hand-tuned gains.
+
+### Step 6: run it on a microcontroller
+
+A real controller runs at a fixed rate, so design for the sampled model. At 100 Hz (every 10 ms), discretise with a zero-order hold and solve the *discrete* Riccati equation:
+
+```python
+from scipy.signal import cont2discrete
+from scipy.linalg import solve_discrete_are
+
+Ad, Bd, *_ = cont2discrete((A, B, np.eye(4), np.zeros((4, 1))), dt=0.01, method='zoh')
+Sd = solve_discrete_are(Ad, Bd, Q, R)
+Kd = np.linalg.solve(R + Bd.T @ Sd @ Bd, Bd.T @ Sd @ Ad)
+print(Kd)   # [[ -17.71  -142.86  -21.83  -22.40]]
+```
+
+The discrete gains are slightly smaller than the continuous ones (the controller knows it will only act every 10 ms), and every closed-loop eigenvalue of Ad − Bd·Kd lies inside the unit circle (largest magnitude 0.99), so the sampled loop is stable. On the robot, the whole controller is four multiplications per tick:
+
+```c
+// every 10 ms
+float u = 17.71f*x + 142.86f*phi + 21.83f*xdot + 22.40f*phidot;  // u = -Kd z
+if (u >  U_MAX) u =  U_MAX;   // the motor's real limit: LQR does not know it
+if (u < -U_MAX) u = -U_MAX;
+setMotorForce(u);
+```
+
+The hard parts are not here: they are measuring x, φ and the two speeds cleanly (encoders, an [IMU](/atlas/concept/imu), a [complementary filter](/atlas/concept/complementary-filter) or a [Kalman filter](/atlas/concept/kalman-filter)), and turning "force" into a motor command.
+
 ## LQR vs PID
 
 | | [PID](/atlas/concept/pid-controller) | LQR |
@@ -135,22 +253,32 @@ Change the weights and watch the gains move (values computed with the code above
 | Needs every state measured? | No, only the error signal | Yes, the full state (or an estimate of it) |
 | Typical use | Motor speed, joint position, temperature | Balancing, hovering, attitude control |
 
-Neither is universally better. LQR is only as good as its model and its weights; the quadcopter study above flew PD, PID, LQR, LQR with integrators and explicit MPC controllers on the same airframe precisely to compare them in practice ([Paredes et al., 2021](https://arxiv.org/abs/2105.14231)).
+Neither is universally better. LQR is only as good as its model and its weights; the quadcopter study above flew PD, PID, LQR, LQR with integrators and explicit MPC controllers on the same airframe precisely to compare them in practice ([Paredes et al., 2021](https://arxiv.org/abs/2105.14231)). Note that the cart-pole gain above is itself a "PD on every state": proportional terms on x and φ, derivative terms on ẋ and φ̇. What LQR adds is choosing all eight numbers together, including the counter-intuitive sign on x.
+
+## Robustness: LQR's built-in safety margin
+
+A model is never exact, so how much error can the loop tolerate? Full-state LQR comes with a well-known guarantee: Doyle summarises it as "the now well-known guarantee of 60° phase and 6 dB gain margin" for these controllers, extended to the multi-input case by Safonov and Athans ([Doyle, 1978](https://doyle.caltech.edu/images/doyle/6/62/GuaranteedMarginsLQGRegs.pdf)). In plain words: the loop stays stable even if the actuator turns out half as strong as modelled (or any amount stronger), or adds up to 60° of phase lag.
+
+The reason is a property of the "return difference": for an LQR loop with a single input, |1 + L(jω)| ≥ 1 at every frequency, where L is the loop gain K(jωI − A)⁻¹B. The Nyquist plot can never enter the unit circle around −1. For the cart-pole design above, the smallest value of |1 + L(jω)| we computed over 10⁻³ to 10⁴ rad/s is **1.000**: it touches the bound and never goes below it.
+
+The catch: the guarantee only holds when the controller measures the **full state**. Once the state is estimated by a Kalman filter (LQG control), Doyle's note asked what margins remain and answered: "there are none". He gave a two-state example whose gain margin can be made arbitrarily small ([Doyle, 1978](https://doyle.caltech.edu/images/doyle/6/62/GuaranteedMarginsLQGRegs.pdf)). In practice, check the margins of the loop you actually build, estimator included.
 
 ## Limits, and what comes next
 
-- **It is linear.** Real robots are nonlinear, so LQR is designed around one operating point (upright, hovering). Tedrake describes it as "a local approximation of the optimal control solution for the nonlinear system": excellent near that point, not guaranteed far from it ([ch. 8](https://underactuated.mit.edu/lqr.html)).
-- **It needs the full state.** If some states are not measured (velocities often are not), pair LQR with a [state observer](/atlas/concept/state-observer) or a [Kalman filter](/atlas/concept/kalman-filter). LQR plus a Kalman filter is called **LQG** (linear quadratic Gaussian) control.
-- **It ignores limits.** Basic LQR does not know that a motor saturates or a joint has an end stop. [Model predictive control](/atlas/concept/model-predictive-control) keeps the same "cost of error plus cost of effort" idea but re-solves it every step with constraints.
+- **It is linear.** Real robots are nonlinear, so LQR is designed around one operating point (upright, hovering). Tedrake describes it as "a local approximation of the optimal control solution for the nonlinear system": excellent near that point, not guaranteed far from it ([ch. 8](https://underactuated.mit.edu/lqr.html)). The designs in Step 5 show it: in simulation, with unlimited motor force, all four catch a 60° tilt (the R = 10 design only by running the cart about 8 m) and none catches a 70° one.
+- **It needs the full state.** If some states are not measured (velocities often are not), pair LQR with a [state observer](/atlas/concept/state-observer) or a [Kalman filter](/atlas/concept/kalman-filter). LQR plus a Kalman filter is called **LQG** (linear quadratic Gaussian) control, and it loses the margins above.
+- **It ignores limits.** Basic LQR does not know that a motor saturates or a joint has an end stop; the clamp in the C snippet is added by hand. [Model predictive control](/atlas/concept/model-predictive-control) keeps the same "cost of error plus cost of effort" idea but re-solves it every step with constraints.
+- **It does not remove steady offsets by itself.** A constant push the model does not include (a slope, an unbalanced load) leaves a small permanent error. The usual fix is to add the integral of the error as an extra state, the "LQR with integrators" flown in the quadcopter study ([Paredes et al., 2021](https://arxiv.org/abs/2105.14231)).
 
 ## Going deeper
 
 For readers comfortable with linear algebra, Tedrake's chapter covers the extensions used on real robots ([Underactuated Robotics, ch. 8](https://underactuated.mit.edu/lqr.html)):
 
 - **Finite-horizon and time-varying LQR.** Instead of one constant K, the Riccati equation is integrated backwards in time to give a gain K(t). This is how a robot follows a planned trajectory (a flip, a jump, a swing-up) rather than holding one pose.
-- **Discrete-time LQR.** Digital controllers run at a fixed rate, so the discrete Riccati equation is solved instead; its infinite-horizon solution is the fixed point of the discrete recursion.
+- **Discrete-time LQR.** Digital controllers run at a fixed rate, so the discrete Riccati equation is solved instead, as in Step 6; its infinite-horizon solution is the fixed point of the discrete recursion.
 - **Cross terms.** The general cost adds 2xᵀNu, giving K = R⁻¹(BᵀS + Nᵀ) ([MathWorks `lqr`](https://www.mathworks.com/help/control/ref/lti.lqr.html)).
 - **Pole placement vs LQR.** [Pole placement](/atlas/concept/pole-placement) picks where the closed-loop poles go directly; LQR lets them land wherever the optimal trade-off puts them, which scales better to many inputs.
+- **Swing-up plus LQR.** LQR alone cannot lift a hanging pendulum to upright, which is far outside its linear region. A common design uses an energy-based swing-up controller to bring the pole near the top and switches to LQR to catch it; Tedrake's chapter 3 covers swing-up for the cart-pole and the acrobot ([ch. 3](https://underactuated.csail.mit.edu/acrobot.html)).
 
 ## Why it matters
 
@@ -166,10 +294,18 @@ It is a controller that calculates the best feedback gains for you. You give it 
 
 Q sets how strongly the drone should fight each error: drifting from its position, tilting, or spinning. R sets how costly it is to use thrust and torque. A larger Q gives tighter, faster flight; a larger R gives smoother flight with less motor effort. Bryson's rule (1 over the square of the largest acceptable error or input) is a common starting point.
 
+### How do I choose Q and R?
+
+Start with Bryson's rule: 1 over the square of the largest error you accept in each state, 1 over the square of the largest input you accept. Simulate, look at the peak effort and the response, then adjust: raise a Q entry to make that error shrink faster, raise R if the motors are working too hard. In the cart-pole example, Bryson's weights gave a 2.5 s recovery from a 10° tilt with a 27.7 N first push.
+
 ### Is LQR better than PID?
 
 Not always. LQR handles many coupled states at once and computes its gains from a model, which makes it a strong choice for balancing and hovering. PID needs no model and is simpler to run on one loop. In practice LQR is limited by how good the model is, and it needs the full state measured or estimated.
 
+### What is the difference between LQR and LQG?
+
+LQR assumes you can measure the whole state. LQG adds a Kalman filter that estimates the state from noisy, partial measurements, then feeds the estimate to the LQR gain. LQR alone comes with guaranteed robustness margins; LQG does not ([Doyle, 1978](https://doyle.caltech.edu/images/doyle/6/62/GuaranteedMarginsLQGRegs.pdf)).
+
 ## Related
 
-[PID controller](/atlas/concept/pid-controller) · [Model predictive control](/atlas/concept/model-predictive-control) · [State-space control](/atlas/concept/state-space-control) · [State observer](/atlas/concept/state-observer) · [Pole placement](/atlas/concept/pole-placement)
+[PID controller](/atlas/concept/pid-controller) · [Model predictive control](/atlas/concept/model-predictive-control) · [State observer](/atlas/concept/state-observer) · [Pole placement](/atlas/concept/pole-placement) · [Kalman filter](/atlas/concept/kalman-filter)
