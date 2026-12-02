@@ -154,7 +154,7 @@ def ts(t):
 
 
 def ass_escape(s):
-    return s.replace('\\', '\\\\').replace('{', '(').replace('}', ')').replace('\n', ' ')
+    return s.replace('\\', '\\\\').replace('{', '(').replace('}', ')').replace('\n', '\\N')  # a newline in scene text is an ASS hard line break
 
 
 def build_ass(words, scenes, total, brand):
