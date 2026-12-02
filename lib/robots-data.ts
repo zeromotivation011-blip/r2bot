@@ -2555,7 +2555,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'The command center that supports TUG is included whether a hospital buys or leases the robot.',
     ],
     imageAlt: 'Aethon TUG autonomous mobile robot towing a cart through a hospital corridor',
-    metaTitle: 'TUG by Aethon — Specs, Price & How It Works',
+    metaTitle: 'Aethon TUG Hospital Delivery Robot — Specs & How It Works',
     metaDescription:
       'Aethon TUG hospital robot: 1,000 lb payload, laser and sonar navigation, elevator control, 150+ hospitals since 2004. Sourced specs and how it works.',
     atlasSlug: 'autonomous-mobile-robot',
