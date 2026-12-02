@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">एक सरल गियर ट्रेन और एक कंपाउंड गियर ट्रेन</title>
+  <desc id="d">बाईं ओर: एक सरल गियर ट्रेन। मोटर का 12 दाँतों वाला गियर 30 दाँतों वाले एक आइडलर गियर को घुमाता है, और वह 36 दाँतों वाले आउटपुट गियर को; हर गियर अपने अलग शाफ़्ट पर है। आइडलर हिसाब से कट जाता है, इसलिए अनुपात 36 बटा 12, यानी 3:1 है, और आउटपुट उसी दिशा में घूमता है जिसमें मोटर। दाईं ओर: एक कंपाउंड गियर ट्रेन। मोटर का 12 दाँतों वाला गियर 36 दाँतों वाले गियर को घुमाता है; उसी शाफ़्ट पर जुड़ा 12 दाँतों वाला एक गियर 48 दाँतों वाले आउटपुट गियर को घुमाता है। स्टेजों के अनुपात गुणा होते हैं, 3 गुणा 4, जिससे 12:1 मिलता है।</desc>
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+  </defs>
+  <rect width="640" height="430" rx="16" fill="#0f172a"/>
+  <text x="30" y="44" font-size="16" font-weight="700" fill="#e2e8f0">गियर ट्रेन: सरल बनाम कंपाउंड</text>
+  <line x1="315" y1="70" x2="315" y2="352" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- SIMPLE (letter-spacing dropped: it breaks Devanagari conjuncts) -->
+  <text x="30" y="80" font-size="12" font-weight="700" fill="#94a3b8">सरल ट्रेन</text>
+  <!-- motor 12T r19 at (56,210) -->
+  <circle cx="56" cy="210" r="19" fill="#1e293b" stroke="#f59e0b" stroke-width="5" stroke-dasharray="3 3"/>
+  <circle cx="56" cy="210" r="3" fill="#f59e0b"/>
+  <text x="56" y="252" font-size="11" fill="#fcd34d" text-anchor="middle">12 दाँते</text>
+  <text x="56" y="268" font-size="10" fill="#fcd34d" text-anchor="middle">मोटर</text>
+  <!-- idler 30T r48 at (123,210) -->
+  <circle cx="123" cy="210" r="48" fill="#1e293b" stroke="#94a3b8" stroke-width="5" stroke-dasharray="3 3"/>
+  <circle cx="123" cy="210" r="3" fill="#94a3b8"/>
+  <text x="123" y="236" font-size="11" fill="#cbd5e1" text-anchor="middle">30 दाँते</text>
+  <text x="123" y="278" font-size="10" fill="#cbd5e1" text-anchor="middle">आइडलर</text>
+  <!-- output 36T r58 at (229,210) -->
+  <circle cx="229" cy="210" r="58" fill="#1e293b" stroke="#38bdf8" stroke-width="5" stroke-dasharray="3 3"/>
+  <circle cx="229" cy="210" r="3" fill="#38bdf8"/>
+  <text x="229" y="236" font-size="11" fill="#7dd3fc" text-anchor="middle">36 दाँते</text>
+  <text x="229" y="288" font-size="10" fill="#7dd3fc" text-anchor="middle">आउटपुट</text>
+  <!-- rotation arrows: motor cw, idler ccw, output cw -->
+  <path d="M40 176 A 34 34 0 0 1 76 180" fill="none" stroke="#4ade80" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M146 150 A 64 64 0 0 0 100 150" fill="none" stroke="#4ade80" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M200 140 A 76 76 0 0 1 262 144" fill="none" stroke="#4ade80" stroke-width="2" marker-end="url(#m)"/>
+  <text x="30" y="318" font-size="12" fill="#e2e8f0">अनुपात = (30/12) × (36/30) = 36/12 = <tspan font-weight="700" fill="#fcd34d">3 : 1</tspan></text>
+  <!-- caption wrapped onto two lines so it stays left of the divider -->
+  <text x="30" y="338" font-size="11" fill="#94a3b8">आइडलर हिसाब से कट जाता है;</text><text x="30" y="352" font-size="11" fill="#94a3b8">आउटपुट मोटर की ही दिशा में घूमता है।</text>
+
+  <!-- COMPOUND -->
+  <text x="340" y="80" font-size="12" font-weight="700" fill="#94a3b8">कंपाउंड ट्रेन</text>
+  <!-- 36T r58 at (443,176) -->
+  <circle cx="443" cy="176" r="58" fill="#1e293b" stroke="#94a3b8" stroke-width="5" stroke-dasharray="3 3"/>
+  <text x="414" y="150" font-size="11" fill="#cbd5e1" text-anchor="middle">36 दाँते</text>
+  <!-- motor 12T r19 at (366,176) -->
+  <circle cx="366" cy="176" r="19" fill="#1e293b" stroke="#f59e0b" stroke-width="5" stroke-dasharray="3 3"/>
+  <circle cx="366" cy="176" r="3" fill="#f59e0b"/>
+  <text x="366" y="216" font-size="11" fill="#fcd34d" text-anchor="middle">12 दाँते</text>
+  <text x="366" y="230" font-size="10" fill="#fcd34d" text-anchor="middle">मोटर</text>
+  <!-- 48T r77 at (526,224), in front of the 36T -->
+  <circle cx="526" cy="224" r="77" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="3 3"/>
+  <circle cx="526" cy="224" r="3" fill="#38bdf8"/>
+  <text x="550" y="250" font-size="11" fill="#7dd3fc" text-anchor="middle">48 दाँते (आउटपुट)</text>
+  <!-- 12T on the 36T's shaft, front -->
+  <circle cx="443" cy="176" r="19" fill="#334155" stroke="#e2e8f0" stroke-width="5" stroke-dasharray="3 3"/>
+  <circle cx="443" cy="176" r="3" fill="#e2e8f0"/>
+  <text x="443" y="106" font-size="10" fill="#cbd5e1" text-anchor="middle">36 और 12 दाँतों वाले गियर एक ही शाफ़्ट पर कसकर लगे</text>
+  <text x="340" y="318" font-size="12" fill="#e2e8f0">अनुपात = (36/12) × (48/12) = 3 × 4 = <tspan font-weight="700" fill="#fcd34d">12 : 1</tspan></text>
+  <text x="340" y="338" font-size="11" fill="#94a3b8">स्टेजों के अनुपात गुणा होते हैं। 48 दाँतों वाला गियर सिर्फ़</text><text x="340" y="352" font-size="11" fill="#94a3b8">साझा शाफ़्ट पर लगे छोटे 12 दाँतों वाले गियर से मेश करता है।</text>
+
+  <!-- footer -->
+  <rect x="30" y="366" width="580" height="44" rx="8" fill="#1e293b"/>
+  <text x="320" y="386" font-size="11" fill="#e2e8f0" text-anchor="middle">हर जोड़ी: अनुपात = चालित गियर के दाँते ÷ चालक गियर के दाँते।  आउटपुट: रफ़्तार ÷ अनुपात, टॉर्क × अनुपात × दक्षता।</text>
+  <text x="320" y="402" font-size="11" fill="#94a3b8" text-anchor="middle">हर बाहरी मेश घुमाव की दिशा उलट देता है।</text>
+</svg>
