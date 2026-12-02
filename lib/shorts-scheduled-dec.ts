@@ -76,7 +76,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Emergency stop', href: '/atlas/concept/emergency-stop' }, { label: 'Functional safety', href: '/atlas/concept/functional-safety' }, { label: 'Robot safety', href: '/atlas/concept/robot-safety' }], next: 'watchdog-timer',
   },
   {
-    slug: 'suction-gripper', title: 'Suction Grippers: Why They Need Flat, Smooth Surfaces', course: 'hands', ids: ['V_IZMFukLL8'], publishAt: '2026-12-07T18:00:00Z',
+    slug: 'suction-gripper', title: 'Suction Grippers: Why They Need Flat, Smooth Surfaces', course: 'hands', ids: ['PPTLvWeLb8A'], publishAt: '2026-12-07T18:00:00Z',
     summary: 'A suction cup holds by sealing against a surface and pulling the air out. If air can leak back in, the grip is gone.',
     what: [
       'A suction gripper presses a soft cup against an object and a pump or venturi removes the air inside. The air outside the cup is now pushing harder than the thin air inside, and that pressure difference holds the object against the cup.',
@@ -90,7 +90,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Suction gripper', href: '/atlas/concept/suction-gripper' }, { label: 'Vacuum gripper', href: '/atlas/concept/vacuum-gripper' }, { label: 'End effector', href: '/atlas/concept/end-effector' }], next: 'gecko-grippers',
   },
   {
-    slug: 'gps-indoors', title: 'Why a Robot’s GPS Stops Working Indoors', course: 'senses', ids: ['nsDZbRtOGlo'], publishAt: '2026-12-08T15:00:00Z',
+    slug: 'gps-indoors', title: 'Why a Robot’s GPS Stops Working Indoors', course: 'senses', ids: ['yMqgTbHEVvI'], publishAt: '2026-12-08T15:00:00Z',
     summary: 'GPS works by timing faint radio signals from satellites. Roofs and walls block or bounce those signals, so indoor robots use other ways to find their position.',
     what: [
       'Each GPS satellite sends a signal saying exactly what time it is on board. The receiver measures how late each signal arrives, which gives its distance to that satellite. With four or more satellites it can solve for its position and for its own clock error at the same time.',
