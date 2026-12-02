@@ -77,3 +77,21 @@ Everything after the render is a database call, so no key ever appears in a shel
 ## Posting slots (IST, in `autopilot.publish_slots`)
 
 R2BOT 20:30 and 23:30 (global: India evening, Europe afternoon/evening, US morning/lunch) · Raj Study 07:00 and 19:00 · Raj Chaupal 07:15 and 19:15.
+
+## Explainer Shorts (Raj Chaupal "आज की खबर, कल का इतिहास"; any brand with numbers to show)
+
+Use `autopilot/factory/render_explainer.py <package.json> <out.mp4>` instead of render_short.py when the
+script is built on facts and numbers. It draws designed data cards (big number, vote bars, column chart,
+both-sides cards, checklist, CTA) over stock footage, word-timed captions, and a source line on every scene.
+The package format is in the script's docstring; `autopilot/factory/explainer/example-lok-sabha-543.json`
+is the approved reference (Ravi, 2 Dec 2026). Extra setup: `pip install --break-system-packages -q playwright`
+(Chrome at /usr/bin/google-chrome, or set CHROME). About 4 minutes for a 60 s Short.
+
+Footage rules (Ravi: "relevant stock image and footage should be there"):
+- Search Pexels videos AND photos for each scene, look at the thumbnails, then PIN the choice
+  (`pexels_video` or `pexels_photo` id). Never publish a `query` pick you have not looked at.
+- Footage must match the place and subject named on screen. No other country's parliament, no other state's
+  assembly (Pexels "parliament of india" returns Rashtrapati Bhavan, Vidhana Soudha and Dhaka: none of these
+  is the Lok Sabha). If no true footage exists, use honest generic footage (flag, Delhi street, documents).
+- Read `<out>.check.jpg` (one frame per scene) before publishing; re-render if text overlaps or footage is off.
+- Credit the footage in the description from `<out>.json`.
