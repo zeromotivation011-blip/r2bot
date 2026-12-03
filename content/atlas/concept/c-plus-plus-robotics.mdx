@@ -98,7 +98,7 @@ Two consequences matter for robots:
 - **Speed.** Compiled C++ does the same arithmetic in a fraction of the time (measured below).
 - **Control over timing.** In C++ you decide when memory is taken and given back. There is no garbage collector that pauses your program at a moment it chooses. A balancing robot or an arm in motion cares less about average speed than about never being late.
 
-The price is effort. C++ gives every value a fixed type that the compiler checks, to compile before you run, and to think about who owns each piece of memory. Mistakes that Python would catch with a clear error can, in C++, become crashes or silent wrong values. That is why many people learn Python first and add C++ when they need it.
+The price is effort. C++ asks you to give every value a fixed type that the compiler checks, to compile before you run, and to think about who owns each piece of memory. Mistakes that Python would catch with a clear error can, in C++, become crashes or silent wrong values. That is why many people learn Python first and add C++ when they need it.
 
 ## Where you meet C++ in robotics
 
@@ -153,7 +153,7 @@ On one core of a 2.1 GHz Intel Xeon cloud virtual machine (g++ 13.3 with `-std=c
 | C++17 | 0.11 s | about 11 ns |
 | Python (loop inside a function) | 1.5 to 2.0 s | about 150 to 200 ns |
 
-C++ was about **15 to 18 times faster** here. Your own numbers will differ with the machine and compiler, but a gap of ten times or more on plain arithmetic loops is common between compiled C++ and interpreted Python.
+C++ was about **14 to 18 times faster** here. Your own numbers will differ with the machine and compiler, but a gap of ten times or more on plain arithmetic loops is common between compiled C++ and interpreted Python.
 
 Now the honest part: 200 nanoseconds is 0.02% of a 1-millisecond loop. For one PID controller, Python's speed is not the problem. What decides the language for a control loop is **predictability**: the loop must finish before its deadline every single time, and the occasional slow iteration matters more than the average. That is where C++'s control over memory and timing counts, as the next section explains. Speed starts to decide things when the work is heavy: thousands of points in a laser scan, millions of pixels in a camera frame, or a planner checking thousands of arm poses for collisions.
 
@@ -263,7 +263,7 @@ ROS 2 Humble and Jazzy require **C++17** as their minimum language standard ([RE
 - **Learning old C++.** Raw `new`/`delete`, raw arrays and manual memory management are what the C++ Core Guidelines tell you to avoid. Use the standard library and smart pointers.
 - **Rewriting everything in C++.** If a Python node keeps up and its timing does not matter, leave it. Move to C++ the node that is too slow or must be on time.
 - **Allocating inside the control loop.** Growing a vector, building a string for a log line or creating a message object every cycle can cause the very delays real-time code must avoid. Prepare everything before the loop.
-- **Capturing the wrong thing in a callback.** A lambda that captures a local variable by reference is left pointing at a variable that no longer exists once it goes out of scope, which is undefined behaviour. In ROS 2 callbacks, capture `this` or copy what you need.
+- **Capturing the wrong thing in a callback.** A lambda that captures a local variable by reference is left pointing at a variable that no longer exists once it goes out of scope; using it after that is undefined behaviour. In ROS 2 callbacks, capture `this` or copy what you need.
 - **Ignoring compiler warnings.** The ament_cmake template that `ros2 pkg create` uses already turns on `-Wall -Wextra -Wpedantic` for GCC and Clang ([template](https://github.com/ros2/ros2cli/blob/jazzy/ros2pkg/ros2pkg/resource/ament_cmake/CMakeLists.txt.em)); keep them on and treat warnings as bugs.
 
 ## Where you'll see it
@@ -294,7 +294,7 @@ REP 2000 sets C++17 as the minimum language standard for ROS 2 Humble and Jazzy,
 
 ### Is C++ faster than Python for robotics?
 
-For plain computation, yes, by a large factor: about 15 to 18 times in the PID measurement above. But for many robot tasks the deciding difference is predictable timing, not raw speed, and Python code that calls C++ libraries such as OpenCV runs most of its work at C++ speed.
+For plain computation, yes, by a large factor: about 14 to 18 times in the PID measurement above. But for many robot tasks the deciding difference is predictable timing, not raw speed, and Python code that calls C++ libraries such as OpenCV runs most of its work at C++ speed.
 
 ## Related
 
