@@ -47,7 +47,7 @@ Full [ROS 2](/atlas/concept/ros2) needs a real computer — but a robot is full 
 
 ## The problem it solves
 
-A microcontroller (an [MCU](/atlas/concept/microcontroller)) has kilobytes of memory and no operating system in the usual sense — far too little to run standard ROS 2 and its [DDS](/atlas/concept/dds-middleware) middleware. Traditionally you'd write custom firmware and bridge it to ROS over a serial protocol. micro-ROS removes that seam: it's a **lightweight ROS 2 client** designed to fit on the MCU, so the chip can publish [topics](/atlas/concept/ros-topic), offer services, and use parameters like any other [node](/atlas/concept/ros-node).
+A microcontroller (an [MCU](/atlas/concept/microcontroller)) has kilobytes of memory and no operating system in the usual sense — far too little to run standard ROS 2 and its [DDS](/atlas/concept/dds-middleware) middleware. Traditionally you'd write custom firmware and bridge it to ROS over a serial protocol. micro-ROS removes that seam: it's a **lightweight ROS 2 client** designed to fit on the MCU, so the chip can publish [topics](/atlas/concept/ros2-topics), offer services, and use parameters like any other [node](/atlas/concept/ros-node).
 
 ```diagram
 { "type": "flow", "title": "ROS 2 all the way to the chip", "nodes": ["Microcontroller", "micro-ROS client", "micro-ROS agent", "Main ROS 2 DDS network"], "caption": "The tiny client on the MCU talks to an 'agent' on the main computer, which bridges it into the full DDS graph — so the chip appears as a normal ROS node." }

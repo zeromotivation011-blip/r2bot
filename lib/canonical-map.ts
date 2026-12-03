@@ -162,6 +162,13 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * exponentials queries; denavit-hartenberg keeps DH, forward-kinematics and
  * jacobian keep their own terms and link back.
  *
+ * 3 Dec 2026 (task 51): /atlas/concept/ros2-topics had ~8.7 average position
+ * and 1 click on ~59 impressions as a ~360-word stub, beside a second entry on
+ * the same idea (ros-topic). It owns the ROS 2 topic queries (what a topic is,
+ * ros2 topic commands, topic QoS, "subscriber not receiving"); ros-topic 308s
+ * here, quality-of-service keeps every QoS policy in depth and the ROS 2 fix
+ * page owns the exact "nodes can't see each other" error.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -254,6 +261,13 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'what is colcon': '/atlas/concept/colcon',
   'colcon build': '/atlas/concept/colcon',
   'colcon ros2': '/atlas/concept/colcon',
+  'ros2 topic': '/atlas/concept/ros2-topics',
+  'ros2 topics': '/atlas/concept/ros2-topics',
+  'ros 2 topics': '/atlas/concept/ros2-topics',
+  'ros topic': '/atlas/concept/ros2-topics',
+  'what is a ros topic': '/atlas/concept/ros2-topics',
+  'ros2 topic list': '/atlas/concept/ros2-topics',
+  'ros2 topic echo': '/atlas/concept/ros2-topics',
   costmap: '/atlas/concept/costmap',
   'what is a costmap': '/atlas/concept/costmap',
   'costmap ros2': '/atlas/concept/costmap',

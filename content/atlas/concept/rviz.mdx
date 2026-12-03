@@ -48,7 +48,7 @@ A robot's inner life is invisible — streams of numbers for lidar points, trans
 
 ## What it does
 
-RViz subscribes to [topics](/atlas/concept/ros-topic) and **renders them in 3D**: the lidar's [point cloud](/atlas/concept/point-cloud), the camera image, the robot's own model (from its [URDF](/atlas/concept/urdf)), the [tf](/atlas/concept/tf-transform) coordinate frames, the occupancy map, the planned path, detected objects. You assemble a view by adding "displays," each tied to a topic. Whatever the robot is publishing, RViz can show.
+RViz subscribes to [topics](/atlas/concept/ros2-topics) and **renders them in 3D**: the lidar's [point cloud](/atlas/concept/point-cloud), the camera image, the robot's own model (from its [URDF](/atlas/concept/urdf)), the [tf](/atlas/concept/tf-transform) coordinate frames, the occupancy map, the planned path, detected objects. You assemble a view by adding "displays," each tied to a topic. Whatever the robot is publishing, RViz can show.
 
 ```diagram
 { "type": "flow", "title": "Topics in, 3D picture out", "nodes": ["Robot publishes topics", "RViz subscribes", "Renders in 3D", "Engineer sees + debugs"], "caption": "RViz is a window onto the robot's data — lidar, frames, paths, maps — overlaid in one 3D scene so mismatches jump out visually." }
