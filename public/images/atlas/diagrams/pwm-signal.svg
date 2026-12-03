@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">PWM: duty cycle sets the average; a servo reads the pulse width</title>
+  <desc id="d">Three PWM waveforms at the same frequency switch between 0 V and 5 V with duty cycles of 25%, 50% and 75%. A dashed line through each shows the average voltage: 1.25 V, 2.5 V and 3.75 V, because the average equals the duty cycle times the supply. The period is the time for one on-off cycle and the frequency is one divided by the period. Below, a hobby servo signal: a pulse repeats every 20 ms (50 Hz) and its width, about 1 ms to 2 ms with 1.5 ms at the centre, sets the servo's position rather than its power.</desc>
+  <rect width="640" height="480" rx="16" fill="#0f172a"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#f8fafc">PWM: the share of time "on" sets the average</text>
+  <text x="30" y="62" font-size="12.5" fill="#94a3b8">Same frequency, three duty cycles, 5 V supply. Average = duty cycle × supply.</text>
+
+  <!-- row labels -->
+  <g font-size="13" fill="#e2e8f0" font-weight="600">
+    <text x="30" y="108">25%</text>
+    <text x="30" y="183">50%</text>
+    <text x="30" y="258">75%</text>
+  </g>
+  <g font-size="11.5" fill="#f59e0b">
+    <text x="532" y="114">avg 1.25 V</text>
+    <text x="532" y="179">avg 2.5 V</text>
+    <text x="532" y="244">avg 3.75 V</text>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M80 120 V80 H110 V120 H200 V80 H230 V120 H320 V80 H350 V120 H440 V80 H470 V120 H520"/>
+    <path d="M80 195 V155 H140 V195 H200 V155 H260 V195 H320 V155 H380 V195 H440 V155 H500 V195 H520"/>
+    <path d="M80 270 V230 H170 V270 H200 V230 H290 V270 H320 V230 H410 V270 H440 V230 H520"/>
+  </g>
+  <g stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5">
+    <line x1="80" y1="110" x2="520" y2="110"/>
+    <line x1="80" y1="175" x2="520" y2="175"/>
+    <line x1="80" y1="240" x2="520" y2="240"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.2">
+    <line x1="200" y1="280" x2="200" y2="290"/>
+    <line x1="320" y1="280" x2="320" y2="290"/>
+    <line x1="200" y1="285" x2="320" y2="285"/>
+  </g>
+  <text x="260" y="304" font-size="11" fill="#94a3b8" text-anchor="middle">one period T (frequency = 1/T)</text>
+  <text x="62" y="84" font-size="10" fill="#64748b" text-anchor="end">5 V</text>
+  <text x="62" y="124" font-size="10" fill="#64748b" text-anchor="end">0 V</text>
+  <line x1="30" y1="318" x2="610" y2="318" stroke="#1e293b" stroke-width="2"/>
+  <text x="30" y="346" font-size="15" font-weight="700" fill="#f8fafc">A servo reads the pulse width as a position</text>
+  <text x="30" y="366" font-size="12" fill="#94a3b8">A pulse every 20 ms (50 Hz), about 1 ms to 2 ms wide; 1.5 ms is the centre.</text>
+  <text x="30" y="382" font-size="12" fill="#94a3b8">The 1-2 ms range is a convention, not a strict standard.</text>
+  <g fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M80 440 V405 H103 V440 H380 V405 H403 V440 H410"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.2">
+    <line x1="80" y1="448" x2="80" y2="458"/>
+    <line x1="380" y1="448" x2="380" y2="458"/>
+    <line x1="80" y1="453" x2="380" y2="453"/>
+  </g>
+  <text x="230" y="470" font-size="11" fill="#94a3b8" text-anchor="middle">20 ms</text>
+  <text x="110" y="418" font-size="11.5" fill="#e2e8f0">1.5 ms pulse = centre</text>
+  <g font-size="11.5" fill="#cbd5e1">
+    <text x="440" y="414">~1 ms: one end</text>
+    <text x="440" y="432">1.5 ms: centre</text>
+    <text x="440" y="450">~2 ms: other end</text>
+  </g>
+  <text x="610" y="470" font-size="9.5" fill="#475569" text-anchor="end">r2bot.in</text>
+</svg>

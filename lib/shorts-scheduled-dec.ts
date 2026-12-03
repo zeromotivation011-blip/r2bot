@@ -104,7 +104,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'GPS / GNSS', href: '/atlas/concept/gps-gnss' }, { label: 'RTK GPS', href: '/atlas/concept/rtk-gps' }, { label: 'Localisation', href: '/atlas/concept/localisation' }, { label: 'Odometry', href: '/atlas/concept/odometry' }], next: 'qr-navigation',
   },
   {
-    slug: 'payload-vs-reach', title: 'Payload vs Reach: Why Robot Arms Lift Less When Stretched Out', course: 'motion', ids: ['UMdm4xFb3iI'], publishAt: '2026-12-08T18:00:00Z',
+    slug: 'payload-vs-reach', title: 'Payload vs Reach: Why Robot Arms Lift Less When Stretched Out', course: 'motion', ids: ['BEvK4Q00k-Q'], publishAt: '2026-12-08T18:00:00Z',
     summary: 'The same weight is much harder to hold far from the shoulder. That one fact shapes how big a robot arm’s motors have to be.',
     what: [
       'Hold a full bottle close to your chest, then hold it at arm’s length. The bottle weighs the same, but your shoulder works much harder. Torque is force times distance, so doubling the distance from the joint doubles the twisting load on it.',
@@ -118,7 +118,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Torque', href: '/atlas/concept/torque' }, { label: 'Workspace', href: '/atlas/concept/workspace' }, { label: 'Robot arm', href: '/atlas/concept/robot-arm' }], next: 'torque-vs-speed',
   },
   {
-    slug: 'qr-navigation', title: 'How Robots Use QR Codes on the Floor to Know Where They Are', course: 'work', ids: ['BfzrxU99suk'], publishAt: '2026-12-09T15:00:00Z',
+    slug: 'qr-navigation', title: 'How Robots Use QR Codes on the Floor to Know Where They Are', course: 'work', ids: ['HvtxE_sG6Xo'], publishAt: '2026-12-09T15:00:00Z',
     summary: 'Many warehouse robots read square 2D codes, similar to QR codes, stuck to the floor. Each code is a known spot on the map, so the robot corrects its position every time it drives over one.',
     what: [
       'Between markers, the robot estimates its position by counting wheel turns. That estimate slowly drifts. A camera pointing at the floor reads a printed square code, whose exact position is stored in the map. As soon as the robot sees one, it knows precisely where it is and which way it is facing.',

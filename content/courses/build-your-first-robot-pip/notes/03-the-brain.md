@@ -83,7 +83,7 @@ Inside `loop()`, the board runs your instructions **in order, top to bottom**: L
 
 A digital pin has two states. `pinMode(pin, OUTPUT)` makes a pin an output ([Arduino reference](https://github.com/arduino/reference-en/blob/master/Language/Functions/Digital%20IO/pinMode.adoc)). Then `digitalWrite(pin, HIGH)` sets it to 5 V (3.3 V on 3.3 V boards) and `digitalWrite(pin, LOW)` to 0 V ([Arduino reference](https://github.com/arduino/reference-en/blob/master/Language/Functions/Digital%20IO/digitalWrite.adoc)). The same page warns that if you forget `pinMode(..., OUTPUT)`, an LED on that pin "may appear dim", because `digitalWrite()` has turned on a weak internal pull-up resistor instead.
 
-To get "in between" levels, such as half speed for a motor, boards switch a pin on and off very fast: that is [PWM](/atlas/concept/pwm), which you will use with motors.
+To get "in between" levels, such as half speed for a motor, boards switch a pin on and off very fast: that is [PWM](/atlas/concept/pwm-signal), which you will use with motors.
 
 ## Why an LED needs a resistor
 

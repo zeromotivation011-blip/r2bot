@@ -49,7 +49,7 @@ How does the board tell the servo which angle? With a **pulse**: the signal wire
 - **The pulse width.** "The normal pulse width range is 1.0 ms to 2.0 ms", "with 1.5 ms corresponding to the servo's 'neutral' point" ([Pololu](https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface)).
 - **How often.** "The typical pulse period is around 20 ms, which corresponds to a frequency of 50 Hz" ([Pololu](https://www.pololu.com/blog/17/servo-control-interface-in-detail)). And "the exact frequency does not matter" (Pololu, blog 16): the servo reads the width, not the gaps between pulses.
 
-That is a form of [PWM](/atlas/concept/pwm), but read differently from Pip's motor speed. A 1.5 ms pulse every 20 ms is on for only 1.5 ÷ 20 = 7.5% of the time; the servo does not care about that percentage, only the 1.5 ms.
+That is a form of [PWM](/atlas/concept/pwm-signal), but read differently from Pip's motor speed. A 1.5 ms pulse every 20 ms is on for only 1.5 ÷ 20 = 7.5% of the time; the servo does not care about that percentage, only the 1.5 ms.
 
 **There is no standard range.** Pololu: "there is no standard minimum and maximum pulse width", and "moving from 1.0 ms to 2.0 ms will yield about 90 degrees of servo movement" on a typical servo (blog 17). So read your datasheet:
 
@@ -182,7 +182,7 @@ They also differ when the signal stops. For analog servos, "if you stop sending 
 - **Compare the ranges.** Change `attach` to plain `attach(SHOULDER_PIN)`, upload, and compare where the horn sits at 45° and 135° with the 500–2500 version.
 - **Watch it.** The Quick Lessons [Servo Motor Explained](/shorts/servo-motor), [Feedback Control Explained](/shorts/feedback-control) and [Gain and Damping](/shorts/gain-and-damping).
 - **On screen.** Tune a loop in the [PID visualizer](/visualizer/pid): turn the gain up and watch it overshoot.
-- **Read more in the Atlas:** [servo motor](/atlas/concept/servo-motor), [feedback loop](/atlas/concept/feedback-loop), [PWM](/atlas/concept/pwm), [encoder](/atlas/concept/encoder) and [stepper motor](/atlas/concept/stepper-motor), a different way to hold a position.
+- **Read more in the Atlas:** [servo motor](/atlas/concept/servo-motor), [feedback loop](/atlas/concept/feedback-loop), [PWM](/atlas/concept/pwm-signal), [encoder](/atlas/concept/encoder) and [stepper motor](/atlas/concept/stepper-motor), a different way to hold a position.
 
 ## What's next
 

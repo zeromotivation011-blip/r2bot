@@ -1,71 +1,250 @@
 ---
-title: PWM Signal in Robotics
-summary: >-
-  Pulse-Width Modulation (PWM) is the standard technique for controlling motor
-  speed, LED brightness, and servo position. Found in every microcontroller and
-  every robot.
-category: hardware
-lastReviewed: 2026-05-21T00:00:00.000Z
-sources:
-  - title: 'Pulse-width modulation'
-    url: 'https://en.wikipedia.org/wiki/Pulse-width_modulation'
-tags:
-  - pwm
-  - signal
-  - control
-seeAlso:
-  - pwm
-  - motor-driver
-  - servo-motor
-  - arduino-control
-difficulty: 3
-laymanExplanation: >-
-  Pulse-Width Modulation (PWM) is a method of encoding a continuous value (like
-  a motor power level) into a digital signal by rapidly switching it on and off.
-  The fraction of time the signal is 'on' — called the duty cycle — represents
-  the encoded value.
-realRobotsThatUseThis: []
-indianExample: ''
-relatedTerms: []
-prerequisiteTerms: []
-unlocksTerms: []
-quizQuestion:
-  q: ''
-  options: []
-  answer: 0
-  explanation: ''
-mindBlowingFact: ''
-industryApplications: []
-difficultyLabel: Classroom
-technicalDefinition: >-
-  Pulse-Width Modulation (PWM) is the standard technique for controlling motor
-  speed, LED brightness, and servo position. Found in every microcontroller and
-  every robot.
+title: 'PWM Explained: Duty Cycle, Frequency, Motors and Servos'
 slug: pwm-signal
 bucket: concept
+category: hardware
+summary: >-
+  PWM switches a signal on and off fast; the share of time it is on, the duty cycle, sets the average power. Frequency, motor drivers and servo pulses explained.
+difficulty: 2
+difficultyLabel: Classroom
+lastReviewed: 2026-12-03T00:00:00.000Z
+tags:
+  - pwm
+  - electronics
+  - motor-control
+  - microcontroller
+seeAlso:
+  - motor-driver
+  - h-bridge
+  - servo-motor
+  - dc-motor
+  - electronic-speed-controller
+  - microcontroller
+relatedTerms:
+  - motor-driver
+  - h-bridge
+  - servo-motor
+  - dc-motor
+prerequisiteTerms:
+  - microcontroller
+unlocksTerms:
+  - motor-driver
+  - h-bridge
+  - electronic-speed-controller
+  - field-oriented-control
+sources:
+  - title: 'Arduino, analogWrite() reference (duty cycle 0-255, PWM pins and frequency for each board, pins 5 and 6 note)'
+    url: 'https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/'
+  - title: 'Arduino, Secrets of Arduino PWM (timers, fast and phase-correct PWM, frequency arithmetic)'
+    url: 'https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/'
+  - title: 'Microchip AN905, Brushed DC Motor Fundamentals (average voltage = duty x supply, 4-20 kHz rule of thumb)'
+    url: 'https://ww1.microchip.com/downloads/en/AppNotes/00905B.pdf'
+  - title: 'Texas Instruments, DRV8833 dual H-bridge motor driver datasheet (PWM control of motor speed, fast and slow decay)'
+    url: 'https://www.ti.com/lit/ds/symlink/drv8833.pdf'
+  - title: 'Texas Instruments SLVA321A, Current Recirculation and Decay Modes (dead time, shoot-through, slow decay braking)'
+    url: 'https://www.ti.com/lit/an/slva321a/slva321a.pdf'
+  - title: 'SparkFun, Hobby Servo Tutorial (50 Hz pulse train, 1-2 ms pulses, 1.5 ms centre)'
+    url: 'https://learn.sparkfun.com/tutorials/hobby-servo-tutorial/all'
+  - title: 'Arduino Servo library, Servo.h (default 544-2400 µs pulse range, 20 ms refresh)'
+    url: 'https://github.com/arduino-libraries/Servo/blob/master/src/Servo.h'
+  - title: 'Espressif, ESP-IDF LED Control (LEDC): PWM frequency and duty resolution are interdependent'
+    url: 'https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html'
+youtubeSearchQuery: PWM pulse width modulation explained duty cycle motor
+laymanExplanation: >-
+  PWM is a way for a digital chip, which can only switch a pin fully on or fully off, to deliver
+  "some" power instead of all or nothing. It flicks the output on and off many times a second, and
+  the fraction of each cycle that it stays on (the duty cycle) sets the average. A motor fed 50% PWM
+  runs at roughly half speed; an LED fed 25% PWM looks dimmer.
+technicalDefinition: >-
+  Pulse-width modulation encodes a value in the width of the pulses of a fixed-frequency rectangular
+  wave. The duty cycle D is the fraction of each period the signal is high, and an ideal load that
+  averages the wave sees V_average = D x V_supply. On a microcontroller a hardware timer counts up
+  (and, in phase-correct mode, back down) and a compare register sets where in each count the
+  output switches, so frequency and duty resolution both come from the timer clock. In robotics PWM
+  drives motor speed through an H-bridge driver, sets LED brightness, and, in a different
+  convention, commands hobby servos by the width of a 1-2 ms pulse repeated about every 20 ms.
+realRobotsThatUseThis: []
+indianExample: ''
+industryApplications:
+  - Speed control of brushed DC motors through H-bridge motor drivers
+  - Position commands to hobby servos in robot arms, grippers and RC models
+  - Dimming LEDs efficiently, instead of dropping the extra voltage in a variable resistor
+  - Current regulation inside stepper and motor driver chips
+mindBlowingFact: >-
+  On an Arduino Uno R3, analogWrite() runs at two different frequencies: about 980 Hz on pins 5 and
+  6 and about 490 Hz on the other PWM pins, because those pins hang off different timers set to
+  different PWM modes. The newer UNO R4 uses 490 Hz on every PWM pin.
+quizQuestion:
+  q: >-
+    A 12 V brushed DC motor is driven by PWM at a 25% duty cycle. Ideally, what average voltage does
+    the motor see?
+  options:
+    - '12 V, because the pulses are still 12 V tall'
+    - '3 V'
+    - '9 V'
+    - '0.25 V'
+  answer: 1
+  explanation: >-
+    The average voltage is the duty cycle times the supply: 0.25 x 12 V = 3 V. Each pulse is the
+    full 12 V, but the motor winding smooths the pulses, so the motor responds to the average.
 ---
 
-# PWM Signal in Robotics
+**PWM (pulse-width modulation)** is a way to get an "in-between" amount of power out of a digital pin that can only be fully on or fully off. The pin switches on and off many times a second, and the fraction of each cycle that it stays on, the **duty cycle**, sets the average. Run a motor at a 50% duty cycle and it sees, ideally, half the supply voltage; run an LED at 25% and it looks dimmer. Almost every robot uses PWM somewhere between its controller and its motors.
 
-## What is it?
+## Start here: PWM in plain words
 
-Pulse-Width Modulation (PWM) is a method of encoding a continuous value (like a motor power level) into a digital signal by rapidly switching it on and off. The fraction of time the signal is 'on' — called the duty cycle — represents the encoded value.
+Imagine a desk fan with only two settings, full and off, and you want a gentle breeze. Flick the switch on for one second and off for one second and you feel gusts. Now imagine flicking it hundreds of times a second: the blades cannot speed up and slow down that fast, so they settle at a steady, slower speed. The fan is still only ever fully on or fully off; what changed is the share of time it is on.
 
-## How it works
+That is PWM. A microcontroller does the flicking with a hardware timer, thousands of times faster than a hand could, and the thing on the other end (a motor, an LED, a heater) responds to the average because it cannot follow every single pulse. Arduino's own tutorial puts it this way: repeat the on-off pattern fast enough with an LED "and the result is as if the signal is a steady voltage between 0 and Vcc controlling the brightness of the LED" ([Secrets of Arduino PWM](https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/)).
 
-A PWM signal has two parameters: frequency (cycles per second) and duty cycle (% of each cycle the signal is HIGH). At 50% duty cycle, the average voltage is half the supply. A motor connected via PWM through a driver runs at half its top speed. Frequencies range from 1 kHz to 50 kHz depending on application — too low causes audible whine, too high stresses the driver.
+![PWM explained. Three PWM waveforms at the same frequency with duty cycles of 25%, 50% and 75%; the dashed line through each shows the average voltage on a 5 V supply: 1.25 V, 2.5 V and 3.75 V. The period is the time for one on-off cycle; frequency is one divided by the period. Below, a hobby servo signal: the pulse repeats every 20 ms and its width, from about 1 ms to 2 ms with 1.5 ms at the centre, sets the position, not the power.](/images/atlas/diagrams/pwm-signal.svg)
 
-## Real-world example
+## The two numbers that define a PWM signal
 
-Every Arduino pin marked with a tilde (~) supports PWM. RC servos use a 50 Hz PWM where pulse width 1–2 ms maps to position 0–180°. ESCs for drones use 50–500 Hz PWM (now increasingly DShot digital signals).
+**Duty cycle** is the fraction of each period the signal is high, written as a percentage. 0% is always off, 100% is always on, 50% is on half the time.
 
-## Why it matters for robotics
+**Frequency** is how many on-off cycles happen each second. The **period** is one cycle's length, so a 1 kHz signal has a 1 ms period, and a 25% duty cycle at 1 kHz means 0.25 ms on, 0.75 ms off.
 
-PWM is the universal interface between digital controllers and analog actuators. You cannot build a robot that moves without using PWM somewhere.
+For a load that averages the pulses, the duty cycle sets the average voltage. Microchip's application note on brushed DC motors gives the relation directly:
 
-## See also
+> V_average = D × V_supply
 
-- [Pwm](/atlas/concept/pwm)
-- [Motor Driver](/atlas/concept/motor-driver)
-- [Servo Motor](/atlas/concept/servo-motor)
-- [Arduino Control](/atlas/concept/arduino-control)
+and the example that goes with it: a motor rated at 15,000 RPM at 12 V will ideally turn at 7,500 RPM at a 50% duty cycle, because speed and duty cycle are proportional ([Microchip AN905](https://ww1.microchip.com/downloads/en/AppNotes/00905B.pdf)). "Ideally" matters: the note itself names heat, commutator wear and load as things that change a real motor's behaviour, and the driver loses a little too, which is why a robot that needs an exact speed measures it with an [encoder](/atlas/concept/encoder) and corrects the duty cycle in a [PID loop](/atlas/concept/pid-controller).
+
+| Duty cycle | Arduino `analogWrite` value (0-255) | Average on a 5 V pin (ideal) | Average on a 12 V motor supply (ideal) |
+|---|---|---|---|
+| 0% | 0 | 0 V | 0 V |
+| 25% | 64 | 1.25 V | 3 V |
+| 50% | 128 | 2.5 V | 6 V |
+| 75% | 191 | 3.75 V | 9 V |
+| 100% | 255 | 5 V | 12 V |
+
+The `analogWrite` values are rounded: on the default 8-bit scale the value runs from 0 (always off) to 255 (always on), so 128 is just over half ([Arduino analogWrite()](https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/)).
+
+## Why the average is what counts
+
+PWM only works because the load smooths the pulses. Different loads smooth in different ways:
+
+- **A DC motor** smooths electrically and mechanically. AN905 notes that "the motor winding acts as a low pass filter so a PWM waveform of sufficient frequency will generate a stable current in the motor winding", and the spinning rotor's inertia evens out what is left.
+- **An LED** does not smooth at all: it really is fully on and fully off. Your eye does the averaging, so if the frequency is high enough you see a steady, dimmer light.
+- **An RC filter** (a resistor and capacitor) can turn PWM into a real steady voltage. Arduino lists "providing an analog output; if the digital output is filtered" as one of PWM's uses.
+
+This is also why PWM is efficient. The switch in the driver is either fully on (very little voltage across it) or fully off (no current through it), so it wastes far less power than a resistor or a linear regulator dropping the extra voltage as heat.
+
+## How a microcontroller makes PWM
+
+You could make PWM in software by switching a pin on, waiting, switching it off and waiting again. Arduino's tutorial shows exactly that (`digitalWrite`, `delayMicroseconds(100)`, then the rest of a 1 ms period for about 10% at 1 kHz) and lists the problems: any interrupt adds jitter, the processor can do nothing else meanwhile, and the timing constants are hard to get right ([Secrets of Arduino PWM](https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/)). Real projects use **hardware PWM**.
+
+Inside the chip, a **timer** counts clock ticks over and over. A **compare register** holds a number; when the count passes it, the output pin switches. A higher compare value keeps the pin high for more of each count, which is a higher duty cycle. Two modes are common:
+
+- **Fast PWM**: the timer counts 0 to the top value, then jumps back to 0. The frequency is the timer clock divided by (top + 1).
+- **Phase-correct PWM**: the timer counts up to the top and back down, which makes a more symmetrical pulse at roughly half the frequency.
+
+This is where the classic Arduino Uno's two frequencies come from. On the Uno R3 (ATmega328P), the 16 MHz clock goes through a prescaler of 64 on all three timers. Timer 0 (pins 5 and 6) runs fast PWM: 16 MHz / 64 / 256 = 976.6 Hz. Timers 1 and 2 (pins 9, 10, 11 and 3) run phase-correct PWM: 16 MHz / 64 / 510 = 490.2 Hz ([Secrets of Arduino PWM](https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/)). The `analogWrite()` reference rounds these to 980 Hz and 490 Hz, and other boards differ: the UNO R4 runs 490 Hz on every PWM pin, 732 Hz on MKR and Zero boards, 500 Hz on the GIGA R1 and Nano 33 BLE, 1000 Hz on the Due ([Arduino analogWrite()](https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/)).
+
+### Frequency versus resolution
+
+Duty-cycle resolution is the number of distinct steps the timer can count per period. With a fixed timer clock, a faster PWM frequency leaves fewer ticks per period, so fewer steps. Espressif states it plainly for the ESP32: "the frequency and the duty resolution are interdependent. The higher the PWM frequency, the lower the duty resolution which is available, and vice versa" ([ESP-IDF LEDC](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html)). With the ESP32's 80 MHz APB clock, a 20 kHz period is 80,000,000 / 20,000 = 4,000 ticks, enough for 11-bit resolution (2,048 steps) but not 12-bit (4,096). At the extreme, the documentation says the LEDC can reach 40 MHz with a 1-bit duty resolution, which fixes the duty cycle at 50%.
+
+## PWM and motors: you need a driver
+
+A microcontroller pin can switch a signal but cannot supply the current a motor draws, and a robot's drive motor usually has to run in both directions. Both jobs fall to a [motor driver](/atlas/concept/motor-driver), usually built around an [H-bridge](/atlas/concept/h-bridge): four switches arranged so current can flow through the motor either way. The microcontroller sends logic-level PWM; the driver switches the motor's own supply in step with it.
+
+A motor winding is an inductor, and an inductor's current cannot stop instantly. Every time the PWM switches off, that current needs somewhere to go, which TI calls **recirculation current**. The DRV8833 datasheet describes the two choices a driver makes during the off part of each cycle ([TI DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf)):
+
+| Off-time mode | What the H-bridge does | What the motor feels |
+|---|---|---|
+| **Fast decay** (coast) | The bridge is disabled and the current flows back through the switches' body diodes. | Current falls quickly; between pulses the motor tends to coast. |
+| **Slow decay** (brake) | The motor winding is shorted through the bridge. | Current falls slowly between pulses. Held continuously, it brakes: TI's decay-modes note says shorting the back-EMF "results in a very quick rotor stop" ([SLVA321A](https://www.ti.com/lit/an/slva321a/slva321a.pdf)). |
+
+On the DRV8833 you pick the mode with the inputs: PWM on one input with the other held low gives fast decay; holding one input high and applying PWM to the other gives slow decay (the datasheet's "PWM Control of Motor Speed" table). In slow-decay mode the logic is inverted: the motor is driven while the PWM input is low, so `analogWrite(pin, 64)` on that input gives about 75% drive, not 25%.
+
+Inside the driver, the high-side and low-side switch in the same leg of the bridge must never be on at the same time, or the supply is shorted straight through them ("shoot-through"). Drivers add a short **dead time** in which all the switches are off while the current hands over, and the body diodes or external diodes carry it during that gap ([TI SLVA321A](https://www.ti.com/lit/an/slva321a/slva321a.pdf)).
+
+### Choosing a PWM frequency for a motor
+
+Frequency is a trade-off. AN905: "Too low a frequency will result in a noisy motor at low speeds and sluggish response to changes in duty cycle. Too high a frequency lessens the efficiency of the system due to switching losses in the switching devices." Its rule of thumb is **4 kHz to 20 kHz**, "high enough that audible motor noise is attenuated" while switching losses stay small, and it advises experimenting for each motor.
+
+The Uno R3's default 490 Hz and 980 Hz (and the R4's 490 Hz) are well below that range. They work for LEDs and for getting a small robot moving, but if a motor whines or responds poorly at low duty cycles, raising the PWM frequency is a common fix. Pick the timer with care: on the Uno R3, Timer 0 keeps time for `millis()`, the Servo library takes over Timer 1 (pins 9 and 10), and the Arduino reference warns that `tone()` interferes with PWM on pins 3 and 11 ([tone()](https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/)).
+
+## A different use: servo signals
+
+A hobby [servo motor](/atlas/concept/servo-motor) also takes PWM, but reads it in a different way. Here the pulse width is not an amount of power; it is a **command for a position**. SparkFun describes the standard signal: pulses repeat at a 20 ms (50 Hz) interval and vary between 1 and 2 ms wide, with the servo at the centre of its range at 1.5 ms. Common servos rotate over about 90° across that 1-2 ms range, and SparkFun stresses that the 1-2 ms range "is more of a convention than a hard-and-fast standard": some servos accept shorter and longer pulses for more travel, and some are mechanically limited ([SparkFun Hobby Servo Tutorial](https://learn.sparkfun.com/tutorials/hobby-servo-tutorial/all)).
+
+Inside, a potentiometer on the output shaft measures the actual angle, and the servo's circuit drives its motor until the angle matches the pulse it is receiving: a small [feedback loop](/atlas/concept/feedback-loop) in every servo. Arduino's Servo library sends 544 µs for 0° and 2,400 µs for 180° by default, starts at 1,500 µs and refreshes every 20 ms, and lets you pass your own minimum and maximum to `attach()` to match a particular servo ([Arduino Servo.h](https://github.com/arduino-libraries/Servo/blob/master/src/Servo.h)). Those defaults are wider than the 1-2 ms many servos expect, and SparkFun warns that driving a servo beyond its limits "can cause damage, such as stripped gears"; its own example uses `attach(9, 1000, 2000)`. Start there and widen the range only after checking a servo's real limits.
+
+| | Motor speed PWM | Servo position signal |
+|---|---|---|
+| What the width means | Average power (duty cycle) | Target angle |
+| Typical frequency | Hundreds of Hz (Arduino default) to about 20 kHz | About 50 Hz (20 ms period) |
+| Typical range | 0-100% duty | About 1-2 ms pulse (convention) |
+| Who smooths or decodes it | The motor winding and inertia | The servo's own control circuit |
+
+## A first program
+
+This drives a small DC motor through a driver whose speed input is on Arduino pin 9:
+
+```cpp
+const int MOTOR_PWM_PIN = 9;   // a PWM-capable pin on the Uno (490 Hz)
+
+void setup() {
+  // analogWrite does not need pinMode, but setting it is harmless
+  pinMode(MOTOR_PWM_PIN, OUTPUT);
+}
+
+void loop() {
+  analogWrite(MOTOR_PWM_PIN, 64);   // ~25% duty: slow
+  delay(2000);
+  analogWrite(MOTOR_PWM_PIN, 191);  // ~75% duty: faster
+  delay(2000);
+  analogWrite(MOTOR_PWM_PIN, 0);    // off
+  delay(1000);
+}
+```
+
+Three details from the Arduino reference are worth knowing. You do not need `pinMode()` before `analogWrite()`. `analogWrite()` has nothing to do with the analog input pins or `analogRead()`. And on pins 5 and 6, PWM duty cycles come out higher than expected, especially at low values, because that timer is shared with `millis()` and `delay()`, and the reference warns that a value of 0 may not fully turn the output off ([Arduino analogWrite()](https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/)). The PWM tutorial explains the extra duty as fast PWM's one-tick offset: it holds the output high for N+1 timer ticks when the compare value is N, and `analogWrite` special-cases 0 on that timer to switch the pin off. The tutorial adds that changing Timer 0's frequency breaks `millis()` and `delay()`, so leave pins 5 and 6 alone if you need a different frequency.
+
+To see what duty cycle does to a motor before wiring one, try the [motor control simulator](/visualizer/motor).
+
+## Common mistakes
+
+- **Driving a motor straight from a pin.** The pin cannot supply the current; use a [motor driver](/atlas/concept/motor-driver).
+- **Expecting a true voltage.** A meter on a PWM pin may read the average, but the pin is really switching between 0 V and full supply. Anything that needs a steady voltage needs a filter or a real DAC.
+- **Assuming duty cycle equals speed.** It sets the average voltage, and speed follows it only roughly: load, friction and heat pull it away from the ideal. A motor at a very low duty cycle may just hum without turning, because the average is too low to overcome friction.
+- **Using motor PWM on a servo, or servo pulses on a motor driver.** They are different conventions on the same kind of wave.
+- **Changing a timer's frequency without checking what else uses it.** On the Uno, Timer 0 also keeps time for `millis()` and `delay()`.
+
+## Where you'll see it
+
+PWM is in nearly every robot: the speed of the drive motors on a wheeled robot, the angles of the servos in a hobby robot arm or gripper, the brightness of status LEDs, and inside motor and stepper driver chips that regulate winding current by switching it. Drones and larger brushless motors are driven by an [electronic speed controller](/atlas/concept/electronic-speed-controller), which switches the motor phases internally from a command it receives.
+
+## Why it matters
+
+PWM is the bridge between a controller that thinks in numbers and actuators that need power. Every motor-speed command a [microcontroller](/atlas/concept/microcontroller) sends usually ends up as a duty cycle, and every control loop that steers a wheeled robot or holds an arm in place is, at the bottom, adjusting pulse widths. Understanding duty cycle, frequency and the driver's decay mode explains most "my motor whines / hums / will not start slowly" problems on a first robot.
+
+## Common questions
+
+### What is duty cycle in PWM?
+
+The duty cycle is the fraction of each PWM period that the signal is on, written as a percentage. A 50% duty cycle is on for half of each period, and ideally gives half the supply voltage on average; 0% is always off and 100% is always on. On an Arduino, `analogWrite(pin, value)` sets it on a scale of 0 to 255.
+
+### What PWM frequency should I use for a DC motor?
+
+Microchip's rule of thumb for brushed DC motors is 4 kHz to 20 kHz: high enough to reduce audible motor noise and give smooth response, low enough that switching losses in the driver stay small. Check your motor driver's datasheet for its maximum PWM frequency, and experiment with your motor. The Arduino Uno's default 490 Hz (and 980 Hz on the R3's pins 5 and 6) will run a motor but is below that range.
+
+### Is analogWrite() a real analog output?
+
+On most boards, no. `analogWrite()` produces a PWM wave that switches between 0 V and the supply; only its average is in between. A few boards (MKR, Zero, Nano 33 IoT, UNO R4, Due and GIGA R1) also have a true DAC output on specific pins, listed in the Arduino reference.
+
+### How is a servo signal different from motor PWM?
+
+A servo reads the width of a pulse repeated about every 20 ms as a target position: about 1.5 ms is the centre, and roughly 1-2 ms covers the usual range. Motor PWM uses the duty cycle as an amount of power. The wave looks similar, but the meaning is different, so a servo needs a servo signal, and a motor driver needs a duty cycle.
+
+## Related
+
+- [Motor driver](/atlas/concept/motor-driver): the chip between the PWM pin and the motor
+- [H-bridge](/atlas/concept/h-bridge): how a driver runs a motor both ways
+- [Servo motor](/atlas/concept/servo-motor): position control from pulse width
+- [DC motor](/atlas/concept/dc-motor): what PWM speed control is driving
+- [Electronic speed controller](/atlas/concept/electronic-speed-controller): PWM-style speed control for brushless motors
+- [PID controller](/atlas/concept/pid-controller): the loop that adjusts the duty cycle to hit a target speed

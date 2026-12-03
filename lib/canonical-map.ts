@@ -169,6 +169,12 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * here, quality-of-service keeps every QoS policy in depth and the ROS 2 fix
  * page owns the exact "nodes can't see each other" error.
  *
+ * 4 Dec 2026 (task 51): /atlas/concept/pwm-signal had ~5 average position and
+ * 2 clicks on ~48 impressions as a ~370-word stub, beside a second entry on the
+ * same idea (pwm). It owns "what is PWM", duty cycle and PWM frequency; pwm 308s
+ * here. The Quick Lesson pwm-motor-speed keeps the video query, motor-driver
+ * keeps driver choice and servo-motor keeps servo internals.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -268,6 +274,12 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'what is a ros topic': '/atlas/concept/ros2-topics',
   'ros2 topic list': '/atlas/concept/ros2-topics',
   'ros2 topic echo': '/atlas/concept/ros2-topics',
+  pwm: '/atlas/concept/pwm-signal',
+  'what is pwm': '/atlas/concept/pwm-signal',
+  'pwm signal': '/atlas/concept/pwm-signal',
+  'pulse width modulation': '/atlas/concept/pwm-signal',
+  'pwm duty cycle': '/atlas/concept/pwm-signal',
+  'pwm frequency for motor': '/atlas/concept/pwm-signal',
   costmap: '/atlas/concept/costmap',
   'what is a costmap': '/atlas/concept/costmap',
   'costmap ros2': '/atlas/concept/costmap',
