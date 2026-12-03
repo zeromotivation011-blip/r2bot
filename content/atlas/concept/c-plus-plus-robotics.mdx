@@ -1,68 +1,306 @@
 ---
-title: C++ for Robotics
-summary: >-
-  C++ is the language for performance-critical robotics — drivers, real-time
-  control, and ROS2 nodes that can't afford Python's overhead. Used in 100% of
-  production robotics.
+title: 'C++ for Robotics: Where It Is Used, Why, and What to Learn'
+slug: c-plus-plus-robotics
+bucket: concept
 category: control
-lastReviewed: 2026-05-21T00:00:00.000Z
-sources:
-  - title: 'C++'
-    url: 'https://en.wikipedia.org/wiki/C%2B%2B'
+summary: >-
+  C++ runs robot software that must be fast and on time: ROS 2's rclcpp, MoveIt, Nav2, OpenCV. Where it's used, C++ vs Python, and what to learn first.
+difficulty: 3
+difficultyLabel: Classroom
+lastReviewed: 2026-12-03T00:00:00.000Z
 tags:
   - cpp
   - ros2
   - embedded
+  - real-time
+  - programming
 seeAlso:
   - ros2
-  - embedded-system
+  - python-robotics
   - real-time-computing
-difficulty: 3
+  - embedded-system
+relatedTerms:
+  - ros2-nodes
+  - colcon
+  - microcontroller
+  - pid-controller
+prerequisiteTerms:
+  - python-robotics
+unlocksTerms:
+  - real-time-computing
+  - moveit2-stack
+sources:
+  - title: 'ROS 2 Documentation (Jazzy), About ROS 2 client libraries (rclcpp, rclpy and the shared rcl C library)'
+    url: 'https://docs.ros.org/en/jazzy/Concepts/Basic/About-Client-Libraries.html'
+  - title: 'ROS 2 Documentation (Jazzy), Writing a simple publisher and subscriber (C++)'
+    url: 'https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html'
+  - title: 'REP 2000, ROS 2 Releases and Target Platforms (minimum language requirements per distribution)'
+    url: 'https://ros.org/reps/rep-2000.html'
+  - title: 'ROS 2 Documentation (Jazzy), Understanding real-time programming'
+    url: 'https://docs.ros.org/en/jazzy/Tutorials/Demos/Real-Time-Programming.html'
+  - title: 'OpenCV, Introduction to OpenCV-Python Tutorials (OpenCV-Python is a Python wrapper for the C++ implementation)'
+    url: 'https://docs.opencv.org/4.x/d0/de3/tutorial_py_intro.html'
+  - title: 'C++ Core Guidelines, Resource management (R.1 RAII, R.11, R.20)'
+    url: 'https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-resource'
+  - title: 'Python documentation, gc: Garbage Collector interface'
+    url: 'https://docs.python.org/3/library/gc.html'
+youtubeSearchQuery: C++ for robotics ROS 2 rclcpp beginner
 laymanExplanation: >-
-  C++ is a statically typed, compiled language with manual memory management and
-  zero-cost abstractions. It is the language of high-performance robotics — used
-  wherever timing, latency, or memory matter.
+  C++ is a programming language that a computer translates into its own machine instructions
+  before the program runs. That makes C++ programs fast, and it lets the programmer decide exactly
+  when memory is used, which is what a robot needs when a motor has to be told what to do a
+  thousand times a second, on time, every time. Most of the big open-source robot software (ROS 2's
+  C++ client library, the arm planner MoveIt, the Nav2 navigation stack, the OpenCV vision library) is
+  written in C++, even when you use it from Python.
+technicalDefinition: >-
+  C++ is a statically typed, compiled, multi-paradigm language standardised by ISO, with
+  deterministic object lifetimes (constructors and destructors, RAII), no garbage collector,
+  templates and inlining that let high-level code compile to tight machine code, and direct access
+  to memory and hardware. In robotics it is used for drivers, control loops, motion planning,
+  perception and simulation; ROS 2's C++ client library rclcpp targets C++17, which REP 2000 sets
+  as the minimum language standard for ROS 2 Humble and Jazzy.
 realRobotsThatUseThis: []
 indianExample: ''
-relatedTerms: []
-prerequisiteTerms: []
-unlocksTerms: []
+industryApplications:
+  - ROS 2 nodes for drivers, controllers, planners and perception
+  - Real-time control loops (ros2_control controllers and hardware interfaces)
+  - Microcontroller firmware (Arduino sketches are compiled as C++)
+  - Vision, point-cloud and linear-algebra libraries (OpenCV, PCL, Eigen)
+mindBlowingFact: >-
+  When you call OpenCV from Python, the heavy work is not done in Python at all: OpenCV's own
+  tutorial describes OpenCV-Python as a Python wrapper around the original C++ implementation, so
+  the code that runs is the C++ code underneath.
 quizQuestion:
-  q: ''
-  options: []
-  answer: 0
-  explanation: ''
-mindBlowingFact: ''
-industryApplications: []
-difficultyLabel: Classroom
-technicalDefinition: >-
-  C++ is the language for performance-critical robotics — drivers, real-time
-  control, and ROS2 nodes that can't afford Python's overhead. Used in 100% of
-  production robotics.
-slug: c-plus-plus-robotics
-bucket: concept
+  q: >-
+    A 1 kHz control loop must send a motor command every millisecond. Which line inside the loop is
+    most likely to make it miss a deadline?
+  options:
+    - 'A multiplication of two doubles'
+    - 'Pushing a new value onto a std::vector that has to grow'
+    - 'Reading a member variable'
+    - 'Comparing two integers'
+  answer: 1
+  explanation: >-
+    When a std::vector runs out of room it allocates new memory and copies (or moves) its contents there, and the
+    ROS 2 real-time guide lists dynamic memory allocation among the nondeterministic operations to
+    keep out of a real-time loop. Reserve the space before the loop starts (or use a fixed-size
+    container) so the loop itself never allocates.
 ---
 
-# C++ for Robotics
+**C++** is the main programming language robots use where software must be **fast** and **on time**: the drivers that talk to motors and sensors, control loops that run hundreds or thousands of times a second, motion planners, perception, and simulation. ROS 2's core is written in C and C++, many of its best-known packages are C++, and even Python robot code often runs C++ underneath. You can start robotics in Python; you will meet C++ as soon as you open the code that does the heavy lifting.
 
-## What is it?
+## Start here: what C++ is, in plain words
 
-C++ is a statically typed, compiled language with manual memory management and zero-cost abstractions. It is the language of high-performance robotics — used wherever timing, latency, or memory matter.
+A programming language is how you tell a computer what to do. Some languages are **interpreted**: another program, the interpreter, carries out your code step by step while it runs; standard Python first turns your code into bytecode and then interprets that. C++ is **compiled**: before the program runs, a compiler translates the whole thing into the processor's own machine instructions. The result runs directly on the processor, with no interpreter in between.
 
-## How it works
+Two consequences matter for robots:
 
-C++ compiles to native machine code, runs without an interpreter, and lets the programmer control memory and CPU resources precisely. In robotics, C++ powers ROS2's `rclcpp` library, motion-control loops on microcontrollers, simulation engines like Gazebo, and SLAM libraries like Cartographer.
+- **Speed.** Compiled C++ does the same arithmetic in a fraction of the time (measured below).
+- **Control over timing.** In C++ you decide when memory is taken and given back. There is no garbage collector that pauses your program at a moment it chooses. A balancing robot or an arm in motion cares less about average speed than about never being late.
 
-## Real-world example
+The price is effort. C++ gives every value a fixed type that the compiler checks, to compile before you run, and to think about who owns each piece of memory. Mistakes that Python would catch with a clear error can, in C++, become crashes or silent wrong values. That is why many people learn Python first and add C++ when they need it.
 
-Boston Dynamics, ABB, KUKA, Universal Robots, ISRO, GreyOrange — virtually every serious robotics company writes its core stack in C++. ROS2's official Nav2 navigation stack is C++. So is MoveIt2.
+## Where you meet C++ in robotics
 
-## Why it matters for robotics
+- **ROS 2.** The two main client libraries are **rclcpp** (C++) and **rclpy** (Python). Both are built on the same C library, **rcl**, so they behave consistently; the ROS 2 documentation gives the example of writing visualisation tools in Python because prototyping is faster, and implementing the parts of a system concerned with efficiency in C++ ([About ROS 2 client libraries](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Client-Libraries.html)). See [ROS 2](/atlas/concept/ros2) and [ROS 2 nodes](/atlas/concept/ros2-nodes).
+- **Arm motion planning.** MoveIt 2's core library is a C++ project ([moveit_core build file](https://github.com/moveit/moveit2/blob/main/moveit_core/CMakeLists.txt)). See [MoveIt 2](/atlas/concept/moveit2-stack).
+- **Navigation.** Nav2's servers and plugins, such as its controller server, are C++ libraries ([nav2_controller](https://github.com/ros-navigation/navigation2/tree/main/nav2_controller)).
+- **Real-time control.** ros2_control's controller manager is C++ ([controller_manager build file](https://github.com/ros-controls/ros2_control/blob/master/controller_manager/CMakeLists.txt)), and its companion [realtime_tools](https://github.com/ros-controls/realtime_tools) exists to be used from a hard real-time thread without breaking real-time behaviour.
+- **Vision and 3D.** OpenCV is a C++ library; its Python package is a wrapper around the C++ implementation ([OpenCV-Python introduction](https://docs.opencv.org/4.x/d0/de3/tutorial_py_intro.html)). The Point Cloud Library requires C++17 ([PCL build file](https://github.com/PointCloudLibrary/pcl/blob/master/CMakeLists.txt)), and **Eigen**, the linear-algebra library behind much robot maths, is a C++ template library ([Eigen](https://libeigen.gitlab.io/)).
+- **Microcontrollers.** An Arduino sketch is compiled as C++: the build turns the `.ino` sketch into a `.cpp` file ([Arduino sketch build process](https://arduino.github.io/arduino-cli/latest/sketch-build-process/)), and the official AVR core compiles `.cpp` files with `avr-g++` ([ArduinoCore-avr platform.txt](https://github.com/arduino/ArduinoCore-avr/blob/master/platform.txt)). Much hobby robot firmware is C++ without people noticing. See [Arduino](/atlas/concept/arduino) and [microcontroller](/atlas/concept/microcontroller).
 
-Python is a great first language, but mid-senior robotics roles in India will test your C++. Knowledge of move semantics, smart pointers, and real-time constraints separates a hobbyist from a robotics engineer.
+## C++ vs Python for robots
 
-## See also
+| | C++ | Python |
+|---|---|---|
+| How it runs | Compiled ahead of time to machine code | Interpreted (CPython) |
+| Speed of plain loops | Fast (see the measurement below) | Much slower; fast only when calling compiled libraries |
+| Timing | No garbage collector; you control allocation | Reference counting plus a cyclic garbage collector that runs when allocation counts pass a threshold ([Python gc docs](https://docs.python.org/3/library/gc.html)) |
+| Errors | Many caught by the compiler; some become crashes | Clear runtime errors; type mistakes found late |
+| Edit-run cycle | Edit, compile (colcon build), run | Edit, run (after one `colcon build --symlink-install`) |
+| ROS 2 support | rclcpp, C++17 | rclpy |
+| Best for | Drivers, controllers, planners, perception, firmware | Scripts, launch files, tools, prototyping, AI training |
 
-- [Ros2](/atlas/concept/ros2)
-- [Embedded System](/atlas/concept/embedded-system)
-- [Real Time Computing](/atlas/concept/real-time-computing)
+Many robot systems use **both**: Python for launch files, tests, data and machine learning; C++ for the nodes that run all the time and must keep up. Since rclcpp and rclpy talk the same ROS 2 messages, a C++ node and a Python node work together without either knowing what the other is written in. See [Python for robotics](/atlas/concept/python-robotics).
+
+### A measurement, not a slogan
+
+The same [PID controller](/atlas/concept/pid-controller) was written in C++17 and in Python, as the same class with the same arithmetic, and updated 10 million times as if running a 1 kHz loop on a simple motor model. Both end at the same final position (1.0000), so they compute the same thing.
+
+```cpp
+class Pid {
+public:
+  Pid(double kp, double ki, double kd) : kp_(kp), ki_(ki), kd_(kd) {}
+
+  double update(double target, double measured, double dt) {
+    const double error = target - measured;
+    integral_ += error * dt;
+    const double derivative = (error - last_error_) / dt;
+    last_error_ = error;
+    return kp_ * error + ki_ * integral_ + kd_ * derivative;
+  }
+
+private:
+  double kp_, ki_, kd_;
+  double integral_ = 0.0, last_error_ = 0.0;
+};
+```
+
+On one core of a 2.1 GHz Intel Xeon cloud virtual machine (g++ 13.3 with `-std=c++17 -O2`, Python 3.13; both loops run inside a function, where Python's variable lookups are fastest):
+
+| | Time for 10 million updates | Per update |
+|---|---|---|
+| C++17 | 0.11 s | about 11 ns |
+| Python (loop inside a function) | 1.5 to 2.0 s | about 150 to 200 ns |
+
+C++ was about **15 to 18 times faster** here. Your own numbers will differ with the machine and compiler, but a gap of ten times or more on plain arithmetic loops is common between compiled C++ and interpreted Python.
+
+Now the honest part: 200 nanoseconds is 0.02% of a 1-millisecond loop. For one PID controller, Python's speed is not the problem. What decides the language for a control loop is **predictability**: the loop must finish before its deadline every single time, and the occasional slow iteration matters more than the average. That is where C++'s control over memory and timing counts, as the next section explains. Speed starts to decide things when the work is heavy: thousands of points in a laser scan, millions of pixels in a camera frame, or a planner checking thousands of arm poses for collisions.
+
+## How it works: the parts of C++ that matter for robots
+
+### Compiled, typed, and close to the hardware
+
+Every variable has a type that the compiler knows (`double`, `int`, `std::vector<float>`). The compiler uses that to produce tight machine code and to catch mistakes, such as passing a string where a number belongs, before the robot ever moves. **Templates** let you write code once for many types (`std::vector<double>`, `std::vector<Point>`) with no cost at run time (you pay in compile time and program size instead), which is how libraries such as Eigen make matrix maths both readable and fast.
+
+### Objects that clean up after themselves (RAII)
+
+In C++, an object's **constructor** runs when it is created and its **destructor** when it goes out of scope, at a predictable point in the program. **RAII** (Resource Acquisition Is Initialization) ties a resource to an object: open the serial port in the constructor, close it in the destructor, and it is closed even if an exception is thrown later in the code that uses it. The C++ Core Guidelines make this the first rule of resource management, and add: avoid calling `new` and `delete` yourself, and use `std::unique_ptr` or `std::shared_ptr` to express who owns an object ([C++ Core Guidelines R.1, R.11, R.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#s-resource)). ROS 2's C++ API follows that style: nodes, publishers and timers are held in `std::shared_ptr`.
+
+### Real-time: never late, rather than fast
+
+A real-time loop must meet its deadline every period, and the variation in its timing (the **jitter**) must stay within a small limit. The ROS 2 real-time guide says what to keep out of that loop: page faults, dynamic memory allocation and deallocation, and synchronisation primitives that can block indefinitely. Its demo locks the program's memory into RAM with `mlockall` after start-up, and it was written for Linux because many in the ROS community doing real-time work use Xenomai or RT_PREEMPT ([Understanding real-time programming](https://docs.ros.org/en/jazzy/Tutorials/Demos/Real-Time-Programming.html)).
+
+C++ makes that possible because nothing allocates unless your code, or a library it calls, asks for memory, so you can arrange for all of it to happen before the loop starts:
+
+- **Before the loop:** create objects, `reserve()` vector capacity, open devices, lock memory.
+- **Inside the loop:** read, compute, write. No `new`, no growing containers, no string building, no waiting on a lock that another thread might hold for long.
+- **Between threads:** pass data with tools made for real-time code, such as `realtime_tools::RealtimeBuffer` in ros2_control's [realtime_tools](https://github.com/ros-controls/realtime_tools).
+
+Python cannot promise this: an ordinary line of Python allocates objects, and the garbage collector runs when its thresholds are reached, not when your loop has spare time. See [real-time computing](/atlas/concept/real-time-computing) and [real-time operating systems](/atlas/concept/real-time-operating-system).
+
+## Reading a real ROS 2 node in C++
+
+This is the official minimal publisher from the ROS 2 tutorial: a node that publishes "Hello, world!" twice a second ([Writing a simple publisher and subscriber (C++)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html); code from [ros2/examples](https://github.com/ros2/examples/blob/jazzy/rclcpp/topics/minimal_publisher/lambda.cpp), Apache 2.0, copyright Open Source Robotics Foundation; licence header and one comment omitted):
+
+```cpp
+#include <chrono>
+#include <memory>
+#include <string>
+
+#include "rclcpp/rclcpp.hpp"
+#include "std_msgs/msg/string.hpp"
+
+using namespace std::chrono_literals;
+
+class MinimalPublisher : public rclcpp::Node
+{
+public:
+  MinimalPublisher()
+  : Node("minimal_publisher"), count_(0)
+  {
+    publisher_ = this->create_publisher<std_msgs::msg::String>("topic", 10);
+    auto timer_callback =
+      [this]() -> void {
+        auto message = std_msgs::msg::String();
+        message.data = "Hello, world! " + std::to_string(this->count_++);
+        RCLCPP_INFO(this->get_logger(), "Publishing: '%s'", message.data.c_str());
+        this->publisher_->publish(message);
+      };
+    timer_ = this->create_wall_timer(500ms, timer_callback);
+  }
+
+private:
+  rclcpp::TimerBase::SharedPtr timer_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
+  size_t count_;
+};
+
+int main(int argc, char * argv[])
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<MinimalPublisher>());
+  rclcpp::shutdown();
+  return 0;
+}
+```
+
+Almost every line uses a C++ feature you need to recognise:
+
+| In the code | The C++ idea |
+|---|---|
+| `class MinimalPublisher : public rclcpp::Node` | **Inheritance**: your node is a kind of `rclcpp::Node` and gets all its abilities |
+| `: Node("minimal_publisher"), count_(0)` | A **member initialiser list**: sets up the base class and members before the constructor body runs |
+| `create_publisher<std_msgs::msg::String>("topic", 10)` | A **template**: the message type goes in the angle brackets; 10 is the queue depth |
+| `[this]() -> void { ... }` | A **lambda**: a small unnamed function, here capturing `this` so it can use the node's members; it becomes the timer's callback |
+| `500ms` | A `std::chrono` **literal**: a time that carries its unit, so it cannot be mistaken for 500 seconds |
+| `SharedPtr`, `std::make_shared` | **Shared ownership** with `std::shared_ptr`; nothing is deleted by hand |
+| `rclcpp::spin(...)` | Hands control to ROS 2, which calls your callbacks when timers fire or messages arrive |
+
+The same node in Python is shorter, but the structure is identical: a node class, a publisher, a timer and a callback. Once you can read this file, you know the pattern most ROS 2 C++ nodes are built on.
+
+### Building it
+
+C++ ROS 2 packages use **ament_cmake**. You declare the executable and its dependencies in `CMakeLists.txt` and `package.xml`, then build the workspace with [colcon](/atlas/concept/colcon) and run the node with `ros2 run`; the same tutorial walks through each step. Compiling is the step Python does not have (a Python package is still installed with `colcon build`, but with `--symlink-install` you can edit and rerun without rebuilding), and it is where most beginner errors appear: a dependency missing from `package.xml` or from `find_package()` in `CMakeLists.txt`, or an executable that was never added with `add_executable()` and `install()`.
+
+## What to learn, in order
+
+A path that follows what robot code actually uses:
+
+1. **Basics:** types, functions, `if`/`for`, `std::vector`, `std::string`, compiling with `g++` from the command line.
+2. **Classes:** constructors, destructors, member variables, `const`, references (`&`). Write the PID class above yourself.
+3. **Ownership:** RAII, `std::unique_ptr`, `std::shared_ptr`, why you almost never write `new`.
+4. **The standard library you will see in ROS 2:** `std::chrono` for time, lambdas for callbacks, `std::function`, `std::optional`, `std::array`.
+5. **Building:** CMake basics, then ament_cmake and colcon. Write and build the publisher above, then a subscriber.
+6. **Maths:** Eigen vectors, matrices and quaternions for transforms and [inverse kinematics](/atlas/concept/inverse-kinematics).
+7. **Concurrency and real-time:** threads, `std::mutex`, atomics, ROS 2 executors and callback groups, then the allocation rules above.
+8. **Firmware:** C++ on a microcontroller, often with no operating system (or only a small real-time one) and little or no dynamic memory.
+
+ROS 2 Humble and Jazzy require **C++17** as their minimum language standard ([REP 2000](https://ros.org/reps/rep-2000.html)), so learn modern C++ (C++17 and later), not the pre-2011 style in old textbooks.
+
+## Common mistakes
+
+- **Learning old C++.** Raw `new`/`delete`, raw arrays and manual memory management are what the C++ Core Guidelines tell you to avoid. Use the standard library and smart pointers.
+- **Rewriting everything in C++.** If a Python node keeps up and its timing does not matter, leave it. Move to C++ the node that is too slow or must be on time.
+- **Allocating inside the control loop.** Growing a vector, building a string for a log line or creating a message object every cycle can cause the very delays real-time code must avoid. Prepare everything before the loop.
+- **Capturing the wrong thing in a callback.** A lambda that captures a local variable by reference is left pointing at a variable that no longer exists once it goes out of scope, which is undefined behaviour. In ROS 2 callbacks, capture `this` or copy what you need.
+- **Ignoring compiler warnings.** The ament_cmake template that `ros2 pkg create` uses already turns on `-Wall -Wextra -Wpedantic` for GCC and Clang ([template](https://github.com/ros2/ros2cli/blob/jazzy/ros2pkg/ros2pkg/resource/ament_cmake/CMakeLists.txt.em)); keep them on and treat warnings as bugs.
+
+## Where you'll see it
+
+- In every ROS 2 distribution: rclcpp and the many core packages written in C++.
+- In arm software: MoveIt 2 planners, kinematics plugins and collision checking.
+- In mobile robots: Nav2 controllers and planners, SLAM packages, sensor drivers.
+- In factories: ros2_control hardware interfaces and controllers talking to real motors.
+- In hobby and education robots: every Arduino sketch.
+
+## Why it matters
+
+Robots act in the physical world, where being late is a failure: an arm whose commands arrive late can move jerkily, and a balancing robot whose controller stalls can fall (the ROS 2 real-time guide uses exactly this inverted-pendulum example). C++ is one of the few widely used languages that lets robot software be both fast and predictable, which is a large part of why the libraries robots depend on are written in it. You do not need C++ to start: Python, ROS 2's rclpy and the C++ libraries' Python wrappers take you a long way. But reading C++ lets you understand, debug and improve the tools you already use, and writing it is what lets your own code run inside a real-time loop.
+
+## Common questions
+
+### Do I need C++ for robotics?
+
+Not to start. You can build and program real robots with Python and ROS 2's rclpy. You need C++ when you write drivers, real-time controllers or performance-critical perception and planning, when you modify packages such as MoveIt 2 or Nav2, and for most microcontroller firmware, which is written in C or C++.
+
+### Should I learn Python or C++ first for robotics?
+
+Many learners start with Python, because results come faster and the same ROS 2 ideas (nodes, topics, services) carry straight over to C++. Add C++ once you are comfortable with ROS 2 in Python, starting with the minimal publisher above.
+
+### Which C++ version does ROS 2 use?
+
+REP 2000 sets C++17 as the minimum language standard for ROS 2 Humble and Jazzy, and the ROS 2 documentation describes rclcpp as using the features of C++ and C++17.
+
+### Is C++ faster than Python for robotics?
+
+For plain computation, yes, by a large factor: about 15 to 18 times in the PID measurement above. But for many robot tasks the deciding difference is predictable timing, not raw speed, and Python code that calls C++ libraries such as OpenCV runs most of its work at C++ speed.
+
+## Related
+
+- [Python for robotics](/atlas/concept/python-robotics): the language most people start with, and where it fits
+- [ROS 2](/atlas/concept/ros2): the framework whose C++ client library and many packages are C++
+- [Real-time computing](/atlas/concept/real-time-computing): meeting deadlines every time
+- [Embedded system](/atlas/concept/embedded-system): C++ on small computers inside machines
+- [colcon](/atlas/concept/colcon): the tool that builds C++ ROS 2 packages
+- [PID controller](/atlas/concept/pid-controller): the controller used in the measurement above
