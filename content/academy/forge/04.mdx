@@ -10,10 +10,12 @@ xp: 500
 estimated_minutes: 90
 atlas_links: [slam, ros2, mobile-robot, robot-arm, computer-vision, neural-network, edge-computing]
 sources:
-  - name: "GreyOrange — Robotic Mobile Fulfilment"
-    url: "https://www.greyorange.com/"
-  - name: "Nav2 multi-robot patterns"
-    url: "https://docs.nav2.org/tutorials/docs/get_started.html"
+  - name: "Nav2 (ROS 2 navigation stack), source and documentation"
+    url: "https://github.com/ros-navigation/navigation2"
+  - name: "SLAM Toolbox"
+    url: "https://github.com/SteveMacenski/slam_toolbox"
+  - name: "MoveIt 2 documentation"
+    url: "https://moveit.picknik.ai/main/index.html"
 ---
 
 ## What you'll build
@@ -28,13 +30,13 @@ A **complete warehouse-robot pipeline** in simulation — a mobile manipulator t
 6. Navigates to a dropoff zone
 7. Releases the box
 
-A state machine ties them together. This is the production architecture **GreyOrange**, **Addverb**, **Locus Robotics India**, and **Amazon India's** warehouse robots use — at scale.
+A state machine ties them together.
 
-## The India context
+## How this compares with real warehouses
 
-GreyOrange's Butler robots run in 40+ warehouses worldwide, including major Indian fulfilment centres for Flipkart and Myntra. Each warehouse runs 200–800 robots simultaneously. Locus Robotics' LocusBot handles e-commerce returns processing at Amazon's Bangalore hubs.
+This pipeline is a teaching version, built from open-source ROS 2 packages (SLAM Toolbox for mapping, Nav2 for localisation and navigation, MoveIt 2 for the arm) so that you can read and change every part. Commercial warehouse robots are built from the same kinds of parts (a map, localisation, route planning, perception and a mission controller), but each company runs its own software, and many of the robots in service carry shelves to people (the goods-to-person model) rather than picking items with an arm. Robot arms that pick individual items from mixed bins are a harder and newer problem; see [warehouse robotics](/atlas/concept/warehouse-robotics) for how the main approaches differ.
 
-This isn't aspirational. The pipeline you write today *is* what these companies run, with bigger maps, more robots, and harder-tuned costmaps.
+A real fleet also adds what one simulated robot does not need: many robots sharing aisles, traffic rules between them, a warehouse management system sending the orders, charging schedules, and safety-rated sensors. The ideas you practise here (map, localise, plan, perceive, recover from failure) carry over directly; the scale and the engineering around them are what grow.
 
 ## Architecture
 
@@ -47,7 +49,7 @@ This isn't aspirational. The pipeline you write today *is* what these companies 
    │
    ├── Nav2 action: NavigateToPose(pickup_zone)
    │
-   ├── MoveIt2 action: PlanToPose(grasp_pose)
+   ├── MoveIt 2 action: MoveGroup (plan + execute to grasp_pose)
    │
    ├── Gripper service: Close()
    │
@@ -61,6 +63,7 @@ This isn't aspirational. The pipeline you write today *is* what these companies 
 ```python
 import asyncio
 from enum import Enum
+from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import Pose, PoseStamped
 import rclpy
 from rclpy.action import ActionClient
@@ -97,7 +100,7 @@ class WarehouseRobot(Node):
         ps.header.frame_id = 'map'
         ps.pose.position.x = x
         ps.pose.position.y = y
-        # Naive yaw → quaternion (small angle)
+        # Yaw → quaternion (exact for a rotation about z alone)
         import math
         ps.pose.orientation.z = math.sin(yaw / 2)
         ps.pose.orientation.w = math.cos(yaw / 2)
@@ -137,7 +140,14 @@ class WarehouseRobot(Node):
             self.state = MissionState.FAILED
             return
         result_future = handle.get_result_async()
-        result_future.add_done_callback(lambda f: on_done())
+        result_future.add_done_callback(lambda f: self._on_nav_result(f, on_done))
+
+    def _on_nav_result(self, future, on_done):
+        if future.result().status != GoalStatus.STATUS_SUCCEEDED:
+            self.get_logger().error('Navigation did not succeed')
+            self.state = MissionState.FAILED
+            return
+        on_done()
 
     def _on_pickup_reached(self):
         self.get_logger().info('Arrived at pickup zone')
@@ -152,22 +162,22 @@ if __name__ == '__main__':
     main()
 ```
 
-This is real production-shaped code: actions for long-running goals (nav), callbacks chained via futures, a clean FSM. In a full system you'd add: timeouts on every state, retry logic, a behaviour tree instead of a hand-rolled FSM (more flexible), telemetry to the fleet manager, and graceful shutdown.
+This is the skeleton of the real pattern: actions for long-running goals (nav), callbacks chained via futures, a result check before moving on, a clean FSM. In a full system you'd add: timeouts on every state, retry logic, a behaviour tree instead of a hand-rolled FSM (more flexible), telemetry to the fleet manager, and graceful shutdown.
 
 ## Recovery — the thing that makes the difference
 
-A demo robot succeeds when nothing goes wrong. A production robot succeeds when **15% of operations fail and the robot recovers gracefully**.
+A demo robot succeeds when nothing goes wrong. A production robot has to succeed when things do go wrong: a box is missing, an aisle is blocked, a grasp slips. **Recovery is what separates the two.**
 
 For your capstone, add three recoveries minimum:
 1. **Nav failure** → re-plan, then call human after 3 retries.
 2. **Box not detected** within 30s → move to a different viewpoint, retry.
 3. **Grasp failure** (force-torque sensor reports no payload) → retry up to 2 times, then skip.
 
-In GreyOrange production, every state has at least one named recovery branch. Without that, fleet uptime hovers around 60%. With it, 95%+.
+Nav2 builds the same idea into its default behaviour tree: when planning or path-following fails, it first clears its costmaps and retries; if it keeps failing, it takes turns clearing, spinning, waiting and backing up, retrying after each, up to six times (see [`navigate_to_pose_w_replanning_and_recovery.xml`](https://github.com/ros-navigation/navigation2/blob/main/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml) in the Nav2 source). Give every state in your mission at least one named recovery branch in the same spirit.
 
 ## What's the manager looking at?
 
-Real warehouse fleet managers (the role: **Robotics Operations Engineer** at warehouse-robot companies) live in Grafana dashboards showing:
+Whoever runs a fleet of robots (often called a robotics operations engineer) needs a dashboard that answers, at a glance:
 
 - Robots' current state across the fleet
 - Pick success rate
@@ -175,7 +185,7 @@ Real warehouse fleet managers (the role: **Robotics Operations Engineer** at war
 - Battery curves
 - Failed-pick reasons (rolled-up)
 
-Build one. A Grafana view of your `/mission_state` topic across simulated robots is a hireable portfolio piece.
+Build one. A dashboard of your `/mission_state` topic across several simulated robots (Grafana is one common open-source choice) makes a strong portfolio piece.
 
 ## Test Your Understanding
 
@@ -187,9 +197,9 @@ Build one. A Grafana view of your `/mission_state` topic across simulated robots
 
 ## You've finished the Forge track
 
-If you can build, debug, and demo a working warehouse-robot pipeline — you're hireable as a mid-level production robotics engineer in India. Check current job listings for pay in your country.
+If you can build, debug, and demo a working warehouse-robot pipeline, you have a portfolio project that shows the core of a robotics software role: mapping, navigation, manipulation and perception working together, and the debugging that joins them.
 
-Add this to your portfolio. Record a 90-second video walkthrough. Put both in your GitHub README. Apply to 10 jobs. Some will reply.
+Add it to your portfolio. Record a 90-second video walkthrough and put both in your GitHub README, so that someone reviewing your work can see it run.
 
 ## Next Step
 
