@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari','Nirmala UI','Mangal',system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">मॉडल प्रेडिक्टिव कंट्रोल: होराइज़न तक अनुमान, सिर्फ़ पहली चाल लागू, फिर नई योजना</title>
+  <desc id="d">ऊपर: समय के साथ रोबोट का आउटपुट। "अभी" की रेखा के बाईं ओर मापा गया अतीत है। दाईं ओर डैश वाली अनुमानित रेखा प्रेडिक्शन होराइज़न के पार रेफ़रेंस रेखा की ओर जाती है और डैश वाली सीमा रेखा से नीचे रहती है। नीचे: उसी होराइज़न पर योजना में बने कंट्रोल इनपुट, हर इनपुट एक स्टेप का। सिर्फ़ पहला स्टेप, जो एम्बर रंग में है, रोबोट पर लागू होता है; बाक़ी छोड़ दिए जाते हैं और अगले कंट्रोल स्टेप पर नए माप से पूरी योजना दोबारा बनती है। सबसे नीचे: हर कंट्रोल साइकल के चार स्टेप - स्टेट मापें, मॉडल से अनुमान लगाएँ, सीमाओं के भीतर कॉस्ट न्यूनतम करें, पहला इनपुट लागू करें और दोहराएँ।</desc>
+  <rect width="640" height="480" rx="16" fill="#0f172a"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#f8fafc">MPC: आगे की योजना, एक स्टेप लागू, फिर नई योजना</text>
+  <text x="30" y="62" font-size="12.5" fill="#94a3b8">हर कंट्रोल स्टेप: मॉडल से अनुमान, सीमाओं के भीतर ऑप्टिमाइज़ेशन, सिर्फ़ पहली चाल रखें।</text>
+
+  <!-- top panel: output -->
+  <text x="30" y="92" font-size="12" font-weight="600" fill="#e2e8f0">आउटपुट (जैसे रफ़्तार)</text>
+  <line x1="60" y1="235" x2="606" y2="235" stroke="#334155" stroke-width="1.5"/>
+  <line x1="240" y1="80" x2="240" y2="410" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <text x="240" y="76" font-size="11.5" fill="#e2e8f0" text-anchor="middle" font-weight="600">अभी (स्टेप k)</text>
+
+  <line x1="60" y1="112" x2="606" y2="112" stroke="#f87171" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="602" y="106" font-size="11" fill="#f87171" text-anchor="end">सीमा (कंस्ट्रेंट)</text>
+  <line x1="60" y1="140" x2="606" y2="140" stroke="#34d399" stroke-width="1.6" stroke-dasharray="2 4"/>
+  <text x="602" y="156" font-size="11" fill="#34d399" text-anchor="end">रेफ़रेंस (लक्ष्य)</text>
+
+  <path d="M60 228 C110 226 150 214 185 202 S225 190 240 188" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+  <text x="66" y="200" font-size="11" fill="#38bdf8">अतीत: मापा गया</text>
+  <circle cx="240" cy="188" r="4.5" fill="#38bdf8"/>
+
+  <path d="M240 188 C290 170 330 152 380 144 S480 140 600 140" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <text x="300" y="196" font-size="11" fill="#f59e0b">मॉडल का अनुमान</text>
+
+  <g stroke="#94a3b8" stroke-width="1.2">
+    <line x1="240" y1="248" x2="240" y2="258"/>
+    <line x1="600" y1="248" x2="600" y2="258"/>
+    <line x1="240" y1="253" x2="600" y2="253"/>
+  </g>
+  <text x="420" y="270" font-size="11.5" fill="#94a3b8" text-anchor="middle">प्रेडिक्शन होराइज़न: N स्टेप (यहाँ 9)</text>
+
+  <!-- bottom panel: inputs -->
+  <text x="30" y="296" font-size="12" font-weight="600" fill="#e2e8f0">इनपुट (जैसे मोटर कमांड)</text>
+  <line x1="60" y1="308" x2="606" y2="308" stroke="#f87171" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="602" y="303" font-size="11" fill="#f87171" text-anchor="end">इनपुट की सीमा</text>
+  <line x1="60" y1="400" x2="606" y2="400" stroke="#334155" stroke-width="1.5"/>
+
+  <path d="M60 372 H100 V360 H140 V350 H180 V340 H220 V332 H240" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+
+  <rect x="240" y="312" width="40" height="88" fill="#f59e0b" fill-opacity="0.85"/>
+  <g fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3">
+    <rect x="280" y="322" width="40" height="78"/>
+    <rect x="320" y="338" width="40" height="62"/>
+    <rect x="360" y="352" width="40" height="48"/>
+    <rect x="400" y="362" width="40" height="38"/>
+    <rect x="440" y="368" width="40" height="32"/>
+    <rect x="480" y="370" width="40" height="30"/>
+    <rect x="520" y="371" width="40" height="29"/>
+    <rect x="560" y="371" width="40" height="29"/>
+  </g>
+  <text x="260" y="392" font-size="10.5" fill="#0f172a" text-anchor="middle" font-weight="700">u₀</text>
+  <text x="250" y="420" font-size="11" fill="#f59e0b">अभी लागू</text>
+  <text x="485" y="334" font-size="11" fill="#94a3b8" text-anchor="middle">योजना में, फिर छोड़ दिए:</text>
+  <text x="485" y="348" font-size="11" fill="#94a3b8" text-anchor="middle">अगले स्टेप पर नई योजना</text>
+
+  <line x1="30" y1="432" x2="610" y2="432" stroke="#1e293b" stroke-width="2"/>
+  <g font-size="11.5" fill="#cbd5e1">
+    <text x="30" y="452"><tspan fill="#f59e0b" font-weight="700">1</tspan> स्टेट मापें</text>
+    <text x="160" y="452"><tspan fill="#f59e0b" font-weight="700">2</tspan> मॉडल से N स्टेप का अनुमान</text>
+    <text x="370" y="452"><tspan fill="#f59e0b" font-weight="700">3</tspan> सीमाओं में कॉस्ट न्यूनतम करें</text>
+    <text x="30" y="470"><tspan fill="#f59e0b" font-weight="700">4</tspan> सिर्फ़ पहला इनपुट लागू करें, होराइज़न एक स्टेप आगे खिसकाएँ, दोहराएँ</text>
+  </g>
+  <text x="610" y="470" font-size="9.5" fill="#475569" text-anchor="end">r2bot.in</text>
+</svg>
