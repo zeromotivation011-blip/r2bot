@@ -132,7 +132,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Autonomous mobile robot', href: '/atlas/concept/autonomous-mobile-robot' }, { label: 'Warehouse robotics', href: '/atlas/concept/warehouse-robotics' }, { label: 'Localisation', href: '/atlas/concept/localisation' }, { label: 'Dead reckoning', href: '/atlas/concept/dead-reckoning' }], next: 'warehouse-robots',
   },
   {
-    slug: 'potentiometer-angle', title: 'Potentiometer: How a Robot Knows Its Joint Angle', course: 'senses', ids: ['NkxYXBm2iaY'], publishAt: '2026-12-09T18:00:00Z',
+    slug: 'potentiometer-angle', title: 'Potentiometer: How a Robot Knows Its Joint Angle', course: 'senses', ids: ['zjXWrrZt0Vc'], publishAt: '2026-12-09T18:00:00Z',
     summary: 'A potentiometer turns an angle into a voltage. The controller reads the voltage as a number, and the number is the joint’s position.',
     what: [
       'Inside a potentiometer is a strip of resistive material with a voltage across its ends, and a wiper that slides along it as the shaft turns. Near one end the wiper picks up a low voltage, near the other a high one, and in between it changes smoothly.',
@@ -146,7 +146,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Servo motor', href: '/atlas/concept/servo-motor' }, { label: 'Rotary encoder', href: '/atlas/concept/rotary-encoder' }, { label: 'Absolute encoder', href: '/atlas/concept/absolute-encoder' }], next: 'servo-motor',
   },
   {
-    slug: 'hydraulic-robots', title: 'Hydraulic Robots: How They Lift So Much', course: 'motion', ids: ['7ftZANkFEjA'], publishAt: '2026-12-10T15:00:00Z',
+    slug: 'hydraulic-robots', title: 'Hydraulic Robots: How They Lift So Much', course: 'motion', ids: ['8SuzDcvshWQ'], publishAt: '2026-12-10T15:00:00Z',
     summary: 'A pump pushes oil at very high pressure into a cylinder. Pressure times piston area gives a huge force from a compact actuator.',
     what: [
       'Liquid barely squeezes, so pressure applied in one place is passed through the whole fluid (Pascal’s principle). A pump pressurises oil, valves send it to a cylinder, and the oil pushes on the piston. Force equals pressure times piston area, so a wider piston or a higher pressure means more force.',

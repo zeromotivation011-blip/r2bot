@@ -181,6 +181,13 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * lqr-controller keeps LQR, trajectory-optimization keeps whole-motion
  * optimisation and nav2 keeps the navigation stack (MPPI is described here).
  *
+ * 5 Dec 2026 (task 51): /atlas/concept/kalman-filter was a ~1,300-word page with
+ * one source, an unsourced space-mission list and sample code that did not run
+ * (dt undefined). It owns "what is a Kalman filter", the Kalman gain and Q/R
+ * tuning. extended-kalman-filter keeps EKF/Jacobian detail, complementary-filter
+ * keeps the single-angle IMU blend, sensor-fusion keeps the general problem and
+ * the Quick Lessons averaging-noise / sensor-fusion keep the video queries.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -292,6 +299,12 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'mpc vs pid': '/atlas/concept/model-predictive-control',
   'mpc robotics': '/atlas/concept/model-predictive-control',
   'receding horizon control': '/atlas/concept/model-predictive-control',
+  'kalman filter': '/atlas/concept/kalman-filter',
+  'what is a kalman filter': '/atlas/concept/kalman-filter',
+  'kalman filter explained': '/atlas/concept/kalman-filter',
+  'kalman filter robotics': '/atlas/concept/kalman-filter',
+  'kalman gain': '/atlas/concept/kalman-filter',
+  'kalman filter q and r tuning': '/atlas/concept/kalman-filter',
   costmap: '/atlas/concept/costmap',
   'what is a costmap': '/atlas/concept/costmap',
   'costmap ros2': '/atlas/concept/costmap',
