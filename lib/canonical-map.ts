@@ -175,6 +175,12 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * here. The Quick Lesson pwm-motor-speed keeps the video query, motor-driver
  * keeps driver choice and servo-motor keeps servo internals.
  *
+ * 4 Dec 2026 (task 51): /atlas/concept/model-predictive-control had ~7 average
+ * position and 1 click on ~47 impressions as a ~390-word stub with unsourced
+ * claims. It owns "what is MPC", MPC vs PID and receding-horizon control.
+ * lqr-controller keeps LQR, trajectory-optimization keeps whole-motion
+ * optimisation and nav2 keeps the navigation stack (MPPI is described here).
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -280,6 +286,12 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'pulse width modulation': '/atlas/concept/pwm-signal',
   'pwm duty cycle': '/atlas/concept/pwm-signal',
   'pwm frequency for motor': '/atlas/concept/pwm-signal',
+  'model predictive control': '/atlas/concept/model-predictive-control',
+  mpc: '/atlas/concept/model-predictive-control',
+  'what is model predictive control': '/atlas/concept/model-predictive-control',
+  'mpc vs pid': '/atlas/concept/model-predictive-control',
+  'mpc robotics': '/atlas/concept/model-predictive-control',
+  'receding horizon control': '/atlas/concept/model-predictive-control',
   costmap: '/atlas/concept/costmap',
   'what is a costmap': '/atlas/concept/costmap',
   'costmap ros2': '/atlas/concept/costmap',

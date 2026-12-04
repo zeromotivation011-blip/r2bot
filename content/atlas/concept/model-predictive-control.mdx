@@ -1,71 +1,305 @@
 ---
-title: Model Predictive Control (MPC) in Robotics
-summary: >-
-  MPC predicts future robot behaviour over a horizon and solves an optimisation
-  problem to choose the best control input — used in self-driving cars and
-  quadrupeds.
+title: 'Model Predictive Control (MPC) Explained for Robotics'
+slug: model-predictive-control
+bucket: concept
 category: control
-lastReviewed: 2026-05-21T00:00:00.000Z
-sources:
-  - title: 'Model predictive control'
-    url: 'https://en.wikipedia.org/wiki/Model_predictive_control'
+summary: >-
+  MPC uses a model to predict the next few seconds, picks the best moves within the robot's limits, applies the first one and re-plans. How it works, with code.
+difficulty: 3
+difficultyLabel: Classroom
+lastReviewed: 2026-12-04T00:00:00.000Z
 tags:
   - mpc
   - optimization
   - control
+  - constraints
+  - legged-robots
 seeAlso:
+  - lqr-controller
+  - pid-controller
+  - trajectory-optimization
+  - quadruped-locomotion
+  - nav2
+  - kalman-filter
+relatedTerms:
+  - lqr-controller
+  - pid-controller
+  - trajectory-optimization
   - feedforward-control
+prerequisiteTerms:
   - feedback-loop
   - pid-controller
-  - buoyancy-control
-  - timed-elastic-band
-difficulty: 3
+  - dynamics
+unlocksTerms:
+  - trajectory-optimization
+  - whole-body-control
+  - quadruped-locomotion
+sources:
+  - title: 'Qin and Badgwell, A survey of industrial model predictive control technology, Control Engineering Practice 11 (2003) 733-764 (definition, history: IDCOM, Shell DMC, 4,600+ applications)'
+    url: 'https://skoge.folk.ntnu.no/prost/publications_various/mpc_survey_qin.pdf'
+  - title: 'Rawlings, Mayne and Diehl, Model Predictive Control: Theory, Computation, and Design, 2nd ed., Nob Hill Publishing (free download)'
+    url: 'https://sites.engineering.ucsb.edu/~jbraw/mpc/'
+  - title: 'Di Carlo et al., Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control, IROS 2018 (author manuscript)'
+    url: 'https://dspace.mit.edu/handle/1721.1/138000'
+  - title: 'Boston Dynamics, Flipping the Script with Atlas (23 Aug 2021): Atlas uses a model-predictive controller'
+    url: 'https://bostondynamics.com/blog/flipping-the-script-with-atlas/'
+  - title: 'Nav2, Model Predictive Path Integral (MPPI) controller README (algorithm, default parameters, 50+ Hz)'
+    url: 'https://github.com/ros-navigation/navigation2/blob/main/nav2_mppi_controller/README.md'
+  - title: 'MathWorks, Model Predictive Control Toolbox: Choose Sample Time and Horizons'
+    url: 'https://www.mathworks.com/help/mpc/ug/choosing-sample-time-and-horizons.html'
+  - title: 'Stellato et al., OSQP: An Operator Splitting Solver for Quadratic Programs (warm starting, embedded use)'
+    url: 'https://arxiv.org/abs/1711.08013'
+  - title: 'Verschueren et al., acados: a modular open-source framework for fast embedded optimal control'
+    url: 'https://arxiv.org/abs/1910.13753'
+youtubeSearchQuery: model predictive control explained receding horizon robot
 laymanExplanation: >-
-  Model Predictive Control (MPC) is an advanced control strategy that uses a
-  model of the robot to predict its future states across a short time window,
-  then solves an optimisation problem at every step to pick the control input
-  that minimises a cost (such as tracking error plus energy).
-realRobotsThatUseThis: []
-indianExample: ''
-relatedTerms: []
-prerequisiteTerms: []
-unlocksTerms: []
-quizQuestion:
-  q: ''
-  options: []
-  answer: 0
-  explanation: ''
-mindBlowingFact: ''
-industryApplications: []
-difficultyLabel: Classroom
+  Model predictive control is how a robot "thinks a few moves ahead". At every moment it uses a model
+  of itself to imagine the next second or two, searches for the sequence of commands that gets closest
+  to the goal without breaking any limit (top speed, motor torque, staying in its lane), carries out
+  only the first command, and then does the whole thing again with fresh measurements.
 technicalDefinition: >-
-  MPC predicts future robot behaviour over a horizon and solves an optimisation
-  problem to choose the best control input — used in self-driving cars and
-  quadrupeds.
-slug: model-predictive-control
-bucket: concept
+  Model predictive control (MPC) is a feedback control method that, at each control interval, takes
+  the measured or estimated state, predicts the system's response over a finite horizon of N steps
+  with an explicit dynamic model, and solves an optimisation problem for the input sequence that
+  minimises a cost (typically weighted tracking error plus control effort) subject to constraints on
+  inputs and states. Only the first input of the optimal sequence is applied; the horizon then shifts
+  one step and the problem is solved again (the receding-horizon principle). With a linear model,
+  convex quadratic cost and linear constraints each step is a convex quadratic program; nonlinear models
+  give nonlinear MPC, and sampling-based variants such as MPPI replace the solver with many simulated
+  rollouts.
+realRobotsThatUseThis:
+  - MIT Cheetah 3 (convex MPC for ground reaction forces)
+  - Boston Dynamics' hydraulic Atlas (model-predictive controller in its 2021 parkour work)
+  - Mobile robots running the Nav2 MPPI controller
+indianExample: ''
+industryApplications:
+  - Refineries, chemical plants and power plants, where MPC started in the 1970s
+  - Legged robots choosing foot forces several hundred milliseconds ahead
+  - Local path tracking with obstacle avoidance on mobile robots (Nav2 MPPI)
+  - Humanoid robots linking jumps, vaults and flips into one motion
+mindBlowingFact: >-
+  Model predictive control is older than most robots that use it. Shell engineers first applied their
+  version in a plant in 1973, and a 2003 survey counted more than 4,600 industrial applications,
+  mostly in refineries and chemical plants, long before it reached legged robots.
+quizQuestion:
+  q: >-
+    An MPC controller plans the next 20 motor commands every 10 ms. How many of those 20 commands are
+    actually sent to the motors before it plans again?
+  options:
+    - 'All 20, one after another'
+    - 'Only the first one'
+    - 'The first 10, half the horizon'
+    - 'None: the plan is only used for prediction'
+  answer: 1
+  explanation: >-
+    MPC applies only the first input of the optimal sequence. At the next control step it measures the
+    robot again, shifts the horizon forward and solves a new problem, so the rest of the old plan is
+    discarded. This is the receding-horizon principle, and it is what turns a plan into feedback.
 ---
 
-# Model Predictive Control (MPC) in Robotics
+**Model predictive control (MPC)** is a way of controlling a robot by planning a few moves ahead. At every control step the controller uses a model of the robot to predict what will happen over the next second or two, finds the sequence of commands that gets closest to the goal **without breaking any limit**, sends only the first command, and then measures and plans again. It is what lets a legged robot choose its foot forces before it lands, and what keeps a robot under its speed limit when a simpler controller would overshoot.
 
-## What is it?
+## Start here: MPC in plain words
 
-Model Predictive Control (MPC) is an advanced control strategy that uses a model of the robot to predict its future states across a short time window, then solves an optimisation problem at every step to pick the control input that minimises a cost (such as tracking error plus energy).
+Think of driving towards a red light. You do not wait until the car's nose is at the line and then stamp on the brake, which is roughly what a purely reactive controller does. You look ahead, picture where the car will be if you keep going, and start easing off early enough to stop smoothly, knowing your brakes have a limit. A moment later you look again and adjust, because the picture in your head was never perfect.
 
-## How it works
+MPC does exactly that, many times a second:
 
-At each control step, MPC: (1) predicts the trajectory of the robot for the next N steps using a dynamics model, (2) formulates an objective function (e.g., minimise position error + penalise large control efforts) plus constraints (e.g., max joint torque), (3) numerically solves this constrained optimisation, (4) applies only the first control input of the optimal sequence, then re-plans on the next step. This rolling-horizon approach is robust to disturbances.
+1. **Look**: measure (or estimate) where the robot is and how fast it is moving.
+2. **Imagine**: use a model of the robot to predict where each possible sequence of commands would take it over the next few steps, the **horizon**.
+3. **Choose**: pick the sequence with the lowest **cost** (how far from the goal, how much effort) that respects every **constraint** (motor limits, speed limits, keep-out zones).
+4. **Act, then repeat**: apply only the first command, slide the horizon forward one step, and start again from a fresh measurement.
 
-## Real-world example
+Qin and Badgwell's survey of industrial MPC puts it in one sentence: at each control interval the algorithm optimises "a sequence of future manipulated variable adjustments", the first input "is then sent into the plant, and the entire calculation is repeated at subsequent control intervals" ([Qin & Badgwell, 2003](https://skoge.folk.ntnu.no/prost/publications_various/mpc_survey_qin.pdf)).
 
-Boston Dynamics Atlas uses MPC at 1 kHz to plan whole-body motions during parkour. Tesla Autopilot uses MPC for lane keeping. Quadrupeds like ANYmal and Unitree B2 use MPC to walk over rough terrain.
+![Model predictive control. Top: the robot's output over time; to the left of "now" is the measured past, to the right a dashed prediction runs across the horizon towards the reference while staying below a limit line. Bottom: the planned input sequence over the same horizon; only the first step is applied, the rest are discarded and re-planned at the next step. Footer: measure the state, predict N steps with the model, minimise the cost within the limits, apply the first input and repeat.](/images/atlas/diagrams/model-predictive-control.svg)
 
-## Why it matters for robotics
+## The four ingredients
 
-MPC handles constraints elegantly — something PID cannot. It is the dominant control method for high-performance modern robots. Any senior robotics role in India increasingly expects familiarity with MPC.
+Every MPC controller, from a refinery to a backflipping humanoid, is built from the same four parts.
 
-## See also
+**1. A model.** MPC needs equations that predict the next state from the current state and input. For a cart on a rail with acceleration as the input, the model is just "position changes by velocity, velocity changes by acceleration". For a quadruped it can be a simplified body; the MIT Cheetah 3 controller models the robot "as a single rigid body", ignoring the legs' dynamics (the paper notes the legs are about 10% of the robot's mass), so the problem stays solvable in real time ([Di Carlo et al., 2018](https://dspace.mit.edu/handle/1721.1/138000)). The model only has to be good enough over the horizon, because the controller re-measures every step.
 
-- [Feedforward Control](/atlas/concept/feedforward-control)
-- [Feedback Loop](/atlas/concept/feedback-loop)
-- [Pid Controller](/atlas/concept/pid-controller)
+**2. A cost function.** A number that says how bad a predicted future is. The usual form adds up, over the horizon, the weighted squared error from the reference and the weighted squared effort:
+
+> J = Σ over k = 0 to N-1 of ( (x_k+1 - x_ref)ᵀ Q (x_k+1 - x_ref) + u_kᵀ R u_k )
+
+Here x_k+1 is the predicted state one step after input u_k; the current state x_0 is measured, so there is nothing to choose about it.
+
+The weight matrices **Q** (how much each error matters) and **R** (how much effort costs) are the main tuning knobs. Cheetah 3 uses exactly this shape, with Q and R as "diagonal positive semidefinite matrices of weights", trading "tracking accuracy for control effort, while obeying constraints".
+
+**3. Constraints.** The limits the plan must obey: input limits (a motor's maximum torque or a wheel's maximum acceleration), state limits (a speed limit, a joint's range, staying inside a lane), and physics (for a legged robot, feet in the air must have zero force, and feet on the ground can only push, within a friction cone so they do not slip). This is MPC's real selling point: limits are part of the problem, not something clipped on afterwards.
+
+**4. A horizon and a solver.** The horizon N sets how many future steps are predicted; the solver searches for the best input sequence. With a linear model, quadratic cost and linear constraints the problem is a **quadratic program (QP)**, which is convex (provided the weight Q is positive semidefinite and R positive definite), so a solver can find the global best answer quickly and reliably. Cheetah 3 solved its QPs "to optimality in under 1 ms" with the qpOASES solver.
+
+## Why "receding horizon"
+
+The horizon always starts at "now", so it moves forward with time: it recedes like the horizon ahead of a walker. Throwing away all but the first input looks wasteful, but it is the point. Each new plan starts from a real measurement, so disturbances, model errors and surprises are corrected at every step. That is what makes MPC a **feedback** controller rather than a one-shot plan. Cheetah 3's paper says it directly: "only the first timestep of the computed control input trajectory is applied before the controller runs again and new control inputs are computed."
+
+The prediction is also what lets MPC act early. Because the controller sees a constraint coming several steps ahead, it starts braking, turning or shifting its weight before the limit is reached, not after.
+
+## A worked example you can run
+
+A small robot cart on a rail has to move from 0 m to 1 m and stop there. Its motor can deliver at most ±0.5 m/s² of acceleration, and for safety it must never exceed 0.4 m/s. The state is position and velocity; the input is acceleration; the control interval is 0.1 s and the horizon is 20 steps (2 s).
+
+The script below uses only NumPy and SciPy. It writes the 20 predicted states as a function of the 20 future inputs, which turns the MPC problem into a small QP, solves it, applies the first input and repeats.
+
+```python
+# Linear MPC for a robot cart on a rail: drive from 0 m to 1 m.
+# State x = [position p, velocity v]; input u = acceleration (m/s^2).
+import numpy as np
+from scipy.optimize import minimize, LinearConstraint
+
+dt = 0.1                      # control interval (s)
+N = 20                        # prediction horizon: 20 steps = 2 s
+A = np.array([[1.0, dt], [0.0, 1.0]])
+B = np.array([[0.5 * dt**2], [dt]])
+Q = np.diag([10.0, 1.0])      # penalty on position and velocity error
+R = np.array([[0.1]])         # penalty on effort
+U_MAX, V_MAX = 0.5, 0.4       # actuator limit (m/s^2), speed limit (m/s)
+target = np.array([1.0, 0.0]) # be at 1 m, stopped
+
+# Prediction: X = Phi @ x0 + Gamma @ U  (all N future states from N inputs)
+Phi = np.vstack([np.linalg.matrix_power(A, k + 1) for k in range(N)])
+Gamma = np.zeros((2 * N, N))
+for k in range(N):
+    for j in range(k + 1):
+        Gamma[2*k:2*k+2, j:j+1] = np.linalg.matrix_power(A, k - j) @ B
+Qbar = np.kron(np.eye(N), Q)
+Rbar = np.kron(np.eye(N), R)
+Xref = np.tile(target, N)
+V_rows = Gamma[1::2, :]       # the rows of Gamma that give velocities
+
+def mpc_step(x0, U_guess):
+    free = Phi @ x0           # where the cart goes if every input is zero
+    H = Gamma.T @ Qbar @ Gamma + Rbar
+    f = Gamma.T @ Qbar @ (free - Xref)
+    cost = lambda U: 0.5 * U @ H @ U + f @ U
+    grad = lambda U: H @ U + f
+    speed = LinearConstraint(V_rows, -V_MAX - free[1::2], V_MAX - free[1::2])
+    res = minimize(cost, U_guess, jac=grad, method="SLSQP",
+                   bounds=[(-U_MAX, U_MAX)] * N, constraints=[speed])
+    return res.x
+
+x = np.array([0.0, 0.0])
+U = np.zeros(N)
+for step in range(60):        # 6 s of closed loop
+    U = mpc_step(x, U)
+    u = U[0]                  # apply ONLY the first input ...
+    x = A @ x + B[:, 0] * u   # ... the robot moves ...
+    U = np.append(U[1:], 0.0) # ... and next step re-plans, warm-started
+```
+
+Running it (NumPy 2.5, SciPy 1.18) gives:
+
+| Time | Position | Speed | Acceleration command |
+|---|---|---|---|
+| 0.1 s | 0.003 m | 0.050 m/s | +0.500 (at the motor limit) |
+| 0.5 s | 0.062 m | 0.250 m/s | +0.500 |
+| 1.0 s | 0.240 m | 0.400 m/s | 0.000 (holding the speed limit) |
+| 2.0 s | 0.640 m | 0.400 m/s | 0.000 |
+| 3.0 s | 0.963 m | 0.135 m/s | -0.402 (braking) |
+| 4.0 s | 1.001 m | 0.000 m/s | -0.017 |
+
+Over the whole run the top speed is exactly 0.400 m/s, the largest command is exactly 0.500 m/s², the cart overshoots the target by 1.4 mm and it is within 1 cm of the target from 3.4 s. The controller accelerated as hard as it was allowed, cruised at the speed limit, and started braking early enough to stop at the target, because it could see the stop coming.
+
+For comparison, a PD controller with the same ±0.5 m/s² clamp (gains 2 on position error and 2 on velocity) on the same cart reaches **0.592 m/s**, breaking the 0.4 m/s limit by half as much again, and overshoots by **3.8 cm**. A single PD loop cannot see the limit coming. Engineers handle it by hand, with a clamped velocity setpoint in a cascaded loop or a trapezoidal motion profile, and that works well for one simple limit. MPC handles limits as part of the problem, including several limits that interact, without a hand-built rule for each.
+
+Two more things the example shows when you change it:
+
+- **A shorter horizon sees less.** With N = 5 (0.5 s) the cart still respects both limits, but it overshoots by 4.2 mm instead of 1.4 mm: braking from 0.4 m/s at 0.5 m/s² takes 0.8 s, longer than the horizon, so the controller notices the stop later.
+- **Hard limits can be impossible.** Start the cart already moving at 0.6 m/s and the speed limit cannot be met on the first few steps: even full braking removes only 0.05 m/s per step. SciPy reports `success: False`. A real controller must check the solver status every cycle and usually turns such limits into **soft constraints**, allowed to be broken at a steep price in the cost, so a solution always exists.
+
+## Linear, nonlinear and sampling-based MPC
+
+**Linear MPC** uses a linear model, so each step is a convex QP. It is fast and predictable, and it is enough whenever the robot behaves close to linearly over the horizon or can be linearised around its current motion. Cheetah 3 approximated its body dynamics (for example, assuming small roll and pitch angles) to stay in this class: the abstract says the dynamics are simplified "to formulate the problem as convex optimization while still capturing the full 3D nature of the system".
+
+**Nonlinear MPC (NMPC)** keeps the full nonlinear model (a car's steering geometry, a drone's rotation, a manipulator's dynamics). Each step becomes a nonlinear program, which is harder: it may have several local minima and takes longer to solve. Real-time NMPC usually solves the problem approximately, starting from the previous step's solution. The open-source framework acados was built for this, offering "efficient optimal control algorithms targeting embedded devices implemented in C" ([Verschueren et al.](https://arxiv.org/abs/1910.13753)).
+
+**Sampling-based MPC** skips the gradient-based solver. Nav2's **MPPI** (Model Predictive Path Integral) controller, one of the controller plugins in the ROS 2 navigation stack, applies "randomly sampled perturbations from a Gaussian distribution" to the previous best control sequence, simulates every resulting trajectory with the robot's motion model, scores each with plugin "critic" functions (obstacles, path following, speed), and blends them with a soft-max weighting. Its defaults sample 1,000 trajectories of 56 points spaced 0.05 s apart, about a 2.8 s look-ahead, and the README reports it running "at 50+ Hz on a modest Intel processor (4th gen i5)" ([Nav2 MPPI README](https://github.com/ros-navigation/navigation2/blob/main/nav2_mppi_controller/README.md)). Sampling handles awkward costs (a costmap full of obstacles) that a QP cannot express, at the price of no optimality guarantee.
+
+## Solvers: where the time goes
+
+The whole method lives or dies on solving an optimisation problem inside one control interval, every interval. That is why MPC took off first in chemical plants, where MathWorks notes control intervals much longer than a second are common, and reached fast robots only as computers and solvers caught up.
+
+- **QP solvers for linear MPC**: qpOASES (used on Cheetah 3) is an active-set solver built for MPC; OSQP is an operator-splitting solver whose authors describe it as "suitable for real-time applications in embedded systems", with warm starting that makes it "particularly efficient when solving parametrized problems" like the slightly shifted QP that MPC solves each step ([Stellato et al.](https://arxiv.org/abs/1711.08013)).
+- **NMPC toolchains**: acados, and CasADi with a nonlinear solver, for full nonlinear models.
+- **Warm starting**: start each solve from the previous plan shifted one step, as the example does with `U = np.append(U[1:], 0.0)`. Consecutive problems are nearly identical, so this cuts solve time substantially.
+- **Explicit MPC**: for small problems, the optimal input can be precomputed offline as a piecewise-affine function of the state, leaving only a search for the region the current state is in and one affine formula online; this is practical only for a few states and constraints. MathWorks suggests this route when the QP cannot be solved within the control interval.
+
+## Choosing the horizon, sample time and weights
+
+MathWorks' Model Predictive Control Toolbox guide gives practical rules that carry over to any MPC ([MathWorks](https://www.mathworks.com/help/mpc/ug/choosing-sample-time-and-horizons.html)):
+
+- **Control interval (sample time) Ts**: "as a rough guideline, set Ts between 10% and 25% of your minimum desired closed-loop response time." Smaller Ts rejects disturbances better until it plateaus, but "the computational effort increases dramatically."
+- **Prediction horizon p (N above)**: choose it so that p × Ts is about the desired closed-loop response time, then "increase p until further increases have a minor impact on performance." It "should be such that the controller is internally stable and anticipates constraint violations early enough to allow corrective action." And "p > 50 is rarely necessary unless Ts is too small."
+- **Control horizon m**: MPC can optimise fewer moves than it predicts (the remaining moves are held constant). MATLAB's default is m = 2; a small m means fewer variables and faster solves.
+- **Weights**: fix Ts and p early and tune with the weights Q and R, not with the horizon. Raise Q on the outputs you care about; raise R (or a weight on input changes) to make motion smoother.
+
+Real robot numbers for scale: in the paper's experimental setup, Cheetah 3 used a horizon of one gait cycle, 0.33 to 0.5 s, "subdivided into between 10 and 16 timesteps", re-planning at 25 to 50 Hz depending on the gait, while state estimation, swing-leg planning and leg impedance control ran at 1 kHz underneath ([Di Carlo et al.](https://dspace.mit.edu/handle/1721.1/138000)). That layering is typical: MPC decides what the robot should do over the next fraction of a second, and faster, simpler loops make the joints do it.
+
+## Does MPC always work? Stability and feasibility
+
+Optimising over a finite horizon does not by itself guarantee a stable closed loop: a controller that only looks a short way ahead can choose moves that look cheap now and lead somewhere bad just past the horizon. The standard remedies, developed in depth in Rawlings, Mayne and Diehl's textbook (free to download from the authors), are a **terminal cost** that estimates the cost of everything after the horizon and a **terminal constraint** that requires the plan to end in a region where a known controller keeps the system stable and within its constraints ([Rawlings, Mayne & Diehl](https://sites.engineering.ucsb.edu/~jbraw/mpc/)). MathWorks gives a practical version among its remedies for an internally unstable controller: use "a small p with terminal weighting to approximate LQR behavior".
+
+**Feasibility** is the other half: if no input sequence can satisfy every constraint (the 0.6 m/s cart above), the solver has no answer. Production controllers soften state constraints with penalised slack variables, keep hard limits only where physics enforces them (an actuator simply cannot exceed its torque), and have a safe fallback when a solve fails or runs late.
+
+## Where you'll see it
+
+- **Process industry, from the 1970s.** MPC was "originally developed to meet the specialized control needs of power plants and petroleum refineries". Richalet and colleagues described the first applications in 1976 and 1978 (software called IDCOM, for Identification and Command); Shell engineers developed Dynamic Matrix Control independently, "with an initial application in 1973", presented publicly in 1979. Qin and Badgwell's 2003 survey reported "more than 4600 total MPC applications" from vendors (in-house systems not counted) ([Qin & Badgwell](https://skoge.folk.ntnu.no/prost/publications_various/mpc_survey_qin.pdf)).
+- **Legged robots.** The MIT Cheetah 3 used convex MPC to choose ground reaction forces, with one set of gains and weights for stand, trot, flying trot, pronk, bound, pace, a three-legged gait and a 3D gallop, reaching 3 m/s forward ([Di Carlo et al., 2018](https://dspace.mit.edu/handle/1721.1/138000)). More on gaits in [quadruped locomotion](/atlas/concept/quadruped-locomotion).
+- **Humanoids.** For its hydraulic Atlas (the 2021 parkour work), Boston Dynamics described the controller as "a model-predictive controller (MPC) because it uses a model of the robot's dynamics to predict how its motion will evolve into the future"; the prediction lets it "see across behavior boundaries": "knowing that a jump is followed by a backflip, the controller can automatically create smooth transitions from one move to another" ([Boston Dynamics, 2021](https://bostondynamics.com/blog/flipping-the-script-with-atlas/)).
+- **Mobile robots.** Nav2's MPPI controller does local path tracking with obstacle avoidance for differential, omnidirectional and Ackermann robots ([Nav2](/atlas/concept/nav2)); the older [Timed Elastic Band](/atlas/concept/timed-elastic-band) planner is another optimisation-based local planner.
+
+## MPC vs PID vs LQR
+
+| | [PID](/atlas/concept/pid-controller) | [LQR](/atlas/concept/lqr-controller) | MPC |
+|---|---|---|---|
+| Needs a model? | No (tuned on the robot) | Yes, linear | Yes, linear or nonlinear |
+| Handles limits? | Only by hand: clamps, cascaded loops, motion profiles | Only by hand: clamped afterwards | Yes, inside the optimisation |
+| Looks ahead? | No | Implicitly (infinite horizon, fixed gain) | Explicitly, over N steps |
+| Computation each step | A few multiplications | One matrix-vector product | An optimisation problem |
+| Multi-input, multi-output | Awkward (one loop per signal) | Natural | Natural |
+| Typical use | Joint and motor loops, simple robots | Balancing, hovering, stabilising | Legged robots, vehicles, constrained motion |
+
+They are not rivals so much as layers. A common stack is MPC deciding forces or velocities at tens of hertz, with PID or impedance loops at hundreds or thousands of hertz making the motors follow. And LQR and MPC are close relatives: with no active constraints and a long enough horizon (or the right terminal cost), linear MPC with a quadratic cost behaves like LQR.
+
+## Common mistakes
+
+- **Not checking the solver status.** An infeasible or unfinished solve can return garbage. Check it every cycle and have a fallback.
+- **Tuning with the horizon.** Changing N changes what the controller can see. Set it from the response time you need, then tune the weights.
+- **A model that is too detailed to solve in time.** A perfect model that solves in 50 ms is useless in a 10 ms loop. Cheetah 3 deliberately used a single-rigid-body model.
+- **Ignoring delays.** If the actuators react a step late, the model must include the delay or the predictions are wrong from the first step.
+- **All constraints hard.** Make state limits soft with a large penalty so the problem stays solvable after a disturbance.
+- **Planning faster than the state estimate updates.** MPC is only as good as the state it starts from; pair it with a good estimator such as a [Kalman filter](/atlas/concept/kalman-filter).
+
+## Why it matters
+
+Robots live with limits: motors saturate, joints stop, feet can only push, roads have edges. Most classical controllers ignore those limits and rely on clamping and careful tuning. MPC writes them into the problem and plans around them, which is why it sits at the heart of some of the most dynamic robots built. It is also a bridge to modern robot learning: the same "predict with a model, optimise a cost" idea drives [trajectory optimisation](/atlas/concept/trajectory-optimization) and [model-based reinforcement learning](/atlas/concept/model-based-reinforcement-learning).
+
+## Common questions
+
+### What is model predictive control in simple terms?
+
+A controller that plans a few moves ahead. Every control step it uses a model of the robot to predict the next second or so, picks the commands that best reach the goal without breaking any limit, applies only the first command, and then plans again from a fresh measurement.
+
+### What is the difference between MPC and PID?
+
+PID reacts to the current error with three fixed gains and needs no model; it cannot see limits coming, so limits are handled by hand with clamps, cascaded loops or motion profiles. MPC uses a model to predict ahead and includes limits in its optimisation, so it can, for example, start braking early enough to stay under a speed limit. PID is far cheaper to compute, so many robots use MPC for the high-level plan and PID loops for the motors.
+
+### Why does MPC apply only the first control input?
+
+Because every prediction is slightly wrong. Applying only the first input and re-planning from a new measurement corrects model errors and disturbances at every step, which makes MPC a feedback controller rather than an open-loop plan.
+
+### How fast does MPC need to run on a robot?
+
+Fast enough for the robot's dynamics and slow enough to solve. In its paper's experiments, Cheetah 3 re-planned at 25 to 50 Hz with lower-level loops at 1 kHz; Nav2's MPPI controller runs at 50+ Hz on a modest Intel processor. MathWorks' rule of thumb sets the control interval to 10-25% of the fastest closed-loop response you need.
+
+## Related
+
+- [LQR controller](/atlas/concept/lqr-controller): the unconstrained, infinite-horizon cousin of linear MPC
+- [PID controller](/atlas/concept/pid-controller): the reactive loop that often runs underneath MPC
+- [Trajectory optimisation](/atlas/concept/trajectory-optimization): the same optimisation, solved once over a whole motion
+- [Quadruped locomotion](/atlas/concept/quadruped-locomotion): gaits and balance on four legs, where Cheetah 3's convex MPC is one approach
+- [Nav2](/atlas/concept/nav2): ROS 2 navigation, home of the MPPI controller
+- [Kalman filter](/atlas/concept/kalman-filter): the state estimate MPC starts from
