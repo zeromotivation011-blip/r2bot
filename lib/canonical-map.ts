@@ -188,6 +188,14 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * keeps the single-angle IMU blend, sensor-fusion keeps the general problem and
  * the Quick Lessons averaging-noise / sensor-fusion keep the video queries.
  *
+ * 5 Dec 2026 (task 51): /atlas/concept/inverse-kinematics was a ~1,100-word page
+ * with two loose sources and unsourced claims (an India-only example, humanoid
+ * solve rates); Google showed it at ~35 average position with 0 clicks. It owns
+ * "what is inverse kinematics", the two-link solution, numerical IK and damped
+ * least squares. jacobian keeps the Jacobian itself, singularity and
+ * redundant-manipulator keep their topics in depth, moveit keeps MoveIt, and
+ * the Quick Lesson inverse-kinematics keeps the video query.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -305,6 +313,12 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'kalman filter robotics': '/atlas/concept/kalman-filter',
   'kalman gain': '/atlas/concept/kalman-filter',
   'kalman filter q and r tuning': '/atlas/concept/kalman-filter',
+  'inverse kinematics': '/atlas/concept/inverse-kinematics',
+  'what is inverse kinematics': '/atlas/concept/inverse-kinematics',
+  'inverse kinematics explained': '/atlas/concept/inverse-kinematics',
+  '2d inverse kinematics': '/atlas/concept/inverse-kinematics',
+  'is inverse kinematics hard': '/atlas/concept/inverse-kinematics',
+  'damped least squares ik': '/atlas/concept/inverse-kinematics',
   costmap: '/atlas/concept/costmap',
   'what is a costmap': '/atlas/concept/costmap',
   'costmap ros2': '/atlas/concept/costmap',
