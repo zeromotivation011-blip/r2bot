@@ -60,7 +60,7 @@ reviewed: 2026-12-01
 
 ### मोटर और सर्वो के लिए PWM: LEDC और MCPWM
 
-मोटर की रफ़्तार [PWM](/atlas/concept/pwm) से तय होती है: पूरी सप्लाई को तेज़ी से चालू-बंद करना और यह बदलना कि कुल समय के कितने हिस्से में वह चालू रहे। ESP32 में दो PWM पेरिफ़ेरल हैं:
+मोटर की रफ़्तार [PWM](/atlas/concept/pwm-signal) से तय होती है: पूरी सप्लाई को तेज़ी से चालू-बंद करना और यह बदलना कि कुल समय के कितने हिस्से में वह चालू रहे। ESP32 में दो PWM पेरिफ़ेरल हैं:
 
 - **LEDC (LED PWM कंट्रोलर)।** नाम के बावजूद यही आम काम का PWM आउटपुट है। मूल ESP32 में आठ-आठ के दो समूहों में 16 चैनल हैं ([ESP-IDF LEDC दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html))। फ़्रीक्वेंसी (frequency) और रेज़ोल्यूशन (resolution) एक-दूसरे की क़ीमत पर आते हैं: Espressif का उदाहरण 5 kHz पर 13 बिट तक का ड्यूटी रेज़ोल्यूशन (duty resolution) है, और ज़्यादा फ़्रीक्वेंसी पर बिट कम बचते हैं। DC मोटर ड्राइवर या हॉबी [सर्वो (servo)](/atlas/concept/servo-motor) चलाने का यह सबसे आसान तरीक़ा है।
 - **MCPWM (मोटर कंट्रोल PWM)।** हर MCPWM यूनिट में तीन टाइमर, तीन ऑपरेटर और छह PWM आउटपुट होते हैं, और मूल ESP32 में दो यूनिटें हैं ([ESP32 डेटाशीट](https://documentation.espressif.com/esp32_datasheet_en.html))। यह वे चीज़ें जोड़ता है जो पावर इलेक्ट्रॉनिक्स को चाहिए: **डेड टाइम (dead time)** वाले पूरक (complementary) आउटपुट (ताकि हाफ़-ब्रिज (half-bridge) के दोनों ट्रांज़िस्टर कभी एक साथ चालू न हों), फ़ॉल्ट इनपुट (fault inputs) जो आउटपुट बंद कर देते हैं, और एक **कैप्चर (capture)** यूनिट जो किसी पिन पर आई पल्सों का समय दर्ज करके पल्स की चौड़ाई ठीक-ठीक नापती है ([ESP-IDF MCPWM दस्तावेज़](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/mcpwm.html))। Espressif इसके उदाहरण भी देता है: PID के साथ ब्रश्ड DC मोटर (brushed DC motor) की रफ़्तार का नियंत्रण, और हॉल सेंसरों (Hall sensors) के साथ सिक्स-स्टेप ब्रशलेस नियंत्रण (six-step brushless control)।
@@ -292,6 +292,6 @@ docker run -it --rm --net=host microros/micro-ros-agent:jazzy udp4 --port 8888 -
 - [माइक्रोकंट्रोलर](/atlas/concept/microcontroller): चिपों का वह वर्ग जिसमें ESP32 आता है
 - [मोटर ड्राइवर](/atlas/concept/motor-driver): ESP32 के पिन और मोटर के बीच का पावर स्टेज
 - [एनकोडर](/atlas/concept/encoder): वह सेंसर जिसे ESP32 का पल्स काउंटर डिकोड करता है
-- [PWM](/atlas/concept/pwm): ड्यूटी साइकल (duty cycle) मोटर की रफ़्तार कैसे तय करता है
+- [PWM](/atlas/concept/pwm-signal): ड्यूटी साइकल (duty cycle) मोटर की रफ़्तार कैसे तय करता है
 - [micro-ROS](/atlas/concept/micro-ros): माइक्रोकंट्रोलर ROS 2 सिस्टम से कैसे जुड़ता है
 - [डिफ़रेंशियल ड्राइव](/atlas/concept/differential-drive): हल किए हुए उदाहरण वाला ड्राइव लेआउट

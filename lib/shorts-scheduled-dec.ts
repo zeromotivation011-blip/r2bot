@@ -48,7 +48,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Brushless motor', href: '/atlas/concept/brushless-motor' }, { label: 'DC motor', href: '/atlas/concept/dc-motor' }, { label: 'Motor driver', href: '/atlas/concept/motor-driver' }], next: 'backdrivability',
   },
   {
-    slug: 'depth-camera', title: 'Depth Camera: How a Robot Sees in 3D', course: 'senses', ids: ['W5hkalnn-vc'], publishAt: '2026-12-06T18:00:00Z',
+    slug: 'depth-camera', title: 'Depth Camera: How a Robot Sees in 3D', course: 'senses', ids: ['vpmVMwYAaFw'], publishAt: '2026-12-06T18:00:00Z',
     summary: 'A depth camera gives every pixel a distance as well as a colour, so the robot gets the shape of the scene, not just a flat picture.',
     what: [
       'A normal camera tells a robot that a red patch is there, but not whether it is a small cup close by or a big box far away. A depth camera adds a distance to every pixel, so the robot can measure size, find the edge of a table and work out where to put its hand.',
@@ -62,7 +62,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Depth camera', href: '/atlas/concept/depth-sensor' }, { label: 'Stereo vision', href: '/atlas/concept/stereo-vision' }, { label: 'Structured light', href: '/atlas/concept/structured-light' }, { label: 'Time-of-flight sensor', href: '/atlas/concept/time-of-flight-sensor' }], next: 'sunlight-camera',
   },
   {
-    slug: 'emergency-stop', title: 'Emergency Stop: Why the Red Button Does Not Rely on the Main Software', course: 'work', ids: ['ie_-lNGlXQc'], publishAt: '2026-12-07T15:00:00Z',
+    slug: 'emergency-stop', title: 'Emergency Stop: Why the Red Button Does Not Rely on the Main Software', course: 'work', ids: ['cXJD8ah4KAw'], publishAt: '2026-12-07T15:00:00Z',
     summary: 'The emergency stop is wired into a separate safety circuit that cuts motor power, at once or right after a controlled stop, so it works even if the robot’s main software has frozen.',
     what: [
       'Software can crash, hang or have a bug. If the only way to stop a robot were to ask its software nicely, a frozen program would also be a robot you cannot stop. So the emergency stop, a red mushroom button on a yellow background, is wired into a separate safety circuit, often through a safety relay or a certified safety controller, that feeds the motors.',
@@ -76,7 +76,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Emergency stop', href: '/atlas/concept/emergency-stop' }, { label: 'Functional safety', href: '/atlas/concept/functional-safety' }, { label: 'Robot safety', href: '/atlas/concept/robot-safety' }], next: 'watchdog-timer',
   },
   {
-    slug: 'suction-gripper', title: 'Suction Grippers: Why They Need Flat, Smooth Surfaces', course: 'hands', ids: ['V_IZMFukLL8'], publishAt: '2026-12-07T18:00:00Z',
+    slug: 'suction-gripper', title: 'Suction Grippers: Why They Need Flat, Smooth Surfaces', course: 'hands', ids: ['PPTLvWeLb8A'], publishAt: '2026-12-07T18:00:00Z',
     summary: 'A suction cup holds by sealing against a surface and pulling the air out. If air can leak back in, the grip is gone.',
     what: [
       'A suction gripper presses a soft cup against an object and a pump or venturi removes the air inside. The air outside the cup is now pushing harder than the thin air inside, and that pressure difference holds the object against the cup.',
@@ -90,7 +90,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Suction gripper', href: '/atlas/concept/suction-gripper' }, { label: 'Vacuum gripper', href: '/atlas/concept/vacuum-gripper' }, { label: 'End effector', href: '/atlas/concept/end-effector' }], next: 'gecko-grippers',
   },
   {
-    slug: 'gps-indoors', title: 'Why a Robot’s GPS Stops Working Indoors', course: 'senses', ids: ['nsDZbRtOGlo'], publishAt: '2026-12-08T15:00:00Z',
+    slug: 'gps-indoors', title: 'Why a Robot’s GPS Stops Working Indoors', course: 'senses', ids: ['yMqgTbHEVvI'], publishAt: '2026-12-08T15:00:00Z',
     summary: 'GPS works by timing faint radio signals from satellites. Roofs and walls block or bounce those signals, so indoor robots use other ways to find their position.',
     what: [
       'Each GPS satellite sends a signal saying exactly what time it is on board. The receiver measures how late each signal arrives, which gives its distance to that satellite. With four or more satellites it can solve for its position and for its own clock error at the same time.',
@@ -104,7 +104,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'GPS / GNSS', href: '/atlas/concept/gps-gnss' }, { label: 'RTK GPS', href: '/atlas/concept/rtk-gps' }, { label: 'Localisation', href: '/atlas/concept/localisation' }, { label: 'Odometry', href: '/atlas/concept/odometry' }], next: 'qr-navigation',
   },
   {
-    slug: 'payload-vs-reach', title: 'Payload vs Reach: Why Robot Arms Lift Less When Stretched Out', course: 'motion', ids: ['UMdm4xFb3iI'], publishAt: '2026-12-08T18:00:00Z',
+    slug: 'payload-vs-reach', title: 'Payload vs Reach: Why Robot Arms Lift Less When Stretched Out', course: 'motion', ids: ['BEvK4Q00k-Q'], publishAt: '2026-12-08T18:00:00Z',
     summary: 'The same weight is much harder to hold far from the shoulder. That one fact shapes how big a robot arm’s motors have to be.',
     what: [
       'Hold a full bottle close to your chest, then hold it at arm’s length. The bottle weighs the same, but your shoulder works much harder. Torque is force times distance, so doubling the distance from the joint doubles the twisting load on it.',
@@ -118,7 +118,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Torque', href: '/atlas/concept/torque' }, { label: 'Workspace', href: '/atlas/concept/workspace' }, { label: 'Robot arm', href: '/atlas/concept/robot-arm' }], next: 'torque-vs-speed',
   },
   {
-    slug: 'qr-navigation', title: 'How Robots Use QR Codes on the Floor to Know Where They Are', course: 'work', ids: ['BfzrxU99suk'], publishAt: '2026-12-09T15:00:00Z',
+    slug: 'qr-navigation', title: 'How Robots Use QR Codes on the Floor to Know Where They Are', course: 'work', ids: ['HvtxE_sG6Xo'], publishAt: '2026-12-09T15:00:00Z',
     summary: 'Many warehouse robots read square 2D codes, similar to QR codes, stuck to the floor. Each code is a known spot on the map, so the robot corrects its position every time it drives over one.',
     what: [
       'Between markers, the robot estimates its position by counting wheel turns. That estimate slowly drifts. A camera pointing at the floor reads a printed square code, whose exact position is stored in the map. As soon as the robot sees one, it knows precisely where it is and which way it is facing.',
@@ -132,7 +132,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Autonomous mobile robot', href: '/atlas/concept/autonomous-mobile-robot' }, { label: 'Warehouse robotics', href: '/atlas/concept/warehouse-robotics' }, { label: 'Localisation', href: '/atlas/concept/localisation' }, { label: 'Dead reckoning', href: '/atlas/concept/dead-reckoning' }], next: 'warehouse-robots',
   },
   {
-    slug: 'potentiometer-angle', title: 'Potentiometer: How a Robot Knows Its Joint Angle', course: 'senses', ids: ['NkxYXBm2iaY'], publishAt: '2026-12-09T18:00:00Z',
+    slug: 'potentiometer-angle', title: 'Potentiometer: How a Robot Knows Its Joint Angle', course: 'senses', ids: ['zjXWrrZt0Vc'], publishAt: '2026-12-09T18:00:00Z',
     summary: 'A potentiometer turns an angle into a voltage. The controller reads the voltage as a number, and the number is the joint’s position.',
     what: [
       'Inside a potentiometer is a strip of resistive material with a voltage across its ends, and a wiper that slides along it as the shaft turns. Near one end the wiper picks up a low voltage, near the other a high one, and in between it changes smoothly.',
@@ -146,7 +146,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Servo motor', href: '/atlas/concept/servo-motor' }, { label: 'Rotary encoder', href: '/atlas/concept/rotary-encoder' }, { label: 'Absolute encoder', href: '/atlas/concept/absolute-encoder' }], next: 'servo-motor',
   },
   {
-    slug: 'hydraulic-robots', title: 'Hydraulic Robots: How They Lift So Much', course: 'motion', ids: ['7ftZANkFEjA'], publishAt: '2026-12-10T15:00:00Z',
+    slug: 'hydraulic-robots', title: 'Hydraulic Robots: How They Lift So Much', course: 'motion', ids: ['8SuzDcvshWQ'], publishAt: '2026-12-10T15:00:00Z',
     summary: 'A pump pushes oil at very high pressure into a cylinder. Pressure times piston area gives a huge force from a compact actuator.',
     what: [
       'Liquid barely squeezes, so pressure applied in one place is passed through the whole fluid (Pascal’s principle). A pump pressurises oil, valves send it to a cylinder, and the oil pushes on the piston. Force equals pressure times piston area, so a wider piston or a higher pressure means more force.',
@@ -160,7 +160,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Hydraulic actuator', href: '/atlas/concept/hydraulic-actuator' }, { label: 'Actuator', href: '/atlas/concept/actuator' }, { label: 'Pneumatic actuator', href: '/atlas/concept/pneumatic-actuator' }], next: 'pneumatic-muscles',
   },
   {
-    slug: 'microphone-array', title: 'Microphone Array: How a Robot Tells Where a Sound Came From', course: 'senses', ids: ['P8g34PFcEh8'], publishAt: '2026-12-10T18:00:00Z',
+    slug: 'microphone-array', title: 'Microphone Array: How a Robot Tells Where a Sound Came From', course: 'senses', ids: ['GXp6_elbXus'], publishAt: '2026-12-10T18:00:00Z',
     summary: 'A sound reaches the nearer microphone a fraction of a millisecond before the farther one. That tiny gap tells the robot the direction.',
     what: [
       'Sound travels at about 343 metres per second. If two microphones are 10 cm apart and a voice comes from one side, it reaches the near microphone about 0.3 milliseconds before the far one. If it comes from straight ahead, it arrives at both together.',
@@ -174,7 +174,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Speech recognition', href: '/atlas/concept/speech-recognition' }, { label: 'Sensor fusion', href: '/atlas/concept/sensor-fusion' }], next: 'wake-word',
   },
   {
-    slug: 'dead-reckoning', title: 'Dead Reckoning: How a Robot Guesses Where It Is', course: 'control', ids: ['QxCsRVSulpc'], publishAt: '2026-12-11T15:00:00Z',
+    slug: 'dead-reckoning', title: 'Dead Reckoning: How a Robot Guesses Where It Is', course: 'control', ids: ['W8mAViua8yg'], publishAt: '2026-12-11T15:00:00Z',
     summary: 'Count how far each wheel turned and which way you are facing, add it up, and you know roughly where you are. The catch: small errors keep growing.',
     what: [
       'Dead reckoning starts from a known position and adds up every movement since. A wheeled robot reads its wheel encoders: if both wheels turned the same amount it went straight, if one turned more it curved. Sum thousands of small steps and you have an estimate of where it is.',
