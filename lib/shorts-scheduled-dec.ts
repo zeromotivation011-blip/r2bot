@@ -160,7 +160,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Hydraulic actuator', href: '/atlas/concept/hydraulic-actuator' }, { label: 'Actuator', href: '/atlas/concept/actuator' }, { label: 'Pneumatic actuator', href: '/atlas/concept/pneumatic-actuator' }], next: 'pneumatic-muscles',
   },
   {
-    slug: 'microphone-array', title: 'Microphone Array: How a Robot Tells Where a Sound Came From', course: 'senses', ids: ['P8g34PFcEh8'], publishAt: '2026-12-10T18:00:00Z',
+    slug: 'microphone-array', title: 'Microphone Array: How a Robot Tells Where a Sound Came From', course: 'senses', ids: ['GXp6_elbXus'], publishAt: '2026-12-10T18:00:00Z',
     summary: 'A sound reaches the nearer microphone a fraction of a millisecond before the farther one. That tiny gap tells the robot the direction.',
     what: [
       'Sound travels at about 343 metres per second. If two microphones are 10 cm apart and a voice comes from one side, it reaches the near microphone about 0.3 milliseconds before the far one. If it comes from straight ahead, it arrives at both together.',
@@ -174,7 +174,7 @@ export const SHORTS_SCHEDULED_DEC: ShortLesson[] = [
     atlas: [{ label: 'Speech recognition', href: '/atlas/concept/speech-recognition' }, { label: 'Sensor fusion', href: '/atlas/concept/sensor-fusion' }], next: 'wake-word',
   },
   {
-    slug: 'dead-reckoning', title: 'Dead Reckoning: How a Robot Guesses Where It Is', course: 'control', ids: ['QxCsRVSulpc'], publishAt: '2026-12-11T15:00:00Z',
+    slug: 'dead-reckoning', title: 'Dead Reckoning: How a Robot Guesses Where It Is', course: 'control', ids: ['W8mAViua8yg'], publishAt: '2026-12-11T15:00:00Z',
     summary: 'Count how far each wheel turned and which way you are facing, add it up, and you know roughly where you are. The catch: small errors keep growing.',
     what: [
       'Dead reckoning starts from a known position and adds up every movement since. A wheeled robot reads its wheel encoders: if both wheels turned the same amount it went straight, if one turned more it curved. Sum thousands of small steps and you have an estimate of where it is.',
