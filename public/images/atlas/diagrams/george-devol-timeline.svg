@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">George Devol: from sound recording to the first industrial robot</title>
+  <desc id="d">A vertical timeline of George Devol's life. 1912: born in Louisville, Kentucky. 1932: founds United Cinephone, sound-on-film recording. 1940s: radar and microwave test equipment at Sperry, then counter-radar devices at General Electronics Industries. 1946: patent application for magnetic recording to control machines. 10 December 1954: files the Programmed Article Transfer patent. 1956: meets Joseph Engelberger. 1961: patent US 2,988,237 granted on 13 June, and the first Unimate starts work at General Motors in New Jersey. 1966: Unimate on The Tonight Show. 1969: Kawasaki builds Japan's first industrial robot under licence. 2011: inducted into the National Inventors Hall of Fame; dies aged 99.</desc>
+  <rect width="640" height="560" rx="16" fill="#0f172a"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#f8fafc">George Devol: the road to the first industrial robot</text>
+  <text x="30" y="62" font-size="12.5" fill="#94a3b8">Switches, sensors and recordings first. Then a machine that remembers its moves.</text>
+  <line x1="120" y1="92" x2="120" y2="532" stroke="#334155" stroke-width="3"/>
+  <g font-size="13">
+    <!-- before robots: blue dots -->
+    <circle cx="120" cy="100" r="7" fill="#38bdf8"/>
+    <text x="104" y="105" text-anchor="end" font-weight="700" fill="#e2e8f0">1912</text>
+    <text x="140" y="105" fill="#cbd5e1">Born in Louisville, Kentucky</text>
+
+    <circle cx="120" cy="142" r="7" fill="#38bdf8"/>
+    <text x="104" y="147" text-anchor="end" font-weight="700" fill="#e2e8f0">1932</text>
+    <text x="140" y="147" fill="#cbd5e1">Founds United Cinephone: sound for talking films</text>
+
+    <circle cx="120" cy="184" r="7" fill="#38bdf8"/>
+    <text x="104" y="189" text-anchor="end" font-weight="700" fill="#e2e8f0">1940s</text>
+    <text x="140" y="189" fill="#cbd5e1">Radar and microwave test gear; counter-radar devices</text>
+
+    <circle cx="120" cy="226" r="7" fill="#38bdf8"/>
+    <text x="104" y="231" text-anchor="end" font-weight="700" fill="#e2e8f0">1946</text>
+    <text x="140" y="231" fill="#cbd5e1">Patent application: magnetic recording to control machines</text>
+
+    <!-- the robot: amber dots -->
+    <rect x="132" y="250" width="480" height="128" rx="10" fill="#1c1917" stroke="#f59e0b" stroke-opacity="0.55"/>
+    <circle cx="120" cy="272" r="9" fill="#f59e0b"/>
+    <text x="104" y="277" text-anchor="end" font-weight="700" fill="#fbbf24">1954</text>
+    <text x="146" y="277" font-weight="700" fill="#fde68a">Files "Programmed Article Transfer" (10 Dec)</text>
+    <text x="146" y="295" font-size="11.5" fill="#d6d3d1">A machine that records positions and plays them back</text>
+
+    <circle cx="120" cy="318" r="7" fill="#f59e0b"/>
+    <text x="104" y="323" text-anchor="end" font-weight="700" fill="#fbbf24">1956</text>
+    <text x="146" y="323" fill="#fde68a">Meets Joseph Engelberger: the path to Unimation</text>
+
+    <circle cx="120" cy="352" r="9" fill="#f59e0b"/>
+    <text x="104" y="357" text-anchor="end" font-weight="700" fill="#fbbf24">1961</text>
+    <text x="146" y="356" font-weight="700" fill="#fde68a">US 2,988,237 granted (13 Jun)</text>
+    <text x="146" y="372" font-size="11.5" fill="#d6d3d1">First Unimate unloads die castings at General Motors, New Jersey</text>
+
+    <!-- legacy: green dots -->
+    <circle cx="120" cy="410" r="7" fill="#34d399"/>
+    <text x="104" y="415" text-anchor="end" font-weight="700" fill="#e2e8f0">1966</text>
+    <text x="140" y="415" fill="#cbd5e1">Unimate on The Tonight Show</text>
+
+    <circle cx="120" cy="452" r="7" fill="#34d399"/>
+    <text x="104" y="457" text-anchor="end" font-weight="700" fill="#e2e8f0">1969</text>
+    <text x="140" y="457" fill="#cbd5e1">Kawasaki builds Japan's first industrial robot under licence</text>
+
+    <circle cx="120" cy="494" r="7" fill="#34d399"/>
+    <text x="104" y="499" text-anchor="end" font-weight="700" fill="#e2e8f0">2011</text>
+    <text x="140" y="499" fill="#cbd5e1">National Inventors Hall of Fame; dies aged 99</text>
+  </g>
+  <text x="30" y="544" font-size="11" fill="#64748b">Sources: US Patent 2,988,237; National Inventors Hall of Fame; The Henry Ford; Kawasaki Robotics.</text>
+</svg>

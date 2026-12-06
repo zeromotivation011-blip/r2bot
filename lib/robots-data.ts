@@ -2630,6 +2630,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       { label: 'Industrial Robot — Atlas', href: '/atlas/concept/industrial-robot' },
       { label: 'Hydraulic Actuator — Atlas', href: '/atlas/concept/hydraulic-actuator' },
       { label: 'Robot Arm — Atlas', href: '/atlas/concept/robot-arm' },
+      { label: 'George Devol, its inventor — Atlas', href: '/atlas/person/george-devol' },
     ],
     sources: [
       { name: 'Wikipedia — Unimate', url: 'https://en.wikipedia.org/wiki/Unimate' },
