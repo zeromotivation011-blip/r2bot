@@ -13,7 +13,7 @@ tags:
   - ros2
   - tooling
 seeAlso:
-  - ros-topic
+  - ros2-topics
   - ros2
   - rviz
   - sim-to-real
@@ -48,7 +48,7 @@ Something went wrong on the robot at 3pm and you weren't watching. Or you want t
 
 ## What it does
 
-rosbag records the messages on chosen [topics](/atlas/concept/ros-topic) — camera images, lidar scans, commands, transforms — into a file, each stamped with its time. Later, `ros2 bag play` replays them **with the original timing**, so downstream nodes see the data exactly as it happened live. It's effectively a DVR for a robot's data.
+rosbag records the messages on chosen [topics](/atlas/concept/ros2-topics) — camera images, lidar scans, commands, transforms — into a file, each stamped with its time. Later, `ros2 bag play` replays them **with the original timing**, so downstream nodes see the data exactly as it happened live. It's effectively a DVR for a robot's data.
 
 ```diagram
 { "type": "flow", "title": "Capture live, replay anytime", "nodes": ["Live robot topics", "ros2 bag record", "Bag file", "ros2 bag play → same data"], "caption": "Record once from the real robot; replay endlessly on your laptop. Downstream nodes can't tell the difference between live and replayed data." }
@@ -71,4 +71,4 @@ rosbag turns fleeting live data into a reusable asset. It's the backbone of debu
 
 ## Related
 
-[ROS topic](/atlas/concept/ros-topic) · [ROS 2](/atlas/concept/ros2) · [RViz](/atlas/concept/rviz) · [Sim-to-real](/atlas/concept/sim-to-real)
+[ROS topic](/atlas/concept/ros2-topics) · [ROS 2](/atlas/concept/ros2) · [RViz](/atlas/concept/rviz) · [Sim-to-real](/atlas/concept/sim-to-real)

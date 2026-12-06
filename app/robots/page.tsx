@@ -13,10 +13,17 @@ const PAGE_URL = `${BASE_URL}/robots`;
 // The robot list is code (lib/robots-data.ts) and changes only with a deploy.
 export const revalidate = 86400;
 
+// CTR fix (6 Dec 2026): 780 impressions in 28 days for "famous robots" /
+// "famous real robots" at position ~8 and 0 clicks. The old title said
+// "Encyclopedia" and two different counts (60+ / 20+); the count now comes from
+// the data and the snippet names the robots people search for.
+const COUNT = ROBOTS.length;
+const TITLE = `Famous Robots: ${COUNT} Real Robots Explained`;
+const DESCRIPTION = `Spot, Atlas, ASIMO, Roomba, the Mars rovers and ${COUNT - 6} more famous real robots: who built each, what it does, sourced specs and side-by-side comparisons.`;
+
 export const metadata: Metadata = {
-  title: 'Famous Robots | Encyclopedia of Real Robots',
-  description:
-    "Explore 60+ famous real robots, from Unimate and Shakey to Spot, Atlas, Digit and Unitree G1. Sourced specs, plain-English explanations, videos and fun facts.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     'famous robots',
     'real robots',
@@ -35,15 +42,14 @@ export const metadata: Metadata = {
     type: 'website',
     url: PAGE_URL,
     siteName: 'R2BOT',
-    title: 'Famous Robots — Encyclopedia of Real Robots',
-    description:
-      "20+ profiles of real robots — humanoid, industrial, space, medical, India. Specs, fun facts, video.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'Famous Robots — R2BOT' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Famous Robots',
-    description: '20+ real-robot profiles with specs, videos, and fun facts.',
+    title: TITLE,
+    description: DESCRIPTION,
     images: ['/og-default.png'],
   },
   robots: {
@@ -56,9 +62,8 @@ export const metadata: Metadata = {
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Famous Robots — Encyclopedia of Real Robots',
-  description:
-    "60+ sourced profiles of famous real robots: humanoids, quadrupeds, space rovers, surgical, industrial, warehouse and home robots from around the world.",
+  name: TITLE,
+  description: `${COUNT} sourced profiles of famous real robots: humanoids, quadrupeds, space rovers, surgical, industrial, warehouse and home robots from around the world.`,
   url: PAGE_URL,
   isPartOf: {
     '@type': 'WebSite',

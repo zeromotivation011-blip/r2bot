@@ -16,7 +16,7 @@ seeAlso:
   - ros2
   - publish-subscribe
   - quality-of-service
-  - ros-topic
+  - ros2-topics
 lastReviewed: 2026-07-10T00:00:00.000Z
 sources:
   - title: 'Data Distribution Service (Wikipedia)'
@@ -47,7 +47,7 @@ The biggest change from ROS 1 to [ROS 2](/atlas/concept/ros2) isn't visible in y
 
 ## What it is
 
-DDS (**Data Distribution Service**) is a mature, standardized **[publish–subscribe](/atlas/concept/publish-subscribe) middleware** — the layer that actually carries messages between programs. It comes from aerospace and defense, where it's run mission-critical systems for two decades. ROS 2 sits on top of it: when your [nodes](/atlas/concept/ros-node) exchange messages on [topics](/atlas/concept/ros-topic), DDS is doing the real work of delivering them.
+DDS (**Data Distribution Service**) is a mature, standardized **[publish–subscribe](/atlas/concept/publish-subscribe) middleware** — the layer that actually carries messages between programs. It comes from aerospace and defense, where it's run mission-critical systems for two decades. ROS 2 sits on top of it: when your [nodes](/atlas/concept/ros-node) exchange messages on [topics](/atlas/concept/ros2-topics), DDS is doing the real work of delivering them.
 
 ```diagram
 { "type": "flow", "title": "ROS 2 rides on DDS", "nodes": ["ROS 2 node", "ROS client library", "DDS middleware", "Network / other nodes"], "caption": "Your ROS code talks to a client library, which talks to DDS, which handles discovery, delivery, and reliability across the network." }
@@ -71,4 +71,4 @@ DDS is the foundation that turned ROS from a research tool into production-capab
 
 ## Related
 
-[ROS 2](/atlas/concept/ros2) · [Publish–subscribe](/atlas/concept/publish-subscribe) · [Quality of service](/atlas/concept/quality-of-service) · [ROS topic](/atlas/concept/ros-topic)
+[ROS 2](/atlas/concept/ros2) · [Publish–subscribe](/atlas/concept/publish-subscribe) · [Quality of service](/atlas/concept/quality-of-service) · [ROS topic](/atlas/concept/ros2-topics)

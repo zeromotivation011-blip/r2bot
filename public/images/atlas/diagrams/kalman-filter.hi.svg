@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari','Nirmala UI','Mangal',system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">कालमन फ़िल्टर: प्रेडिक्ट, फिर अपडेट, फिर दोहराइए</title>
+  <desc id="d">बाईं ओर: पोज़िशन की धुरी पर तीन घंटी जैसे वक्र। चौड़ा नीला वक्र मोशन मॉडल से किया गया प्रेडिक्शन है, 10 m पर केंद्रित। उससे पतला हरा वक्र सेंसर की रीडिंग है, 12 m पर केंद्रित। सबसे पतला एम्बर वक्र अपडेट के बाद का अनुमान है, 11.6 m पर केंद्रित: दोनों के बीच, ज़्यादा पक्की रीडिंग के क़रीब, और दोनों से पतला। दाईं ओर: चक्र। प्रेडिक्ट अनुमान को मोशन मॉडल से आगे बढ़ाता है और उसे चौड़ा करता है; अपडेट कालमन गेन K से माप को मिलाता है और उसे पतला करता है; फिर अगले टाइम स्टेप पर यही चक्र दोहराया जाता है। नीचे: K बराबर P बटा P धन R; यहाँ 4 बटा 4 धन 1, यानी 0.8।</desc>
+  <rect width="640" height="480" rx="16" fill="#0f172a"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#f8fafc">कालमन फ़िल्टर: प्रेडिक्शन और रीडिंग को मिलाना</text>
+  <text x="30" y="62" font-size="12.5" fill="#94a3b8">हर एक को उसकी निश्चितता के हिसाब से वज़न मिलता है। नतीजा दोनों से ज़्यादा पक्का होता है।</text>
+
+  <!-- left panel: bell curves -->
+  <rect x="24" y="82" width="372" height="300" rx="12" fill="#111c33" stroke="#1e293b"/>
+  <text x="40" y="106" font-size="12" font-weight="600" fill="#e2e8f0">पोज़िशन के बारे में विश्वास (एक अपडेट)</text>
+  <line x1="44" y1="330" x2="380" y2="330" stroke="#475569" stroke-width="1.5"/>
+  <!-- x axis: 6 m at x=44, 16 m at x=380 -> 33.6 px per m -->
+  <g font-size="11" fill="#94a3b8" text-anchor="middle">
+    <text x="111" y="348">8</text><text x="178" y="348">10</text><text x="246" y="348">12</text><text x="313" y="348">14</text>
+    <text x="212" y="366">पोज़िशन (m)</text>
+  </g>
+  <g stroke="#475569" stroke-width="1"><line x1="111" y1="330" x2="111" y2="335"/><line x1="178" y1="330" x2="178" y2="335"/><line x1="246" y1="330" x2="246" y2="335"/><line x1="313" y1="330" x2="313" y2="335"/></g>
+
+  <!-- prediction: mean 10 (x=178.4), sd 2 m (67 px), peak height scaled -->
+  <path d="M44 328 C110 318 140 262 178 262 S246 318 312 328" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+  <text x="52" y="236" font-size="11.5" fill="#38bdf8">प्रेडिक्शन</text>
+  <text x="52" y="250" font-size="11" fill="#7dd3fc">10.0 m, वेरिएंस 4</text>
+
+  <!-- measurement: mean 12 (x=245.6), sd 1 m (34 px) -->
+  <path d="M178 329 C208 324 222 196 246 196 S284 324 314 329" fill="none" stroke="#34d399" stroke-width="2.4"/>
+  <text x="300" y="214" font-size="11.5" fill="#34d399">सेंसर रीडिंग</text>
+  <text x="300" y="228" font-size="11" fill="#6ee7b7">12.0 m, वेरिएंस 1</text>
+
+  <!-- estimate: mean 11.6 (x=232.2), sd 0.894 m (30 px) -->
+  <path d="M172 329 C202 324 214 180 232 180 S262 324 292 329" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="232" y1="180" x2="232" y2="330" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="150" y="158" font-size="11.5" font-weight="600" fill="#f59e0b">अपडेट के बाद अनुमान</text>
+  <text x="150" y="172" font-size="11" fill="#fcd34d">11.6 m, वेरिएंस 0.8</text>
+
+  <!-- right panel: loop -->
+  <rect x="412" y="82" width="204" height="300" rx="12" fill="#111c33" stroke="#1e293b"/>
+  <text x="428" y="106" font-size="12" font-weight="600" fill="#e2e8f0">हर टाइम स्टेप पर</text>
+
+  <rect x="436" y="124" width="156" height="72" rx="10" fill="#0c2a3f" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="514" y="146" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="middle">1. प्रेडिक्ट</text>
+  <text x="514" y="165" font-size="11" fill="#cbd5e1" text-anchor="middle">मोशन मॉडल से आगे बढ़ाना</text>
+  <text x="514" y="182" font-size="11" fill="#cbd5e1" text-anchor="middle">अनिश्चितता बढ़ती है (+Q)</text>
+
+  <rect x="436" y="250" width="156" height="72" rx="10" fill="#33240a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="514" y="272" font-size="13" font-weight="700" fill="#f59e0b" text-anchor="middle">2. अपडेट</text>
+  <text x="514" y="291" font-size="11" fill="#cbd5e1" text-anchor="middle">K से रीडिंग मिलाना</text>
+  <text x="514" y="308" font-size="11" fill="#cbd5e1" text-anchor="middle">अनिश्चितता घटती है</text>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+  </defs>
+  <path d="M500 198 L500 246" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="508" y="226" font-size="10.5" fill="#34d399">+ सेंसर रीडिंग z</text>
+  <path d="M594 286 C612 286 612 160 596 160" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+  <text x="514" y="350" font-size="11" fill="#94a3b8" text-anchor="middle">रीडिंग नहीं? प्रेडिक्ट करते रहें:</text>
+  <text x="514" y="366" font-size="11" fill="#94a3b8" text-anchor="middle">अनुमान कम पक्का होता जाता है</text>
+
+  <!-- footer -->
+  <rect x="24" y="398" width="592" height="58" rx="10" fill="#111c33" stroke="#1e293b"/>
+  <text x="40" y="422" font-size="12.5" fill="#e2e8f0"><tspan font-weight="700" fill="#f59e0b">कालमन गेन</tspan>  K = P / (P + R) = 4 / (4 + 1) = 0.8</text>
+  <text x="40" y="442" font-size="11.5" fill="#94a3b8">अनुमान = 10.0 + 0.8 × (12.0 − 10.0) = 11.6 m   ·   वेरिएंस = (1 − 0.8) × 4 = 0.8</text>
+</svg>

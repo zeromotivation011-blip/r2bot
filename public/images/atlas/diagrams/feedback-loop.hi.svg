@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">रोबोट जॉइंट का एक फ़ीडबैक लूप</title>
+  <desc id="d">रोबोट जॉइंट का एक फ़ीडबैक लूप। 90 डिग्री का सेटपॉइंट एक तुलना करने वाले वृत्त में जाता है, जो उसमें से मापा गया कोण घटाकर त्रुटि देता है। त्रुटि कंट्रोलर में जाती है, जो मोटर और जॉइंट, यानी प्लांट, को एक कमांड भेजता है। एक डिस्टर्बेंस, जैसे कोई भारी पेलोड, जॉइंट पर ज़ोर डालता है। एक एनकोडर जॉइंट का असली कोण मापता है, उदाहरण में 87 डिग्री, और उसे वापस तुलना करने वाले वृत्त तक भेजता है, जिससे लूप बंद होता है। एक नोट बताता है कि लूप एक तय दर से दोहराया जाता है, उदाहरण के लिए UR और Franka जैसे रोबोट आर्मों पर सेकंड में 500 से 1,000 बार।</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="640" height="380" rx="16" fill="#0f172a"/>
+  <text x="30" y="44" font-size="16" font-weight="700" fill="#e2e8f0">फ़ीडबैक लूप (क्लोज़्ड-लूप कंट्रोल)</text>
+  <text x="610" y="44" font-size="12" fill="#64748b" text-anchor="end">रोबोट जॉइंट</text>
+
+  <!-- setpoint -->
+  <text x="34" y="128" font-size="12" font-weight="700" fill="#e2e8f0">सेटपॉइंट</text>
+  <text x="34" y="146" font-size="11" fill="#fcd34d">90°</text>
+  <path d="M34 160 L104 160" stroke="#f59e0b" stroke-width="2" marker-end="url(#b)"/>
+
+  <!-- comparator -->
+  <circle cx="124" cy="160" r="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="124" y="165" font-size="16" fill="#fcd34d" text-anchor="middle">Σ</text>
+  <text x="96" y="152" font-size="12" fill="#fcd34d">+</text>
+  <text x="108" y="200" font-size="14" fill="#fca5a5">−</text>
+
+  <!-- error -->
+  <path d="M142 160 L210 160" stroke="#f59e0b" stroke-width="2" marker-end="url(#b)"/>
+  <text x="176" y="148" font-size="11" fill="#fcd34d" text-anchor="middle">त्रुटि</text>
+  <text x="180" y="180" font-size="10" fill="#94a3b8" text-anchor="middle">90°−87° = 3°</text>
+
+  <!-- controller -->
+  <rect x="212" y="132" width="120" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="272" y="156" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">कंट्रोलर</text>
+  <text x="272" y="174" font-size="10.5" fill="#bae6fd" text-anchor="middle">जैसे PID</text>
+
+  <!-- command -->
+  <path d="M332 160 L398 160" stroke="#f59e0b" stroke-width="2" marker-end="url(#b)"/>
+  <text x="365" y="148" font-size="11" fill="#fcd34d" text-anchor="middle">कमांड</text>
+
+  <!-- plant -->
+  <rect x="400" y="132" width="130" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="465" y="156" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">मोटर + जॉइंट</text>
+  <text x="465" y="174" font-size="10.5" fill="#bae6fd" text-anchor="middle">प्लांट</text>
+
+  <!-- disturbance -->
+  <text x="465" y="84" font-size="11" fill="#fca5a5" text-anchor="middle">डिस्टर्बेंस</text>
+  <text x="465" y="100" font-size="10.5" fill="#94a3b8" text-anchor="middle">भारी टूल, घर्षण, एक धक्का</text>
+  <path d="M465 106 L465 128" stroke="#f87171" stroke-width="1.8" marker-end="url(#r)"/>
+
+  <!-- output -->
+  <path d="M530 160 L604 160" stroke="#f59e0b" stroke-width="2" marker-end="url(#b)"/>
+  <text x="567" y="148" font-size="11" fill="#fcd34d" text-anchor="middle">असली कोण</text>
+  <text x="567" y="178" font-size="10.5" fill="#94a3b8" text-anchor="middle">87°</text>
+
+  <!-- feedback path -->
+  <path d="M580 160 L580 262" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="400" y="240" width="130" height="44" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="465" y="260" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">सेंसर</text>
+  <text x="465" y="276" font-size="10.5" fill="#bae6fd" text-anchor="middle">एनकोडर</text>
+  <path d="M580 262 L534 262" stroke="#38bdf8" stroke-width="2" marker-end="url(#c)"/>
+  <path d="M400 262 L124 262 L124 182" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#c)"/>
+  <text x="262" y="254" font-size="11" fill="#bae6fd" text-anchor="middle">मापा गया कोण वापस भेजा जाता है</text>
+
+  <!-- note -->
+  <rect x="30" y="306" width="580" height="50" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="320" y="327" font-size="12" fill="#e2e8f0" text-anchor="middle">मापो → तुलना करो → सुधारो, एक तय दर पर बार-बार</text>
+  <text x="320" y="345" font-size="10.5" fill="#94a3b8" text-anchor="middle">उदा. UR और Franka जैसे आर्मों पर सेकंड में 500 से 1,000 बार; ओपन लूप में नीला वापसी-रास्ता नहीं होता</text>
+</svg>

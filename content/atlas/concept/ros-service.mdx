@@ -13,7 +13,7 @@ tags:
   - ros2
   - middleware
 seeAlso:
-  - ros-topic
+  - ros2-topics
   - ros-node
   - ros-action
   - ros2
@@ -47,7 +47,7 @@ Not everything a robot's programs need to say is a continuous stream. Sometimes 
 
 ## What it is
 
-A service is a **request–response** interaction. A **client** node sends a request and waits; a **server** node receives it, does the work, and sends back a response. It's synchronous and one-to-one — like a phone call, versus a [topic](/atlas/concept/ros-topic)'s radio broadcast. The service has a name (like `/reset_map`) and a defined request/response type.
+A service is a **request–response** interaction. A **client** node sends a request and waits; a **server** node receives it, does the work, and sends back a response. It's synchronous and one-to-one — like a phone call, versus a [topic](/atlas/concept/ros2-topics)'s radio broadcast. The service has a name (like `/reset_map`) and a defined request/response type.
 
 ```diagram
 { "type": "flow", "title": "Ask, wait, answer", "nodes": ["Client sends request", "Server processes", "Server returns response", "Client resumes"], "caption": "One question, one answer. The client blocks until the reply arrives — ideal for occasional queries and commands, not continuous data." }
@@ -57,7 +57,7 @@ A service is a **request–response** interaction. A **client** node sends a req
 
 ROS gives three ways for nodes to interact, and picking correctly is a common judgment call:
 
-- **[Topics](/atlas/concept/ros-topic)** — continuous streams (sensor data, velocity). Don't wait, don't reply.
+- **[Topics](/atlas/concept/ros2-topics)** — continuous streams (sensor data, velocity). Don't wait, don't reply.
 - **Services** — quick request/response that finishes fast (a query, a config change, a short computation). The client waits.
 - **[Actions](/atlas/concept/ros-action)** — long-running goals that take seconds or minutes, need progress feedback, and can be cancelled (navigate somewhere, execute a trajectory).
 
@@ -77,4 +77,4 @@ Services are the request/response half of ROS communication — the tool for com
 
 ## Related
 
-[ROS topic](/atlas/concept/ros-topic) · [ROS action](/atlas/concept/ros-action) · [ROS node](/atlas/concept/ros-node) · [ROS 2](/atlas/concept/ros2)
+[ROS topic](/atlas/concept/ros2-topics) · [ROS action](/atlas/concept/ros-action) · [ROS node](/atlas/concept/ros-node) · [ROS 2](/atlas/concept/ros2)

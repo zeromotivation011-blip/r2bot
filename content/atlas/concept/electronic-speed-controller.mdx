@@ -15,7 +15,7 @@ tags:
 seeAlso:
   - brushless-motor
   - field-oriented-control
-  - pwm
+  - pwm-signal
   - drone
 lastReviewed: 2026-07-10T00:00:00.000Z
 sources:
@@ -55,7 +55,7 @@ A brushed motor switches its own coils mechanically as it spins. A **brushless**
 
 ## How it controls speed
 
-The ESC takes a **throttle signal** (from a flight controller or robot controller) and modulates how much power reaches the motor using [PWM](/atlas/concept/pwm) — rapidly turning the switches on and off, with a longer "on" fraction meaning more power and faster spin. It also senses the rotor's position (via back-EMF or a sensor) so it knows *when* to switch each phase. More advanced ESCs run [field-oriented control](/atlas/concept/field-oriented-control) for smooth, efficient torque.
+The ESC takes a **throttle signal** (from a flight controller or robot controller) and modulates how much power reaches the motor using [PWM](/atlas/concept/pwm-signal) — rapidly turning the switches on and off, with a longer "on" fraction meaning more power and faster spin. It also senses the rotor's position (via back-EMF or a sensor) so it knows *when* to switch each phase. More advanced ESCs run [field-oriented control](/atlas/concept/field-oriented-control) for smooth, efficient torque.
 
 ## What to know in practice
 
@@ -73,4 +73,4 @@ The ESC is what makes brushless motors — the efficient, powerful, low-maintena
 
 ## Related
 
-[Brushless motor](/atlas/concept/brushless-motor) · [Field-oriented control](/atlas/concept/field-oriented-control) · [PWM](/atlas/concept/pwm) · [Drone](/atlas/concept/drone)
+[Brushless motor](/atlas/concept/brushless-motor) · [Field-oriented control](/atlas/concept/field-oriented-control) · [PWM](/atlas/concept/pwm-signal) · [Drone](/atlas/concept/drone)

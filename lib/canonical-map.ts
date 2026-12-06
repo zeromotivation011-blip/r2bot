@@ -162,6 +162,40 @@ export const BLOG_TO_ATLAS: Record<string, string> = {
  * exponentials queries; denavit-hartenberg keeps DH, forward-kinematics and
  * jacobian keep their own terms and link back.
  *
+ * 3 Dec 2026 (task 51): /atlas/concept/ros2-topics had ~8.7 average position
+ * and 1 click on ~59 impressions as a ~360-word stub, beside a second entry on
+ * the same idea (ros-topic). It owns the ROS 2 topic queries (what a topic is,
+ * ros2 topic commands, topic QoS, "subscriber not receiving"); ros-topic 308s
+ * here, quality-of-service keeps every QoS policy in depth and the ROS 2 fix
+ * page owns the exact "nodes can't see each other" error.
+ *
+ * 4 Dec 2026 (task 51): /atlas/concept/pwm-signal had ~5 average position and
+ * 2 clicks on ~48 impressions as a ~370-word stub, beside a second entry on the
+ * same idea (pwm). It owns "what is PWM", duty cycle and PWM frequency; pwm 308s
+ * here. The Quick Lesson pwm-motor-speed keeps the video query, motor-driver
+ * keeps driver choice and servo-motor keeps servo internals.
+ *
+ * 4 Dec 2026 (task 51): /atlas/concept/model-predictive-control had ~7 average
+ * position and 1 click on ~47 impressions as a ~390-word stub with unsourced
+ * claims. It owns "what is MPC", MPC vs PID and receding-horizon control.
+ * lqr-controller keeps LQR, trajectory-optimization keeps whole-motion
+ * optimisation and nav2 keeps the navigation stack (MPPI is described here).
+ *
+ * 5 Dec 2026 (task 51): /atlas/concept/kalman-filter was a ~1,300-word page with
+ * one source, an unsourced space-mission list and sample code that did not run
+ * (dt undefined). It owns "what is a Kalman filter", the Kalman gain and Q/R
+ * tuning. extended-kalman-filter keeps EKF/Jacobian detail, complementary-filter
+ * keeps the single-angle IMU blend, sensor-fusion keeps the general problem and
+ * the Quick Lessons averaging-noise / sensor-fusion keep the video queries.
+ *
+ * 5 Dec 2026 (task 51): /atlas/concept/inverse-kinematics was a ~1,100-word page
+ * with two loose sources and unsourced claims (an India-only example, humanoid
+ * solve rates); Google showed it at ~35 average position with 0 clicks. It owns
+ * "what is inverse kinematics", the two-link solution, numerical IK and damped
+ * least squares. jacobian keeps the Jacobian itself, singularity and
+ * redundant-manipulator keep their topics in depth, moveit keeps MoveIt, and
+ * the Quick Lesson inverse-kinematics keeps the video query.
+ *
  * Query → owning path.
  */
 export const ATLAS_QUERY_OWNER: Record<string, string> = {
@@ -184,6 +218,11 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'esp32 motor control': '/atlas/concept/esp32-robotics',
   'esp32 encoder': '/atlas/concept/esp32-robotics',
   'esp32 micro-ros': '/atlas/concept/esp32-robotics',
+  'c++ for robotics': '/atlas/concept/c-plus-plus-robotics',
+  'c++ robotics': '/atlas/concept/c-plus-plus-robotics',
+  'cpp robotics': '/atlas/concept/c-plus-plus-robotics',
+  'c++ ros2': '/atlas/concept/c-plus-plus-robotics',
+  'rclcpp': '/atlas/concept/c-plus-plus-robotics',
   'four bar linkage': '/atlas/concept/4-bar-linkage',
   '4 bar linkage': '/atlas/concept/4-bar-linkage',
   'four bar linkage gripper': '/atlas/concept/4-bar-linkage',
@@ -222,6 +261,9 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'pose graph': '/atlas/concept/pose-graph-optimization',
   'differential drive': '/atlas/concept/differential-drive',
   'differential drive robot': '/atlas/concept/differential-drive',
+  'swerve drive': '/atlas/concept/swerve-drive',
+  'swerve drive kinematics': '/atlas/concept/swerve-drive',
+  'what is swerve drive': '/atlas/concept/swerve-drive',
   'physics engine': '/atlas/concept/physics-engine',
   'what is a physics engine': '/atlas/concept/physics-engine',
   'physics engine for robotics': '/atlas/concept/physics-engine',
@@ -246,6 +288,37 @@ export const ATLAS_QUERY_OWNER: Record<string, string> = {
   'what is colcon': '/atlas/concept/colcon',
   'colcon build': '/atlas/concept/colcon',
   'colcon ros2': '/atlas/concept/colcon',
+  'ros2 topic': '/atlas/concept/ros2-topics',
+  'ros2 topics': '/atlas/concept/ros2-topics',
+  'ros 2 topics': '/atlas/concept/ros2-topics',
+  'ros topic': '/atlas/concept/ros2-topics',
+  'what is a ros topic': '/atlas/concept/ros2-topics',
+  'ros2 topic list': '/atlas/concept/ros2-topics',
+  'ros2 topic echo': '/atlas/concept/ros2-topics',
+  pwm: '/atlas/concept/pwm-signal',
+  'what is pwm': '/atlas/concept/pwm-signal',
+  'pwm signal': '/atlas/concept/pwm-signal',
+  'pulse width modulation': '/atlas/concept/pwm-signal',
+  'pwm duty cycle': '/atlas/concept/pwm-signal',
+  'pwm frequency for motor': '/atlas/concept/pwm-signal',
+  'model predictive control': '/atlas/concept/model-predictive-control',
+  mpc: '/atlas/concept/model-predictive-control',
+  'what is model predictive control': '/atlas/concept/model-predictive-control',
+  'mpc vs pid': '/atlas/concept/model-predictive-control',
+  'mpc robotics': '/atlas/concept/model-predictive-control',
+  'receding horizon control': '/atlas/concept/model-predictive-control',
+  'kalman filter': '/atlas/concept/kalman-filter',
+  'what is a kalman filter': '/atlas/concept/kalman-filter',
+  'kalman filter explained': '/atlas/concept/kalman-filter',
+  'kalman filter robotics': '/atlas/concept/kalman-filter',
+  'kalman gain': '/atlas/concept/kalman-filter',
+  'kalman filter q and r tuning': '/atlas/concept/kalman-filter',
+  'inverse kinematics': '/atlas/concept/inverse-kinematics',
+  'what is inverse kinematics': '/atlas/concept/inverse-kinematics',
+  'inverse kinematics explained': '/atlas/concept/inverse-kinematics',
+  '2d inverse kinematics': '/atlas/concept/inverse-kinematics',
+  'is inverse kinematics hard': '/atlas/concept/inverse-kinematics',
+  'damped least squares ik': '/atlas/concept/inverse-kinematics',
   costmap: '/atlas/concept/costmap',
   'what is a costmap': '/atlas/concept/costmap',
   'costmap ros2': '/atlas/concept/costmap',
