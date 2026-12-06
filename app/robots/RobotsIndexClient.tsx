@@ -63,9 +63,9 @@ function RobotsIndexInner() {
             🏆 Hall of Fame · documentary deep dives
           </span>
           <h1 className="mt-6 font-black leading-[1.05] tracking-tight text-white text-[clamp(36px,6vw,64px)]">
-            The Robots Everyone{' '}
+            Famous Robots{' '}
             <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
-              Should Know
+              Everyone Should Know
             </span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-zinc-300">
