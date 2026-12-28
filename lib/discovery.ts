@@ -193,7 +193,7 @@ export async function runDiscovery(): Promise<DiscoveryResult> {
   if (!apiKey) {
     return { processed: 0, new_items: 0, atlas_gaps_found: 0 };
   }
-  const client = new Anthropic({ apiKey });
+  const client = new Anthropic({ apiKey, fetch: (url, init) => fetch(url as string, init as RequestInit) });
   const supabase = createSupabaseAdminClient();
   const atlasIdx = buildAtlasIndex();
 

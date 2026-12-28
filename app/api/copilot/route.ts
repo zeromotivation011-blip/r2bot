@@ -355,7 +355,7 @@ The three questions must be short, natural next things this learner would ask gi
   }
 
   const messages = [...cleanHistory, { role: 'user' as const, content: message }];
-  const client = new Anthropic({ apiKey });
+  const client = new Anthropic({ apiKey, fetch: (url, init) => fetch(url as string, init as RequestInit) });
 
   const encoder = new TextEncoder();
   let assistantText = '';
