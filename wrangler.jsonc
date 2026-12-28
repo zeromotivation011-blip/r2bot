@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Prebuilt pages are served as files, without running the Worker.
+  "build": { "command": "node scripts/static-html.mjs" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "r2bot" }],
   "images": { "binding": "IMAGES" },
   "workers_dev": true,
