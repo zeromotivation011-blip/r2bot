@@ -383,7 +383,7 @@ The three questions must be short, natural next things this learner would ask gi
       } catch (err) {
         const e = err as { status?: number; message?: string };
         console.error(`[copilot] model call failed: status=${e.status ?? 'none'} ${e.message ?? String(err)}`);
-        controller.enqueue(encoder.encode('\n\n[R2 could not finish that answer. Please try again in a moment.]'));
+        controller.enqueue(encoder.encode(`\n\n[R2 could not finish that answer. Please try again in a moment. (code ${e.status ?? 'network'})]`));
         controller.close();
         return;
       }
