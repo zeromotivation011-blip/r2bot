@@ -17,7 +17,7 @@
 // capped so one run cannot exhaust the function's 300 seconds or a rate limit.
 // A cold start takes a few days to embed everything and then no-ops.
 
-import fs from 'node:fs'
+import fs from '@/lib/content-fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { createSupabaseAdminClient } from '@/lib/supabase/server'

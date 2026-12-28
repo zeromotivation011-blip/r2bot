@@ -9,7 +9,7 @@
 //   reviewed: YYYY-MM-DD   set only after an independent fact-check pass
 // A file without `reviewed:` is ignored, so nothing ships unchecked (the same
 // rule as content/atlas-i18n).
-import fs from 'node:fs'
+import fs from '@/lib/content-fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 

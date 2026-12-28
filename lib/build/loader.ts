@@ -1,7 +1,7 @@
 // lib/build/loader.ts
 // Server-only loaders for the /build robot project section.
 
-import fs from 'node:fs'
+import fs from '@/lib/content-fs'
 import path from 'node:path'
 import type { LoadedProject, ProjectMeta, ProjectTree } from './types'
 

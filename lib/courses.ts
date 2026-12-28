@@ -1,7 +1,7 @@
 // lib/courses.ts — video courses (YouTube lessons + quiz + progress + certificate).
 // Content lives in content/courses/<slug>/course.json. Quiz answers stay on the
 // server: the public shape below strips them before they reach the browser.
-import fs from 'node:fs'
+import fs from '@/lib/content-fs'
 import path from 'node:path'
 
 export interface QuizQuestion { q: string; options: string[]; answer: number; why?: string }

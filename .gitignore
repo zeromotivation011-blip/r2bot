@@ -46,3 +46,7 @@ reels/**/*.wav
 reels/**/*.mp3
 __pycache__/
 *.pyc
+
+.open-next/
+.wrangler/
+.dev.vars

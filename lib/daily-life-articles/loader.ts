@@ -8,7 +8,7 @@
 // of slugs that have a file here. scripts/check-daily-life.mjs asserts the two
 // stay in step.
 // Node-only (fs). Import from server components and route files only.
-import fs from 'fs'
+import fs from '@/lib/content-fs'
 import path from 'path'
 import matter from 'gray-matter'
 import {

@@ -26,7 +26,7 @@
 //   sourceLastReviewed        — the English entry's lastReviewed it was made from
 //   reviewed                  — date of the independent review (required)
 // Sources are not translated; the English entry's list is shown.
-import fs from 'node:fs'
+import fs from '@/lib/content-fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import type { AtlasType } from '@/lib/atlas'

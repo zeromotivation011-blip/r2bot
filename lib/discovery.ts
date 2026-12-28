@@ -130,7 +130,7 @@ async function extractTopics(client: Anthropic, item: RawItem): Promise<string[]
   const text = `${item.title}\n\n${item.summary}`.slice(0, 2000);
   try {
     const resp = await client.messages.create({
-      model: 'claude-haiku-3-5',
+      model: 'claude-haiku-4-5-20251001',
       max_tokens: 256,
       messages: [
         {

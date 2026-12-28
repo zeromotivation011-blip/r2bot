@@ -2,7 +2,7 @@
   "name": "r2bot",
   "version": "0.9.0",
   "private": true,
-  "description": "R2BOT — ROBOT, decoded. The world's most accessible robotics platform.",
+  "description": "R2BOT \u2014 ROBOT, decoded. The world's most accessible robotics platform.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +11,8 @@
     "type-check": "tsc --noEmit",
     "seed:atlas": "tsx scripts/seed-atlas.ts",
     "link:atlas": "tsx scripts/link-atlas.ts",
-    "migrate:atlas": "tsx scripts/migrate-atlas-to-db.ts"
+    "migrate:atlas": "tsx scripts/migrate-atlas-to-db.ts",
+    "deploy:cf": "node scripts/gen-content-manifest.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.2.6",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@types/d3-scale": "^4.0.9",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
@@ -58,7 +60,8 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
     "tsx": "^4.22.3",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=20.0.0"

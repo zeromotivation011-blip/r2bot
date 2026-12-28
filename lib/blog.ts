@@ -2,7 +2,7 @@
 // MDX-backed blog content. Files live in content/blog/*.mdx and use gray-matter
 // frontmatter — same pattern as the Atlas. No new deps required.
 
-import fs from 'node:fs'
+import fs from '@/lib/content-fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { AUTHOR } from '@/lib/author'

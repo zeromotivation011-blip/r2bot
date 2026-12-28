@@ -8,7 +8,7 @@
 // without touching code. Results are cached (unstable_cache) for 6 hours, so
 // the page is fast and we don't re-summarize on every request.
 
-import fs from 'node:fs';
+import fs from '@/lib/content-fs'
 import path from 'node:path';
 import { unstable_cache } from 'next/cache';
 
