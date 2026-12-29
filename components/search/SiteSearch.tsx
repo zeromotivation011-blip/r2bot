@@ -15,6 +15,7 @@
 //
 // The index is fetched once, on first open, from /api/search-index.
 
+import { COPILOT_ENABLED } from '@/lib/features';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Fuse from 'fuse.js'
@@ -280,7 +281,7 @@ export function SiteSearch() {
 
             <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-2 text-[11px] text-white/35">
               <span>↑ ↓ to move · Enter to open</span>
-              <span>Looking for an answer rather than a page? Ask R2 with ⌘K</span>
+              {COPILOT_ENABLED && <span>Looking for an answer rather than a page? Ask R2 with ⌘K</span>}
             </div>
           </div>
         </div>

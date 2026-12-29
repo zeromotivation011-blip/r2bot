@@ -26,7 +26,6 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       { label: 'Free course path', href: '/courses' },
       { label: 'Academy', href: '/academy' },
       { label: 'Find my level', href: '/diagnostic' },
-      { label: 'Daily Challenge', href: '/challenge' },
     ],
   },
   {
@@ -53,10 +52,8 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
     ],
   },
   {
-    heading: 'Community',
+    heading: 'More',
     links: [
-      { label: 'The Lab', href: '/lab' },
-      { label: 'Project showcase', href: '/showcase' },
       { label: 'For teachers', href: '/teachers' },
       { label: 'Sources we cite', href: '/sources' },
     ],
@@ -75,9 +72,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
 
 const LANGUAGES = [
   { label: 'English', href: '/' },
-  { label: '中文', href: '/zh' },
   { label: 'हिंदी', href: '/hi' },
-  { label: 'Español', href: '/es' },
 ]
 
 export function SiteFooter() {

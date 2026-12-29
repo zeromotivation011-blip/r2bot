@@ -1,3 +1,4 @@
+import { COPILOT_ENABLED } from '@/lib/features';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
@@ -140,16 +141,17 @@ export default async function PulseArticlePage(
             </p>
           )}
 
-          {/* Ask R2 about this */}
-          <div style={{ margin: '50px 0 40px', padding: 26, background: 'linear-gradient(135deg, rgba(0,184,212,.06), rgba(165,107,255,.04))', border: '1px solid var(--border-2)', borderRadius: 16 }}>
-            <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, letterSpacing: '.3em', color: 'var(--cyan)', textTransform: 'uppercase', marginBottom: 10 }}>
-              Still curious?
+          {COPILOT_ENABLED && (
+            <div style={{ margin: '50px 0 40px', padding: 26, background: 'linear-gradient(135deg, rgba(0,184,212,.06), rgba(165,107,255,.04))', border: '1px solid var(--border-2)', borderRadius: 16 }}>
+              <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, letterSpacing: '.3em', color: 'var(--cyan)', textTransform: 'uppercase', marginBottom: 10 }}>
+                Still curious?
+              </div>
+              <p style={{ fontSize: 17, color: '#C8D0DC', margin: '0 0 18px' }}>
+                Ask R2 Co-pilot anything you didn&apos;t understand. It&apos;ll explain it plainly.
+              </p>
+              <AskAboutThisButton topic={article.title} />
             </div>
-            <p style={{ fontSize: 17, color: '#C8D0DC', margin: '0 0 18px' }}>
-              Ask R2 Co-pilot anything you didn&apos;t understand. It&apos;ll explain it plainly.
-            </p>
-            <AskAboutThisButton topic={article.title} />
-          </div>
+          )}
 
           {/* Concepts behind this story */}
           {matchedAtlas.length > 0 && (

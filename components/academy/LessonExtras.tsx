@@ -1,5 +1,6 @@
 'use client';
 
+import { COPILOT_ENABLED } from '@/lib/features';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -186,6 +187,7 @@ export function LessonScrollResume({ track, slug }: { track: string; slug: strin
 export function LessonAskR2Bubble({ track, slug, lessonTitle }: { track: string; slug: string; lessonTitle: string }) {
   const prefill = `I'm reading the ${lessonTitle} lesson. I need help understanding: `;
   const copilotUrl = `/copilot?q=${encodeURIComponent(prefill)}`;
+  if (!COPILOT_ENABLED) return null;
   return (
     <aside className="not-prose r2-card mt-10 print:hidden">
       <p className="r2-note__label">Still stuck?</p>

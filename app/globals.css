@@ -1366,3 +1366,27 @@ html.js .r2-reveal:not(.is-shown) {
 .r2-glossary dt a { color: #fcd34d; }
 .r2-glossary dt a:hover { text-decoration: underline; }
 .r2-glossary dd { margin: .125rem 0 0; font-size: .875rem; line-height: 1.35; color: #9ca3af; }
+
+/* ── Four-link header and short home page (30 Dec 2026) ─────────────────── */
+.nav-group-trigger { white-space: nowrap; }
+/* `bottom: 0` does not work here: the header's backdrop-filter makes it the
+   containing block, so the overlay was only as tall as the header itself. */
+.nav-mobile { bottom: auto; height: 100vh; height: 100dvh; }
+@media (min-width: 769px) and (max-width: 1080px) {
+  .nav-cta { display: none; }
+  .nav-group-trigger { padding-inline: 8px; }
+}
+.r2-home-hero { padding-top: clamp(7rem, 14vw, 9.5rem); }
+@media (max-width: 719px) {
+  .r2-places .r2-index__row { grid-template-columns: 1fr; }
+  .r2-places .r2-index__arrow { display: none; }
+}
+/* The open menu must not cover its own close button. */
+.nav-wrap { position: relative; z-index: 41; }
+@media (min-width: 769px) and (max-width: 920px) {
+  .nav-logo .wordmark { display: none; }
+  .nav-wrap { gap: 8px; }
+  .nav-groups { margin-left: 0; gap: 0; }
+  .nav-right { gap: 4px; }
+  .nav-group-trigger { padding-inline: 6px; font-size: 13.5px; }
+}

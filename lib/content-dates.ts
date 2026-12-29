@@ -18,7 +18,7 @@ export const DEFAULT_PAGE_UPDATED = '2026-11-08T00:00:00.000Z'
 
 /** Path (no host, no trailing slash) → the day its content last really changed. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-11-08T00:00:00.000Z',
+  '/': '2026-12-30T00:00:00.000Z',
   '/shorts': '2026-11-08T00:00:00.000Z',
   '/courses': '2026-11-08T00:00:00.000Z',
   '/ai-robotics': '2026-11-06T00:00:00.000Z',

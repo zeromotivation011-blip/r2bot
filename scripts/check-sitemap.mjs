@@ -32,7 +32,6 @@ const REQUIRED_SUBSTRINGS = [
   '/blog/',
   '/start',
   '/about/how-this-is-written',
-  '/zh/',
   '/hi/',
   '/es/',
 ]

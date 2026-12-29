@@ -166,18 +166,15 @@ Nothing parked may be promoted from the homepage — it was advertising `/school
 
 ---
 
-## 7. NAVIGATION (max 5 top-level)
+## 7. NAVIGATION (four links, no dropdowns — Ravi's decision, 30 Dec 2026)
 
-`Learn ▾  Reference ▾  Build ▾  Latest ▾  About ▾  [lang] [Sign In] [Start Free →] [Ask R2]`
-- **Learn:** Quick Lessons · Free course path · Academy (4 tracks) · Find My Level · Daily Challenge
-- **Reference:** Atlas · AI + Robotics · Robots · Robotics in Daily Life · R2 Co-pilot
-- **Build:** Robot Projects · Simulators · ROS 2 Playground · Workspace IDE
-- **Latest:** News · Lens · Blog
-- **About:** About R2BOT · How this is written · Career Paths · Robotics in India · For teachers
+`Learn in 1 minute · Simulators · Topics · Robots  [EN/हिन्दी] [search] [Sign In] [Start Free]`
 
-Rules: about four items per group, each listed ONCE (Atlas used to appear in two menus), no
-language links in a menu (the header has a switcher), and nothing that leads to an empty page.
-`/lab`, `/showcase` and the language links live in the footer.
+The visitor is anyone curious about robotics; the site's job is to bring more people with good
+content; languages are English and Hindi; the Academy comes later and courses are a reference link.
+Do not add menu items without his approval. Everything else lives in the footer.
+Kept out of search: /zh, /lab, /showcase, /challenge, /workspace, /copilot (lessons without
+video were already noindex). Ask R2 is hidden by `lib/features.ts` until the model key works.
 
 ---
 

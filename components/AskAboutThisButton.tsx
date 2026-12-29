@@ -1,8 +1,10 @@
 'use client';
+import { COPILOT_ENABLED } from '@/lib/features';
 import { useCopilot } from './CopilotProvider';
 
 export function AskAboutThisButton({ topic }: { topic: string }) {
   const { openWith } = useCopilot();
+  if (!COPILOT_ENABLED) return null;
   return (
     <button
       onClick={() => openWith(`Tell me more about ${topic}`)}

@@ -8,6 +8,7 @@ import { type Project, shortAuthor } from '@/lib/projects';
 import { ShowcaseClient } from './ShowcaseClient';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   alternates: { canonical: '/showcase' },
   title: 'Project Showcase',
   description:

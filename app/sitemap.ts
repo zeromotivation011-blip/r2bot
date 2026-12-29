@@ -9,10 +9,8 @@ import { listProjectSlugs } from '@/lib/build/loader';
 import { SIMULATORS } from '@/lib/simulators';
 import { AI_TOPICS } from '@/lib/ai-robotics';
 import { SHORTS, SHORT_COURSES, liveShorts } from '@/lib/shorts';
-import { SHORTS_ZH } from '@/lib/shorts-zh';
 import { SHORTS_HI } from '@/lib/shorts-hi';
 import { SHORTS_ES } from '@/lib/shorts-es';
-import { ZH_TOPICS } from '@/lib/ai-robotics-zh';
 import { HI_TOPICS } from '@/lib/ai-robotics-hi';
 import { ES_TOPICS } from '@/lib/ai-robotics-es';
 import { listPublishedCourses, hasVideo } from '@/lib/courses';
@@ -85,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Reviewed Atlas translations only (lib/atlas-i18n.ts). lastmod is the date
   // of the review pass, the last time that page's content really changed.
-  const atlasTranslations = listTranslations().map((t) => ({
+  const atlasTranslations = listTranslations().filter((t) => t.lang !== 'zh').map((t) => ({
     url: `${BASE}${atlasPath(t.type, t.slug, t.lang)}`,
     lastModified: new Date(t.reviewed),
     changeFrequency: 'monthly' as const,
@@ -163,8 +161,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...liveShorts().filter((t) => SHORTS_HI[t.slug]).map((t) => ({ url: `${BASE}/hi/shorts/${t.slug}`, lastModified: GROUP_UPDATED.shortsTranslations, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${BASE}/es/shorts`, lastModified: GROUP_UPDATED.shortsTranslations, changeFrequency: 'weekly' as const, priority: 0.8 },
     ...liveShorts().filter((t) => SHORTS_ES[t.slug]).map((t) => ({ url: `${BASE}/es/shorts/${t.slug}`, lastModified: GROUP_UPDATED.shortsTranslations, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    { url: `${BASE}/zh/shorts`, lastModified: GROUP_UPDATED.shortsTranslations, changeFrequency: 'weekly' as const, priority: 0.8 },
-    ...liveShorts().filter((t) => SHORTS_ZH[t.slug]).map((t) => ({ url: `${BASE}/zh/shorts/${t.slug}`, lastModified: GROUP_UPDATED.shortsTranslations, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 
   const aiAndRegional = [
@@ -190,11 +186,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/teachers`, lastModified: at('/teachers'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/robots/compare`, lastModified: at('/robots/compare'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/robots/directory`, lastModified: at('/robots/directory'), changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${BASE}/zh`, lastModified: at('/zh'), changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${BASE}/zh/courses`, lastModified: at('/courses'), changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${BASE}/zh/ai-robotics`, lastModified: at('/ai-robotics'), changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${BASE}/zh/ai-robotics/glossary`, lastModified: at('/ai-robotics/glossary'), changeFrequency: 'monthly' as const, priority: 0.6 },
-    ...ZH_TOPICS.map((t) => ({ url: `${BASE}/zh/ai-robotics/${t.slug}`, lastModified: GROUP_UPDATED.aiRobotics, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${BASE}/hi`, lastModified: at('/hi'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/hi/ai-robotics`, lastModified: at('/ai-robotics'), changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${BASE}/hi/ai-robotics/glossary`, lastModified: at('/ai-robotics/glossary'), changeFrequency: 'monthly' as const, priority: 0.6 },
@@ -217,17 +208,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/visualizer/compare`, lastModified: at('/visualizer/compare'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/tools/motor-torque-calculator`, lastModified: at('/tools/motor-torque-calculator'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/diagnostic`,       lastModified: at('/diagnostic'), changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE}/copilot`,          lastModified: at('/copilot'),    changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/careers`,          lastModified: at('/careers'),    changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/daily-life`,       lastModified: at('/daily-life'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/blog`,             lastModified: at('/blog'),       changeFrequency: 'weekly',  priority: 0.7 },
     // The news feed genuinely changes every day — the one honest use of `now`.
     { url: `${BASE}/news`,             lastModified: now,               changeFrequency: 'daily',   priority: 0.7 },
     { url: `${BASE}/lens`,             lastModified: at('/lens'),       changeFrequency: 'weekly',  priority: 0.6 },
-    { url: `${BASE}/challenge`,        lastModified: at('/challenge'),  changeFrequency: 'daily',   priority: 0.5 },
     { url: `${BASE}/challenges`,       lastModified: at('/challenges'), changeFrequency: 'weekly',  priority: 0.5 },
     { url: `${BASE}/ros2`,             lastModified: at('/ros2'),       changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/workspace`,        lastModified: at('/workspace'),  changeFrequency: 'monthly', priority: 0.5 },
 
     // Who we are. A named author is worth more than any amount of schema.
     { url: `${BASE}/about`,            lastModified: at('/about'),       changeFrequency: 'monthly', priority: 0.6 },

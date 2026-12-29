@@ -1,3 +1,4 @@
+import { COPILOT_ENABLED } from '@/lib/features';
 import { jsonldScript } from '@/lib/seo/jsonld';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -540,12 +541,14 @@ export default async function AtlasEntryPage(
               contentTitle={entry.title}
             />
             <MarkUnderstood contentType="atlas" contentSlug={`${type}/${slug}`} />
-            <a
-              href={`/copilot?q=${encodeURIComponent(`Teach me ${entry.title} in simple terms`)}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/20"
-            >
-              🤖 Ask R2 to teach me {entry.title} →
-            </a>
+            {COPILOT_ENABLED && (
+              <a
+                href={`/copilot?q=${encodeURIComponent(`Teach me ${entry.title} in simple terms`)}`}
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/20"
+              >
+                🤖 Ask R2 to teach me {entry.title} →
+              </a>
+            )}
           </div>
 
           {/* v3 hero — hook line + image + video above the fold */}
@@ -603,10 +606,11 @@ export default async function AtlasEntryPage(
             <PythonPlayground />
           ) : null}
 
-          {/* Inline "Ask R2" CTA */}
-          <div style={{ margin: '40px 0' }}>
-            <AskR2Inline topic={entry.title} />
-          </div>
+          {COPILOT_ENABLED && (
+            <div style={{ margin: '40px 0' }}>
+              <AskR2Inline topic={entry.title} />
+            </div>
+          )}
 
           {/* The single next step. The page already offers the Co-pilot just
               above (AskR2Inline); a second, larger Co-pilot card was the most

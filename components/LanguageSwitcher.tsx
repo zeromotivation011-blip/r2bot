@@ -10,25 +10,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Lang = { code: string; label: string; flag: string };
 
-// A broad, high-demand set. Google supports 100+; these cover R2BOT's global audience.
+// English and Hindi only (30 Dec 2026). Where a page has a written Hindi
+// version (declared through hreflang) we go there; otherwise Google translates.
 const LANGS: Lang[] = [
   { code: 'en', label: 'English', flag: '🇬🇧' },
   { code: 'hi', label: 'हिन्दी', flag: '🇮🇳' },
-  { code: 'es', label: 'Español', flag: '🇪🇸' },
-  { code: 'fr', label: 'Français', flag: '🇫🇷' },
-  { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
-  { code: 'pt', label: 'Português', flag: '🇧🇷' },
-  { code: 'zh-CN', label: '中文', flag: '🇨🇳' },
-  { code: 'ja', label: '日本語', flag: '🇯🇵' },
-  { code: 'ko', label: '한국어', flag: '🇰🇷' },
-  { code: 'ar', label: 'العربية', flag: '🇸🇦' },
-  { code: 'ru', label: 'Русский', flag: '🇷🇺' },
-  { code: 'id', label: 'Bahasa Indonesia', flag: '🇮🇩' },
-  { code: 'bn', label: 'বাংলা', flag: '🇧🇩' },
-  { code: 'ta', label: 'தமிழ்', flag: '🇮🇳' },
-  { code: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
-  { code: 'tr', label: 'Türkçe', flag: '🇹🇷' },
 ];
+
+function alternatePath(code: string): string | null {
+  const href = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${code}"]`)?.href;
+  return href ? new URL(href).pathname : null;
+}
+
+const isHindiPath = (path: string) => path === '/hi' || path.startsWith('/hi/');
 
 const SCRIPT_ID = 'google-translate-script';
 
@@ -100,7 +94,7 @@ export function LanguageSwitcher() {
 
   useEffect(() => {
     const lang = readGoogtrans();
-    setCurrent(lang);
+    setCurrent(isHindiPath(window.location.pathname) ? 'hi' : lang);
     if (lang !== 'en') loadTranslate();
   }, [loadTranslate]);
 
@@ -115,9 +109,17 @@ export function LanguageSwitcher() {
   }, [open]);
 
   const choose = (code: string) => {
-    setGoogtrans(code);
     setCurrent(code);
     setOpen(false);
+    const path = window.location.pathname;
+    const written = alternatePath(code);
+    // A written page beats machine translation, so clear the cookie on the way.
+    if (written && written !== path && (code === 'hi' || isHindiPath(path))) {
+      setGoogtrans('en');
+      window.location.assign(written);
+      return;
+    }
+    setGoogtrans(code);
     // Reload so Google applies (or clears) the translation cleanly.
     window.location.reload();
   };
@@ -226,7 +228,7 @@ export function LanguageSwitcher() {
               marginTop: 4,
             }}
           >
-            Machine translation · English is the source
+            Some pages are machine translated
           </div>
         </div>
       )}

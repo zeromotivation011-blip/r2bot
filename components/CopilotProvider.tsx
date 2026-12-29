@@ -1,5 +1,6 @@
 'use client';
 
+import { COPILOT_ENABLED } from '@/lib/features';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
 export type CopilotPageContext = { title: string; summary?: string; kind: 'atlas' | 'academy' | 'pulse' };
@@ -56,6 +57,7 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openDrawer = useCallback(() => {
+    if (!COPILOT_ENABLED) return;
     recordTrigger();
     setOpen(true);
   }, [recordTrigger]);
@@ -72,6 +74,7 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openWith = useCallback((q: string) => {
+    if (!COPILOT_ENABLED) return;
     recordTrigger();
     setPrefill(q);
     setOpen(true);
@@ -95,7 +98,7 @@ export function CopilotProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
-    if (url.searchParams.get('copilot') === 'open') {
+    if (COPILOT_ENABLED && url.searchParams.get('copilot') === 'open') {
       setOpen(true);
       url.searchParams.delete('copilot');
       window.history.replaceState({}, '', url.toString());

@@ -1,5 +1,6 @@
 'use client';
 
+import { COPILOT_ENABLED } from '@/lib/features';
 import { useEffect, useState } from 'react';
 import { useCopilot } from './CopilotProvider';
 
@@ -193,13 +194,15 @@ export function DiagnosticTest() {
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 36, flexWrap: 'wrap' }}>
-            <button
-              className="btn btn-primary"
-              style={{ padding: '14px 24px', fontSize: 15, background: t.color }}
-              onClick={() => openWith(`I just got placed in the ${t.label} track. What should I do first?`)}
-            >
-              Ask R2 what&apos;s next →
-            </button>
+            {COPILOT_ENABLED && (
+              <button
+                className="btn btn-primary"
+                style={{ padding: '14px 24px', fontSize: 15, background: t.color }}
+                onClick={() => openWith(`I just got placed in the ${t.label} track. What should I do first?`)}
+              >
+                Ask R2 what&apos;s next →
+              </button>
+            )}
             <button onClick={restart} className="chip" style={{ padding: '10px 18px', fontSize: 14 }}>
               Retake the test
             </button>

@@ -4,6 +4,7 @@ import { WorkspaceIDEClient } from '@/components/WorkspaceIDEClient';
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Workspace: Simulated ROS2 Code Editor in Your Browser',
   description: 'Write ROS2-style Python code in a full IDE and watch a simulated TurtleBot3 respond — Monaco editor, xterm terminal, all in your browser.',
   alternates: { canonical: `${BASE_URL}/workspace` },

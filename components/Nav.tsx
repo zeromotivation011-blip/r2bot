@@ -1,5 +1,6 @@
 'use client';
 
+import { COPILOT_ENABLED } from '@/lib/features';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { MiniLogo } from './MorphingLogo';
@@ -9,98 +10,19 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { SiteSearch } from './search/SiteSearch';
 import { useAuth } from './auth/AuthProvider';
 
-type Leaf = {
-  kind: 'link';
-  icon: string;
-  label: string;
-  sub?: string;
-  href: string;
-  highlight?: boolean;
-};
-type TrackGrid = {
-  kind: 'track-grid';
-  parent: { icon: string; label: string; sub: string; href: string };
-  tracks: { icon: string; label: string; href: string; tone: string }[];
-};
-type Item = Leaf | TrackGrid;
-type Group = { label: string; items: Item[]; matches: string[] };
-
-// Five groups, ~4 items each. This was five menus and about thirty
-// destinations, with Atlas listed twice, four language links buried inside
-// "Learn" (there is a language switcher in the header for that), and two
-// entries — Lab and Project Showcase — that lead to pages reading "0 questions"
-// and "0 projects submitted". A visitor cannot hold thirty options; they need
-// one obvious place to start.
-//
-// Removed from the nav, still reachable by URL and from the footer where they
-// belong: Lab and Showcase (until they have content), and the language links
-// (now only in the header switcher).
-const GROUPS: Group[] = [
-  {
-    label: 'Learn',
-    matches: ['/shorts', '/courses', '/academy', '/diagnostic', '/challenge', '/start'],
-    items: [
-      { kind: 'link', icon: '⚡', label: 'Quick Lessons', sub: 'One minute each · video, demo, quiz', href: '/shorts', highlight: true },
-      { kind: 'link', icon: '🎬', label: 'Free course path', sub: 'Short videos · quizzes · certificates', href: '/courses' },
-      {
-        kind: 'track-grid',
-        parent: { icon: '🎓', label: 'Academy', sub: 'Written lessons, beginner to research', href: '/academy' },
-        tracks: [
-          { icon: '⚡', label: 'Spark · Beginner', href: '/academy/spark', tone: 'spark' },
-          { icon: '🔌', label: 'Wire · Intermediate', href: '/academy/wire', tone: 'wire' },
-          { icon: '🔥', label: 'Forge · Advanced', href: '/academy/forge', tone: 'forge' },
-          { icon: '🧠', label: 'Edge · Research', href: '/academy/edge', tone: 'edge' },
-        ],
-      },
-      { kind: 'link', icon: '🎯', label: 'Find My Level', sub: 'Two-minute placement test', href: '/diagnostic' },
-      { kind: 'link', icon: '🔥', label: 'Daily Challenge', sub: 'One puzzle a day · streak', href: '/challenge' },
-    ],
-  },
-  {
-    label: 'Reference',
-    matches: ['/atlas', '/ai-robotics', '/robots', '/daily-life', '/copilot'],
-    items: [
-      { kind: 'link', icon: '📚', label: 'Atlas', sub: '500+ robotics ideas in plain English', href: '/atlas', highlight: true },
-      { kind: 'link', icon: '🧠', label: 'AI + Robotics', sub: 'Guides, model directory, glossary', href: '/ai-robotics' },
-      { kind: 'link', icon: '🦾', label: 'Robots', sub: 'The robots everyone should know', href: '/robots' },
-      { kind: 'link', icon: '🌍', label: 'Robotics in Daily Life', sub: 'The robots already around you', href: '/daily-life' },
-      { kind: 'link', icon: '🤖', label: 'R2 Co-pilot', sub: 'Ask anything, grounded in the Atlas', href: '/copilot' },
-    ],
-  },
-  {
-    label: 'Build',
-    matches: ['/build', '/visualizer', '/ros2', '/workspace'],
-    items: [
-      { kind: 'link', icon: '🔧', label: 'Robot Projects', sub: 'Guided builds with full parts lists', href: '/build', highlight: true },
-      { kind: 'link', icon: '🔬', label: 'Simulators', sub: 'Nine tools, no hardware needed', href: '/visualizer' },
-      { kind: 'link', icon: '🌐', label: 'ROS 2 Playground', sub: 'A live shell in the browser', href: '/ros2' },
-      { kind: 'link', icon: '💻', label: 'Workspace IDE', sub: 'Write code and simulate it', href: '/workspace' },
-    ],
-  },
-  {
-    label: 'Latest',
-    matches: ['/news', '/lens', '/blog'],
-    items: [
-      { kind: 'link', icon: '📰', label: 'News', sub: 'Robotics, updated daily', href: '/news' },
-      { kind: 'link', icon: '🔭', label: 'Lens', sub: 'The best robotics videos, decoded', href: '/lens' },
-      { kind: 'link', icon: '📝', label: 'Blog', sub: 'Explainers and comparisons', href: '/blog' },
-    ],
-  },
-  {
-    label: 'About',
-    matches: ['/about', '/author', '/careers', '/india', '/teachers'],
-    items: [
-      { kind: 'link', icon: '📢', label: 'About R2BOT', sub: 'Why this exists', href: '/about' },
-      { kind: 'link', icon: '✍️', label: 'How this is written', sub: 'The rules every page follows', href: '/about/how-this-is-written' },
-      { kind: 'link', icon: '🛣️', label: 'Career Paths', sub: 'Roadmaps into robotics jobs', href: '/careers' },
-      { kind: 'link', icon: '🇮🇳', label: 'Robotics in India', sub: 'Competitions, colleges, companies', href: '/india' },
-      { kind: 'link', icon: '🍎', label: 'For teachers', sub: 'A free 40-minute lesson plan', href: '/teachers' },
-    ],
-  },
+// Four links, no dropdowns (30 Dec 2026). Visitors faced five menus and four
+// ways to learn and could not tell where to start. Everything else stays
+// reachable from the footer. Courses are a reference link there and on the home
+// page; the Academy comes later.
+const LINKS = [
+  { label: 'Learn in 1 minute', href: '/shorts' },
+  { label: 'Simulators', href: '/visualizer' },
+  { label: 'Topics', href: '/atlas' },
+  { label: 'Robots', href: '/robots' },
 ];
 
-function isActive(group: Group, pathname: string): boolean {
-  return group.matches.some((m) => pathname === m || pathname.startsWith(m + '/'));
+function isActive(href: string, pathname: string): boolean {
+  return pathname === href || pathname.startsWith(href + '/');
 }
 
 export function Nav() {
@@ -109,12 +31,9 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [emailInitial, setEmailInitial] = useState<string>('?');
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<number | null>(0);
   const { openDrawer } = useCopilot();
   const navRef = useRef<HTMLElement | null>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -133,17 +52,15 @@ export function Nav() {
 
   // Close dropdowns on outside click + Escape.
   useEffect(() => {
-    if (openIdx === null && !mobileOpen) return;
+    if (!mobileOpen) return;
     const onDown = (e: MouseEvent) => {
       if (!navRef.current) return;
       if (!navRef.current.contains(e.target as Node)) {
-        setOpenIdx(null);
         setMobileOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpenIdx(null);
         setMobileOpen(false);
       }
     };
@@ -153,11 +70,10 @@ export function Nav() {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
     };
-  }, [openIdx, mobileOpen]);
+  }, [mobileOpen]);
 
   // Close menus when navigating.
   useEffect(() => {
-    setOpenIdx(null);
     setMobileOpen(false);
   }, [pathname]);
 
@@ -172,15 +88,6 @@ export function Nav() {
     }
   }, [mobileOpen]);
 
-  const handleEnter = useCallback((i: number) => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpenIdx(i);
-  }, []);
-  const handleLeave = useCallback(() => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setOpenIdx(null), 120);
-  }, []);
-
   return (
     <nav ref={navRef} className={`r2nav ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-wrap">
@@ -189,161 +96,20 @@ export function Nav() {
           <span className="wordmark">R<span className="two">2</span>BOT</span>
         </a>
 
-        {/* Desktop groups */}
-        <div className="nav-groups" role="menubar">
-          {GROUPS.map((g, i) => {
-            const active = isActive(g, pathname);
-            const open = openIdx === i;
-            return (
-              <div
-                key={g.label}
-                className={`nav-group ${open ? 'open' : ''} ${active ? 'active' : ''}`}
-                onMouseEnter={() => handleEnter(i)}
-                onMouseLeave={handleLeave}
-              >
-                <button
-                  type="button"
-                  className="nav-group-trigger"
-                  aria-haspopup="true"
-                  aria-expanded={open}
-                  onClick={() => setOpenIdx(open ? null : i)}
-                >
-                  {g.label}
-                  <svg
-                    className="nav-caret"
-                    width="10"
-                    height="10"
-                    viewBox="0 0 10 10"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                <div className={`nav-dropdown ${g.label === 'Learn' ? 'nav-dd-two-col' : ''}`} role="menu">
-                  {g.label === 'Learn' ? (
-                    <div className="nav-dd-cols">
-                      <div className="nav-dd-col nav-dd-col-main">
-                        <ul className="nav-dd-list">
-                          {g.items
-                            .filter((it) => it.kind !== 'link' || !it.highlight)
-                            .map((item, idx) => {
-                              if (item.kind === 'link') {
-                                return (
-                                  <li key={idx}>
-                                    <a href={item.href} className="nav-dd-item" role="menuitem">
-                                      <span className="nav-dd-icon" aria-hidden>{item.icon}</span>
-                                      <span className="nav-dd-text">
-                                        <span className="nav-dd-label">{item.label}</span>
-                                        {item.sub ? <span className="nav-dd-sub">{item.sub}</span> : null}
-                                      </span>
-                                    </a>
-                                  </li>
-                                );
-                              }
-                              return (
-                                <li key={idx} className="nav-dd-tracks-block">
-                                  <a href={item.parent.href} className="nav-dd-item" role="menuitem">
-                                    <span className="nav-dd-icon" aria-hidden>{item.parent.icon}</span>
-                                    <span className="nav-dd-text">
-                                      <span className="nav-dd-label">{item.parent.label}</span>
-                                      <span className="nav-dd-sub">{item.parent.sub}</span>
-                                    </span>
-                                  </a>
-                                  <div className="nav-dd-tracks">
-                                    {item.tracks.map((t) => (
-                                      <a key={t.href} href={t.href} className={`nav-dd-track tone-${t.tone}`} role="menuitem">
-                                        <span aria-hidden>{t.icon}</span>
-                                        <span>{t.label}</span>
-                                      </a>
-                                    ))}
-                                  </div>
-                                </li>
-                              );
-                            })}
-                        </ul>
-                        <a href="/atlas" className="nav-dd-more" role="menuitem">
-                          More → discover history, famous robots, daily life
-                        </a>
-                      </div>
-                      <div className="nav-dd-col nav-dd-col-side">
-                        <p className="nav-dd-side-label">Start here</p>
-                        {g.items
-                          .filter((it): it is Leaf => it.kind === 'link' && !!it.highlight)
-                          .map((item, idx) => (
-                            <a
-                              key={idx}
-                              href={item.href}
-                              className="nav-dd-side-card"
-                              role="menuitem"
-                            >
-                              <span className="nav-dd-icon" aria-hidden>{item.icon}</span>
-                              <span className="nav-dd-text">
-                                <span className="nav-dd-label">{item.label}</span>
-                                {item.sub ? <span className="nav-dd-sub">{item.sub}</span> : null}
-                              </span>
-                            </a>
-                          ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <ul className="nav-dd-list">
-                      {g.items.map((item, idx) => {
-                        if (item.kind === 'link') {
-                          return (
-                            <li key={idx}>
-                              <a
-                                href={item.href}
-                                className={`nav-dd-item ${item.highlight ? 'highlight' : ''}`}
-                                role="menuitem"
-                              >
-                                <span className="nav-dd-icon" aria-hidden>
-                                  {item.icon}
-                                </span>
-                                <span className="nav-dd-text">
-                                  <span className="nav-dd-label">{item.label}</span>
-                                  {item.sub ? <span className="nav-dd-sub">{item.sub}</span> : null}
-                                </span>
-                              </a>
-                            </li>
-                          );
-                        }
-                        return (
-                          <li key={idx} className="nav-dd-tracks-block">
-                            <a href={item.parent.href} className="nav-dd-item" role="menuitem">
-                              <span className="nav-dd-icon" aria-hidden>
-                                {item.parent.icon}
-                              </span>
-                              <span className="nav-dd-text">
-                                <span className="nav-dd-label">{item.parent.label}</span>
-                                <span className="nav-dd-sub">{item.parent.sub}</span>
-                              </span>
-                            </a>
-                            <div className="nav-dd-tracks">
-                              {item.tracks.map((t) => (
-                                <a
-                                  key={t.href}
-                                  href={t.href}
-                                  className={`nav-dd-track tone-${t.tone}`}
-                                  role="menuitem"
-                                >
-                                  <span aria-hidden>{t.icon}</span>
-                                  <span>{t.label}</span>
-                                </a>
-                              ))}
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+        <div className="nav-groups">
+          {LINKS.map((l) => (
+            <div key={l.href} className={`nav-group ${isActive(l.href, pathname) ? 'active' : ''}`}>
+              <a href={l.href} className="nav-group-trigger" aria-current={isActive(l.href, pathname) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </div>
+          ))}
         </div>
 
         <div className="nav-right">
           <StreakBadge />
+
+          <div className="nav-lang-desktop"><LanguageSwitcher /></div>
 
           <AuthMenu />
 
@@ -353,24 +119,26 @@ export function Nav() {
               to search them. */}
           <SiteSearch />
 
-          <button type="button" className="nav-ask" onClick={openDrawer} aria-label="Ask R2 Co-pilot">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z" />
-              <circle cx="19" cy="5" r="1.4" fill="currentColor" />
-            </svg>
-            <span>Ask R2</span>
-            <kbd className="nav-ask__key">⌘K</kbd>
-          </button>
+          {COPILOT_ENABLED && (
+            <button type="button" className="nav-ask" onClick={openDrawer} aria-label="Ask R2 Co-pilot">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z" />
+                <circle cx="19" cy="5" r="1.4" fill="currentColor" />
+              </svg>
+              <span>Ask R2</span>
+              <kbd className="nav-ask__key">⌘K</kbd>
+            </button>
+          )}
 
           <button
             type="button"
@@ -404,63 +172,15 @@ export function Nav() {
         inert={!mobileOpen}
       >
         <div className="nav-mobile-inner">
-          {GROUPS.map((g, i) => {
-            const expanded = mobileExpanded === i;
-            const active = isActive(g, pathname);
-            return (
-              <div key={g.label} className={`nav-mob-section ${expanded ? 'open' : ''} ${active ? 'active' : ''}`}>
-                <button
-                  type="button"
-                  className="nav-mob-head"
-                  aria-expanded={expanded}
-                  onClick={() => setMobileExpanded(expanded ? null : i)}
-                >
-                  <span>{g.label}</span>
-                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-                    <path d="M3 5 L7 9 L11 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                <div className="nav-mob-body">
-                  {g.items.map((item, idx) => {
-                    if (item.kind === 'link') {
-                      return (
-                        <a
-                          key={idx}
-                          href={item.href}
-                          className={`nav-mob-item ${item.highlight ? 'highlight' : ''}`}
-                        >
-                          <span aria-hidden>{item.icon}</span>
-                          <span>
-                            <strong>{item.label}</strong>
-                            {item.sub ? <em>{item.sub}</em> : null}
-                          </span>
-                        </a>
-                      );
-                    }
-                    return (
-                      <div key={idx}>
-                        <a href={item.parent.href} className="nav-mob-item">
-                          <span aria-hidden>{item.parent.icon}</span>
-                          <span>
-                            <strong>{item.parent.label}</strong>
-                            <em>{item.parent.sub}</em>
-                          </span>
-                        </a>
-                        <div className="nav-mob-tracks">
-                          {item.tracks.map((t) => (
-                            <a key={t.href} href={t.href} className={`nav-mob-track tone-${t.tone}`}>
-                              <span aria-hidden>{t.icon}</span>
-                              <span>{t.label}</span>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
+          <div className="nav-mob-section open">
+            <div className="nav-mob-body">
+              {LINKS.map((l) => (
+                <a key={l.href} href={l.href} className="nav-mob-item">
+                  <strong>{l.label}</strong>
+                </a>
+              ))}
+            </div>
+          </div>
 
           <div className="nav-mob-lang"><LanguageSwitcher /></div>
           <div className="nav-mob-foot">
@@ -472,9 +192,11 @@ export function Nav() {
                 <a href="/signup" className="btn btn-primary">Get started</a>
               </>
             ) : null}
-            <button type="button" className="nav-ask wide" onClick={() => { setMobileOpen(false); openDrawer(); }}>
-              Ask R2
-            </button>
+            {COPILOT_ENABLED && (
+              <button type="button" className="nav-ask wide" onClick={() => { setMobileOpen(false); openDrawer(); }}>
+                Ask R2
+              </button>
+            )}
           </div>
         </div>
       </div>

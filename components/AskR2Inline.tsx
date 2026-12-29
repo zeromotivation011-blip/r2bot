@@ -1,9 +1,11 @@
 'use client';
 
+import { COPILOT_ENABLED } from '@/lib/features';
 import { useCopilot } from './CopilotProvider';
 
 export function AskR2Inline({ topic, label }: { topic: string; label?: string }) {
   const { openWith } = useCopilot();
+  if (!COPILOT_ENABLED) return null;
   return (
     <button
       onClick={() => openWith(`Explain ${topic} to me in simpler terms.`)}
@@ -42,6 +44,7 @@ export function AskR2Inline({ topic, label }: { topic: string; label?: string })
 
 export function ConfusedButton({ lessonTitle }: { lessonTitle: string }) {
   const { openWith } = useCopilot();
+  if (!COPILOT_ENABLED) return null;
   return (
     <button
       onClick={() =>

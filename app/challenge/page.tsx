@@ -10,6 +10,7 @@ import { ChallengeArchive } from './ChallengeArchive';
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Daily Robot Challenge',
   alternates: { canonical: `${BASE_URL}/challenge` },
   description:
