@@ -5,6 +5,7 @@ import { CopilotBubble } from '@/components/CopilotBubble';
 import { CopilotDrawer } from '@/components/CopilotDrawer';
 import { CopilotProvider } from '@/components/CopilotProvider';
 import { SIMULATORS } from '@/lib/simulators';
+import { hreflangFor } from '@/lib/hreflang';
 import { SenseThinkActVisual } from '@/components/visuals/SenseThinkActVisual';
 import { PIDSimulator } from '@/components/visuals/PIDSimulator';
 import { RobotTypesVisual } from '@/components/visuals/RobotTypesVisual';
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   title: 'Interactive Robotics Simulators',
   description:
     '10 free browser-based robotics simulators. PID tuner, A* pathfinder, SLAM, inverse kinematics, sensor fusion — no install, no signup.',
-  alternates: { canonical: `${BASE_URL}/visualizer` },
+  alternates: { canonical: `${BASE_URL}/visualizer`, languages: hreflangFor('/visualizer', ['en', 'hi']) },
 };
 
 function VisualSection({

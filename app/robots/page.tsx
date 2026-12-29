@@ -14,7 +14,7 @@ const PAGE_URL = `${BASE_URL}/robots`;
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'Famous Robots | Encyclopedia of Real Robots',
+  title: 'Famous Real Robots: 60+ Examples, From Unimate to Today',
   description:
     "Explore 60+ famous real robots, from Unimate and Shakey to Spot, Atlas, Digit and Unitree G1. Sourced specs, plain-English explanations, videos and fun facts.",
   keywords: [

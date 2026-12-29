@@ -1,4 +1,5 @@
 import { COPILOT_ENABLED } from '@/lib/features';
+import { SEO_OVERRIDES } from '@/lib/seo-overrides';
 import { jsonldScript } from '@/lib/seo/jsonld';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -98,21 +99,24 @@ export async function generateMetadata(
   const rawTitle = entry.title.trim();
   const alreadyIntentful = /(explained|how |what |guide|\?|:)/i.test(rawTitle);
   const suffix = ' Explained — How It Works';
-  const seoTitle =
+  const override = SEO_OVERRIDES[`/atlas/${type}/${slug}`];
+  const description = override?.description ?? clampDescription(entry.summary);
+  const seoTitle = override?.title ?? (
     type === 'concept' && !alreadyIntentful && (rawTitle.length + suffix.length) <= 60
       ? `${rawTitle} Explained — How It Works`
       : type === 'concept' && !alreadyIntentful
         ? `${rawTitle} Explained`
-        : rawTitle;
+        : rawTitle
+  );
 
   return {
     title: seoTitle,
-    description: clampDescription(entry.summary),
+    description,
     // hreflang only when a reviewed translation exists (lib/atlas-i18n.ts).
     alternates: { canonical, languages: atlasHreflang(type, slug) },
     openGraph: {
       title: `${seoTitle} | R2BOT`,
-      description: entry.summary,
+      description: override?.description ?? entry.summary,
       url: canonical,
       type: 'article',
     },
