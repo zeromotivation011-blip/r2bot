@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 
 import { SimulatorShare } from '@/components/visualizer/SimulatorShare'
 import { HindiSimulatorText } from '@/components/visualizer/HindiSimulatorText'
+import { UseCases } from '@/components/visualizer/UseCases'
+import { SIMULATOR_USES } from '@/lib/simulator-uses'
 import { COMPONENTS } from '@/components/visualizer/simulator-components'
 import { SIMULATORS, getSimulator, type SimulatorId } from '@/lib/simulators'
 import { SIMULATORS_HI } from '@/lib/simulators-hi'
@@ -82,6 +84,8 @@ export default async function HindiSimulatorPage({ params }: { params: Promise<{
             {hi.whatYouCanDo.map((line) => <li key={line}>{line}</li>)}
           </ul>
         </section>
+
+        <UseCases lang="hi" use={SIMULATOR_USES.hi[id]} />
 
         <section style={{ marginTop: 46 }}>
           <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 14px' }}>और सिम्युलेटर</h2>

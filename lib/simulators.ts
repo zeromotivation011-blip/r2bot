@@ -319,7 +319,6 @@ export const SIMULATORS: Simulator[] = [
     related: [
       { href: '/atlas/concept/mobile-robot', label: 'Mobile Robots' },
       { href: '/atlas/concept/redundant-manipulator', label: 'Manipulators' },
-      { href: '/atlas/concept/mobile-robot', label: 'Mobile Robots' },
     ],
     accent: '#22C55E',
   },

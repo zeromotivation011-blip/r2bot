@@ -11,9 +11,12 @@ import { EmbedThis } from '@/components/visualizer/EmbedThis'
 import {
   SIMULATORS,
   getSimulator,
+  type SimulatorId,
   resolveSimulatorId,
 } from '@/lib/simulators'
 import { jsonldScript } from '@/lib/seo/jsonld'
+import { UseCases } from '@/components/visualizer/UseCases'
+import { SIMULATOR_USES } from '@/lib/simulator-uses'
 import { COMPONENTS } from '@/components/visualizer/simulator-components'
 import { hreflangFor } from '@/lib/hreflang'
 
@@ -167,6 +170,8 @@ export default async function SimulatorPage({
               ))}
             </ul>
           </section>
+
+          <UseCases lang="en" use={SIMULATOR_USES.en[sim.id as SimulatorId]} />
 
           {sim.lesson && (
             <section style={{ marginTop: 36 }}>
