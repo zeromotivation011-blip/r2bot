@@ -28,6 +28,10 @@ export const REDIRECTED_ATLAS_CONCEPTS: ReadonlySet<string> = new Set([
   // 27 Nov 2026 (task 93): merged into feedback-loop.
   'feedback',
   'closed-loop-control',
+  // 3 Dec 2026 (task 51): merged into ros2-topics.
+  'ros-topic',
+  // 4 Dec 2026 (task 51): merged into pwm-signal.
+  'pwm',
 ])
 
 export function isRedirectedAtlas(type: string, slug: string): boolean {

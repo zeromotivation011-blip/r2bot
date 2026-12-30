@@ -1,83 +1,197 @@
 ---
-title: Swerve Drive
+title: 'Swerve Drive Explained: How It Works, With the Maths'
 slug: swerve-drive
 bucket: concept
 category: robot-types
 summary: >-
-  Swerve drive gives a robot omnidirectional motion using normal wheels that can each both steer
-  and drive independently — the powerful, rugged answer when you want any-direction agility without
-  the fragility of omni wheels.
+  Swerve drive gives every wheel its own steering motor and drive motor, so a robot can move in
+  any direction and turn at the same time. Here is how it works, with a worked example.
 difficulty: 3
+difficultyLabel: Classroom
 tags:
   - locomotion
   - wheeled
   - mobile-robot
+  - kinematics
+  - holonomic
 seeAlso:
   - omnidirectional-robot
   - mecanum-wheel
+  - holonomic-drive
   - holonomic-constraint
   - differential-drive
-lastReviewed: 2026-07-10T00:00:00.000Z
+  - ackermann-steering
+  - odometry
+lastReviewed: 2026-12-01T00:00:00.000Z
 sources:
-  - title: 'Swerve drive (FRC / robotics)'
-    url: 'https://en.wikipedia.org/wiki/Holonomic_(robotics)'
-  - title: 'Swerve drive kinematics'
-    url: 'https://www.chiefdelphi.com/'
+  - title: 'ros2_controllers documentation: "Wheeled Mobile Robot Kinematics", section "Swerve Drive Robots" (source file)'
+    url: 'https://github.com/ros-controls/ros2_controllers/blob/master/doc/mobile_robot_kinematics.rst'
+  - title: 'WPILib (2026 release): SwerveDriveKinematics.java, inverse kinematics, pseudoinverse forward kinematics and desaturateWheelSpeeds'
+    url: 'https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveDriveKinematics.java'
+  - title: 'WPILib (2026 release): SwerveModuleState.java, optimize() and cosineScale()'
+    url: 'https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveModuleState.java'
+  - title: 'WPILib (2026 release): ChassisSpeeds.java, discretize()'
+    url: 'https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/ChassisSpeeds.java'
+  - title: 'R. Holmberg and O. Khatib, "Development and Control of a Holonomic Mobile Robot for Mobile Manipulation Tasks", International Journal of Robotics Research 19(11), 1066–1074, 2000'
+    url: 'https://doi.org/10.1177/02783640022067977'
+  - title: 'J. Wu et al., "TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning", CoRL 2024 (arXiv:2412.10447)'
+    url: 'https://arxiv.org/abs/2412.10447'
+  - title: 'Nav2 MPPI controller README: motion models (Omni) and the Omni Constraint Critic'
+    url: 'https://github.com/ros-navigation/navigation2/blob/main/nav2_mppi_controller/README.md'
+  - title: 'AndyMark: SDS MK4i swerve modules (product listing)'
+    url: 'https://andymark.com/products/sds-mk4i-swerve-modules'
 laymanExplanation: >-
-  Swerve drive uses regular wheels, but each one can rotate to point any direction and drive at its
-  own speed. Aim them all the same way and the robot slides that direction; aim them in a circle and
-  it spins. It gets omni-directional motion with tough, normal wheels.
+  Imagine a shopping trolley where you could turn each of the four wheels with a little motor and
+  also spin each one forwards or backwards. Point all four the same way and the trolley glides that
+  way, even sideways. Point them around a circle and it spins on the spot. Do a bit of both and it
+  can slide across the room while turning to face you. That is swerve drive.
 technicalDefinition: >-
-  Swerve drive is a holonomic drivetrain where each wheel module independently steers its heading and
-  controls its drive speed, enabling arbitrary translation and rotation.
+  Swerve drive is a wheeled drivetrain built from steerable modules (usually four), each with one
+  motor that sets the wheel's heading and one that sets its rolling speed. For a commanded body
+  velocity (v_x, v_y, ω), module i at (x_i, y_i) must move at (v_x − ω·y_i, v_y + ω·x_i), which fixes
+  its speed and steering angle. The robot can therefore translate in any direction while rotating,
+  using ordinary high-traction wheels, at the cost of eight motors and the need to re-aim each wheel
+  before its direction of motion changes.
 quizQuestion:
-  q: A swerve-drive module can independently control…
+  q: A swerve robot drives forward while turning left. Which wheels must spin fastest?
   options:
-    - Only its speed
-    - Both its steering direction and its drive speed
-    - Only its color
-    - Nothing
+    - The two left wheels, on the inside of the turn
+    - The two right wheels, on the outside of the turn
+    - All four wheels spin at exactly the same speed
+    - Only the front wheels move; the back wheels stay still
   answer: 1
   explanation: >-
-    Each swerve module both steers (points the wheel any direction) and drives (sets speed),
-    together giving full holonomic motion with standard wheels.
+    Each wheel's velocity is the body's forward velocity plus, as a vector, the extra velocity from
+    rotation: ω times the wheel's distance from the centre, at right angles to the line from the centre. Turning left, the right-hand wheels are on the outside of the turn, so
+    rotation adds to their speed and they run fastest. In the worked example on this page they run
+    at 1.58 m/s while the left wheels run at 0.71 m/s.
 ---
 
-[Omni and mecanum wheels](/atlas/concept/mecanum-wheel) give any-direction motion but are fragile and inefficient. **Swerve drive** achieves the same freedom with tough, ordinary wheels — by making each one steerable.
+**Swerve drive** is a way of driving a wheeled robot in which every wheel can be steered and driven on its own. Each wheel sits in a **module** with two motors: one turns the wheel to point in any direction, the other spins it forwards or backwards. With four such modules a robot can drive straight, slide sideways, spin on the spot, or move across the floor in any direction while turning, all with ordinary rubber wheels.
+
+That combination is why swerve shows up wherever a robot needs to be agile and still grip the floor: in competition robots built by student teams, in open-source research bases, and in mobile robots that carry an arm.
+
+![Top view of a swerve robot driving forward at 1 m/s while turning left at 2 rad/s: each of the four wheels is steered to its own angle, and the two right-hand wheels, on the outside of the turn, run faster than the two left-hand wheels](/images/atlas/diagrams/swerve-drive.svg)
+
+## Start here: four wheels, each with its own job
+
+A car steers only its front wheels, and always by a fixed rule. A [differential-drive](/atlas/concept/differential-drive) robot does not steer its wheels at all; it turns by spinning one side faster than the other. A swerve robot does something different: it works out, for each wheel separately, **which way that wheel should point and how fast it should roll**, and then does exactly that.
+
+Three cases show the idea:
+
+- **All four wheels point the same way, same speed.** The robot slides in that direction without turning. Point them all to the left and it moves sideways, like a crab.
+- **Each wheel points along a circle around the robot's centre.** The robot spins on the spot. On a square robot the wheels sit at 45° to the sides, forming a diamond.
+- **A mix of the two.** Each wheel points somewhere in between and runs at its own speed, and the robot drives across the floor while rotating, the way a football player can run past you while turning to keep their eyes on the ball.
+
+The hard part is not the mechanism (although that is hard too); it is the arithmetic that turns "go this way, turn this fast" into eight motor commands, many times a second.
 
 ## How it works
 
-A swerve drive has several **modules** (usually four), and each module can do two things independently:
+### The module
 
-- **Steer** — rotate the wheel to point in any direction.
-- **Drive** — spin the wheel at any speed.
+A swerve module carries a wheel, a **drive motor** that spins it, and a **steering motor** that rotates the whole wheel assembly about a vertical axis. Each motor has an encoder, and the steering axis often has an absolute angle sensor so the robot knows where each wheel points when it switches on. Off-the-shelf modules exist: the SDS MK4i, for example, is sold in three drive gear ratios (the fastest, "L3", is 6.12:1) and pairs with common competition motors ([AndyMark](https://andymark.com/products/sds-mk4i-swerve-modules)).
 
-Point all four wheels the same way and drive them together, and the robot **slides straight in that direction** — no chassis rotation needed. Angle them tangent to a circle and it **spins in place**. Blend the two and it can translate any direction *while* rotating.
+Four modules means **eight motors**, four steering and four driving. That is the price of swerve, and the reason simpler drives still exist.
 
-```diagram
-{ "type": "flow", "title": "Each wheel steers and drives", "nodes": ["Desired motion", "Compute per-module angle + speed", "Modules steer & drive", "Any translation + rotation"], "caption": "The controller solves what heading and speed each module needs to produce the commanded overall motion — full holonomic freedom from normal wheels." }
-```
+### From body motion to wheel commands (inverse kinematics)
 
-## Why choose it over omni wheels
+Put the robot's centre at the origin, with x pointing forwards and y to the left (the ROS convention, REP-103). You ask for a body velocity: forward speed **v_x**, sideways speed **v_y** and turning rate **ω** (positive means turning left). A module at position (x_i, y_i) is part of a rigid body, so its velocity is the body's velocity plus the extra velocity it gets from the rotation:
 
-Both give [holonomic](/atlas/concept/holonomic-constraint) motion, but swerve wins where it counts for serious robots:
+> **v_i,x = v_x − ω · y_i**
+> **v_i,y = v_y + ω · x_i**
 
-- **Traction and efficiency.** Full grippy wheels, not slippery rollers — better on carpet, rough floors, and inclines, and far more efficient.
-- **Load and speed.** Handles weight and higher speeds omni wheels can't.
-- **Ruggedness.** No exposed rollers to clog or wear.
+From those two numbers the wheel's speed and steering angle follow directly:
 
-The price is **complexity**: two motors per module (steer + drive), a lot of mechanism, and non-trivial control (coordinating heading and speed across modules, avoiding module "flip" discontinuities). It's a favorite in competitive robotics (FRC) and increasingly in capable service and industrial platforms.
+> **speed_i = √(v_i,x² + v_i,y²)**  **angle_i = atan2(v_i,y , v_i,x)**
 
-## Swerve vs differential vs Ackermann
+These are exactly the equations in the ros2_controllers kinematics documentation, which places the four modules at (±l/2, ±w/2) for a wheelbase l and track width w ([ros2_controllers](https://github.com/ros-controls/ros2_controllers/blob/master/doc/mobile_robot_kinematics.rst)). WPILib builds the same thing as a matrix: each module adds two rows, [1, 0, −y_i] and [0, 1, x_i], which multiply (v_x, v_y, ω) ([WPILib SwerveDriveKinematics](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveDriveKinematics.java)).
 
-- **[Differential](/atlas/concept/differential-drive)** — simplest, spins in place, but can't strafe.
-- **Ackermann** — car-like, efficient at speed, big turning radius.
-- **Swerve** — most agile (holonomic) *and* rugged, but the most complex.
+### A worked example you can check
 
-## Why it matters
+Take a square robot whose module centres are 0.5 m apart, so they sit at (±0.25 m, ±0.25 m). Command it to drive forward at **v_x = 1 m/s** while turning left at **ω = 2 rad/s**, with no sideways speed.
 
-Swerve drive is the high-performance path to omnidirectional mobility — the choice when a robot needs to move any direction with real traction, load capacity, and durability. It's a defining example of trading mechanical/control complexity for maneuverability.
+| Module | Position (x, y) | v_i,x = 1 − 2·y | v_i,y = 0 + 2·x | Speed | Steering angle |
+|---|---|---|---|---|---|
+| Front-left | (0.25, 0.25) | 0.5 | 0.5 | 0.71 m/s | 45° |
+| Front-right | (0.25, −0.25) | 1.5 | 0.5 | 1.58 m/s | 18.4° |
+| Back-left | (−0.25, 0.25) | 0.5 | −0.5 | 0.71 m/s | −45° |
+| Back-right | (−0.25, −0.25) | 1.5 | −0.5 | 1.58 m/s | −18.4° |
+
+The right-hand wheels are on the outside of a left turn, so they run more than twice as fast as the left-hand ones. The front wheels point left of straight ahead (45° and 18.4°) and the back wheels the same amounts to the right, which is what makes the body rotate as it moves. You can run the numbers backwards (below) and get exactly v_x = 1, v_y = 0, ω = 2 again.
+
+### When a wheel can't go that fast (desaturation)
+
+Suppose each wheel tops out at 1.2 m/s. The plan above asks two wheels for 1.58 m/s. Clipping only those two would change the *ratio* between the wheels and the robot would follow the wrong curve. The fix is to scale **every** module by the same factor, here 1.2 / 1.58 ≈ 0.76, so the robot drives the same path more slowly: about 0.76 m/s forward and 1.52 rad/s of turn. WPILib's `desaturateWheelSpeeds()` does exactly this, and the documentation of `toSwerveModuleStates()` warns that a user input "may cause one of the module speeds to go above the attainable max velocity" ([WPILib](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveDriveKinematics.java)).
+
+### From wheel readings to body motion (forward kinematics and odometry)
+
+For [odometry](/atlas/concept/odometry), the robot does the reverse: it reads each wheel's speed and angle from the encoders and asks which body motion explains them. With four modules there are eight measurements and only three unknowns, and real wheels never agree perfectly, so the answer is a best fit. WPILib computes it with the Moore–Penrose pseudoinverse of the same matrix ([WPILib](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveDriveKinematics.java)). For the symmetric four-module layout, ros2_controllers writes it out in closed form: v_x and v_y are the averages of the four module components, and
+
+> **ω = Σ (v_i,y · x_i − v_i,x · y_i) / Σ (x_i² + y_i²)**
+
+([ros2_controllers](https://github.com/ros-controls/ros2_controllers/blob/master/doc/mobile_robot_kinematics.rst)). The body velocity is then rotated into the world frame using the robot's heading, usually from a gyro or [IMU](/atlas/concept/imu), and added up over time. Like all wheel odometry it drifts when wheels slip, so it is normally fused with other sensors ([sensor fusion](/atlas/concept/sensor-fusion)).
+
+## Making it drive well: the practical tricks
+
+The equations are short; the details that make a swerve robot drive smoothly are where most of the engineering goes. These four are built into WPILib, the open-source library used by FIRST Robotics Competition teams, and the same ideas apply on any platform.
+
+1. **Never turn a wheel more than 90°.** A wheel pointing at 170° that is asked to point at −18.4° could rotate 171.6° to get there, or it could rotate just 8.4° to 161.6° and spin *backwards*. Both give the same ground velocity. `SwerveModuleState.optimize()` checks whether the change is more than 90° and, if so, flips the angle by 180° and reverses the speed; used with a continuous-input angle controller, "the furthest a wheel will ever rotate is 90 degrees" ([WPILib SwerveModuleState](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveModuleState.java)).
+2. **Slow a wheel down while it is still turning.** If a wheel is 30° away from where it should point and you drive it at full speed, part of its push goes sideways. `cosineScale()` multiplies the speed by the cosine of the angle error (cos 30° ≈ 0.87), which "scales down movement perpendicular to the desired direction of travel" ([WPILib](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveModuleState.java)).
+3. **Hold the wheel angles when the robot stops.** When the command is zero, atan2(0, 0) has no meaningful answer. WPILib keeps "the previously calculated module angle" instead of snapping every wheel back to straight ahead ([WPILib](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveDriveKinematics.java)).
+4. **Correct the drift when translating and rotating.** The controller sends one set of wheel commands per loop, but during that loop the robot rotates, so a robot told to drive straight while spinning curves off to one side. `ChassisSpeeds.discretize()` adjusts the command so the robot "moves as if the velocity components are independent"; the documentation notes that scaling the speeds down afterwards, for example when desaturating, brings back a different skew of its own, which `discretize()` does not correct ([WPILib ChassisSpeeds](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/ChassisSpeeds.java)).
+
+WPILib also lets you move the **centre of rotation**: give it a point at one corner and a pure turn command, and the robot pivots around that corner instead of its middle ([WPILib](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/SwerveDriveKinematics.java)). The maths is the same with every (x_i, y_i) measured from the new point.
+
+## Is swerve drive really holonomic?
+
+Swerve is usually listed with [mecanum](/atlas/concept/mecanum-wheel) and omni wheels as a **holonomic** or omnidirectional drive, and in everyday use that is fair: it can reach any position and heading along any smooth path, and it can drive in any direction without first turning the body. The ros2_controllers documentation files swerve robots under omnidirectional robots, a class it defines as able to "move instantaneously in any direction in the plane" ([ros2_controllers](https://github.com/ros-controls/ros2_controllers/blob/master/doc/mobile_robot_kinematics.rst)), and WPILib calls swerve a "holonomic" drivetrain ([WPILib ChassisSpeeds](https://github.com/wpilibsuite/allwpilib/blob/2026/wpimath/src/main/java/edu/wpi/first/math/kinematics/ChassisSpeeds.java)).
+
+There is a stricter view. At any instant, a conventional swerve wheel can only roll in the direction it is pointing. To change direction it must first rotate, which takes time. So the robot cannot *instantly* accelerate in an arbitrary direction. The TidyBot++ authors put it plainly: swerve modules are very similar to a caster "except they have no caster offset and thus create a nonholonomic base" ([Wu et al., CoRL 2024](https://arxiv.org/abs/2412.10447)).
+
+Their fix comes from Holmberg and Khatib's 2000 design for mobile manipulation: a **powered caster**, a swerve-like module whose wheel trails a short distance behind its steering axis, like an office-chair caster ([Holmberg & Khatib, IJRR 2000](https://doi.org/10.1177/02783640022067977)). Because of that offset, turning the steering motor pushes the chassis at right angles to the way the wheel is pointing, so every module can push in any direction at once, with no waiting to re-aim: "the caster offset makes the base holonomic, allowing it to instantaneously accelerate in any direction as it does not need to first align the wheels" ([Wu et al.](https://arxiv.org/abs/2412.10447)). TidyBot++ uses four such casters, each with a steering and a drive motor, a 14 mm offset and a 12.8:1 steering ratio, for a base costing about US$5,400 (the paper quotes $5–6k).
+
+For a ground robot that mostly drives from place to place, the difference rarely matters. For a mobile arm that must react to forces at its gripper in any direction, it does, which is why both Holmberg and Khatib's base and TidyBot++, each built to carry an arm on a [mobile robot](/atlas/concept/mobile-robot), use powered casters.
+
+## Swerve drive in ROS 2
+
+- **Kinematics.** The ros2_controllers documentation gives the inverse kinematics and odometry for a four-module swerve robot in the REP-103 frame, as used above ([ros2_controllers](https://github.com/ros-controls/ros2_controllers/blob/master/doc/mobile_robot_kinematics.rst)).
+- **Controllers.** As of December 2026 the ros2_controllers list of wheeled-robot controllers has differential drive, mecanum, omni-wheel, a steering library for car-like and tricycle robots, and a tricycle controller, but no dedicated swerve controller ([controllers index](https://github.com/ros-controls/ros2_controllers/blob/master/doc/controllers_index.rst)). So a swerve robot in ROS 2 needs its own controller (or a third-party one) that takes a `cmd_vel` twist and applies the equations above.
+- **Navigation.** In [Nav2](/atlas/concept/nav2), the MPPI controller supports an omnidirectional motion model (`mppi::OmniMotionModel`) with a `vy_max` limit, and an "Omni Constraint Critic" that penalises diagonal commands faster than straight ones ([Nav2 MPPI README](https://github.com/ros-navigation/navigation2/blob/main/nav2_mppi_controller/README.md)). That lets a swerve robot use its sideways motion in planned paths instead of driving like a differential robot.
+
+## How it compares with other drives
+
+| Drive | Motors (typical) | Move sideways? | Wheels | Main cost |
+|---|---|---|---|---|
+| [Differential](/atlas/concept/differential-drive) | 2 | No | Ordinary, full grip | Must turn to change direction |
+| [Skid-steer](/atlas/concept/skid-steer) | 2–4 | No | Ordinary or tracks | Wheels scrub sideways in turns |
+| [Ackermann](/atlas/concept/ackermann-steering) | 2 (drive + steer) | No | Ordinary | Minimum turning radius |
+| [Mecanum](/atlas/concept/mecanum-wheel) | 4 | Yes | Rollers at 45° | Less grip, rollers wear and vibrate |
+| **Swerve** | 8 | Yes | Ordinary, full grip | Eight motors, complex modules and control |
+| Powered caster | 8 | Yes, instantly | Ordinary, full grip | As swerve, plus offset geometry |
+
+The TidyBot++ paper lists the mecanum drawbacks that push builders towards swerve-style modules: the contact point with the ground is "discontinuous leading to vibrations", and mecanum wheels "provide less traction and have poorer ability to traverse door thresholds" ([Wu et al.](https://arxiv.org/abs/2412.10447)).
+
+## Limits
+
+- **Cost and complexity.** Eight motors, eight motor controllers, four absolute angle sensors and four steering gearboxes, against two motors for differential drive.
+- **Steering takes time.** A wheel cannot change direction instantly, so sudden changes of direction blur into curves. The 90° flip and cosine scaling above reduce this; they do not remove it.
+- **Calibration.** If a module's zero angle is off by a few degrees, that wheel fights the others and the robot drifts or crabs slightly. Absolute steering sensors must be zeroed with all wheels pointing straight.
+- **Slip and odometry.** Like any wheeled robot, swerve odometry counts wheel turns, not real motion. Fast turns and hard braking make wheels slip, so position estimates need correcting with a gyro, cameras or [lidar](/atlas/concept/lidar).
+
+## Common questions
+
+### What is swerve drive in simple terms?
+
+It is a drivetrain where every wheel can point in any direction and spin at any speed, each with its own pair of motors. By aiming and driving the wheels separately, the robot can go forwards, sideways, diagonally or spin on the spot, and can drive in one direction while turning to face another.
+
+### How do you calculate swerve drive wheel angles and speeds?
+
+For a commanded forward speed v_x, sideways speed v_y and turning rate ω, a wheel at position (x, y) from the robot's centre must move at (v_x − ω·y, v_y + ω·x). Its speed is the length of that vector and its steering angle is atan2 of the two parts. If any wheel would exceed its top speed, scale all wheels down by the same factor.
+
+### Is swerve drive better than mecanum?
+
+It depends on the job. Swerve keeps full-grip ordinary wheels, so it pushes harder and climbs small bumps and thresholds better, but it needs eight motors and more complex control. Mecanum needs only four motors and no steering, so it is cheaper and simpler, at the cost of traction and some vibration.
 
 ## Related
 
-[Omnidirectional robot](/atlas/concept/omnidirectional-robot) · [Mecanum wheel](/atlas/concept/mecanum-wheel) · [Holonomic constraint](/atlas/concept/holonomic-constraint) · [Differential drive](/atlas/concept/differential-drive)
+[Omnidirectional robot](/atlas/concept/omnidirectional-robot) · [Mecanum wheel](/atlas/concept/mecanum-wheel) · [Holonomic drive](/atlas/concept/holonomic-drive) · [Holonomic constraint](/atlas/concept/holonomic-constraint) · [Differential drive](/atlas/concept/differential-drive) · [Odometry](/atlas/concept/odometry)

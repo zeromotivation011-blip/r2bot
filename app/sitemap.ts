@@ -112,7 +112,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((c) => c.lessons.some(hasVideo))
       .flatMap((c) => [
         { url: `${BASE}/courses/${c.slug}`, lastModified: new Date(c.updated), changeFrequency: 'monthly' as const, priority: 0.8 },
-        ...c.lessons.filter(hasVideo).map((l) => ({
+        // noindex until the lesson has a written note (see the lesson page).
+        ...c.lessons.filter((l) => hasVideo(l) && loadLessonNote(c.slug, l.id)).map((l) => ({
           url: `${BASE}/courses/${c.slug}/${l.id}`,
           // A written lesson note carries its own date (lib/course-notes.ts).
           lastModified: new Date(loadLessonNote(c.slug, l.id)?.updated ?? c.updated),

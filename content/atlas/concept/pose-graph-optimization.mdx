@@ -1,13 +1,11 @@
 ---
-title: Pose-Graph Optimization
+title: 'Pose Graph Optimization in SLAM: A Worked Example'
 slug: pose-graph-optimization
 bucket: concept
 category: ai-and-perception
 summary: >-
-  Pose-graph optimization is how a SLAM robot fixes its map after the fact: every place the robot
-  has been becomes a node, every measured motion between two places becomes an edge, and a
-  least-squares solver moves all the nodes at once until the edges agree as well as possible. It
-  is what lets a single loop closure correct the drift in an entire trajectory.
+  Pose graph optimization is how SLAM corrects a robot's path: past poses are nodes, measured
+  motions are edges, and least squares adjusts them all at once.
 difficulty: 4
 tags:
   - slam

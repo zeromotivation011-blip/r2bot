@@ -41,7 +41,7 @@ The world's most accessible robotics platform — every robot, every breakthroug
 | Concept | What is a robot? | `/atlas/concept/robot` |
 | Concept | SLAM | `/atlas/concept/slam` |
 | Concept | Lidar | `/atlas/concept/lidar` |
-| Concept | PWM | `/atlas/concept/pwm` |
+| Concept | PWM | `/atlas/concept/pwm-signal` |
 | Concept | Servo motor | `/atlas/concept/servo-motor` |
 | Company | Boston Dynamics | `/atlas/company/boston-dynamics` |
 | Company | ISRO | `/atlas/company/isro` |

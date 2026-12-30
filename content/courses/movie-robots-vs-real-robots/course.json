@@ -132,7 +132,7 @@
     {
       "id": "03-could-a-robot-like-r2-d2-really-exist",
       "title": "Could a Robot Like R2-D2 Really Exist?",
-      "summary": "Check R2-D2's rolling, tool-arm, translator abilities against what wheeled utility robots can really do.",
+      "summary": "Check R2-D2's wheels, tool arms, computer link and hologram against what real maintenance and inspection robots can do.",
       "youtubeId": "9u0sz93zc2M",
       "videoNo": 3,
       "durationMin": 4,
@@ -148,7 +148,7 @@
           "why": "Small wheeled utility robots with extending tool arms already exist for maintenance and inspection work."
         },
         {
-          "q": "Why is R2-D2's instant translation of every language still unrealistic for a small onboard robot?",
+          "q": "Why is instant translation of every language (C-3PO's job in the films, not R2-D2's) still unrealistic for a small onboard robot?",
           "options": [
             "Translation needs huge processing power and data most small robots don't carry",
             "Robots cannot make sounds",

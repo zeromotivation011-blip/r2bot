@@ -94,7 +94,7 @@ Remember the **one ground** from lesson 2: the driver's GND must join the board'
 
 ## Speed with PWM
 
-A digital pin is only on or off. To get half speed, the board switches it on and off very fast: **[PWM](/atlas/concept/pwm)**. In Arduino code, `analogWrite(pin, value)` sets the **duty cycle**, "between 0 (always off) and 255 (always on)". On an Uno it works on pins 3, 5, 6, 9, 10 and 11, at about 490 Hz (980 Hz on pins 5 and 6) ([Arduino reference](https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc)). The same page warns that pins 5 and 6 give "higher-than-expected duty cycles", so a value of 0 may not switch them fully off. Pip uses the other four. For the DRV8833, PWM on IN1 with IN2 held low drives forward at that duty; IN1 low with PWM on IN2 drives in reverse ([Texas Instruments](https://www.ti.com/lit/ds/symlink/drv8833.pdf), Table 2).
+A digital pin is only on or off. To get half speed, the board switches it on and off very fast: **[PWM](/atlas/concept/pwm-signal)**. In Arduino code, `analogWrite(pin, value)` sets the **duty cycle**, "between 0 (always off) and 255 (always on)". On an Uno it works on pins 3, 5, 6, 9, 10 and 11, at about 490 Hz (980 Hz on pins 5 and 6) ([Arduino reference](https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc)). The same page warns that pins 5 and 6 give "higher-than-expected duty cycles", so a value of 0 may not switch them fully off. Pip uses the other four. For the DRV8833, PWM on IN1 with IN2 held low drives forward at that duty; IN1 low with PWM on IN2 drives in reverse ([Texas Instruments](https://www.ti.com/lit/ds/symlink/drv8833.pdf), Table 2).
 
 ## First program: forward, turn, spin
 
