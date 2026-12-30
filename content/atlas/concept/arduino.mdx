@@ -8,7 +8,7 @@ summary: >-
   operating system, from the moment it gets power.
 seeAlso:
   - microcontroller
-  - pwm
+  - pwm-signal
   - servo-motor
   - motor-driver
   - raspberry-pi-robotics
@@ -92,7 +92,7 @@ There is no operating system in between. That single fact explains almost everyt
 
 ## What is actually on the board
 
-The classic board is the UNO R3. Its main chip is an ATmega328P: an 8-bit AVR processor running at up to 16 MHz, with 32 kB of flash memory for your program, 2 kB of SRAM for the variables it juggles while running, and 1 kB of EEPROM that keeps its contents after the power is cut. Around the edge sit 14 digital input/output pins — six of which can produce a [PWM](/atlas/concept/pwm) signal — and six analog inputs that read a voltage level rather than just on or off.
+The classic board is the UNO R3. Its main chip is an ATmega328P: an 8-bit AVR processor running at up to 16 MHz, with 32 kB of flash memory for your program, 2 kB of SRAM for the variables it juggles while running, and 1 kB of EEPROM that keeps its contents after the power is cut. Around the edge sit 14 digital input/output pins — six of which can produce a [PWM](/atlas/concept/pwm-signal) signal — and six analog inputs that read a voltage level rather than just on or off.
 
 The chip's built-in peripherals do the talking to other components: one serial port (USART), one SPI controller, and one dual-mode I2C controller, which between them cover most sensors you will meet. A second chip, an ATmega16U2, handles the USB link to your computer. The board takes 6–20 V on its VIN pad or 5 V over USB, and Arduino rates the whole board from −40 °C to 85 °C.
 

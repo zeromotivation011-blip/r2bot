@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${l.title} — ${c.title}`,
     description: l.summary,
     alternates: { canonical: `${BASE}/courses/${c.slug}/${l.id}` },
-    robots: c.status === 'draft' || !hasVideo(l) ? { index: false } : undefined,
+    // Without a written note the page is about 30 words around a video: thin
+    // for Google, so it stays open to learners but out of search.
+    robots: c.status === 'draft' || !hasVideo(l) || !loadLessonNote(c.slug, l.id) ? { index: false, follow: true } : undefined,
   }
 }
 

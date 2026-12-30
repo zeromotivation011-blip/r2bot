@@ -1,0 +1,271 @@
+---
+title: 'ROS 2 टॉपिक: पब्लिशर, सब्सक्राइबर, मैसेज टाइप और QoS'
+summary: >-
+  ROS 2 टॉपिक नाम वाला, टाइप्ड चैनल है जिस पर नोड पब्लिश और सब्सक्राइब करते हैं। यह कैसे काम करता
+  है, ros2 topic कमांड, QoS, और सब्सक्राइबर को कुछ क्यों नहीं मिलता।
+laymanExplanation: >-
+  ROS 2 टॉपिक एक नाम वाला चैनल है, जिससे रोबोट के प्रोग्राम डेटा की एक लगातार धारा (stream) आपस में
+  बाँटते हैं। एक प्रोग्राम (यानी एक नोड) /scan जैसे किसी नाम पर मैसेज पब्लिश करता है; जो भी दूसरा नोड
+  /scan को सब्सक्राइब करता है, उसे हर मैसेज मिलता है, और किसी भी तरफ़ को यह पता नहीं होता कि दूसरी
+  तरफ़ कौन है। सेंसर की रीडिंग, मोटर की कमांड और रोबोट की पोज़िशन, सब इसी तरह एक जगह से दूसरी जगह
+  पहुँचते हैं।
+sourceLastReviewed: 2026-12-03
+reviewed: 2026-12-03
+---
+
+**ROS 2 टॉपिक (topic)** एक नाम वाला, टाइप्ड (typed) चैनल है, जिसके ज़रिए [नोड](/atlas/concept/ros2-nodes) डेटा की एक लगातार धारा (stream) आपस में बाँटते हैं। एक नोड `/scan` जैसे किसी टॉपिक नाम पर मैसेज **पब्लिश (publish)** करता है; जो भी नोड उस नाम को **सब्सक्राइब (subscribe)** करता है, उसे वे मैसेज मिलते हैं। किसी भी तरफ़ को न यह पता होता है, न इसकी परवाह, कि दूसरी तरफ़ कौन है: दोनों सिर्फ़ नाम और मैसेज टाइप पर सहमत होते हैं। सेंसर रीडिंग, वेलोसिटी कमांड (velocity commands) और रोबोट की स्थिति (state), सब टॉपिक पर ही चलते हैं, इसीलिए [ROS 2](/atlas/concept/ros2) में सबसे पहले समझने वाली चीज़ टॉपिक ही है।
+
+## शुरुआत यहाँ से: आसान शब्दों में टॉपिक
+
+रोबोट के सॉफ़्टवेयर को कई छोटे प्रोग्रामों के रूप में सोचिए, जिनमें से हर एक सिर्फ़ एक काम करता है: एक लेज़र स्कैनर को पढ़ता है, एक नक्शा (map) बनाता है, एक पहिए चलाता है। इन्हें लगातार डेटा एक-दूसरे तक पहुँचाना होता है, और ऐसा नहीं होना चाहिए कि इनमें से किसी एक के बदलते ही बाक़ी सबको दोबारा लिखना पड़े।
+
+टॉपिक यह समस्या एक **नाम** से हल करता है। लेज़र वाला प्रोग्राम घोषणा करता है, "मैं `/scan` पर लेज़र स्कैन पब्लिश करता हूँ"। मैपिंग वाला प्रोग्राम कहता है, "`/scan` पर जो भी आए, वह मुझे चाहिए"। ROS 2 इन दोनों को जोड़ देता है। बाद में आप एक ऑब्स्टेकल डिटेक्टर (obstacle detector) भी जोड़ सकते हैं जो `/scan` को सुनता हो, या लेज़र वाले प्रोग्राम की जगह एक सिम्युलेटर (simulator) लगा सकते हैं जो उसी नाम पर पब्लिश करे, और बाक़ी कुछ भी नहीं बदलना पड़ता।
+
+आधिकारिक विवरण के तीन शब्दों में पूरा विचार छिपा है: ROS 2 एक "strongly-typed, anonymous publish/subscribe system" है, यानी सख़्त टाइप वाला, गुमनाम पब्लिश/सब्सक्राइब सिस्टम ([Topics](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html))।
+
+- **पब्लिश/सब्सक्राइब (publish/subscribe):** डेटा बनाने वाले (producers) पब्लिश करते हैं, इस्तेमाल करने वाले (consumers) सब्सक्राइब करते हैं, और टॉपिक का नाम ही वह ज़रिया है जिससे वे एक-दूसरे को ढूँढते हैं। किसी टॉपिक पर शून्य या उससे ज़्यादा पब्लिशर और शून्य या उससे ज़्यादा सब्सक्राइबर हो सकते हैं, और हर सब्सक्राइबर को वह मिलता है जो कोई भी पब्लिशर भेजता है (बशर्ते उनकी Quality of Service सेटिंग आपस में मेल खाती हों, यानी कम्पैटिबल (compatible) हों; इसका ज़िक्र नीचे है)। देखें [पब्लिश–सब्सक्राइब](/atlas/concept/publish-subscribe)।
+- **गुमनाम (anonymous):** सब्सक्राइबर "doesn't generally know or care which publisher originally sent it", यानी आमतौर पर न जानता है, न परवाह करता है कि मैसेज असल में किस पब्लिशर ने भेजा था, इसलिए किसी भी तरफ़ को बदला जा सकता है और बाक़ी सिस्टम पर कोई असर नहीं पड़ता।
+- **सख़्त टाइप (strongly typed):** हर टॉपिक एक ही मैसेज टाइप ले जाता है, और हर फ़ील्ड (field) का टाइप तय होता है। उसका मतलब भी तय होता है: डॉक्यूमेंटेशन IMU मैसेज का उदाहरण देता है, जिसमें एंगुलर वेलोसिटी (angular velocity) हमेशा रेडियन प्रति सेकंड में होती है।
+
+![दो ROS 2 टॉपिक। एक lidar_driver नोड /scan (sensor_msgs/msg/LaserScan) पर पब्लिश करता है और तीन नोड इसे सब्सक्राइब करते हैं: slam, obstacle_avoider और ros2 bag record, जो बाक़ियों को रोके बिना जुड़ जाता है। एक teleop नोड और एक नेविगेशन प्लानर, दोनों /cmd_vel (geometry_msgs/msg/Twist) पर पब्लिश करते हैं और एक motor_driver इसे सब्सक्राइब करता है। नीचे QoS का नियम: best-effort पब्लिशर और reliable सब्सक्रिप्शन नहीं जुड़ते; reliable पब्लिशर और best-effort सब्सक्रिप्शन जुड़ जाते हैं।](/images/atlas/diagrams/ros2-topics.hi.svg)
+
+## टॉपिक कैसे काम करता है
+
+### डिस्कवरी (discovery): नोड एक-दूसरे को कैसे ढूँढते हैं
+
+डिफ़ॉल्ट मिडलवेयर (middleware) के साथ कोई केंद्रीय सर्वर नहीं होता जो टॉपिक का डेटा आगे भेजे (route करे)। डिस्कवरी "happens automatically through the underlying middleware", यानी नीचे के मिडलवेयर के ज़रिए अपने-आप होती है: जब कोई नोड शुरू होता है, तो वह उसी **ROS डोमेन (domain)** के दूसरे नोडों को अपनी मौजूदगी की सूचना देता है, वे जवाब देते हैं, और आपस में मेल खाने वाले पब्लिशर और सब्सक्रिप्शन (subscriptions) सीधे जुड़ जाते हैं ([Discovery](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Discovery.html))। डिफ़ॉल्ट मिडलवेयर [DDS](/atlas/concept/dds-middleware) है। नोड समय-समय पर अपनी सूचना देते रहते हैं, इसलिए बाद में शुरू हुआ नोड भी ढूँढ लिया जाता है, और ऑफ़लाइन होते समय भी वे इसकी घोषणा करते हैं।
+
+डोमेन `ROS_DOMAIN_ID` एनवायरनमेंट वेरिएबल (environment variable) से तय होता है। डिफ़ॉल्ट रूप से सभी नोड डोमेन 0 इस्तेमाल करते हैं; अलग-अलग डोमेन के नोड एक-दूसरे को नहीं देख सकते, और इसी तरह कई समूह एक ही नेटवर्क को बिना एक-दूसरे के काम में दख़ल दिए साझा करते हैं। डॉक्यूमेंटेशन के मुताबिक़ सुरक्षित रेंज **0 से 101** है ([ROS_DOMAIN_ID](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html))।
+
+### मैसेज टाइप
+
+किसी टॉपिक का टाइप `package/msg/Name` के रूप में लिखा जाता है, जैसे `geometry_msgs/msg/Twist`, जिसे turtlesim अपनी वेलोसिटी कमांड के लिए इस्तेमाल करता है। `ros2 interface show` उसकी बनावट (structure) दिखाता है ([Understanding topics](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html)):
+
+```text
+$ ros2 interface show geometry_msgs/msg/Twist
+# This expresses velocity in free space broken into its linear and angular parts.
+    Vector3  linear
+            float64 x
+            float64 y
+            float64 z
+    Vector3  angular
+            float64 x
+            float64 y
+            float64 z
+```
+
+पब्लिशर और सब्सक्राइबर "must send and receive the same type of message to communicate", यानी आपस में बात करने के लिए उन्हें एक ही टाइप का मैसेज भेजना और पाना ज़रूरी है। अगर आपको अपना ख़ुद का टाइप चाहिए, तो आप उसे एक `.msg` फ़ाइल में परिभाषित करते हैं, आमतौर पर एक अलग इंटरफ़ेस पैकेज (interface package) में, और उसे [colcon](/atlas/concept/colcon) से बिल्ड करते हैं।
+
+### टॉपिक के नाम, नेमस्पेस (namespaces) और रीमैपिंग (remapping)
+
+नामों के नियम ROS 2 के डिज़ाइन में तय किए गए हैं ([topic and service names](https://design.ros2.org/articles/topic_and_service_names.html)):
+
+| नियम | उदाहरण |
+|---|---|
+| अक्षर, अंक, अंडरस्कोर और `/` (और शुरुआत में एक `~` भी); नाम अंक से शुरू नहीं हो सकता | `/camera/image_raw` |
+| **एब्सोल्यूट (absolute)** नाम `/` से शुरू होते हैं और नोड के नेमस्पेस को अनदेखा करते हैं | `/foo/bar`, `/foo/bar` ही रहता है |
+| **रिलेटिव (relative)** नाम नोड के नेमस्पेस में जोड़ दिए जाते हैं | नेमस्पेस `/ping/pong` में `foo/bar`, `/ping/pong/foo/bar` बन जाता है |
+| `~` की जगह नोड का नेमस्पेस और नाम आ जाता है | `/foo` में मौजूद नोड `node1` पर `~/status`, `/foo/node1/status` बन जाता है |
+| आख़िर में `/` नहीं, `//` नहीं, `__` नहीं | `/scan/` की इजाज़त नहीं है |
+
+रिलेटिव नामों की वजह से ही नेमस्पेस काम करते हैं: एक ही रोबोट सॉफ़्टवेयर की दो कॉपी `/robot1` और `/robot2` नेमस्पेस में शुरू कीजिए, और उनके `cmd_vel` टॉपिक `/robot1/cmd_vel` और `/robot2/cmd_vel` बन जाते हैं, कोड में कोई बदलाव किए बिना।
+
+**रीमैपिंग** किसी नोड को शुरू करते समय टॉपिक का नाम बदल देती है, और इसमें भी उसका कोड नहीं छूना पड़ता। आधिकारिक [turtlesim ट्यूटोरियल](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html) उसी टेलीऑपरेशन (teleoperation) प्रोग्राम से दूसरे कछुए (turtle) को चलाता है, उसके कमांड टॉपिक को रीमैप करके:
+
+```text
+ros2 run turtlesim turtle_teleop_key --ros-args --remap turtle1/cmd_vel:=turtle2/cmd_vel
+```
+
+ट्यूटोरियल टेलीऑप नोड के `rotate_absolute` ऐक्शन को भी इसी तरह रीमैप करता है (`--remap turtle1/rotate_absolute:=turtle2/rotate_absolute`); अगर सिर्फ़ टॉपिक रीमैप किया जाए, तो रोटेशन वाली कुंजियाँ (keys) अब भी पहले कछुए को ही घुमाएँगी।
+
+## टॉपिक, सर्विस और ऐक्शन: कौन-सा चुनें?
+
+टॉपिक ROS 2 में "one of the three primary styles of interfaces" हैं, यानी इंटरफ़ेस की तीन मुख्य शैलियों में से एक, और डॉक्यूमेंटेशन के मुताबिक़ ये "should be used for continuous data streams, like sensor data, robot state, etc.", यानी लगातार चलने वाली डेटा धाराओं के लिए इस्तेमाल होने चाहिए, जैसे सेंसर डेटा, रोबोट की स्थिति वग़ैरह। बाक़ी दो:
+
+| | टॉपिक | [सर्विस](/atlas/concept/ros2-services) | [ऐक्शन](/atlas/concept/ros2-actions) |
+|---|---|---|---|
+| पैटर्न | पब्लिश / सब्सक्राइब | रिक्वेस्ट / रिस्पॉन्स (request/response; एक रिमोट प्रोसीजर कॉल) | गोल (goal), फ़ीडबैक (feedback), रिज़ल्ट (result) |
+| कौन बात करता है | कितने भी पब्लिशर और सब्सक्राइबर | क्लाइंट एक सर्वर को रिक्वेस्ट भेजते हैं | क्लाइंट एक सर्वर को गोल भेजते हैं |
+| जवाब का इंतज़ार? | नहीं | क्लाइंट "is generally waiting on the result" (आमतौर पर नतीजे का इंतज़ार कर रहा होता है) ([Services](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html)), इसलिए सर्विस को जल्दी जवाब लौटाना चाहिए | लंबे समय तक चलने वाला, फ़ीडबैक के साथ; गोल रद्द (cancel) किया जा सकता है |
+| आम इस्तेमाल | लेज़र स्कैन, कैमरा इमेज, `/cmd_vel`, रोबोट की पोज़ (pose) | "नक्शा रीसेट करो", "यह पैरामीटर क्या है?" | "वेपॉइंट (waypoint) तक जाओ", "आर्म को चलाओ" |
+
+एक अच्छी कसौटी: अगर डेटा आता ही रहता है, चाहे किसी ने माँगा हो या नहीं, तो वह टॉपिक है।
+
+## Quality of Service: "कोई मैसेज नहीं आ रहा" वाले ज़्यादातर बग के पीछे की सेटिंग
+
+हर पब्लिशर और सब्सक्रिप्शन की एक **Quality of Service (QoS) प्रोफ़ाइल** होती है: पॉलिसी (policies) का एक सेट, जो तय करता है कि मैसेज कैसे पहुँचाए जाएँ ([QoS settings](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html))। सही पॉलिसी के साथ ROS 2 "can be as reliable as TCP or as best-effort as UDP", यानी TCP जितना भरोसेमंद भी हो सकता है और UDP जितना best-effort भी। जिनसे आपका सामना सबसे पहले होगा:
+
+| पॉलिसी | विकल्प | मतलब |
+|---|---|---|
+| हिस्ट्री (history) + डेप्थ (depth) | keep last N / keep all | कितने मैसेज कतार (queue) में रखे जाएँ ("depth" सिर्फ़ keep last के साथ लागू होती है) |
+| रिलायबिलिटी (reliability) | reliable / best effort | पहुँचने तक दोबारा भेजते रहो, या एक बार भेजो और कुछ मैसेज खो जाएँ तो उसे मंज़ूर करो |
+| ड्यूरेबिलिटी (durability) | volatile / transient local | देर से जुड़ने वाले सब्सक्राइबर को पहले भेजे जा चुके मैसेज मिलें या नहीं |
+| डेडलाइन, लाइफ़स्पैन, लाइवलीनेस (deadline, lifespan, liveliness) | अवधियाँ (durations) | मैसेजों के बीच अपेक्षित अंतराल; मैसेज कब पुराना (stale) हो जाता है; पब्लिशर कैसे दिखाता है कि वह ज़िंदा है |
+
+दो बिल्ट-इन प्रोफ़ाइल ज़्यादातर मामलों के लिए काफ़ी हैं ([rmw qos_profiles.h](https://github.com/ros2/rmw/blob/jazzy/rmw/include/rmw/qos_profiles.h)):
+
+- **डिफ़ॉल्ट (default):** keep last 10, reliable, volatile। जब आप नीचे के उदाहरणों में संख्या `10` देते हैं, तो आपको यही मिलता है।
+- **सेंसर डेटा (sensor data):** keep last 5, **best effort**, volatile। सेंसरों के लिए "it's more important to receive readings in a timely fashion, rather than ensuring that all of them arrive", यानी ज़्यादा ज़रूरी यह है कि रीडिंग समय पर मिलें, न कि यह पक्का करना कि सारी पहुँचें। Python में यह `rclpy.qos.qos_profile_sensor_data` है।
+
+### कम्पैटिबिलिटी (compatibility) का नियम
+
+कनेक्शन सिर्फ़ तभी बनता है जब जोड़ी कम्पैटिबल हो। यह "request vs offered" (माँगा गया बनाम ऑफ़र किया गया) मॉडल पर चलता है: सब्सक्रिप्शन वह न्यूनतम क्वालिटी माँगता है जिसे वह स्वीकार करेगा, पब्लिशर वह अधिकतम क्वालिटी ऑफ़र करता है जो वह दे सकता है, और "Connections are only made if every policy of the requested QoS profile is not more stringent than that of the offered QoS profile", यानी कनेक्शन तभी बनते हैं जब माँगी गई QoS प्रोफ़ाइल की हर पॉलिसी, ऑफ़र की गई प्रोफ़ाइल की उसी पॉलिसी से ज़्यादा सख़्त न हो। रिलायबिलिटी के लिए:
+
+| पब्लिशर ऑफ़र करता है | सब्सक्रिप्शन माँगता है | जुड़ते हैं? |
+|---|---|---|
+| Best effort | Best effort | हाँ |
+| **Best effort** | **Reliable** | **नहीं** |
+| Reliable | Best effort | हाँ |
+| Reliable | Reliable | हाँ |
+
+बोल्ड वाली पंक्ति शुरुआत करने वालों का सबसे मशहूर बग है। जो सेंसर ड्राइवर सेंसर-डेटा प्रोफ़ाइल से पब्लिश करता है, वह best effort ऑफ़र करता है; डिफ़ॉल्ट प्रोफ़ाइल से बना सब्सक्राइबर reliable माँगता है; दोनों नोड चलते हैं, `ros2 topic list` टॉपिक दिखाता है, और एक भी मैसेज नहीं पहुँचता। ROS 2 इसकी सूचना ज़रूर देता है: पब्लिशर को "Offered incompatible QoS" इवेंट (event) मिलता है और सब्सक्रिप्शन को "Requested incompatible QoS" इवेंट, और डिफ़ॉल्ट रूप से rclpy एक चेतावनी (warning) लॉग करता है, जैसे "New publisher discovered on topic '...', offering incompatible QoS. No messages will be received from it." ([rclpy event_handler.py](https://github.com/ros2/rclpy/blob/jazzy/rclpy/rclpy/event_handler.py))। उस लाइन पर नज़र रखिए, सेंसर-डेटा प्रोफ़ाइल से सब्सक्राइब कीजिए, या `ros2 topic info --verbose` (नीचे देखें) से दोनों तरफ़ की तुलना कीजिए।
+
+ड्यूरेबिलिटी में भी यही ढाँचा है। एक "latched" टॉपिक, जिसमें देर से आने वाले सब्सक्राइबर को भी आख़िरी मैसेज मिल जाता है (यह किसी नक्शे या रोबोट डिस्क्रिप्शन (robot description) के लिए काम का है, जो सिर्फ़ एक बार पब्लिश होता है), तभी काम करता है जब पब्लिशर और सब्सक्राइबर **दोनों** transient local इस्तेमाल करें; volatile पब्लिशर और transient-local सब्सक्राइबर तो जुड़ते ही नहीं।
+
+## `ros2 topic` कमांड
+
+नीचे के सभी आउटपुट आधिकारिक टॉपिक ट्यूटोरियल से हैं, जो turtlesim सिम्युलेटर के साथ चलाया गया था ([Understanding topics](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html))।
+
+| कमांड | यह आपको क्या बताती है |
+|---|---|
+| `ros2 topic list -t` | हर सक्रिय टॉपिक, उसके टाइप के साथ |
+| `ros2 topic echo <topic>` | मैसेज, लाइव, टेक्स्ट के रूप में |
+| `ros2 topic info <topic> --verbose` | पब्लिशर और सब्सक्रिप्शन की गिनती, नोड के नाम, और हर तरफ़ की QoS |
+| `ros2 topic hz <topic>` | मैसेज कितनी बार आते हैं |
+| `ros2 topic bw <topic>` | कितनी बैंडविड्थ (bandwidth) लग रही है |
+| `ros2 topic pub <topic> <type> '<yaml>'` | टर्मिनल से पब्लिश करना |
+| `ros2 topic find <type>` | किसी दिए गए टाइप वाले टॉपिक |
+
+```text
+$ ros2 topic list -t
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/rosout [rcl_interfaces/msg/Log]
+/turtle1/cmd_vel [geometry_msgs/msg/Twist]
+/turtle1/color_sensor [turtlesim/msg/Color]
+/turtle1/pose [turtlesim/msg/Pose]
+```
+
+पहले दो टॉपिक ख़ुद ROS 2 से आते हैं: डिफ़ॉल्ट रूप से नोड अपने लॉग मैसेज `/rosout` पर भेजते हैं ([Logging](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Logging.html)), और `/parameter_events` पर `ParameterEvent` मैसेज आते हैं, जो बताते हैं कि किसी नोड पर कौन-से पैरामीटर जोड़े गए, बदले गए या हटाए गए ([ParameterEvent.msg](https://github.com/ros2/rcl_interfaces/blob/jazzy/rcl_interfaces/msg/ParameterEvent.msg))।
+
+`info --verbose` QoS का डीबगर (debugger) है। कछुए के कमांड टॉपिक के लिए यह हर एंडपॉइंट (endpoint) को उसकी प्रोफ़ाइल के साथ दिखाता है, शुरुआत टेलीऑप नोड के पब्लिशर से:
+
+```text
+$ ros2 topic info /turtle1/cmd_vel --verbose
+Type: geometry_msgs/msg/Twist
+Publisher count: 1
+Node name: teleop_turtle
+...
+Endpoint type: PUBLISHER
+...
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (7)
+  Durability: VOLATILE
+  ...
+Subscription count: 2
+```
+
+पब्लिशर की `Reliability` और `Durability` लाइनों की तुलना हर सब्सक्रिप्शन की उन्हीं लाइनों से कीजिए; अगर कोई सब्सक्रिप्शन पब्लिशर के ऑफ़र से ज़्यादा माँग रहा है, तो बग मिल गया।
+
+टर्मिनल से पब्लिश करना किसी सब्सक्राइबर को टेस्ट करने का सबसे तेज़ तरीक़ा है। `ros2 topic pub` तब तक पब्लिश करता रहता है (डिफ़ॉल्ट रूप से सेकंड में एक बार) जब तक आप उसे रोक न दें; ट्यूटोरियल बताता है कि कछुए को, उन असली रोबोटों की तरह जिनकी वह नक़ल करता है, "a steady stream of commands to operate continuously" चाहिए, यानी लगातार चलते रहने के लिए कमांड की एक लगातार धारा। `--once` एक मैसेज पब्लिश करके बाहर निकल जाता है, लेकिन उससे पहले एक मेल खाने वाले सब्सक्रिप्शन का इंतज़ार करता है। ट्यूटोरियल `-w 2` ("wait for two matching subscriptions", यानी दो मेल खाने वाले सब्सक्रिप्शन का इंतज़ार करो) जोड़ता है, क्योंकि turtlesim और `ros2 topic echo` दोनों सब्सक्राइब किए हुए हैं; अगर सिर्फ़ एक सब्सक्राइबर हो, तो इसे हटा दीजिए, वरना कमांड हमेशा इंतज़ार ही करती रहेगी:
+
+```text
+ros2 topic pub --once -w 2 /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.8}}"
+```
+
+`hz` और `bw` के बारे में एक सावधानी: ये वही मापते हैं जो *इनके अपने* सब्सक्रिप्शन को मिलता है, जो "might be affected by platform resources and QoS configuration, and may not exactly match the publisher rate", यानी प्लेटफ़ॉर्म के संसाधनों और QoS कॉन्फ़िगरेशन से प्रभावित हो सकता है, और ज़रूरी नहीं कि पब्लिशर की दर से ठीक-ठीक मेल खाए।
+
+## Python में एक पब्लिशर और एक सब्सक्राइबर
+
+यह आधिकारिक मिनिमल (minimal) उदाहरण है ([Writing a simple publisher and subscriber](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)), जिसमें दूसरी फ़ाइल के इम्पोर्ट (imports), हर फ़ाइल का `main()` और एक कमेंट लाइन हटा दिए गए हैं:
+
+```python
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+
+class MinimalPublisher(Node):
+
+    def __init__(self):
+        super().__init__('minimal_publisher')
+        self.publisher_ = self.create_publisher(String, 'topic', 10)
+        timer_period = 0.5  # seconds
+        self.timer = self.create_timer(timer_period, self.timer_callback)
+        self.i = 0
+
+    def timer_callback(self):
+        msg = String()
+        msg.data = 'Hello World: %d' % self.i
+        self.publisher_.publish(msg)
+        self.get_logger().info('Publishing: "%s"' % msg.data)
+        self.i += 1
+```
+
+```python
+class MinimalSubscriber(Node):
+
+    def __init__(self):
+        super().__init__('minimal_subscriber')
+        self.subscription = self.create_subscription(
+            String,
+            'topic',
+            self.listener_callback,
+            10)
+
+    def listener_callback(self, msg):
+        self.get_logger().info('I heard: "%s"' % msg.data)
+```
+
+इसे लाइन-दर-लाइन पढ़िए:
+
+- `create_publisher(String, 'topic', 10)`: मैसेज टाइप, टॉपिक का नाम (रिलेटिव, इसलिए रूट नेमस्पेस (root namespace) में यह `/topic` बन जाता है), और QoS, जो यहाँ 10 की हिस्ट्री डेप्थ है, बाक़ी पॉलिसी डिफ़ॉल्ट के साथ।
+- `create_timer(0.5, ...)`: सेकंड में दो बार पब्लिश करो। पब्लिश करना बस `publish(msg)` है; पब्लिशर को पता नहीं होता कि कोई सब्सक्राइब किए हुए है या नहीं।
+- `create_subscription(String, 'topic', self.listener_callback, 10)`: वही टाइप और नाम, हर मैसेज पर बुलाया जाने वाला एक फ़ंक्शन, और QoS।
+- हर फ़ाइल का `main()` `rclpy.spin(node)` को बुलाता है, जो नोड को चालू रखता है और मैसेज या टाइमर के टिक (ticks) आने पर कॉलबैक (callbacks) चलाता है।
+
+सेंसर टॉपिक के लिए आप `create_subscription` में `10` की जगह `qos_profile_sensor_data` देंगे। C++ में यही ढाँचा rclcpp से बनता है; देखें [रोबोटिक्स के लिए C++](/atlas/concept/c-plus-plus-robotics)।
+
+## आम ग़लतियाँ
+
+- **QoS का मेल न खाना।** best-effort पब्लिशर और reliable सब्सक्राइबर कभी नहीं जुड़ते। `ros2 topic info --verbose` से जाँचिए।
+- **अलग `ROS_DOMAIN_ID`।** अलग-अलग डोमेन के नोड एक-दूसरे को दिखाई नहीं देते; एक मशीन पर `ros2 topic list` दूसरी मशीन के टॉपिक नहीं दिखाएगा। देखें [नोड एक-दूसरे को नहीं देख पा रहे](/ros2/fix/nodes-cannot-see-each-other)।
+- **नाम में टाइपो (typo) या नेमस्पेस।** नेमस्पेस `/robot1` के अंदर `cmd_vel` का मतलब है `/robot1/cmd_vel`, न कि `/cmd_vel`। `ros2 topic list` में सटीक नामों की तुलना कीजिए।
+- **नाम एक, टाइप अलग।** दोनों तरफ़ एक ही मैसेज टाइप होना चाहिए; `ros2 topic list -t` दिखाता है कि असल में क्या पब्लिश हो रहा है।
+- **किसी के सुनने से पहले एक बार पब्लिश कर देना।** volatile ड्यूरेबिलिटी में, सब्सक्राइबर के मैच (match) होने से पहले भेजा गया मैसेज बस खो जाता है। सब्सक्राइबरों का इंतज़ार कीजिए (`-w`), लगातार पब्लिश कीजिए, या दोनों तरफ़ transient local इस्तेमाल कीजिए।
+- **सवाल पूछने के लिए टॉपिक इस्तेमाल करना।** अगर किसी नोड को किसी रिक्वेस्ट का जवाब चाहिए, तो सर्विस इस्तेमाल कीजिए; अगर काम में समय लगता है और उसकी प्रगति (progress) देखनी है या उसे बीच में रद्द करना पड़ सकता है, तो ऐक्शन इस्तेमाल कीजिए।
+
+## यह आपको कहाँ दिखेगा
+
+लगभग हर ROS 2 रोबोट नोडों का एक ग्राफ़ (graph) होता है, जिसमें नोड टॉपिक से जुड़े होते हैं। एक आम मोबाइल रोबोट में एक ड्राइवर लेज़र स्कैन पब्लिश करता है, एक लोकलाइज़ेशन (localisation) नोड रोबोट की पोज़िशन पब्लिश करता है, [tf2](/atlas/concept/ros2-tf) के ट्रांसफ़ॉर्म (transform) टॉपिक होते हैं, और [Nav2](/atlas/concept/nav2) जैसा नेविगेशन स्टैक (navigation stack) व्हील ड्राइवर को वेलोसिटी कमांड पब्लिश करता है। [RViz](/atlas/concept/rviz2) उन्हीं टॉपिकों को सब्सक्राइब करके लाइव डेटा दिखाता है, और [rosbag2](/atlas/concept/rosbag2) उन्हें रिकॉर्ड करता है: `ros2 bag record` "creates a new subscriber to whatever topic you tell it, without interrupting the flow of data to the other parts of the system", यानी आप जिस भी टॉपिक का नाम दें, उस पर एक नया सब्सक्राइबर बनाता है, और सिस्टम के बाक़ी हिस्सों तक डेटा का बहाव नहीं रुकता ([Topics](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html))। `rqt_graph` नोडों और टॉपिकों का पूरा ग्राफ़ आपके लिए बना देता है।
+
+## यह क्यों मायने रखता है
+
+टॉपिक ही ROS 2 सॉफ़्टवेयर को मॉड्यूलर (modular) बनाते हैं। क्योंकि नोड आपस में सिर्फ़ नाम और टाइप साझा करते हैं, आप रिकॉर्ड किए गए डेटा से किसी प्लानर को टेस्ट कर सकते हैं, असली सेंसर की जगह सिम्युलेटर लगा सकते हैं, दो रोबोट अलग-अलग नेमस्पेस में साथ-साथ चला सकते हैं, या चलते हुए रोबोट में एक लॉगर (logger) जोड़ सकते हैं, और इनमें से किसी के लिए भी दूसरे नोड नहीं बदलने पड़ते। टॉपिक के नाम कैसे रखे जाते हैं, उनके टाइप कैसे तय होते हैं और वे आपस में कैसे मैच होते हैं (QoS समेत), यह जानना ROS 2 रोबोट को डीबग करने के हुनर का भी सबसे बड़ा हिस्सा है: जब कोई चीज़ "कुछ नहीं करती", तो वजह आमतौर पर एक ऐसा टॉपिक होता है जो जुड़ा ही नहीं है।
+
+## अक्सर पूछे जाने वाले सवाल
+
+### ROS 2 में टॉपिक और सर्विस में क्या फ़र्क़ है?
+
+टॉपिक एक-तरफ़ा धारा है: पब्लिशर के पास जब भी मैसेज हों, वह उन्हें कितने भी सब्सक्राइबरों को भेज देता है, और जवाब कोई नहीं देता। सर्विस एक क्लाइंट और एक सर्वर के बीच एक रिक्वेस्ट और एक जवाब है, जो जल्दी मिलने वाले जवाबों के लिए बनी है। सेंसर रीडिंग और वेलोसिटी कमांड जैसे लगातार आने वाले डेटा के लिए टॉपिक इस्तेमाल कीजिए, और कभी-कभार के सवालों या ऐसी कमांड के लिए सर्विस, जिनका नतीजा चाहिए।
+
+### मेरे ROS 2 सब्सक्राइबर को मैसेज क्यों नहीं मिल रहे?
+
+इस क्रम में जाँचिए: कि दोनों नोड एक ही `ROS_DOMAIN_ID` में हैं; कि टॉपिक का नाम नेमस्पेस समेत बिल्कुल मेल खाता है (`ros2 topic list`); कि मैसेज टाइप मेल खाते हैं (`ros2 topic list -t`); और कि QoS कम्पैटिबल है (`ros2 topic info --verbose`)। सबसे आम वजह है best-effort सेंसर पब्लिशर के साथ ऐसा सब्सक्राइबर, जो reliable डिलीवरी माँगता है।
+
+### ROS 2 टॉपिक पर आ रहे मैसेज कैसे देखूँ?
+
+मैसेज आते ही उन्हें प्रिंट करने के लिए `ros2 topic echo /topic_name` चलाइए, वे कितनी बार आ रहे हैं यह देखने के लिए `ros2 topic hz /topic_name`, और कौन पब्लिश और सब्सक्राइब कर रहा है और किस QoS के साथ, यह देखने के लिए `ros2 topic info /topic_name --verbose`।
+
+### क्या एक ROS 2 टॉपिक पर एक से ज़्यादा पब्लिशर हो सकते हैं?
+
+हाँ। एक टॉपिक पर शून्य या उससे ज़्यादा पब्लिशर और शून्य या उससे ज़्यादा सब्सक्राइबर हो सकते हैं, और हर सब्सक्राइबर को हर उस पब्लिशर के मैसेज मिलते हैं जिसकी QoS से वह कम्पैटिबल है। `/cmd_vel` जैसी कमांड के लिए यह ख़तरनाक है: एक साथ दो पब्लिशर (मान लीजिए एक जॉयस्टिक (joystick) और एक प्लानर), दोनों मोटरों तक पहुँचेंगे, इसलिए रोबोट को एक नियम चाहिए कि कमान किसके हाथ में है, जैसे एक ऐसा नोड जो सिर्फ़ एक धारा को आगे भेजे, या अलग-अलग टॉपिक नाम।
+
+## संबंधित
+
+- [ROS 2 नोड](/atlas/concept/ros2-nodes): वे प्रोग्राम जो पब्लिश और सब्सक्राइब करते हैं
+- [ROS 2 सर्विस](/atlas/concept/ros2-services) और [ROS 2 ऐक्शन](/atlas/concept/ros2-actions): नोडों के आपस में बात करने के बाक़ी दो तरीक़े
+- [Quality of Service](/atlas/concept/quality-of-service): हर QoS पॉलिसी, और गहराई से
+- [DDS मिडलवेयर](/atlas/concept/dds-middleware): वह परत (layer) जो नोडों को ढूँढती है और मैसेज पहुँचाती है
+- [rosbag2](/atlas/concept/rosbag2): टॉपिक रिकॉर्ड और रीप्ले (replay) करना
+- [ROS 2 चीट शीट](/learn/ros2-cheatsheet): हर `ros2` कमांड एक ही पेज पर

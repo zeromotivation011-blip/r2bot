@@ -314,7 +314,7 @@ export function MotorControlVisual() {
       </p>
       <div style={{ display: 'flex', gap: 16, marginTop: 6, flexWrap: 'wrap' }}>
         <a
-          href="/atlas/concept/pwm"
+          href="/atlas/concept/pwm-signal"
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: 'var(--cyan-bright)', fontSize: 13.5, textDecoration: 'underline', textDecorationStyle: 'dotted', textUnderlineOffset: 3 }}

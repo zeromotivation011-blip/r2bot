@@ -24,7 +24,7 @@ export const SHORTS_SCHEDULED: ShortLesson[] = [
     limit: 'Switching too slowly makes a motor buzz or judder, and fast edges can add electrical noise. The right frequency depends on the motor.',
     demo: 'loop', loop: ['Choose a duty cycle', 'Switch the power on and off fast', 'Motor responds to the average'],
     quiz: { q: 'How does PWM make a motor run at half speed?', options: ['It switches full power on for about half of each cycle', 'It halves the battery voltage with a resistor', 'It spins the motor backwards for a moment'], answer: 0, why: 'The duty cycle sets the average power, and the slow motor responds to that average.' },
-    atlas: [{ label: 'PWM', href: '/atlas/concept/pwm' }, { label: 'DC motor', href: '/atlas/concept/dc-motor' }, { label: 'Motor driver', href: '/atlas/concept/motor-driver' }], next: 'stepper-motor',
+    atlas: [{ label: 'PWM', href: '/atlas/concept/pwm-signal' }, { label: 'DC motor', href: '/atlas/concept/dc-motor' }, { label: 'Motor driver', href: '/atlas/concept/motor-driver' }], next: 'stepper-motor',
   },
   {
     slug: 'state-machine', title: 'State Machine: How a Robot Decides What to Do Next', course: 'control', ids: ['gwRVb4Zcf1I'], publishAt: '2026-11-10T00:00:00Z',

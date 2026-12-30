@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" role="img" aria-labelledby="t d" font-family="'Noto Sans Devanagari', 'Mangal', system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">6 × 5 ग्रिड पर A* का हल किया हुआ उदाहरण</title>
+  <desc id="d">6 कॉलम (A से F) और 5 पंक्तियों (1 से 5) वाला एक ग्रिड। शुरुआत S खाना A1 है, ऊपर बाईं ओर; लक्ष्य G खाना F2 है, पंक्ति 2 के दाएँ सिरे पर। D2, E2, C3, D3, E3, D4 और E4 में एक दीवार है, इसलिए शुरुआत से लक्ष्य तक की सीधी रेखा बंद है। चालें ऊपर, नीचे, बाएँ या दाएँ हैं, हर एक की कॉस्ट 1, और ह्यूरिस्टिक h लक्ष्य तक की मैनहैटन दूरी है। A* ने जो भी खाना एक्सपैंड किया, वह अपना एक्सपैंशन क्रम और g + h = f दिखाता है: 1 A1 0+6=6; 2 A2 1+5=6; 3 B2 2+4=6; 4 C2 3+3=6, दीवार के सामने एक बंद गली; 5 B1 1+5=6; 6 C1 2+4=6; 7 D1 3+3=6; 8 E1 4+2=6; 9 F1 5+1=6; 10 F2 6+0=6, यानी लक्ष्य। C1 तक पहले C2 से g = 4 पर पहुँचा गया, फिर B1 से g घटकर 2 हो गया। जब लक्ष्य निकाला गया, तब खाने A3 और B3 अब भी f = 8 के साथ ओपन लिस्ट में थे। अंबर रंग में दिखाया गया सबसे छोटा रास्ता सबसे ऊपर वाली पंक्ति में A1 से F1 तक जाता है और फिर नीचे F2 तक: 6 क़दम। उसी ग्रिड पर Dijkstra, यानी h = 0 वाला A*, ने 6 क़दम का रास्ता ढूँढने के लिए 18 खाने एक्सपैंड किए, और ग्रीडी बेस्ट-फ़र्स्ट सर्च, जो सिर्फ़ h इस्तेमाल करती है, ने 9 खाने एक्सपैंड किए लेकिन B2 और C2 से होकर जाने वाला 8 क़दम का लंबा रास्ता लौटाया।</desc>
+  <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs>
+  <rect width="640" height="500" rx="16" fill="#0f172a"/>
+  <text x="30" y="42" font-size="16" font-weight="700" fill="#e2e8f0">छोटे ग्रिड पर A*, क़दम-दर-क़दम</text>
+  <text x="610" y="42" font-size="12" fill="#64748b" text-anchor="end">हल किया हुआ उदाहरण</text>
+  <text x="30" y="64" font-size="12" fill="#94a3b8">4 दिशाओं में चाल, हर क़दम की कॉस्ट 1 · h = G तक मैनहैटन दूरी · हर खाने में: g + h = f</text>
+  <text x="76" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">A</text>
+  <text x="132" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">B</text>
+  <text x="188" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">C</text>
+  <text x="244" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">D</text>
+  <text x="300" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">E</text>
+  <text x="356" y="92" font-size="12" fill="#94a3b8" text-anchor="middle">F</text>
+  <text x="36" y="132" font-size="12" fill="#94a3b8" text-anchor="middle">1</text>
+  <text x="36" y="188" font-size="12" fill="#94a3b8" text-anchor="middle">2</text>
+  <text x="36" y="244" font-size="12" fill="#94a3b8" text-anchor="middle">3</text>
+  <text x="36" y="300" font-size="12" fill="#94a3b8" text-anchor="middle">4</text>
+  <text x="36" y="356" font-size="12" fill="#94a3b8" text-anchor="middle">5</text>
+  <rect x="49" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="105" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="161" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="217" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="273" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="329" y="101" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="49" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="105" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="161" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="217" y="157" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="273" y="157" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="329" y="157" width="54" height="54" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <rect x="50" y="214" width="52" height="52" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="106" y="214" width="52" height="52" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="161" y="213" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="217" y="213" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="273" y="213" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="329" y="213" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="49" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="105" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="161" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="217" y="269" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="273" y="269" width="54" height="54" rx="4" fill="#475569"/>
+  <rect x="329" y="269" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="49" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="105" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="161" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="217" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="273" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="329" y="325" width="54" height="54" rx="4" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <rect x="50.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="106.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="162.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="218.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="274.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="330.5" y="102.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="330.5" y="158.5" width="51" height="51" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="244" y="244" font-size="12" fill="#e2e8f0" text-anchor="middle">दीवार</text>
+  <circle cx="60" cy="112" r="8" fill="#38bdf8"/>
+  <text x="60" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+  <text x="76" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">0+6=6</text>
+  <circle cx="60" cy="168" r="8" fill="#38bdf8"/>
+  <text x="60" y="171.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">2</text>
+  <text x="76" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">1+5=6</text>
+  <circle cx="116" cy="168" r="8" fill="#38bdf8"/>
+  <text x="116" y="171.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+  <text x="132" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">2+4=6</text>
+  <circle cx="172" cy="168" r="8" fill="#38bdf8"/>
+  <text x="172" y="171.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="188" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">3+3=6</text>
+  <circle cx="116" cy="112" r="8" fill="#38bdf8"/>
+  <text x="116" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">5</text>
+  <text x="132" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">1+5=6</text>
+  <circle cx="172" cy="112" r="8" fill="#38bdf8"/>
+  <text x="172" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">6</text>
+  <text x="188" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">2+4=6</text>
+  <circle cx="228" cy="112" r="8" fill="#38bdf8"/>
+  <text x="228" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">7</text>
+  <text x="244" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">3+3=6</text>
+  <circle cx="284" cy="112" r="8" fill="#38bdf8"/>
+  <text x="284" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">8</text>
+  <text x="300" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">4+2=6</text>
+  <circle cx="340" cy="112" r="8" fill="#38bdf8"/>
+  <text x="340" y="115.5" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">9</text>
+  <text x="356" y="142" font-size="12" fill="#e2e8f0" text-anchor="middle">5+1=6</text>
+  <circle cx="340" cy="168" r="8" fill="#38bdf8"/>
+  <text x="340" y="171.5" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">10</text>
+  <text x="356" y="198" font-size="12" fill="#e2e8f0" text-anchor="middle">6+0=6</text>
+  <text x="76" y="254" font-size="12" fill="#c4b5fd" text-anchor="middle">2+6=8</text>
+  <text x="132" y="254" font-size="12" fill="#c4b5fd" text-anchor="middle">3+5=8</text>
+  <text x="95" y="116" font-size="12" font-weight="700" fill="#7dd3fc" text-anchor="middle">S</text>
+  <text x="375" y="172" font-size="12" font-weight="700" fill="#86efac" text-anchor="middle">G</text>
+  <rect x="412" y="99" width="14" height="14" rx="3" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+  <text x="434" y="110" font-size="12" fill="#cbd5e1">सबसे छोटा रास्ता: 6 क़दम</text>
+  <rect x="412" y="123" width="14" height="14" rx="3" fill="#1e293b" stroke="#64748b"/>
+  <text x="434" y="134" font-size="12" fill="#cbd5e1">एक्सपैंड हुआ (क्लोज़्ड); गोला = क्रम</text>
+  <rect x="412" y="147" width="14" height="14" rx="3" fill="#0f172a" stroke="#a78bfa" stroke-dasharray="3 2"/>
+  <text x="434" y="158" font-size="12" fill="#cbd5e1">G निकलने तक ओपन ही रहे</text>
+  <rect x="412" y="171" width="14" height="14" rx="3" fill="#475569"/>
+  <text x="434" y="182" font-size="12" fill="#cbd5e1">दीवार</text>
+  <text x="412" y="216" font-size="12" fill="#e2e8f0">f बराबर हो तो पहले कम h वाला,</text>
+  <text x="412" y="233" font-size="12" fill="#e2e8f0">फिर जो पहले जोड़ा गया।</text>
+  <text x="412" y="267" font-size="12" fill="#fcd34d">चरण 2 से 4 (A2, B2, C2) दीवार</text>
+  <text x="412" y="284" font-size="12" fill="#fcd34d">की ओर जाते हैं: इनका f भी 6 है।</text>
+  <text x="412" y="301" font-size="12" fill="#fcd34d">C2 एक बंद गली है।</text>
+  <text x="412" y="335" font-size="12" fill="#fcd34d">C1 पहले C2 से g = 4 पर मिला।</text>
+  <text x="412" y="352" font-size="12" fill="#fcd34d">चरण 5 (B1) उसे g = 2 पर पाता है,</text>
+  <text x="412" y="369" font-size="12" fill="#fcd34d">इसलिए उसका पैरेंट और f बदल जाते हैं।</text>
+  <rect x="24" y="404" width="592" height="76" rx="10" fill="#1e293b"/>
+  <text x="40" y="428" font-size="12" fill="#e2e8f0">A*: 10 खाने एक्सपैंड, 6 क़दम का रास्ता, सिद्ध रूप से सबसे छोटा (h कभी ज़्यादा अनुमान नहीं लगाता)।</text>
+  <text x="40" y="447" font-size="12" fill="#cbd5e1">उसी ग्रिड पर Dijkstra (h = 0 वाला A*): उन्हीं 6 क़दमों के लिए 18 खाने एक्सपैंड।</text>
+  <text x="40" y="466" font-size="12" fill="#cbd5e1">ग्रीडी बेस्ट-फ़र्स्ट (सिर्फ़ h): 9 खाने एक्सपैंड, लेकिन B2 और C2 से होकर 8 क़दम का रास्ता।</text>
+</svg>

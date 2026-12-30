@@ -48,6 +48,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/atlas/concept/a-star-algorithm': '2026-11-30T00:00:00.000Z',
   '/atlas/concept/screw-theory': '2026-12-01T00:00:00.000Z',
   '/atlas/concept/lqr-controller': '2026-12-01T00:00:00.000Z',
+  '/atlas/concept/swerve-drive': '2026-12-01T00:00:00.000Z',
   '/atlas/concept/chassis': '2026-11-26T00:00:00.000Z',
   '/atlas/concept/colcon': '2026-11-27T00:00:00.000Z',
   '/atlas/concept/depth-sensor': '2026-11-27T00:00:00.000Z',

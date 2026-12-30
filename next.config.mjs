@@ -271,6 +271,14 @@ const nextConfig = {
       // so it was rewritten from sources and owns all three queries.
       { source: '/atlas/concept/feedback', destination: '/atlas/concept/feedback-loop', permanent: true },
       { source: '/atlas/concept/closed-loop-control', destination: '/atlas/concept/feedback-loop', permanent: true },
+      // 3 Dec 2026 (task 51): ros-topic (544 words) and ros2-topics were two entries
+      // on one query. ros2-topics is the one Google shows (~59 impressions, pos ~8.7),
+      // so it was rewritten from the ROS 2 docs and owns "ros 2 topic" / "ros topic".
+      { source: '/atlas/concept/ros-topic', destination: '/atlas/concept/ros2-topics', permanent: true },
+      // 4 Dec 2026 (task 51): pwm (799 words) and pwm-signal were two entries on one
+      // query. pwm-signal is the one Google shows (~48 impressions, pos ~5), so it was
+      // rewritten from Arduino, Microchip, TI and SparkFun sources and owns "pwm".
+      { source: '/atlas/concept/pwm', destination: '/atlas/concept/pwm-signal', permanent: true },
       // The by-line is an editorial identity now, at the owner's request, so
       // the author page moved off a URL that carried a personal name.
       { source: '/author/ravi', destination: '/about/how-this-is-written', permanent: true },

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">Inverse kinematics: from a target position back to joint angles</title>
+  <desc id="d">Left panel: a two-link planar arm with a 0.30 m upper link and a 0.25 m forearm, its shoulder at the origin. The shaded ring is its workspace: everything between 0.05 m and 0.55 m from the shoulder. The target is at x 0.35 m, y 0.20 m. Two arm postures reach it: elbow down, with the shoulder at minus 8.5 degrees and the elbow at plus 86.2 degrees, drawn solid in amber; and elbow up, with the shoulder at 68.0 degrees and the elbow at minus 86.2 degrees, drawn dashed in blue. Right panel: forward kinematics turns joint angles into exactly one hand position; inverse kinematics turns a hand position into zero, one, two or infinitely many sets of joint angles. Footer: the elbow angle comes from the law of cosines, cos theta 2 equals x squared plus y squared minus L1 squared minus L2 squared, over 2 L1 L2.</desc>
+  <defs><clipPath id="ws"><rect x="24" y="82" width="372" height="300" rx="12"/></clipPath></defs>
+  <rect width="640" height="480" rx="16" fill="#0f172a"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#f8fafc">Inverse kinematics: where should the joints go?</text>
+  <text x="30" y="62" font-size="12.5" fill="#94a3b8">Give the hand a target. Work back to the joint angles. Often there is more than one answer.</text>
+
+  <rect x="24" y="82" width="372" height="300" rx="12" fill="#111c33" stroke="#1e293b"/>
+  <g clip-path="url(#ws)">
+    <circle cx="92.0" cy="300.0" r="132.0" fill="none" stroke="#1e293b" stroke-width="220.0" opacity="0.9"/>
+    <circle cx="92.0" cy="300.0" r="242.0" fill="none" stroke="#475569" stroke-dasharray="4 4"/>
+  </g>
+  <text x="384" y="104" font-size="11" fill="#94a3b8" text-anchor="end">shaded: reachable (0.05–0.55 m)</text>
+  <line x1="40" y1="300" x2="388" y2="300" stroke="#334155"/>
+  <line x1="92" y1="92" x2="92" y2="372" stroke="#334155"/>
+  <text x="380" y="316" font-size="11" fill="#64748b" text-anchor="end">x</text>
+  <text x="82" y="104" font-size="11" fill="#64748b">y</text>
+
+  <!-- elbow up (dashed blue) -->
+  <polyline points="92.0,300.0 141.5,177.6 246.0,212.0" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/>
+  <circle cx="141.5" cy="177.6" r="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="127.5" y="149.6" font-size="11.5" font-weight="600" fill="#38bdf8">elbow up</text>
+  <text x="127.5" y="163.6" font-size="11" fill="#7dd3fc">68.0°, −86.2°</text>
+
+  <!-- elbow down (solid amber) -->
+  <polyline points="92.0,300.0 222.6,319.5 246.0,212.0" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="222.6" cy="319.5" r="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="236.6" y="325.5" font-size="11.5" font-weight="600" fill="#f59e0b">elbow down</text>
+  <text x="236.6" y="339.5" font-size="11" fill="#fcd34d">−8.5°, +86.2°</text>
+
+  <circle cx="92.0" cy="300.0" r="8" fill="#334155" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="80" y="326" font-size="11" fill="#e2e8f0">shoulder</text>
+  <circle cx="246.0" cy="212.0" r="9" fill="none" stroke="#34d399" stroke-width="2.5"/>
+  <circle cx="246.0" cy="212.0" r="3" fill="#34d399"/>
+  <text x="260.0" y="206.0" font-size="11.5" font-weight="600" fill="#34d399">target</text>
+  <text x="260.0" y="220.0" font-size="11" fill="#6ee7b7">(0.35, 0.20) m</text>
+  <text x="40" y="372" font-size="10.5" fill="#94a3b8">links 0.30 m + 0.25 m</text>
+
+  <!-- right panel -->
+  <rect x="412" y="82" width="204" height="300" rx="12" fill="#111c33" stroke="#1e293b"/>
+  <text x="428" y="106" font-size="12" font-weight="600" fill="#e2e8f0">Two directions</text>
+
+  <rect x="436" y="122" width="156" height="40" rx="9" fill="#1e293b" stroke="#475569"/>
+  <text x="514" y="147" font-size="12.5" fill="#e2e8f0" text-anchor="middle">joint angles</text>
+  <line x1="514" y1="166" x2="514" y2="196" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M508 190 L514 200 L520 190 Z" fill="#94a3b8"/>
+  <text x="524" y="179" font-size="11" fill="#94a3b8">forward:</text><text x="524" y="193" font-size="11" fill="#94a3b8">1 answer</text>
+  <rect x="436" y="204" width="156" height="40" rx="9" fill="#0b2e26" stroke="#34d399"/>
+  <text x="514" y="229" font-size="12.5" fill="#34d399" text-anchor="middle">hand position</text>
+  <line x1="514" y1="248" x2="514" y2="278" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M508 272 L514 282 L520 272 Z" fill="#f59e0b"/>
+  <text x="524" y="268" font-size="11" fill="#fcd34d">inverse:</text>
+  <rect x="436" y="286" width="156" height="40" rx="9" fill="#3a2606" stroke="#f59e0b"/>
+  <text x="514" y="311" font-size="12.5" fill="#f59e0b" text-anchor="middle">joint angles</text>
+  <text x="514" y="346" font-size="11" fill="#fcd34d" text-anchor="middle">0, 1, 2 … or infinitely</text>
+  <text x="514" y="361" font-size="11" fill="#fcd34d" text-anchor="middle">many answers</text>
+
+  <rect x="24" y="398" width="592" height="58" rx="12" fill="#111c33" stroke="#1e293b"/>
+  <text x="40" y="422" font-size="12.5" fill="#e2e8f0">Elbow from the law of cosines:  cos θ₂ = (x² + y² − L₁² − L₂²) / (2·L₁·L₂)</text>
+  <text x="40" y="442" font-size="11.5" fill="#94a3b8">Here cos θ₂ = 0.067, so θ₂ = ±86.2°. If |cos θ₂| &gt; 1 the target is out of reach: no solution.</text>
+</svg>

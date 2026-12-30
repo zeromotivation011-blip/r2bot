@@ -22,7 +22,7 @@ seeAlso:
   - microcontroller
   - motor-driver
   - encoder
-  - pwm
+  - pwm-signal
   - micro-ros
   - differential-drive
   - arduino
@@ -35,7 +35,7 @@ relatedTerms:
   - microcontroller
   - motor-driver
   - encoder
-  - pwm
+  - pwm-signal
   - micro-ros
 prerequisiteTerms:
   - microcontroller
@@ -145,7 +145,7 @@ A microcontroller's real strength is its **peripherals**: hardware blocks that k
 
 ### PWM for motors and servos: LEDC and MCPWM
 
-Motor speed is set with [PWM](/atlas/concept/pwm): switching the full supply on and off quickly and varying the fraction of time it is on. The ESP32 has two PWM peripherals:
+Motor speed is set with [PWM](/atlas/concept/pwm-signal): switching the full supply on and off quickly and varying the fraction of time it is on. The ESP32 has two PWM peripherals:
 
 - **LEDC (LED PWM controller).** Despite the name, this is the general-purpose PWM output. The original ESP32 has 16 channels in two groups of eight ([ESP-IDF LEDC docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html)). Frequency and resolution trade against each other: Espressif's example is 5 kHz with up to 13 bits of duty resolution, and higher frequencies leave fewer bits. It is the simplest way to drive a DC motor driver or a hobby [servo](/atlas/concept/servo-motor).
 - **MCPWM (motor control PWM).** Each MCPWM unit has three timers, three operators and six PWM outputs, and the original ESP32 has two units ([ESP32 datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)). It adds what power electronics need: complementary outputs with **dead time** (so both transistors of a half-bridge are never on at once), fault inputs that shut outputs down, and a **capture** unit that timestamps pulses on a pin to measure pulse width precisely ([ESP-IDF MCPWM docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/mcpwm.html)). Espressif ships examples that use it for brushed DC speed control with PID and for six-step brushless control with Hall sensors.
@@ -377,6 +377,6 @@ An original ESP32 development board: the most pulse-counter units, MCPWM, Blueto
 - [Microcontroller](/atlas/concept/microcontroller): the class of chip the ESP32 belongs to
 - [Motor driver](/atlas/concept/motor-driver): the power stage between an ESP32 pin and a motor
 - [Encoder](/atlas/concept/encoder): the sensor the ESP32's pulse counter decodes
-- [PWM](/atlas/concept/pwm): how duty cycle sets motor speed
+- [PWM](/atlas/concept/pwm-signal): how duty cycle sets motor speed
 - [micro-ROS](/atlas/concept/micro-ros): how a microcontroller joins a ROS 2 system
 - [Differential drive](/atlas/concept/differential-drive): the drive layout in the worked example

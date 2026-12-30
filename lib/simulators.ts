@@ -210,7 +210,7 @@ export const SIMULATORS: Simulator[] = [
     ],
     lesson: { href: '/academy/spark/02', title: 'S-02: How Robots Move' },
     related: [
-      { href: '/atlas/concept/pwm', label: 'PWM' },
+      { href: '/atlas/concept/pwm-signal', label: 'PWM' },
       { href: '/atlas/concept/dc-motor', label: 'DC Motor' },
       { href: '/atlas/concept/motor-driver', label: 'Motor Driver' },
       { href: '/tools/motor-torque-calculator', label: 'Motor torque calculator' },

@@ -13,10 +13,14 @@ const PAGE_URL = `${BASE_URL}/robots`;
 // The robot list is code (lib/robots-data.ts) and changes only with a deploy.
 export const revalidate = 86400;
 
+const COUNT = ROBOTS.length;
+const TITLE = 'Famous Real Robots: 60+ Examples, From Unimate to Today';
+const DESCRIPTION =
+  'Explore 60+ famous real robots, from Unimate and Shakey to Spot, Atlas, Digit and Unitree G1. Sourced specs, plain-English explanations, videos and fun facts.';
+
 export const metadata: Metadata = {
-  title: 'Famous Real Robots: 60+ Examples, From Unimate to Today',
-  description:
-    "Explore 60+ famous real robots, from Unimate and Shakey to Spot, Atlas, Digit and Unitree G1. Sourced specs, plain-English explanations, videos and fun facts.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     'famous robots',
     'real robots',
@@ -35,15 +39,14 @@ export const metadata: Metadata = {
     type: 'website',
     url: PAGE_URL,
     siteName: 'R2BOT',
-    title: 'Famous Robots — Encyclopedia of Real Robots',
-    description:
-      "20+ profiles of real robots — humanoid, industrial, space, medical, India. Specs, fun facts, video.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'Famous Robots — R2BOT' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Famous Robots',
-    description: '20+ real-robot profiles with specs, videos, and fun facts.',
+    title: TITLE,
+    description: DESCRIPTION,
     images: ['/og-default.png'],
   },
   robots: {
@@ -56,9 +59,8 @@ export const metadata: Metadata = {
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Famous Robots — Encyclopedia of Real Robots',
-  description:
-    "60+ sourced profiles of famous real robots: humanoids, quadrupeds, space rovers, surgical, industrial, warehouse and home robots from around the world.",
+  name: TITLE,
+  description: `${COUNT} sourced profiles of famous real robots: humanoids, quadrupeds, space rovers, surgical, industrial, warehouse and home robots from around the world.`,
   url: PAGE_URL,
   isPartOf: {
     '@type': 'WebSite',

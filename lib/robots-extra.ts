@@ -243,6 +243,7 @@ const EXTRAS: Record<string, Omit<RobotExtra, 'videoId'>> = {
   'phoenix-sanctuary': { tags: ['humanoid', 'dexterous', 'teleoperation', 'canada'], familyTree: null },
   unimate: { tags: ['industrial', 'arm', 'usa', 'historic', 'iconic'], familyTree: [
       { name: 'Unimate', slug: 'unimate', year: 1961, isCurrent: true },
+      { name: 'Kawasaki-Unimate 2000', year: 1969 },
       { name: 'PUMA', year: 1978 },
       { name: 'KUKA FAMULUS', slug: 'kuka-kr', year: 1973 },
     ] },
