@@ -11,5 +11,7 @@
   "images": { "binding": "IMAGES" },
   "workers_dev": true,
   "keep_vars": true,
+  // Workers Paid (since 2 Jan 2027). Well above normal use, low enough to stop runaway cost.
+  "limits": { "cpu_ms": 10000 },
   "observability": { "enabled": true }
 }

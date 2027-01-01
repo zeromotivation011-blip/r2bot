@@ -70,13 +70,15 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
   }, [])
 
   useEffect(() => {
-    if (initialData) return
+    // The page is built at publish time. If that copy is over three hours old, get today's.
+    const age = initialData ? Date.now() - Date.parse(initialData.lastUpdated) : Infinity
+    if (age < 3 * 3_600_000) return
     ;(async () => {
       try {
-        const res = await fetch('/api/news', { cache: 'no-store' })
+        const res = await fetch('/api/news')
         if (!res.ok) return
         const json = (await res.json()) as ApiResponse
-        setData(json)
+        if (json.articles.length > 0) setData(json)
       } catch {}
     })()
   }, [initialData])
