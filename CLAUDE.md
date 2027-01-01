@@ -175,8 +175,10 @@ Replaces the four-link menu of 30 Dec 2026. Do not add menu items without his ap
 - Explore = topics, real robots, daily life, India, projects, AI.
 - News = the automatic feed plus our own checked weekly brief (`lib/weekly.ts`). Only the brief is ours to index.
 - Kids = no accounts and no tracking. `components/Analytics.tsx` loads nothing on /kids; keep it that way.
-- `/history` stays parked: its text has unsourced and contradictory facts (Sojourner is given 13 m and 100 m).
-  Rewrite it with sources before linking it.
+- `/history` was rewritten with sources on 2 Jan 2027 (`lib/history.ts`). Add a moment only with a source you opened.
+- The app (Ravi, 2 Jan 2027): one app, R2BOT, is the whole website, with Kids inside it. `components/app/AppShell.tsx`
+  shows bottom tabs when opened as an app, `public/sw.js` keeps opened pages readable offline, and the Android
+  wrapper (`in.r2bot.app`) is verified by `public/.well-known/assetlinks.json`. No analytics inside the app.
 Model lesson: `components/lesson/DroneLesson.tsx`. Kept out of search: /zh, /lab, /showcase, /challenge,
 /workspace, /copilot. Hosting is Cloudflare (branch `cloudflare-live` deploys); the Vercel lines in this file are history.
 

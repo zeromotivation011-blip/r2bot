@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { AppShell } from '@/components/app/AppShell';
 import { Analytics } from '@/components/Analytics';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
@@ -71,9 +72,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FC6818',
+  themeColor: '#04070f',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -122,11 +124,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             OnboardingModal / LeadCaptureModal are kept in the codebase but are
             no longer mounted. */}
         <HideOnEmbed><LowDataMode /></HideOnEmbed>
-        {/* PWAPrompt is not mounted (28 Nov 2026). It promised "offline
-            reading", but there is no service worker, so nothing works
-            offline; it had no install action; and on a phone it sat over the
-            bottom of every simulator from the third page view. Remount it only
-            with a real service worker and a beforeinstallprompt button. */}
+        {/* Bottom tabs and the service worker. The install button lives on /app;
+            there is no pop-up asking people to install. */}
+        <HideOnEmbed><AppShell /></HideOnEmbed>
         <Analytics id={GA_ID} />
       </body>
     </html>

@@ -169,6 +169,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/ai-robotics`, lastModified: at('/ai-robotics'), changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: `${BASE}/ai-robotics/glossary`, lastModified: at('/ai-robotics/glossary'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/glossary`, lastModified: at('/glossary'), changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${BASE}/app`, lastModified: at('/app'), changeFrequency: 'yearly' as const, priority: 0.5 },
+    { url: `${BASE}/history`, lastModified: at('/history'), changeFrequency: 'yearly' as const, priority: 0.7 },
     { url: `${BASE}/explore`, lastModified: at('/explore'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${BASE}/learn/how-a-drone-hovers`, lastModified: at('/learn/how-a-drone-hovers'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${BASE}/hi/learn/how-a-drone-hovers`, lastModified: at('/hi/learn/how-a-drone-hovers'), changeFrequency: 'monthly' as const, priority: 0.7 },

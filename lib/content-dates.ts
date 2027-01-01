@@ -19,6 +19,8 @@ export const DEFAULT_PAGE_UPDATED = '2026-11-08T00:00:00.000Z'
 /** Path (no host, no trailing slash) → the day its content last really changed. */
 export const PAGE_UPDATED: Record<string, string> = {
   '/': '2027-01-02T00:00:00.000Z',
+  '/history': '2027-01-02T00:00:00.000Z',
+  '/app': '2027-01-02T00:00:00.000Z',
   '/explore': '2027-01-02T00:00:00.000Z',
   '/learn/how-a-drone-hovers': '2027-01-02T00:00:00.000Z',
   '/hi/learn/how-a-drone-hovers': '2027-01-02T00:00:00.000Z',
@@ -93,7 +95,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/ros2': '2026-11-24T00:00:00.000Z',
   '/workspace': '2026-10-12T00:00:00.000Z',
   '/sources': '2026-11-08T00:00:00.000Z',
-  '/privacy': '2026-11-06T00:00:00.000Z',
+  '/privacy': '2027-01-02T00:00:00.000Z',
   '/terms': '2026-11-08T00:00:00.000Z',
   '/zh': '2026-11-08T00:00:00.000Z',
   '/hi': '2027-01-02T00:00:00.000Z',

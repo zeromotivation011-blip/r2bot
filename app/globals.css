@@ -1440,3 +1440,30 @@ html.js .r2-reveal:not(.is-shown) {
 .r2-option:hover { background: var(--surface-2); }
 .r2-option--right { border-color: #34d399; background: rgba(52, 211, 153, 0.12); }
 .r2-option--wrong { border-color: var(--amber); }
+
+/* Opened as an app: five tabs at the bottom, no website footer. */
+.r2-tabs { display: none; }
+@media (display-mode: standalone) and (max-width: 900px) {
+  .r2-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0; z-index: 60;
+    padding-bottom: env(safe-area-inset-bottom); background: rgba(4, 7, 15, 0.97); border-top: 1px solid var(--border-2);
+  }
+  .r2-tabs a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 58px; font-size: 0.72rem; font-weight: 600; color: var(--text-3); text-decoration: none;
+  }
+  .r2-tabs a[aria-current] { color: var(--amber-bright); }
+  :root { --tabs: 58px; }
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .site-footer { display: none; }
+}
+
+/* The history page: one line down the left, one dot for each moment. */
+.r2-time { list-style: none; margin: 3.5rem 0 0; padding: 0 0 0 1.75rem; border-left: 2px solid var(--border-2); }
+.r2-time > li { position: relative; }
+.r2-time > li + li { margin-top: 4rem; }
+.r2-time > li::before { content: ''; position: absolute; left: calc(-1.75rem - 7px); top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); }
+.r2-time__year { font-weight: 700; color: var(--amber-bright); }
+.r2-flow > .r2-time__year + .r2-h2 { margin-top: 0.2rem; }
+/* Long button labels wrap on a phone, so give them room. */
+.r2-btn { padding-block: 0.5rem; }

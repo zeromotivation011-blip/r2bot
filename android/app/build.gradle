@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+
+// The signing key is never stored with the code. See README.md.
+def keyFile = rootProject.file('private/signing.properties')
+def key = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'in.r2bot.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'in.r2bot.app' // permanent after the first upload to Google Play
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file('private/' + key['storeFile'])
+                storePassword key['storePassword']
+                keyAlias key['keyAlias']
+                keyPassword key['keyPassword']
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

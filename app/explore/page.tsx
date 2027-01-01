@@ -15,12 +15,14 @@ export const metadata: Metadata = {
 const SMALL = [
   ['Glossary A to Z', 'Every term in one line', '/glossary'],
   ['Compare', 'Arduino, ESP32 or Raspberry Pi, and more', '/compare'],
+  ['History of robots', 'From a 1921 play to the Moon', '/history'],
   ['Explainers', 'Longer reads and comparisons', '/blog'],
   ['Videos worth watching', 'Picked from robotics channels', '/lens'],
   ['ROS 2 cheat sheet', 'Commands for people who code', '/learn/ros2-cheatsheet'],
   ['Career paths', 'Jobs in robotics and how to start', '/careers'],
   ['For teachers', 'Use R2BOT in your classroom', '/teachers'],
   ['Motor torque calculator', 'Pick the right motor for your robot', '/tools/motor-torque-calculator'],
+  ['Get the app', 'Put R2BOT on your home screen', '/app'],
 ] as const
 
 export default function ExplorePage() {

@@ -50,6 +50,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       { label: 'Weekly brief', href: '/news/weekly/2027-01-02' },
       { label: 'Robotics in India', href: '/india' },
       { label: 'Lens', href: '/lens' },
+      { label: 'History of robots', href: '/history' },
       { label: 'Blog', href: '/blog' },
       { label: 'Robotics in daily life', href: '/daily-life' },
       { label: 'Career paths', href: '/careers' },
@@ -58,6 +59,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
   {
     heading: 'More',
     links: [
+      { label: 'Get the app', href: '/app' },
       { label: 'For teachers', href: '/teachers' },
       { label: 'Sources we cite', href: '/sources' },
     ],
@@ -81,7 +83,7 @@ const LANGUAGES = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-white/10 bg-[var(--void)]">
+    <footer className="site-footer mt-20 border-t border-white/10 bg-[var(--void)]">
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="mb-10 max-w-sm">
           <p className="text-2xl font-black text-white">

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       lede="We collect the minimum we need to make R2BOT work. We never sell your data. Every section below has the short version on top."
     >
       <p style={{ fontSize: 13, color: 'var(--muted)' }}>
-        Last updated: 19 May 2026. Effective immediately.
+        Last updated: 2 January 2027. Effective immediately.
       </p>
 
       <h2>Short version</h2>
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <li>If you don&apos;t sign up, we collect basically nothing about you personally.</li>
         <li>If you sign up, we store your email + a profile to track your course progress.</li>
         <li>R2 Co-pilot conversations are logged for 30 days to improve the Atlas, then deleted.</li>
-        <li>We count page views with a simple first-party counter (no cookies, no IP address, no user ID) and use Google Analytics for anonymous usage statistics.</li>
+        <li>We count page views with a simple first-party counter (no cookies, no IP address, no user ID) and use Google Analytics for anonymous usage statistics. Neither runs in the kids area or in the R2BOT app.</li>
         <li>We never sell, rent, or share your data with third parties for marketing.</li>
         <li>You can delete everything we have about you by emailing <strong>hello@r2bot.in</strong>.</li>
       </ul>
@@ -80,7 +80,15 @@ export default function PrivacyPage() {
       <p>
         R2BOT is intended for everyone, including children, but if you&apos;re under 18 and want
         to create an account, please have a parent or guardian set it up with you. We do not
-        knowingly collect data from children under 13.
+        knowingly collect data from children under 13. The kids area has no accounts, no ads, no chat
+        and no visitor tracking. Stars and progress there are saved only on the child&apos;s own device.
+      </p>
+
+      <h2>The R2BOT app</h2>
+      <p>
+        The app opens this same website. Installing it needs no phone permissions. It shows no ads and runs no
+        analytics. It keeps copies of pages you have opened so you can read them without internet.
+        Those copies stay on your phone and are removed when you clear the browser&apos;s data.
       </p>
 
       <h2>Security</h2>

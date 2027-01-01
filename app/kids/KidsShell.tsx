@@ -159,7 +159,7 @@ function KidsShellInner({ children }: { children: React.ReactNode }) {
         .kids-voice-toggle {
           position: fixed;
           left: 16px;
-          bottom: 16px;
+          bottom: calc(16px + var(--tabs, 0px));
           z-index: 40;
           width: 52px;
           height: 52px;

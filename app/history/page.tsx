@@ -1,51 +1,44 @@
 import type { Metadata } from 'next'
-import { Nav } from '@/components/Nav'
-import { CopilotProvider } from '@/components/CopilotProvider'
-import { CopilotBubble } from '@/components/CopilotBubble'
-import { CopilotDrawer } from '@/components/CopilotDrawer'
-import HistoryHomeClient from './HistoryHomeClient'
-import { CHAPTERS, getAllMilestones } from '@/lib/history-chapters'
+import Link from 'next/link'
+import { SiteChrome } from '@/components/SiteChrome'
+import { AUTHOR } from '@/lib/author'
+import { MOMENTS } from '@/lib/history'
 import { jsonldScript } from '@/lib/seo/jsonld'
 
-export const runtime = 'nodejs'
-export const revalidate = 3600
-
-const BASE = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in')
-
+const BASE = 'https://www.r2bot.in'
+const url = `${BASE}/history`
+const title = 'History of Robots: 11 Moments From 1921 to 2023'
+const description = 'How robots went from a word in a play to driving on the Moon. Eleven moments in plain words, each with its source and something you can try.'
 export const metadata: Metadata = {
-  title: 'The Story of Robots — Robotics History',
-  description: 'From a 1920 Czech play to a robot walking on Mars. The full narrative of robotics — chapter by chapter, from the first automatons to today.',
-  alternates: { canonical: `${BASE}/history` },
+  title, description, alternates: { canonical: url },
+  openGraph: { type: 'article', url, title, description, images: ['/og-default.png'] },
 }
-
-const articleJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'The Story of Robots — A Narrative History of Robotics',
-  description: 'The complete history of robotics told in 6 chapters, from the first automatons to modern autonomous machines.',
-  url: `${BASE}/history`,
-  author: { '@type': 'Organization', name: 'R2BOT' },
-  publisher: { '@type': 'Organization', name: 'R2BOT', logo: { '@type': 'ImageObject', url: `${BASE}/icon.svg` } },
-}
-
-const eventsJsonLd = getAllMilestones().slice(0, 30).map(m => ({
-  '@context': 'https://schema.org',
-  '@type': 'Event',
-  name: m.title,
-  description: m.hookLine,
-  startDate: `${m.year}-01-01`,
-  url: `${BASE}/history#${m.year}-${m.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
-}))
 
 export default function HistoryPage() {
   return (
-    <CopilotProvider>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(eventsJsonLd) }} />
-      <Nav />
-      <HistoryHomeClient chapters={CHAPTERS} />
-      <CopilotBubble />
-      <CopilotDrawer />
-    </CopilotProvider>
+    <SiteChrome>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript({
+        '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, inLanguage: 'en',
+        dateModified: '2027-01-02', author: { '@type': 'Organization', name: AUTHOR.name, url: BASE }, publisher: { '@type': 'Organization', name: 'R2BOT', url: BASE },
+        citation: MOMENTS.flatMap((m) => m.sources.map((s) => s.url)),
+      }) }} />
+      <main id="main-content" className="r2-wrap r2-wrap--narrow pb-16 pt-28">
+        <h1 className="r2-h1">The history of robots, in eleven moments</h1>
+        <p className="r2-lede">The word robot comes from a play. A hundred years later, robots had driven on Mars and on the Moon. Here is how it happened, with the source for every moment.</p>
+        <ol className="r2-time">
+          {MOMENTS.map((m) => (
+            <li key={m.year} className="r2-flow text-slate-300">
+              <p className="r2-time__year">{m.year}{m.india ? ' · India' : ''}</p>
+              <h2 className="r2-h2">{m.title}</h2>
+              <p>{m.what}</p>
+              <p><strong className="text-slate-100">Why it still matters.</strong> {m.today}</p>
+              <p><Link href={m.link.href} className="r2-btn r2-btn--ghost">{m.link.label}</Link></p>
+              <p className="r2-meta">Source: {m.sources.map((s, i) => <span key={s.url}>{i > 0 && '; '}<a href={s.url} className="r2-link" target="_blank" rel="noopener">{s.name}</a></span>)}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="r2-meta mt-14">By {AUTHOR.name}. What is happening now is in <Link href="/news" className="r2-link">the news</Link>. Spotted a mistake? <a href={`mailto:${AUTHOR.email}`} className="r2-link">Tell us</a>.</p>
+      </main>
+    </SiteChrome>
   )
 }

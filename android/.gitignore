@@ -1,0 +1,4 @@
+private/
+build/
+.gradle/
+local.properties

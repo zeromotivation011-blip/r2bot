@@ -1,0 +1,4 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": { "namespace": "android_app", "package_name": "in.r2bot.app", "sha256_cert_fingerprints": ["0F:E3:F0:E6:A6:DE:33:45:3A:07:AE:3A:34:9C:28:BC:86:7A:F8:8D:B4:31:FB:76:C0:0C:BF:B2:96:F0:91:A5"] }
+}]

@@ -74,6 +74,8 @@ function clip(s: string | undefined, n = MAX_SUB): string | undefined {
 /** The handful of hubs worth reaching by name. Everything else is content. */
 const STATIC_PAGES: SearchNode[] = [
   { href: '/start', title: 'Start here', sub: 'Find the right place to begin', kind: 'Page' },
+  { href: '/history', title: 'History of robots', sub: 'Eleven moments, 1921 to 2023', kind: 'Page' },
+  { href: '/app', title: 'Get the app', sub: 'Put R2BOT on your home screen', kind: 'Page', tags: ['install', 'android', 'iphone'] },
   { href: '/explore', title: 'Explore', sub: 'Topics, real robots, daily life and India', kind: 'Page' },
   { href: '/learn/how-a-drone-hovers', title: 'How does a drone stay still in the air?', sub: 'Try it, then learn its name: PID control', kind: '1-min lesson', tags: ['drone', 'hover', 'pid'] },
   { href: '/india', title: 'Robotics in India', sub: 'Milestones, companies and how to start', kind: 'Page' },
