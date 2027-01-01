@@ -30,19 +30,17 @@ export function SenseThinkActVisual() {
         @keyframes r2STA_act { 0%,65%{opacity:.35;box-shadow:none} 66%,94%{opacity:1;box-shadow:0 0 24px #00B8D4} 99%,100%{opacity:.35;box-shadow:none} }
         @keyframes r2STA_dot1 { 0%,28%{left:0;opacity:0} 30%{opacity:1} 33%,100%{left:calc(100% - 8px);opacity:0} }
         @keyframes r2STA_dot2 { 0%,61%{left:0;opacity:0} 63%{opacity:1} 66%,100%{left:calc(100% - 8px);opacity:0} }
+        .r2sta-grid { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; gap: 16px; align-items: center; }
+        @media (max-width: 639px) {
+          .r2sta-grid { grid-template-columns: 1fr; }
+          .r2sta-link { width: 40px; justify-self: center; margin: 14px 0; transform: rotate(90deg); }
+        }
         @media (prefers-reduced-motion: reduce) {
           .r2sta-anim { animation-play-state: paused !important; }
         }
       `}</style>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 60px 1fr 60px 1fr',
-          gap: 16,
-          alignItems: 'center',
-        }}
-      >
+      <div className="r2sta-grid">
         {NODES.map((n, i) => (
           <Fragment key={n.id}>
             <div
@@ -84,6 +82,7 @@ export function SenseThinkActVisual() {
             </div>
             {i < 2 && (
               <div
+                className="r2sta-link"
                 style={{
                   position: 'relative',
                   height: 2,

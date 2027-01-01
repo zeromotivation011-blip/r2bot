@@ -72,10 +72,10 @@ export default async function HindiSimulatorPage({ params }: { params: Promise<{
         <p style={{ fontSize: 14, color: '#94A3B8', margin: '0 0 18px' }}>मुफ़्त · ब्राउज़र में चलता है · साइन-अप या इंस्टॉल की ज़रूरत नहीं</p>
 
         <HindiSimulatorText>
-          <SimulatorShare id={id} title={hi.heading} url={url} />
-          <div style={{ marginTop: 26 }}>
+          <div style={{ marginTop: 8, marginBottom: 20 }}>
             <Component />
           </div>
+          <SimulatorShare id={id} title={hi.heading} url={url} />
         </HindiSimulatorText>
 
         <section style={{ marginTop: 46 }}>

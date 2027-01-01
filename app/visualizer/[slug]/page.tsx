@@ -152,13 +152,13 @@ export default async function SimulatorPage({
             Free · runs in your browser · no signup, no install
           </p>
 
-          <SimulatorShare id={sim.id} title={sim.heading} url={url} />
-
           {/* The tool itself sits as high on the page as possible — someone
               arriving from a shared link wants to play with it, not read. */}
-          <div style={{ marginTop: 26 }}>
+          <div style={{ marginTop: 8, marginBottom: 20 }}>
             <Component />
           </div>
+
+          <SimulatorShare id={sim.id} title={sim.heading} url={url} />
 
           <section style={{ marginTop: 46 }}>
             <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 14px' }}>
