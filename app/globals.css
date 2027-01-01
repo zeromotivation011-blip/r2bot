@@ -1390,3 +1390,53 @@ html.js .r2-reveal:not(.is-shown) {
   .nav-right { gap: 4px; }
   .nav-group-trigger { padding-inline: 6px; font-size: 13.5px; }
 }
+
+/* ── Picture cards and their small drawings (components/home) ───────────── */
+.r2-doors { display: grid; gap: 0.875rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; }
+@media (min-width: 720px) { .r2-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.125rem; } }
+@media (min-width: 1040px) { .r2-doors--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.r2-door {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface-1); color: inherit; text-decoration: none;
+  transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.r2-door:hover { border-color: var(--border-2); transform: translateY(-2px); }
+.r2-door__art { display: block; background: var(--surface-2); }
+.r2-door__text { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1rem 1.1rem; }
+.r2-door .r2-h3 { margin: 0; }
+.r2-art { display: block; width: 100%; height: auto; }
+.r2-art g, .r2-art path, .r2-art circle { transform-box: view-box; }
+@keyframes r2-climb { 0%, 12% { transform: translate(0, 0); } 30%, 42% { transform: translate(37px, -20px); } 60%, 72% { transform: translate(73px, -40px); } 90%, 100% { transform: translate(109px, -60px); } }
+@keyframes r2-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes r2-arm { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(24deg); } }
+@keyframes r2-slide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(46px); } }
+@keyframes r2-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes r2-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes r2-spin { to { transform: rotate(360deg); } }
+@keyframes r2-loop { to { offset-distance: 100%; } }
+@keyframes r2-wave { 0%, 100% { transform: skewY(0); } 50% { transform: skewY(5deg); } }
+.r2-art__climb { animation: r2-climb 6s var(--ease) infinite alternate; }
+.r2-art__pulse { animation: r2-pulse 2.4s ease-in-out infinite; }
+.r2-art__arm { transform-origin: 66px 84px; animation: r2-arm 5s ease-in-out infinite; }
+.r2-art__slide { animation: r2-slide 7s ease-in-out infinite; }
+.r2-art__bob { animation: r2-bob 3s ease-in-out infinite; }
+.r2-art__blink { transform-origin: 100px 47px; animation: r2-blink 4s infinite; }
+.r2-art__spin { transform-origin: 156px 64px; animation: r2-spin 6s linear infinite; }
+.r2-art__wave { transform-origin: 158px 17px; animation: r2-wave 2.5s ease-in-out infinite; }
+.r2-art__loop { offset-path: path('M40 60c0-46 50-34 60 0s60 46 60 0-50-46-60 0-60 46-60 0'); animation: r2-loop 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .r2-art * { animation: none !important; } .r2-art__loop { offset-distance: 20%; } .r2-door:hover { transform: none; } }
+
+/* Reading rhythm for lessons and the weekly brief. */
+.r2-flow > * + * { margin-top: 1.1rem; }
+.r2-flow > * + .r2-h2 { margin-top: 3rem; }
+.r2-flow > .r2-h2 + * { margin-top: 0.75rem; }
+.r2-flow > .r2-meta + .r2-h2 { margin-top: 0.35rem; }
+.r2-flow > * + .r2-h3 { margin-top: 1.5rem; }
+.r2-flow > .r2-h3 + * { margin-top: 0.3rem; }
+.r2-option {
+  display: block; width: 100%; min-height: 48px; margin-top: 0.6rem; padding: 0.6rem 1rem;
+  border: 1px solid var(--border-2); border-radius: 12px; text-align: left; color: var(--text-1);
+}
+.r2-option:hover { background: var(--surface-2); }
+.r2-option--right { border-color: #34d399; background: rgba(52, 211, 153, 0.12); }
+.r2-option--wrong { border-color: var(--amber); }

@@ -18,9 +18,14 @@ export const DEFAULT_PAGE_UPDATED = '2026-11-08T00:00:00.000Z'
 
 /** Path (no host, no trailing slash) → the day its content last really changed. */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-30T00:00:00.000Z',
+  '/': '2027-01-02T00:00:00.000Z',
+  '/explore': '2027-01-02T00:00:00.000Z',
+  '/learn/how-a-drone-hovers': '2027-01-02T00:00:00.000Z',
+  '/hi/learn/how-a-drone-hovers': '2027-01-02T00:00:00.000Z',
+  '/visualizer/line-follower': '2027-01-02T00:00:00.000Z',
+  '/hi/visualizer/line-follower': '2027-01-02T00:00:00.000Z',
   '/shorts': '2026-11-08T00:00:00.000Z',
-  '/courses': '2026-11-08T00:00:00.000Z',
+  '/courses': '2027-01-02T00:00:00.000Z',
   '/ai-robotics': '2026-11-06T00:00:00.000Z',
   '/ai-robotics/glossary': '2026-11-06T00:00:00.000Z',
   '/glossary': '2026-11-09T00:00:00.000Z',
@@ -64,7 +69,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/robots/directory': '2026-11-24T00:00:00.000Z',
   '/robots/compare': '2026-11-01T00:00:00.000Z',
   '/build': '2026-10-20T00:00:00.000Z',
-  '/visualizer': '2026-12-31T00:00:00.000Z',
+  '/visualizer': '2027-01-02T00:00:00.000Z',
   '/visualizer/compare': '2026-11-27T00:00:00.000Z',
   '/diagnostic': '2026-10-12T00:00:00.000Z',
   '/copilot': '2026-10-12T00:00:00.000Z',
@@ -91,7 +96,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/privacy': '2026-11-06T00:00:00.000Z',
   '/terms': '2026-11-08T00:00:00.000Z',
   '/zh': '2026-11-08T00:00:00.000Z',
-  '/hi': '2026-12-30T00:00:00.000Z',
+  '/hi': '2027-01-02T00:00:00.000Z',
   '/es': '2026-11-08T00:00:00.000Z',
 }
 

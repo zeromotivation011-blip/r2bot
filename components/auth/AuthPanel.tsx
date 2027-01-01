@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { createSupabaseBrowserClient } from '@/lib/supabase/client'
 import { announceAuthChanged } from '@/lib/supabase/lazy'
 import { trackEvent } from '@/lib/analytics'
-import { OAUTH_PROVIDERS, enabledOAuthProviders, type OAuthProviderId } from './oauth-providers'
+import { OAUTH_PROVIDERS, enabledOAuthProviders, isInAppBrowser, type OAuthProviderId } from './oauth-providers'
 import { ProviderIcon } from './ProviderIcon'
 
 /**
@@ -41,7 +41,10 @@ export function AuthPanel({
   const [busy, setBusy] = useState<null | 'link' | 'password' | OAuthProviderId>(null)
   const [providers, setProviders] = useState<OAuthProviderId[]>([])
 
+  const [inApp, setInApp] = useState(false)
+
   useEffect(() => {
+    if (isInAppBrowser(navigator.userAgent)) { setInApp(true); return }
     let alive = true
     void enabledOAuthProviders().then((list) => { if (alive) setProviders(list) })
     return () => { alive = false }
@@ -158,6 +161,12 @@ export function AuthPanel({
         </button>
         <p className="r2-meta">No password to remember. The link works on any device.</p>
       </form>
+
+      {inApp && (
+        <p className="r2-meta">
+          Prefer Google? Open this page in Chrome or Safari first. Google does not allow sign-in inside this app.
+        </p>
+      )}
 
       {providers.length > 0 && (
         <>

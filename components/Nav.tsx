@@ -10,19 +10,19 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { SiteSearch } from './search/SiteSearch';
 import { useAuth } from './auth/AuthProvider';
 
-// Four links, no dropdowns (30 Dec 2026). Visitors faced five menus and four
-// ways to learn and could not tell where to start. Everything else stays
-// reachable from the footer. Courses are a reference link there and on the home
-// page; the Academy comes later.
+// Five links, no dropdowns (Ravi, 1 Jan 2027). Everything else is one step away
+// from Learn or Explore, or in the footer. `also` lights up the right item on
+// pages that live under another address.
 const LINKS = [
-  { label: 'Learn in 1 minute', href: '/shorts' },
-  { label: 'Simulators', href: '/visualizer' },
-  { label: 'Topics', href: '/atlas' },
-  { label: 'Robots', href: '/robots' },
+  { label: 'Learn', href: '/courses', also: ['/learn', '/shorts', '/academy', '/build', '/diagnostic'] },
+  { label: 'Simulators', href: '/visualizer', also: [] },
+  { label: 'Explore', href: '/explore', also: ['/atlas', '/robots', '/daily-life', '/blog', '/glossary', '/ai-robotics', '/lens'] },
+  { label: 'News', href: '/news', also: ['/india', '/careers'] },
+  { label: 'Kids', href: '/kids', also: [] },
 ];
 
-function isActive(href: string, pathname: string): boolean {
-  return pathname === href || pathname.startsWith(href + '/');
+function isActive(link: (typeof LINKS)[number], pathname: string): boolean {
+  return [link.href, ...link.also].some((h) => pathname === h || pathname.startsWith(h + '/'));
 }
 
 export function Nav() {
@@ -98,8 +98,8 @@ export function Nav() {
 
         <div className="nav-groups">
           {LINKS.map((l) => (
-            <div key={l.href} className={`nav-group ${isActive(l.href, pathname) ? 'active' : ''}`}>
-              <a href={l.href} className="nav-group-trigger" aria-current={isActive(l.href, pathname) ? 'page' : undefined}>
+            <div key={l.href} className={`nav-group ${isActive(l, pathname) ? 'active' : ''}`}>
+              <a href={l.href} className="nav-group-trigger" aria-current={isActive(l, pathname) ? 'page' : undefined}>
                 {l.label}
               </a>
             </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import type { EnrichedArticle } from '@/lib/news'
 import { trackLead } from '@/lib/analytics'
@@ -15,6 +15,8 @@ interface ApiResponse {
 }
 
 interface NewsPageClientProps {
+  /** Our own weekly brief, shown above the automatic feed. */
+  children?: ReactNode
   initialData?: ApiResponse
 }
 
@@ -44,7 +46,7 @@ const WATCHLIST_TOPICS = ['ai', 'medical', 'space', 'industrial', 'india', 'cons
 const LS_WATCH = 'r2bot_pulse_watchlist'
 const LS_SAVED = 'r2bot_pulse_saved'
 
-export function NewsPageClient({ initialData }: NewsPageClientProps = {}) {
+export function NewsPageClient({ initialData, children }: NewsPageClientProps = {}) {
   const [data, setData] = useState<ApiResponse | null>(initialData ?? null)
   const [filter, setFilter] = useState<string>('all')   // 'all' | topic | 'india'
   const [sourceFilter, setSourceFilter] = useState<string>('all') // 'all' | source name
@@ -148,11 +150,13 @@ export function NewsPageClient({ initialData }: NewsPageClientProps = {}) {
           <h1 className="mt-2 text-3xl md:text-5xl font-black">Robotics Intelligence Briefing</h1>
           <p className="mt-2 text-zinc-300">What happened in robotics this week, and why it matters — in plain English.</p>
           {data?.lastUpdated && (
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-zinc-500" suppressHydrationWarning>
               Updated {timeAgo(data.lastUpdated)}.
             </p>
           )}
         </div>
+
+        {children}
 
         {/* Trending bar */}
         {data && data.trending.length > 0 && (
@@ -332,7 +336,7 @@ function FeaturedCard({ article: a, styles, onSave, saved }: {
         <span className="text-[9px] font-bold uppercase tracking-widest text-gray-300 bg-amber-500/15 border border-amber-500/40 rounded-full px-2 py-0.5">
           🇮🇳 HIGH IMPACT · {a.indiaImpactScore}/10
         </span>
-        <span className="text-[10px] text-zinc-500 ml-auto">{timeAgo(a.publishedAt)}</span>
+        <span className="text-[10px] text-zinc-500 ml-auto" suppressHydrationWarning>{timeAgo(a.publishedAt)}</span>
       </div>
       <a href={a.url} target="_blank" rel="noopener" className="block hover:text-gray-200">
         <h3 className="text-lg font-black text-white leading-snug">{a.title}</h3>
@@ -370,7 +374,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
         <span title="sentiment" className="text-base">{SENTIMENT_EMOJI[a.sentiment]}</span>
         {a.isBreaking  && <span className="text-[9px] font-bold uppercase tracking-widest bg-red-500 text-white rounded px-1.5 py-0.5">BREAKING</span>}
         {a.isTrending  && <span className="text-[9px] font-bold uppercase tracking-widest bg-orange-500 text-black rounded px-1.5 py-0.5">TRENDING</span>}
-        <span className="ml-auto text-[10px] text-zinc-500">{timeAgo(a.publishedAt)} · {a.readingTime} min</span>
+        <span className="ml-auto text-[10px] text-zinc-500" suppressHydrationWarning>{timeAgo(a.publishedAt)} · {a.readingTime} min</span>
       </div>
 
       <a href={a.url} target="_blank" rel="noopener" className="block">

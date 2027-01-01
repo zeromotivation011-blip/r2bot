@@ -38,3 +38,12 @@ export function enabledOAuthProviders(): Promise<OAuthProviderId[]> {
   })()
   return cached
 }
+
+/**
+ * Instagram, Facebook and similar apps open links in their own browser, where
+ * Google refuses to sign anyone in (disallowed_useragent). Showing the button
+ * there only leads to an error page, so the panel hides it and says why.
+ */
+export function isInAppBrowser(ua: string): boolean {
+  return /Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|musical_ly|BytedanceWebview|; wv\)/i.test(ua)
+}

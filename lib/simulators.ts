@@ -24,6 +24,7 @@ export type SimulatorId =
   | 'robots'
   | 'sense-think-act'
   | 'robot-types'
+  | 'line-follower'
 
 export type Simulator = {
   /** URL slug — also the anchor id on the /visualizer index page. */
@@ -322,6 +323,33 @@ export const SIMULATORS: Simulator[] = [
     ],
     accent: '#22C55E',
   },
+  {
+    id: 'line-follower',
+    title: 'Line Follower',
+    heading: 'Line Follower Robot Simulator: Can You Finish a Lap?',
+    blurb: 'Like walking along a painted line while looking only at your feet. Set the speed and steering, then race the clock.',
+    description:
+      'Free line follower robot simulator: change speed and steering, watch the robot follow a black line or lose it, and try to beat your lap time. No install.',
+    keywords: [
+      'line follower robot simulator',
+      'line following robot simulation online',
+      'line follower robot game',
+      'line follower robot for beginners',
+    ],
+    whatYouCanDo: [
+      'Start with weak steering and see exactly where the robot loses the line',
+      'Raise the speed and find out why a faster robot needs stronger steering',
+      'Use "Calm the wobble" to slow the steering as the robot reaches the line, then try to beat your best lap',
+    ],
+    lesson: { href: '/learn/how-a-drone-hovers', title: 'The same idea in the air: how a drone hovers' },
+    related: [
+      { href: '/build/line-follower', label: 'Build a real line follower' },
+      { href: '/atlas/concept/pid-controller', label: 'PID Controller' },
+      { href: '/atlas/concept/differential-drive', label: 'Differential Drive' },
+    ],
+    accent: '#FC6818',
+    featured: true,
+  },
 ]
 
 export function getSimulator(id: string): Simulator | undefined {
@@ -337,7 +365,7 @@ export function getAllSimulatorIds(): SimulatorId[] {
  * They must keep resolving — inbound links are the whole point of this work.
  */
 export const SLUG_ALIASES: Record<string, SimulatorId> = {
-  'line-follower': 'pid',
+  'line-following-robot': 'line-follower',
   'pid-controller': 'pid',
   'pid-tuner': 'pid',
   'a-star': 'astar',

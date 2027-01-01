@@ -6,6 +6,7 @@ import { CopilotBubble } from '@/components/CopilotBubble';
 import { CopilotDrawer } from '@/components/CopilotDrawer';
 import { NewsPageClient } from './NewsPageClient';
 import { getNewsData, getRecentArchivedNews } from '@/lib/news';
+import { WEEKLY } from '@/lib/weekly';
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
 
@@ -52,7 +53,17 @@ export default async function NewsPage() {
     <CopilotProvider>
       <Nav />
       <main id="main-content" className="bg-[var(--void)] min-h-screen pt-24 pb-12">
-        <NewsPageClient initialData={initialData} />
+        <NewsPageClient initialData={initialData}>
+                  <div className="r2-card mx-auto mb-8 max-w-3xl">
+            <h2 className="r2-h2 m-0">This week, explained</h2>
+            <p className="r2-body mt-2">{WEEKLY[0].description}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <Link href={`/news/weekly/${WEEKLY[0].slug}`} className="r2-btn r2-btn--primary">Read the weekly brief</Link>
+              <Link href="/india" className="r2-link inline-flex min-h-[44px] items-center">Robotics in India</Link>
+              <Link href="/careers" className="r2-link inline-flex min-h-[44px] items-center">Careers</Link>
+            </div>
+          </div>
+        </NewsPageClient>
 
         {/* Server-rendered links into the archived per-article pages. The feed
             itself is client-rendered and links out to the original sources, so

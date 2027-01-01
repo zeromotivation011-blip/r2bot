@@ -31,4 +31,7 @@ export const COMPONENTS: Record<SimulatorId, React.ComponentType> = {
   'robot-types': dynamic(() =>
     import('@/components/visuals/RobotTypesVisual').then((m) => m.RobotTypesVisual),
   ),
+  'line-follower': dynamic(() =>
+    import('@/components/visuals/LineFollowerVisual').then((m) => m.LineFollowerVisual),
+  ),
 }

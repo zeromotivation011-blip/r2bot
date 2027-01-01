@@ -1,0 +1,146 @@
+import Link from 'next/link'
+import ContinueStrip from '@/components/landing/ContinueStrip'
+import { DroneHover } from '@/components/journey/DroneHover'
+import { Door } from './Door'
+import type { ArtName } from './Art'
+import { NewsletterForm } from './NewsletterForm'
+import { SIMULATORS } from '@/lib/simulators'
+import { SIMULATORS_HI } from '@/lib/simulators-hi'
+import { WEEKLY } from '@/lib/weekly'
+
+type DoorText = [ArtName, string, string, string]
+type Step = [name: string, example: string, href: string]
+const PLAY = ['line-follower', 'pid', 'astar', 'ik'] as const
+
+const T = {
+  en: {
+    title: 'Understand robots by playing with them.',
+    lede: 'Start with something from daily life, try it yourself, then learn its name. Free, in plain words.',
+    start: 'Start the journey', other: 'हिन्दी में सीखें', otherHref: '/hi',
+    doorsTitle: 'Where do you want to go?',
+    doors: [
+      ['learn', 'Learn', '10 free courses, step by step', '/courses'],
+      ['simulators', 'Simulators', `${SIMULATORS.length} robots and ideas to play with`, '/visualizer'],
+      ['topics', 'Explore', 'Topics, real robots, daily life', '/explore'],
+      ['news', 'News', 'India and the world, explained', '/news'],
+      ['kids', 'Kids', 'Robot games, no sign-in', '/kids'],
+    ] as DoorText[],
+    path: 'Your path, one step at a time', pathSub: 'New to robotics? These five steps take about half an hour.',
+    steps: [
+      ['What is a robot?', 'A washing machine senses, decides and acts.', '/visualizer/sense-think-act'],
+      ['How does it move?', 'Like you, turning a shower tap until the water feels right.', '/learn/how-a-drone-hovers'],
+      ['How does it sense?', 'Eyes shut, you still know roughly where you are. Robots combine clues too.', '/visualizer/fusion'],
+      ['How does it decide?', 'Like picking the shortest way through a crowded market.', '/visualizer/astar'],
+      ['Write your own commands', 'Tell a robot what to do, line by line, and watch it follow.', '/visualizer/playground'],
+    ] as Step[],
+    play: 'Play now', playSub: 'Nothing to install. Works on your phone.', all: 'See all simulators', simBase: '/visualizer',
+    brief: 'This week in robotics', read: 'Read the brief', briefNote: '',
+    mail: 'Get the brief every Friday',
+  },
+  hi: {
+    title: 'रोबोट से खेलिए, रोबोटिक्स समझिए।',
+    lede: 'रोज़ की ज़िंदगी से शुरू कीजिए, खुद आज़माइए, फिर उसका नाम जानिए। मुफ़्त, आसान भाषा में।',
+    start: 'सफ़र शुरू करें', other: 'English', otherHref: '/',
+    doorsTitle: 'आप कहाँ जाना चाहेंगे?',
+    doors: [
+      ['learn', '1 मिनट के पाठ', 'वीडियो, डेमो और एक छोटा सवाल', '/hi/shorts'],
+      ['simulators', 'सिम्युलेटर', `${SIMULATORS.length} रोबोट और विचार, खुद चलाकर देखिए`, '/hi/visualizer'],
+      ['ai', 'AI और रोबोटिक्स', 'आसान गाइड, हिंदी में', '/hi/ai-robotics'],
+      ['topics', 'शब्दावली', 'हर शब्द एक वाक्य में', '/hi/ai-robotics/glossary'],
+      ['india', 'भारत में रोबोटिक्स', 'कंपनियाँ और रास्ते (अंग्रेज़ी में)', '/india'],
+      ['learn', 'मुफ़्त कोर्स', '10 कोर्स (वीडियो अंग्रेज़ी में)', '/courses'],
+    ] as DoorText[],
+    path: 'आपका रास्ता, एक-एक कदम', pathSub: 'रोबोटिक्स में नए हैं? ये पाँच कदम लगभग आधे घंटे के हैं।',
+    steps: [
+      ['रोबोट क्या होता है?', 'वॉशिंग मशीन महसूस करती है, तय करती है और काम करती है।', '/hi/visualizer/sense-think-act'],
+      ['वह चलता कैसे है?', 'जैसे आप पानी सही होने तक नहाने का नल घुमाते हैं।', '/hi/learn/how-a-drone-hovers'],
+      ['वह महसूस कैसे करता है?', 'आँखें बंद हों, तब भी आपको अंदाज़ा रहता है कि आप कहाँ हैं। रोबोट भी कई सुराग जोड़ता है।', '/hi/visualizer/fusion'],
+      ['वह फ़ैसला कैसे करता है?', 'जैसे भीड़ भरे बाज़ार में सबसे छोटा रास्ता चुनना।', '/hi/visualizer/astar'],
+      ['अपनी कमांड लिखिए', 'रोबोट को एक-एक लाइन में काम बताइए और उसे चलते देखिए।', '/hi/visualizer/playground'],
+    ] as Step[],
+    play: 'अभी खेलिए', playSub: 'कुछ इंस्टॉल नहीं करना। फ़ोन पर भी चलता है।', all: 'सभी सिम्युलेटर देखिए', simBase: '/hi/visualizer',
+    brief: 'इस हफ़्ते रोबोटिक्स में', read: 'खबरें पढ़िए', briefNote: 'अभी अंग्रेज़ी में',
+    mail: 'हर शुक्रवार खबरें ईमेल पर',
+  },
+}
+
+export function HomePage({ lang, liveLessons = [] }: { lang: 'en' | 'hi'; liveLessons?: { slug: string; title: string }[] }) {
+  const t = T[lang]
+  const brief = WEEKLY[0]
+  return (
+    <main id="main-content" lang={lang} className="pb-10 pt-24">
+      <section className="r2-wrap r2-section grid items-center gap-8 lg:grid-cols-2">
+        <div>
+          <h1 className="r2-display m-0">{t.title}</h1>
+          <p className="r2-lede">{t.lede}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-5">
+            <a href="#path" className="r2-btn r2-btn--primary">{t.start}</a>
+            <a href={t.otherHref} className="r2-link inline-flex min-h-[44px] items-center" lang={lang === 'en' ? 'hi' : 'en'}>{t.other}</a>
+          </div>
+        </div>
+        <DroneHover lang={lang} />
+      </section>
+
+      {lang === 'en' && <div className="mt-8"><ContinueStrip lessons={liveLessons} /></div>}
+
+      <section className="r2-wrap r2-section">
+        <h2 className="r2-h2 m-0">{t.doorsTitle}</h2>
+        <div className={`r2-doors ${t.doors.length === 5 ? 'r2-doors--5' : ''}`}>
+          {t.doors.map(([art, name, sub, href]) => <Door key={href} art={art} name={name} sub={sub} href={href} />)}
+        </div>
+      </section>
+
+      <section id="path" className="r2-wrap r2-wrap--narrow r2-section scroll-mt-24">
+        <h2 className="r2-h2 m-0">{t.path}</h2>
+        <p className="r2-body mt-2">{t.pathSub}</p>
+        <ol className="m-0 mt-6 list-none space-y-3 p-0">
+          {t.steps.map(([name, example, href], n) => (
+            <li key={href}>
+              <Link href={href} className="r2-card r2-card--interactive flex gap-4 p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-400 text-cyan-300">{n + 1}</span>
+                <span>
+                  <span className="block text-lg font-semibold">{name}</span>
+                  <span className="block text-slate-400">{example}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="r2-wrap r2-section">
+        <h2 className="r2-h2 m-0">{t.play}</h2>
+        <p className="r2-body mt-2">{t.playSub}</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {PLAY.map((id) => {
+            const s = lang === 'hi' ? SIMULATORS_HI[id] : SIMULATORS.find((x) => x.id === id)!
+            return (
+              <Link key={id} href={`${t.simBase}/${id}`} className="r2-card r2-card--interactive block p-5">
+                <span className="block text-lg font-semibold">{s.title}</span>
+                <span className="mt-1 block text-sm text-slate-400">{s.blurb}</span>
+              </Link>
+            )
+          })}
+        </div>
+        <Link href={t.simBase} className="r2-link mt-5 inline-flex min-h-[44px] items-center">{t.all} ({SIMULATORS.length})</Link>
+      </section>
+
+      <section className="r2-wrap r2-section grid gap-8 lg:grid-cols-2">
+        <div>
+          <h2 className="r2-h2 m-0">{t.brief}</h2>
+          {t.briefNote && <p className="r2-meta mt-2">{t.briefNote}</p>}
+          <ul className="m-0 mt-4 list-none space-y-3 p-0" lang="en">
+            {brief.stories.map((s) => (
+              <li key={s.id}><Link href={`/news/weekly/${brief.slug}#${s.id}`} className="text-slate-200 hover:text-cyan-300">{s.title}</Link></li>
+            ))}
+          </ul>
+          <Link href={`/news/weekly/${brief.slug}`} className="r2-link mt-4 inline-flex min-h-[44px] items-center">{t.read}</Link>
+        </div>
+        <div>
+          <h2 className="r2-h2 m-0">{t.mail}</h2>
+          <NewsletterForm lang={lang} />
+        </div>
+      </section>
+    </main>
+  )
+}

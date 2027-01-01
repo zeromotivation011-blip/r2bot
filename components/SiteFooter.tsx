@@ -22,29 +22,33 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
   {
     heading: 'Learn',
     links: [
-      { label: 'Quick Lessons', href: '/shorts' },
-      { label: 'Free course path', href: '/courses' },
-      { label: 'Academy', href: '/academy' },
+      { label: 'Academy: free courses', href: '/courses' },
+      { label: '1-minute lessons', href: '/shorts' },
+      { label: 'Written lessons', href: '/academy' },
+      { label: 'Robot projects', href: '/build' },
       { label: 'Find my level', href: '/diagnostic' },
+      { label: 'Kids', href: '/kids' },
     ],
   },
   {
     heading: 'Reference',
     links: [
-      { label: 'Atlas', href: '/atlas' },
+      { label: 'Explore everything', href: '/explore' },
+      { label: 'Topics A to Z', href: '/atlas' },
       { label: 'Glossary A–Z', href: '/glossary' },
       { label: 'ROS 2 cheat sheet', href: '/learn/ros2-cheatsheet' },
       { label: 'Compare', href: '/compare' },
       { label: 'AI + Robotics', href: '/ai-robotics' },
       { label: 'Robots', href: '/robots' },
       { label: 'Simulators', href: '/visualizer' },
-      { label: 'Robot projects', href: '/build' },
     ],
   },
   {
     heading: 'Discover',
     links: [
       { label: 'News', href: '/news' },
+      { label: 'Weekly brief', href: '/news/weekly/2027-01-02' },
+      { label: 'Robotics in India', href: '/india' },
       { label: 'Lens', href: '/lens' },
       { label: 'Blog', href: '/blog' },
       { label: 'Robotics in daily life', href: '/daily-life' },

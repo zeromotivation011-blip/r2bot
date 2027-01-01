@@ -166,15 +166,19 @@ Nothing parked may be promoted from the homepage — it was advertising `/school
 
 ---
 
-## 7. NAVIGATION (four links, no dropdowns — Ravi's decision, 30 Dec 2026)
+## 7. NAVIGATION (five links, no dropdowns — Ravi's decision, 1 Jan 2027)
 
-`Learn in 1 minute · Simulators · Topics · Robots  [EN/हिन्दी] [search] [Sign In] [Start Free]`
+`Learn (/courses) · Simulators · Explore · News · Kids  [EN/हिन्दी] [search] [Sign In] [Start Free]`
 
-The visitor is anyone curious about robotics; the site's job is to bring more people with good
-content; languages are English and Hindi; the Academy comes later and courses are a reference link.
-Do not add menu items without his approval. Everything else lives in the footer.
-Kept out of search: /zh, /lab, /showcase, /challenge, /workspace, /copilot (lessons without
-video were already noindex). Ask R2 is hidden by `lib/features.ts` until the model key works.
+Replaces the four-link menu of 30 Dec 2026. Do not add menu items without his approval.
+- Learn = the Academy: the ten video courses, with quick lessons, level test and projects one tap away.
+- Explore = topics, real robots, daily life, India, projects, AI.
+- News = the automatic feed plus our own checked weekly brief (`lib/weekly.ts`). Only the brief is ours to index.
+- Kids = no accounts and no tracking. `components/Analytics.tsx` loads nothing on /kids; keep it that way.
+- `/history` stays parked: its text has unsourced and contradictory facts (Sojourner is given 13 m and 100 m).
+  Rewrite it with sources before linking it.
+Model lesson: `components/lesson/DroneLesson.tsx`. Kept out of search: /zh, /lab, /showcase, /challenge,
+/workspace, /copilot. Hosting is Cloudflare (branch `cloudflare-live` deploys); the Vercel lines in this file are history.
 
 ---
 

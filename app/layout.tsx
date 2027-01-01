@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { SiteViewCounter } from '@/components/SiteViewCounter';
-import Script from 'next/script';
+import { Analytics } from '@/components/Analytics';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SkipToContent } from '@/components/SkipToContent';
@@ -115,7 +114,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <AuthModal />
           </ToastProvider>
         </AuthProvider>
-        <SiteViewCounter />
         <RefCapture />
         {/* No time-triggered modals. An onboarding dialog at 800ms and a lead
             popup after three pages both interrupt before we have given anyone
@@ -129,20 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             offline; it had no install action; and on a phone it sat over the
             bottom of every simulator from the third page view. Remount it only
             with a real service worker and a beforeinstallprompt button. */}
-        {GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="lazyOnload"
-            />
-            <Script id="ga4-init" strategy="lazyOnload">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-            </Script>
-          </>
-        )}
+        <Analytics id={GA_ID} />
       </body>
     </html>
   );

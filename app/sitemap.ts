@@ -15,7 +15,8 @@ import { HI_TOPICS } from '@/lib/ai-robotics-hi';
 import { ES_TOPICS } from '@/lib/ai-robotics-es';
 import { listPublishedCourses, hasVideo } from '@/lib/courses';
 import { loadLessonNote } from '@/lib/course-notes';
-import { GROUP_UPDATED, pageUpdated as at } from '@/lib/content-dates';
+import { GROUP_UPDATED, PAGE_UPDATED, pageUpdated as at } from '@/lib/content-dates';
+import { WEEKLY } from '@/lib/weekly';
 import { ATLAS_ROBOTS_REDIRECTED } from '@/lib/canonical-map';
 import { getAllDailyLifeArticles } from '@/lib/daily-life-articles/loader';
 import { listTranslations, atlasPath } from '@/lib/atlas-i18n';
@@ -43,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // external links, which is what the whole domain's authority depends on.
   const simulators = SIMULATORS.map((s) => ({
     url: `${BASE}/visualizer/${s.id}`,
-    lastModified: GROUP_UPDATED.simulators,
+    lastModified: PAGE_UPDATED[`/visualizer/${s.id}`] ? at(`/visualizer/${s.id}`) : GROUP_UPDATED.simulators,
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }));
@@ -168,6 +169,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/ai-robotics`, lastModified: at('/ai-robotics'), changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: `${BASE}/ai-robotics/glossary`, lastModified: at('/ai-robotics/glossary'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/glossary`, lastModified: at('/glossary'), changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${BASE}/explore`, lastModified: at('/explore'), changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${BASE}/learn/how-a-drone-hovers`, lastModified: at('/learn/how-a-drone-hovers'), changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${BASE}/hi/learn/how-a-drone-hovers`, lastModified: at('/hi/learn/how-a-drone-hovers'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...WEEKLY.map((w) => ({ url: `${BASE}/news/weekly/${w.slug}`, lastModified: new Date(w.date), changeFrequency: 'yearly' as const, priority: 0.7 })),
     { url: `${BASE}/learn/ros2-cheatsheet`, lastModified: at('/learn/ros2-cheatsheet'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${BASE}/compare`, lastModified: at('/compare'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${BASE}/compare/lidar-vs-camera-slam`, lastModified: at('/compare/lidar-vs-camera-slam'), changeFrequency: 'monthly' as const, priority: 0.8 },
@@ -207,7 +212,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/robots`,           lastModified: at('/robots'),     changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/visualizer`,       lastModified: at('/visualizer'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/hi/visualizer`, lastModified: at('/visualizer'), changeFrequency: 'monthly', priority: 0.7 },
-    ...SIMULATORS.map((s) => ({ url: `${BASE}/hi/visualizer/${s.id}`, lastModified: at('/visualizer'), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...SIMULATORS.map((s) => ({ url: `${BASE}/hi/visualizer/${s.id}`, lastModified: PAGE_UPDATED[`/hi/visualizer/${s.id}`] ? at(`/hi/visualizer/${s.id}`) : new Date('2026-12-31'), changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${BASE}/visualizer/compare`, lastModified: at('/visualizer/compare'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/tools/motor-torque-calculator`, lastModified: at('/tools/motor-torque-calculator'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/diagnostic`,       lastModified: at('/diagnostic'), changeFrequency: 'monthly', priority: 0.75 },

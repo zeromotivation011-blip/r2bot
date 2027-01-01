@@ -9,7 +9,7 @@ export const revalidate = 86400
 const BASE = 'https://www.r2bot.in'
 
 export const metadata: Metadata = {
-  title: 'Free Robotics Course Path: 10 Courses, Quizzes and Certificates',
+  title: 'R2BOT Academy: 10 Free Robotics Courses with Certificates',
   description: 'Ten free robotics courses in order: foundations, build a robot, robot arms, vision, intelligence, movie robots vs real robots, humanoids, robots at home, robots that explore, and how robots really work. Short videos, quizzes and certificates.',
   alternates: { canonical: `${BASE}/courses`, languages: HREFLANG_COURSES },
 }
@@ -22,8 +22,8 @@ export default function CoursesPage() {
   const lessonsTotal = courses.reduce((n, c) => n + c.lessons.length, 0)
   const coursesReady = courses.filter((c) => c.lessons.every(hasVideo)).length
   return (
-    <main className="max-w-5xl mx-auto px-5 py-14">
-      <p className="r2-eyebrow">The free course path</p>
+    <main className="max-w-5xl mx-auto px-5 pb-14 pt-28">
+      <p className="r2-eyebrow">R2BOT Academy</p>
       <h1 className="r2-display">{courses.length} free courses, from zero to your own robot design</h1>
       <p className="r2-lede">Follow the path in order, or jump to the course you need. Each lesson is a short video of about four minutes with a quick quiz, and each course ends with a small final activity and a certificate you can verify and share. Everything is free.</p>
       <p className="mt-3 max-w-2xl rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-gray-300">
@@ -32,6 +32,12 @@ export default function CoursesPage() {
       <ul className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">
         {[`${lessonsTotal} short lessons`, 'Quiz after every lesson', 'Final activity per course', 'Certificate for each course', 'English · plain language'].map((t) => <li key={t} className="rounded-full border border-white/10 px-3 py-1">{t}</li>)}
       </ul>
+      <nav aria-label="Other ways to learn" className="mt-6 flex flex-wrap gap-3">
+        <Link href="/learn/how-a-drone-hovers" className="r2-btn r2-btn--ghost">Try a 5-minute lesson first</Link>
+        <Link href="/diagnostic" className="r2-btn r2-btn--ghost">Find my level</Link>
+        <Link href="/shorts" className="r2-btn r2-btn--ghost">1-minute lessons</Link>
+        <Link href="/build" className="r2-btn r2-btn--ghost">Build a robot</Link>
+      </nav>
       {courses.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-white/10 p-8 text-gray-300">
           <h2 className="text-xl font-bold text-white">First course is being recorded</h2>

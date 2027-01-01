@@ -74,10 +74,14 @@ function clip(s: string | undefined, n = MAX_SUB): string | undefined {
 /** The handful of hubs worth reaching by name. Everything else is content. */
 const STATIC_PAGES: SearchNode[] = [
   { href: '/start', title: 'Start here', sub: 'Find the right place to begin', kind: 'Page' },
+  { href: '/explore', title: 'Explore', sub: 'Topics, real robots, daily life and India', kind: 'Page' },
+  { href: '/learn/how-a-drone-hovers', title: 'How does a drone stay still in the air?', sub: 'Try it, then learn its name: PID control', kind: '1-min lesson', tags: ['drone', 'hover', 'pid'] },
+  { href: '/india', title: 'Robotics in India', sub: 'Milestones, companies and how to start', kind: 'Page' },
+  { href: '/kids', title: 'Kids', sub: 'Robot games and activities, no sign-in', kind: 'Page' },
   { href: '/atlas', title: 'Atlas', sub: 'The robotics encyclopedia, in plain English', kind: 'Page' },
   { href: '/shorts', title: 'Quick Lessons', sub: 'One-minute lessons with a demo and a quiz', kind: 'Page' },
-  { href: '/courses', title: 'Free course path', sub: 'Five video courses, zero to robot intelligence', kind: 'Page' },
-  { href: '/academy', title: 'Academy', sub: 'Written lessons across four tracks', kind: 'Page' },
+  { href: '/courses', title: 'Academy: free courses', sub: 'Ten video courses, from zero to your own robot design', kind: 'Page' },
+  { href: '/academy', title: 'Written lessons', sub: 'Written lessons across four tracks', kind: 'Page' },
   { href: '/robots', title: 'Robots', sub: 'The robots worth knowing', kind: 'Page' },
   { href: '/ai-robotics', title: 'AI + Robotics', sub: 'How modern robots learn', kind: 'Page' },
   { href: '/visualizer', title: 'Simulators', sub: 'Interactive tools you can play with', kind: 'Page' },

@@ -136,7 +136,7 @@ const nextConfig = {
     // Kept in sync with SLUG_ALIASES in lib/simulators.ts. Duplicated rather
     // than imported because next.config.mjs cannot import TypeScript.
     const simulatorAliases = Object.entries({
-      'line-follower': 'pid',
+      'line-following-robot': 'line-follower',
       'pid-controller': 'pid',
       'pid-tuner': 'pid',
       'a-star': 'astar',
@@ -224,6 +224,9 @@ const nextConfig = {
       { source: '/academy/c/:slug/learn/:lesson', destination: '/academy', permanent: true },
       { source: '/academy/c/:slug', destination: '/academy', permanent: true },
       // webots.cloud blocks embedding (X-Frame-Options: DENY), so the 3D Simulation page cannot work.
+      // The sample pages shown to Ravi on 1 Jan 2027 became real pages.
+      { source: '/preview/home', destination: '/', permanent: true },
+      { source: '/preview/pid', destination: '/learn/how-a-drone-hovers', permanent: true },
       { source: '/simulate', destination: '/visualizer', permanent: true },
       { source: '/world-map', destination: '/atlas', permanent: true },
       { source: '/world-map/embed', destination: '/atlas', permanent: true },

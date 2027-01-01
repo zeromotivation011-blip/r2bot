@@ -15,6 +15,7 @@ import { SensorFusionVisual } from '@/components/visuals/SensorFusionVisual';
 import { SLAMVisual } from '@/components/visuals/SLAMVisual';
 import { MotorControlVisual } from '@/components/visuals/MotorControlVisual';
 import { RobotPlayground } from '@/components/visuals/RobotPlayground';
+import { LineFollowerVisual } from '@/components/visuals/LineFollowerVisual';
 import { URDFViewerWrapper } from '@/components/visuals/URDFViewerWrapper';
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
@@ -52,7 +53,7 @@ function MasterThisLink({ lessonKey }: { lessonKey?: string }) {
 export const metadata: Metadata = {
   title: 'Interactive Robotics Simulators',
   description:
-    '10 free browser-based robotics simulators. PID tuner, A* pathfinder, SLAM, inverse kinematics, sensor fusion — no install, no signup.',
+    `${SIMULATORS.length} free robotics simulators in your browser: line follower robot, PID tuner, A* pathfinder, SLAM, robot arm and more. No install, no signup.`,
   alternates: { canonical: `${BASE_URL}/visualizer`, languages: hreflangFor('/visualizer', ['en', 'hi']) },
 };
 
@@ -124,7 +125,7 @@ export default function VisualizerPage() {
             R2BOT Lab — Interactive Robotics Simulations.
           </h1>
           <p style={{ fontSize: 19, color: '#B0B8C5', maxWidth: 680, margin: 0 }}>
-            10 hands-on simulations. No installation. No signup. Just learn.
+            {SIMULATORS.length} hands-on simulators. No installation. No signup. Move something and see what happens.
           </p>
           <div style={{ marginTop: 22, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a
@@ -209,6 +210,18 @@ export default function VisualizerPage() {
               </Link>
             </p>
           </div>
+        </div>
+
+        <div className="container" style={{ maxWidth: 900, marginTop: 56 }}>
+          <section id="line-follower" style={{ scrollMarginTop: 100 }}>
+            <h2 className="display" style={{ fontSize: 'clamp(28px, 3vw, 36px)', margin: '0 0 8px', color: 'var(--mist)' }}>
+              Start here: Line Follower
+            </h2>
+            <p style={{ fontSize: 16, color: '#B0B8C5', margin: '0 0 22px', maxWidth: 720 }}>
+              Like walking along a painted line while looking only at your feet. Can you finish a lap?
+            </p>
+            <LineFollowerVisual />
+          </section>
         </div>
 
         {/* Featured: 3D Robot Explorer — full width, top */}

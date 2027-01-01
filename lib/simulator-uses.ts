@@ -47,6 +47,10 @@ export const SIMULATOR_USES: Record<'en' | 'hi', Record<SimulatorId, SimulatorUs
       withIt: 'You can match the robot to the job: an arm for welding, a mobile base for carrying, a drone for inspecting a roof.',
       withoutIt: 'Time and money go into the wrong machine, such as a walking robot for a flat floor where wheels are simpler and cheaper.',
     },
+    'line-follower': {
+      withIt: 'A small robot can carry parts along a painted line, find its own way round bends and come back to the middle after every small mistake.',
+      withoutIt: 'It drives straight and leaves the line at the first bend. With steering that is too weak for its speed, it turns too late and gets lost.',
+    },
   },
   hi: {
     pid: {
@@ -88,6 +92,10 @@ export const SIMULATOR_USES: Record<'en' | 'hi', Record<SimulatorId, SimulatorUs
     'robot-types': {
       withIt: 'आप काम के हिसाब से रोबोट चुन सकते हैं: वेल्डिंग के लिए आर्म, सामान ढोने के लिए पहियों वाला रोबोट, छत की जाँच के लिए ड्रोन।',
       withoutIt: 'समय और पैसा गलत मशीन पर लग जाता है, जैसे समतल फ़र्श के लिए पैरों वाला रोबोट, जहाँ पहिये आसान और सस्ते होते।',
+    },
+    'line-follower': {
+      withIt: 'छोटा रोबोट ज़मीन पर बनी लाइन के सहारे सामान पहुँचा सकता है, मोड़ खुद पार कर सकता है और हर छोटी चूक के बाद बीच में लौट आता है।',
+      withoutIt: 'वह सीधा चलता है और पहले ही मोड़ पर लाइन छोड़ देता है। रफ़्तार के मुकाबले मोड़ने की ताकत कम हो, तो वह देर से मुड़ता है और भटक जाता है।',
     },
   },
 }

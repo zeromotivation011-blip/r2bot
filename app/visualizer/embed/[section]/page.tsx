@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
+import { COMPONENTS } from '@/components/visualizer/simulator-components';
 import { SIMULATORS, getSimulator, type SimulatorId } from '@/lib/simulators';
 
 /**
@@ -18,35 +18,6 @@ import { SIMULATORS, getSimulator, type SimulatorId } from '@/lib/simulators';
  * beyond a title and one visible attribution link. The URL is unchanged, so
  * every embed snippet already copied from a simulator page keeps working.
  */
-
-// Same dynamic imports as the full page: an embed must never pull the 3D viewer
-// or Monaco into a host page that only wanted the PID tuner.
-const COMPONENTS: Record<SimulatorId, React.ComponentType> = {
-  pid: dynamic(() => import('@/components/visuals/PIDSimulator').then((m) => m.PIDSimulator)),
-  astar: dynamic(() => import('@/components/visuals/AStarVisual').then((m) => m.AStarVisual)),
-  slam: dynamic(() => import('@/components/visuals/SLAMVisual').then((m) => m.SLAMVisual)),
-  ik: dynamic(() =>
-    import('@/components/visuals/InverseKinematicsVisual').then((m) => m.InverseKinematicsVisual),
-  ),
-  fusion: dynamic(() =>
-    import('@/components/visuals/SensorFusionVisual').then((m) => m.SensorFusionVisual),
-  ),
-  motor: dynamic(() =>
-    import('@/components/visuals/MotorControlVisual').then((m) => m.MotorControlVisual),
-  ),
-  playground: dynamic(() =>
-    import('@/components/visuals/RobotPlayground').then((m) => m.RobotPlayground),
-  ),
-  robots: dynamic(() =>
-    import('@/components/visuals/URDFViewerWrapper').then((m) => m.URDFViewerWrapper),
-  ),
-  'sense-think-act': dynamic(() =>
-    import('@/components/visuals/SenseThinkActVisual').then((m) => m.SenseThinkActVisual),
-  ),
-  'robot-types': dynamic(() =>
-    import('@/components/visuals/RobotTypesVisual').then((m) => m.RobotTypesVisual),
-  ),
-};
 
 const BASE = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
 

@@ -175,4 +175,16 @@ export const SIM_HI: Record<string, string> = {
   'UR5 Robotic Arm': 'UR5 रोबोटिक आर्म',
   'Unitree-style Quadruped': 'Unitree जैसा चार पैरों वाला रोबोट',
   'Quadrotor Drone': 'चार पंखों वाला ड्रोन',
+  // Line follower
+  'Your challenge: finish one full lap without losing the black line.': 'आपकी चुनौती: काली लाइन छोड़े बिना एक पूरा चक्कर लगाइए।',
+  'The orange dot shows where the line is under the robot. Keep it near the middle.': 'नारंगी बिंदु बताता है कि रोबोट के नीचे लाइन कहाँ है। उसे बीच के पास रखिए।',
+  'It lost the line. Try stronger steering, or go slower.': 'रोबोट लाइन से भटक गया। मोड़ने की ताकत बढ़ाइए, या धीरे चलाइए।',
+  'A full lap! Now raise the speed and beat your time.': 'पूरा चक्कर हो गया! अब रफ़्तार बढ़ाइए और अपना समय तोड़िए।',
+  'Last lap': 'पिछला चक्कर',
+  'Best lap': 'सबसे अच्छा चक्कर',
+  'Speed': 'रफ़्तार',
+  'Steering strength': 'मोड़ने की ताकत',
+  'Calm the wobble': 'डगमगाहट कम करें',
+  'Put it back on the line': 'लाइन पर वापस रखें',
+  'Show me a good setting': 'एक अच्छी सेटिंग दिखाइए',
 }
