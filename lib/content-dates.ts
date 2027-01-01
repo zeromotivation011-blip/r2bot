@@ -95,7 +95,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/atlas/company/greyorange': '2026-11-08T00:00:00.000Z',
   '/academy': '2026-11-08T00:00:00.000Z',
   '/start': '2026-11-08T00:00:00.000Z',
-  '/robots': '2026-12-30T00:00:00.000Z',
+  '/robots': '2027-01-02T00:00:00.000Z',
   '/robots/directory': '2026-11-24T00:00:00.000Z',
   '/robots/compare': '2026-11-01T00:00:00.000Z',
   '/build': '2026-10-20T00:00:00.000Z',
@@ -104,7 +104,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/diagnostic': '2026-10-12T00:00:00.000Z',
   '/copilot': '2026-10-12T00:00:00.000Z',
   '/careers': '2026-10-12T00:00:00.000Z',
-  '/daily-life': '2026-11-11T00:00:00.000Z',
+  '/daily-life': '2027-01-02T00:00:00.000Z',
   // Per-article dates for /daily-life/<slug> come from each article's frontmatter
   // (publishedAt / updatedAt), not from here — see app/sitemap.ts.
   '/blog': '2026-11-11T00:00:00.000Z',

@@ -49,6 +49,7 @@ async function applyCuration(articles: EnrichedArticle[]): Promise<EnrichedArtic
 }
 
 interface RawFeed { name: string; url: string; onlyRobotics?: boolean }
+const WEAPON_RE = /\b(weapons?|missiles?|cannons?|machine guns?|bombs?|bomb-carrying|warheads?|munitions?|kamikaze|strike drones?|attack drones?|anti-drone|lethal|battlefield|artillery|explosives?|kill(s|ed|er)?|warfare|air strikes?|fighter jets?|torpedo(es)?|warships?)\b/i
 const ROBOT_RE = /robot|humanoid|automation|autonomous|drone|unitree|embodied|exoskeleton|self-driving/i
 
 const FEEDS: RawFeed[] = [
@@ -271,7 +272,9 @@ async function fetchFeed(f: RawFeed): Promise<RSSItem[]> {
     if (!res.ok) return []
     const xml = await res.text()
     const items = parseFeed(f.name, xml)
-    return f.onlyRobotics ? items.filter((i) => ROBOT_RE.test(i.title + ' ' + i.description)) : items
+    // Students and children read this page, and the app carries it. Weapons are not lessons.
+    const kept = items.filter((i) => !WEAPON_RE.test(i.title + ' ' + i.description))
+    return f.onlyRobotics ? kept.filter((i) => ROBOT_RE.test(i.title + ' ' + i.description)) : kept
   } catch {
     return []
   }
@@ -320,7 +323,7 @@ function classifyTopic(title: string, description: string): string {
   if (/\b(mars|space|nasa|satellite|spacecraft|lunar|asteroid|isro|jpl|spacex)\b/.test(t)) return 'space'
   if (/\b(warehouse|factory|manufacturing|assembly|industrial|kuka|fanuc|abb)\b/.test(t)) return 'industrial'
   if (/\b(home|consumer|roomba|domestic|personal|household)\b/.test(t)) return 'consumer'
-  if (/\b(military|defense|defence|drone|weapon|surveillance|battlefield)\b/.test(t)) return 'military'
+  if (/\b(military|defense|defence|surveillance)\b/.test(t)) return 'military'
   if (/\b(startup|funding|investment|acquisition|ipo|revenue|raised|round)\b/.test(t)) return 'business'
   if (/\b(research|university|lab|paper|study|experiment|professor)\b/.test(t)) return 'research'
   if (/\b(india|drdo|iit|isro|tata|bengaluru)\b/.test(t)) return 'india'

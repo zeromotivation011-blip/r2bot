@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { DAY_MOMENTS, ROBOT_COUNTER_FACTS, TOTAL_ROBOTS_PER_DAY, type DayMoment } from '@/lib/daily-life-data'
-import { HeroCounter } from '@/components/daily-life/HeroCounter'
-import { FunFactsTicker } from '@/components/daily-life/FunFactsTicker'
 import {
   DAILY_LIFE_ARTICLES,
   CATEGORY_LABEL,
@@ -24,24 +22,18 @@ export default function DailyLifeClient() {
 
   return (
     <main className="min-h-screen bg-[var(--void)] text-white pt-20 pb-16">
-      <HeroCounter
-        total={TOTAL_ROBOTS_PER_DAY}
-        onShowMe={() => modeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-      />
-      <FunFactsTicker />
       <div ref={modeRef} className="px-4 mt-6">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs tracking-[3px] uppercase font-bold text-gray-300">Robots already running your life</p>
           <h1 className="mt-2 text-3xl md:text-5xl font-black">
-            Your <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">Robot Day</span>
+            Robots and smart machines in your day
           </h1>
-          <p className="mt-3 text-zinc-300 text-base md:text-lg">A walk through one Indian day. 47 robots help you — most invisible.</p>
+          <p className="mt-3 text-zinc-300 text-base md:text-lg">Walk through one day. Some of these are real robots. Others only sense something and act on their own. Tap each one and decide for yourself.</p>
         </div>
 
-        <div className="mt-6 mx-auto max-w-2xl flex gap-2 justify-center">
+        <div className="mt-6 mx-auto max-w-2xl grid grid-cols-2 gap-2 sm:flex sm:justify-center">
           {([
             { id: 'story', label: '📜 Your Day' },
-            { id: 'check', label: '✓ Count My Robots' },
+            { id: 'check', label: '✓ Count mine' },
             { id: 'category', label: '📂 By Category' },
             { id: 'articles', label: '📰 Articles' },
           ] as { id: Mode; label: string }[]).map(t => (
@@ -216,7 +208,7 @@ function StoryMode() {
       <div className={`sticky top-0 z-10 ${bgClass} border-b border-white/10 px-4 py-3 mt-6 transition-colors`}>
         <div className="mx-auto max-w-4xl flex items-center justify-between gap-3">
           <p className="text-base md:text-lg font-bold">
-            🤖 Robots used so far: <span className="text-3xl md:text-4xl font-black text-gray-300 inline-block tabular-nums transition-all" style={{ transition: 'all 0.3s ease' }}>{revealedCount}</span> / {TOTAL_ROBOTS_PER_DAY}
+            Found so far: <span className="text-3xl md:text-4xl font-black text-gray-300 inline-block tabular-nums transition-all" style={{ transition: 'all 0.3s ease' }}>{revealedCount}</span> / {TOTAL_ROBOTS_PER_DAY}
           </p>
           <div className="h-2 w-32 sm:w-48 bg-black/40 rounded-full overflow-hidden">
             <div className="h-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all" style={{ width: `${(revealedCount / TOTAL_ROBOTS_PER_DAY) * 100}%` }} />
@@ -371,7 +363,7 @@ function CheckMode() {
   return (
     <div className="mx-auto max-w-3xl px-4 mt-8">
       <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 mb-4 sticky top-0 z-10 backdrop-blur">
-        <p className="text-sm font-bold">You\'ve used <span className="text-3xl text-gray-300">{count}</span> / {TOTAL_ROBOTS_PER_DAY} robots today.</p>
+        <p className="text-sm font-bold">You\'ve used <span className="text-3xl text-gray-300">{count}</span> / {TOTAL_ROBOTS_PER_DAY} of these today.</p>
         <button onClick={shareCard} className="mt-2 rounded-xl bg-amber-500 text-black px-4 py-2 text-sm font-bold">📤 Share my robot score</button>
       </div>
       <ul className="space-y-2">

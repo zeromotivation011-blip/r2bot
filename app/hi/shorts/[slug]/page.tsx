@@ -45,7 +45,13 @@ export default async function ZhShort({ params }: { params: Promise<{ slug: stri
       <h1 className="r2-h1">{z.title}</h1>
       <p className="r2-lede">{z.summary}</p>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', margin: '18px 0' }}>
-        {liveVideoIds(s).map((id, i) => <ShortEmbed key={id} id={id} title={`${z.title} (${i + 1})`} />)}
+        {liveVideoIds(s).slice(0, 1).map((id, i) => <ShortEmbed key={id} id={id} title={`${z.title} (${i + 1})`} />)}
+        {liveVideoIds(s).length > 1 && (
+          <details className="r2-more w-full">
+            <summary>इसी विषय पर एक और वीडियो</summary>
+            <div className="mt-3 flex flex-wrap gap-4">{liveVideoIds(s).slice(1).map((id, i) => <ShortEmbed key={id} id={id} title={`${z.title} (${i + 2})`} />)}</div>
+          </details>
+        )}
       </div>
       <ShortDemo kind={s.demo} loop={z.loop} />
       {z.what.map((p, i) => <p key={i} style={{ color: 'var(--text-2)', fontSize: 17, lineHeight: 1.8 }}>{p}</p>)}

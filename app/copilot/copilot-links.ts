@@ -62,9 +62,9 @@ export type RelatedLink = { keywords: string[]; label: string; href: string };
 // Keyword → academy lesson or atlas mapping for the "Related Lessons" card.
 export const RELATED_LESSONS: RelatedLink[] = [
   { keywords: ['slam', 'mapping', 'localization', 'localisation'], label: 'SLAM in Academy', href: '/academy/wire/slam-fundamentals' },
-  { keywords: ['pid', 'controller', 'tuning'], label: 'PID Tuning Lab', href: '/visualizer#pid' },
+  { keywords: ['pid', 'controller', 'tuning'], label: 'PID Tuning Lab', href: '/visualizer/pid' },
   { keywords: ['ros2', 'ros 2', 'ros'], label: 'ROS2 Playground', href: '/ros2' },
-  { keywords: ['kinematics', 'inverse', 'forward'], label: 'IK Solver Simulator', href: '/visualizer#ik' },
+  { keywords: ['kinematics', 'inverse', 'forward'], label: 'IK Solver Simulator', href: '/visualizer/ik' },
   { keywords: ['arduino', 'first robot', 'line follower'], label: 'Line Follower Tutorial', href: '/academy/spark?project=line-follower' },
   { keywords: ['obstacle', 'avoidance', 'ultrasonic'], label: 'Obstacle Avoidance Project', href: '/academy/spark?project=obstacle-avoidance' },
   { keywords: ['career', 'job', 'salary', 'hiring'], label: 'Robotics Career Paths', href: '/careers' },

@@ -5,9 +5,9 @@ import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
 const TABS = [
-  { label: 'Learn', href: '/courses', also: ['/shorts', '/learn', '/academy', '/diagnostic'], d: 'M3 7l9-4 9 4-9 4-9-4zm4 3v5c3 2 7 2 10 0v-5' },
+  { label: 'Learn', href: '/courses', also: ['/shorts', '/learn', '/academy', '/build', '/diagnostic', '/hi/learn', '/hi/shorts'], d: 'M3 7l9-4 9 4-9 4-9-4zm4 3v5c3 2 7 2 10 0v-5' },
   { label: 'Play', href: '/visualizer', also: ['/hi/visualizer'], d: 'M5 9a7 7 0 0114 0v6a3 3 0 01-6 1h-2a3 3 0 01-6-1V9zm3 2h3m-1.500-1.500v3M16 11h.01' },
-  { label: 'Explore', href: '/explore', also: ['/atlas', '/robots', '/daily-life', '/build', '/ai-robotics', '/compare', '/glossary', '/history'], d: 'M12 3a9 9 0 100 18 9 9 0 000-18zm4 5l-2.500 5.500L8 16l2.500-5.500L16 8z' },
+  { label: 'Explore', href: '/explore', also: ['/atlas', '/robots', '/daily-life', '/ai-robotics', '/blog', '/lens', '/hi/ai-robotics', '/hi/atlas', '/compare', '/glossary', '/history'], d: 'M12 3a9 9 0 100 18 9 9 0 000-18zm4 5l-2.500 5.500L8 16l2.500-5.500L16 8z' },
   { label: 'News', href: '/news', also: ['/india', '/careers'], d: 'M4 5h13v14H6a2 2 0 01-2-2V5zm13 4h3v8a2 2 0 01-2 2M8 9h5M8 13h5' },
   { label: 'Kids', href: '/kids', also: [], d: 'M12 3v3M6 8h12v10H6V8zm3.500 4h.01M14.500 12h.01M10 15h4M3 11v4M21 11v4' },
 ] as const

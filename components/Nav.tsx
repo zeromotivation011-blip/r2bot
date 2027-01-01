@@ -14,9 +14,9 @@ import { useAuth } from './auth/AuthProvider';
 // from Learn or Explore, or in the footer. `also` lights up the right item on
 // pages that live under another address.
 const LINKS = [
-  { label: 'Learn', href: '/courses', also: ['/learn', '/shorts', '/academy', '/build', '/diagnostic'] },
-  { label: 'Simulators', href: '/visualizer', also: [] },
-  { label: 'Explore', href: '/explore', also: ['/atlas', '/robots', '/daily-life', '/blog', '/glossary', '/ai-robotics', '/lens'] },
+  { label: 'Learn', href: '/courses', also: ['/learn', '/shorts', '/academy', '/build', '/diagnostic', '/hi/learn', '/hi/shorts'] },
+  { label: 'Simulators', href: '/visualizer', also: ['/hi/visualizer'] },
+  { label: 'Explore', href: '/explore', also: ['/atlas', '/robots', '/daily-life', '/blog', '/glossary', '/ai-robotics', '/lens', '/compare', '/history', '/hi/ai-robotics', '/hi/atlas'] },
   { label: 'News', href: '/news', also: ['/india', '/careers'] },
   { label: 'Kids', href: '/kids', also: [] },
 ];

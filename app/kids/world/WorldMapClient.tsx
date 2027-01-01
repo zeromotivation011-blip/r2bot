@@ -194,6 +194,22 @@ export default function WorldMapClient() {
         </div>
       </div>
 
+      {/* A phone is too narrow for the drawn map, so it gets big buttons instead. */}
+      <ol className="wm-list">
+        {KIDS_ZONES.map((z) => {
+          const need = (ZONE_UNLOCK_STARS[z.id] ?? 0) - stars
+          const done = completedZones.includes(z.id)
+          return (
+            <li key={z.id}>
+              <button type="button" onClick={() => handleZoneTap(z.id)} className={need > 0 ? 'is-locked' : ''} style={{ borderColor: z.color }}>
+                <span className="wm-list-emoji" aria-hidden="true">{z.emoji}</span>
+                <span><strong>{z.name}</strong><small>{need > 0 ? `🔒 ${need} more ⭐ to open` : done ? '✓ Finished. Play again?' : z.tagline}</small></span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+
       {/* Parts strip */}
       <div className="wm-parts">
         <span className="wm-parts-label">Robot parts:</span>
@@ -535,6 +551,16 @@ function WorldMapStyles() {
         filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
       }
 
+      .wm-list { display: none; }
+      @media (max-width: 700px) {
+        .wm-canvas-wrap { display: none; }
+        .wm-list { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
+        .wm-list button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 12px 16px; text-align: left; background: #1a1040; border: 3px solid; border-radius: 20px; color: #fff; }
+        .wm-list button.is-locked { opacity: 0.6; }
+        .wm-list-emoji { font-size: 40px; line-height: 1; }
+        .wm-list strong { display: block; font-size: 20px; }
+        .wm-list small { display: block; font-size: 15px; color: #FFC9A8; }
+      }
       .wm-parts {
         display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
         margin-top: 14px;

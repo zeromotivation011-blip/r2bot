@@ -64,7 +64,17 @@ export default async function ShortPage({ params }: { params: Promise<{ slug: st
 
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', margin: '18px 0' }}>
         {live
-          ? videoIds.map((id, i) => <ShortEmbed key={id} id={id} title={`${s.title} (video ${i + 1})`} />)
+          ? (
+            <>
+              <ShortEmbed id={videoIds[0]} title={s.title} />
+              {videoIds.length > 1 && (
+                <details className="r2-more w-full">
+                  <summary>Another video on this topic</summary>
+                  <div className="mt-3 flex flex-wrap gap-4">{videoIds.slice(1).map((id, i) => <ShortEmbed key={id} id={id} title={`${s.title} (video ${i + 2})`} />)}</div>
+                </details>
+              )}
+            </>
+          )
           : <div className="r2-card r2-note" style={{ width: 'min(100%, 270px)', aspectRatio: '9 / 16', display: 'grid', placeItems: 'center', textAlign: 'center', padding: 20 }}>
               <div>
                 <p className="r2-note__label">The Short goes public</p>

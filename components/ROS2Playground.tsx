@@ -193,7 +193,7 @@ function FallbackUI() {
           Open ROS2WASM →
         </a>
         <a
-          href="/visualizer#playground"
+          href="/visualizer/playground"
           style={{
             padding: '10px 18px',
             borderRadius: 8,

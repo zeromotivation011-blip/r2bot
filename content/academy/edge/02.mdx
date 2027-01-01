@@ -198,7 +198,7 @@ Bad data association is the #1 reason EKF-SLAM diverges. Production systems use 
 
 Loop closure happens when the robot re-observes a landmark it saw at the start of a long trajectory. The covariance suddenly collapses across the whole map. In EKF-SLAM you get this *for free* — the math just works. In particle filters and graph-SLAM you need explicit loop-closure detection (often via deep learning these days — NetVLAD, etc.).
 
-> **Try this in the visualizer:** open [/visualizer#slam](/visualizer#slam) and watch the live map grow. Imagine each cyan dot is a landmark; the robot's covariance shrinks around dots it re-observes. That's loop closure in action.
+> **Try this in the visualizer:** open [/visualizer/slam](/visualizer/slam) and watch the live map grow. Imagine each cyan dot is a landmark; the robot's covariance shrinks around dots it re-observes. That's loop closure in action.
 
 ## Test Your Understanding
 

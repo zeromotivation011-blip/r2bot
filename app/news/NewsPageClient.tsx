@@ -47,6 +47,7 @@ const LS_WATCH = 'r2bot_pulse_watchlist'
 const LS_SAVED = 'r2bot_pulse_saved'
 
 export function NewsPageClient({ initialData, children }: NewsPageClientProps = {}) {
+  const [shown, setShown] = useState(15)
   const [data, setData] = useState<ApiResponse | null>(initialData ?? null)
   const [filter, setFilter] = useState<string>('all')   // 'all' | topic | 'india'
   const [sourceFilter, setSourceFilter] = useState<string>('all') // 'all' | source name
@@ -117,11 +118,6 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
     return list
   }, [data, filter, sourceFilter, sort, watch])
 
-  const breakingOrTrending = useMemo(() =>
-    data?.articles.filter(a => a.isBreaking || a.isTrending).slice(0, 3) ?? [],
-    [data]
-  )
-
   const submitEmail = async () => {
     if (!email.trim()) return
     setSubStatus('idle')
@@ -145,12 +141,11 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
   }
 
   return (
-    <main className="min-h-screen bg-[var(--void)] text-white pt-24 pb-16">
+    <main className="min-h-screen bg-[var(--void)] text-white pt-20 pb-16">
       <div className="px-4 max-w-7xl mx-auto">
         <div className="text-center mb-6">
-          <p className="text-xs tracking-[3px] uppercase font-bold text-gray-300">Pulse</p>
-          <h1 className="mt-2 text-3xl md:text-5xl font-black">Robotics Intelligence Briefing</h1>
-          <p className="mt-2 text-zinc-300">What happened in robotics this week, and why it matters — in plain English.</p>
+          <h1 className="mt-2 text-3xl md:text-5xl font-black">Robotics news</h1>
+          <p className="mt-2 text-zinc-300">Our own short weekly brief, then the latest from robotics sites around the world.</p>
           {data?.lastUpdated && (
             <p className="mt-1 text-xs text-zinc-500" suppressHydrationWarning>
               Updated {timeAgo(data.lastUpdated)}.
@@ -160,51 +155,11 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
 
         {children}
 
-        {/* Trending bar */}
-        {data && data.trending.length > 0 && (
-          <div className="mb-6 overflow-x-auto -mx-4 px-4">
-            <div className="flex gap-2 whitespace-nowrap">
-              {data.trending.map(t => (
-                <button
-                  key={t.topic}
-                  onClick={() => setFilter(t.topic)}
-                  className={`text-xs font-bold px-3 py-2 rounded-full border ${
-                    filter === t.topic ? 'bg-amber-500 text-black border-amber-500'
-                                       : 'border-white/15 bg-white/[0.04] text-zinc-200 hover:border-amber-400/40'
-                  }`}
-                >
-                  {TOPIC_LABELS[t.topic] || t.topic} · 🔥 {t.count}
-                  {t.momentum === 'rising' && <span className="text-emerald-300 ml-1">↑</span>}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
           {/* Main feed */}
           <div>
             {/* The India spotlight that used to open this page lives on /india now;
                 a worldwide news page leads with what matters worldwide. */}
-
-            {/* Breaking / Trending */}
-            {breakingOrTrending.length > 0 && (
-              <section className="mb-7">
-                <h2 className="text-xs uppercase tracking-widest font-black text-red-300 mb-3">🔥 Breaking / Trending</h2>
-                <div className="grid grid-cols-1 gap-3">
-                  {breakingOrTrending.map(a => (
-                    <ArticleRow key={a.id} article={a} styles={data?.sourceStyles ?? {}}
-                      expanded={expanded.has(a.id)}
-                      onToggle={() => setExpanded(prev => {
-                        const next = new Set(prev); if (next.has(a.id)) next.delete(a.id); else next.add(a.id); return next
-                      })}
-                      onSave={toggleSave}
-                      saved={savedIds.includes(a.id)}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
 
             {/* Source filter */}
             <div className="mb-3 flex gap-2 flex-wrap items-center">
@@ -226,13 +181,6 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
               {Object.entries(TOPIC_LABELS).map(([k, label]) => (
                 <button key={k} onClick={() => setFilter(k)} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === k ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}>{label}</button>
               ))}
-              <div className="ml-auto flex items-center gap-2 text-xs">
-                <span className="text-zinc-400">Sort:</span>
-                <select value={sort} onChange={e => setSort(e.target.value as 'latest' | 'trending')} className="bg-black/40 border border-white/15 rounded-lg px-2 py-1 text-zinc-200">
-                  <option value="latest">Latest</option>
-                  <option value="trending">Trending only</option>
-                </select>
-              </div>
             </div>
 
             {/* Saved toggle */}
@@ -245,7 +193,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
               {!data && [...Array(5)].map((_, i) => <Skeleton key={i} />)}
               {data && (showSaved
                 ? data.articles.filter(a => savedIds.includes(a.id))
-                : filtered
+                : filtered.slice(0, shown)
               ).map(a => (
                 <ArticleRow
                   key={a.id} article={a} styles={data.sourceStyles}
@@ -257,6 +205,9 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
                   saved={savedIds.includes(a.id)}
                 />
               ))}
+              {data && !showSaved && filtered.length > shown && (
+                <button type="button" onClick={() => setShown((n) => n + 15)} className="r2-btn r2-btn--ghost">Show more news</button>
+              )}
               {data && filtered.length === 0 && (
                 <p className="text-zinc-500 text-center py-10">No articles match this filter.</p>
               )}
@@ -374,7 +325,6 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
         <span className="text-[10px] text-zinc-500">·</span>
         <span className="text-[10px] text-gray-300 font-bold">{TOPIC_LABELS[a.topic] || a.topic}</span>
         <span title="sentiment" className="text-base">{SENTIMENT_EMOJI[a.sentiment]}</span>
-        {a.isBreaking  && <span className="text-[9px] font-bold uppercase tracking-widest bg-red-500 text-white rounded px-1.5 py-0.5">BREAKING</span>}
         {a.isTrending  && <span className="text-[9px] font-bold uppercase tracking-widest bg-orange-500 text-black rounded px-1.5 py-0.5">TRENDING</span>}
         <span className="ml-auto text-[10px] text-zinc-500" suppressHydrationWarning>{timeAgo(a.publishedAt)} · {a.readingTime} min</span>
       </div>

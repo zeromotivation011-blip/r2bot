@@ -106,11 +106,14 @@ function RobotsIndexInner() {
 
       <section className="bg-[var(--void)] px-4 pb-6">
         <div className="mx-auto max-w-6xl">
+          <details className="r2-more" open={tags.length > 0 || undefined}>
+            <summary>More filters: country, job, type</summary>
           <RobotTagFilter
             selected={tags}
             onToggle={(t) => setTags((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]))}
             onClear={() => setTags([])}
           />
+          </details>
         </div>
       </section>
 
@@ -239,6 +242,8 @@ function HallOfFameTicker() {
 function RobotVsRobotFeatured() {
   const [seed, setSeed] = useState(0);
   const pair = useMemo(() => {
+    // The first pair is fixed, so the server and the browser draw the same one.
+    if (seed === 0) return [ROBOTS[0], ROBOTS[1]];
     const shuffled = [...ROBOTS].sort(() => Math.random() - 0.5);
     return [shuffled[0], shuffled[1]];
   }, [seed]);

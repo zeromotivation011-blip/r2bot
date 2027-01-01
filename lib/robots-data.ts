@@ -92,9 +92,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: "Spot is a robot dog that walks into places that would hurt you, sees what's there, and walks back out.",
     wowFactors: [
-      'It can climb stairs faster than you can run down them.',
-      'BP, NASA, and SpaceX use it to patrol their most dangerous sites.',
-      'It famously danced to "Do You Love Me" — the video has 60M+ views.',
+      'It climbs stairs and steps up to 30 cm high without wheels or tracks.',
+      'Companies send it on inspection rounds in factories, power plants and building sites.',
+      'Boston Dynamics filmed it dancing to "Do You Love Me", and the video spread around the world.',
     ],
     howItWorksSteps: [
       'Four cameras on every side build a 3D map of the world as Spot walks.',
@@ -104,7 +104,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'When the battery dips, Spot walks itself to a charging dock and recharges.',
     ],
     popCulture: 'NYPD trialed Spot (briefly, controversially). It appears in BTS music videos, Korean dance routines, and a 2024 Coca-Cola ad.',
-    teamBehind: "Marc Raibert, who founded Boston Dynamics in 1992, drove Spot's hydraulic-to-electric pivot. Robert Playter is now CEO. Hyundai owns the company since 2020.",
+    teamBehind: "Marc Raibert, who founded Boston Dynamics in 1992, drove Spot's hydraulic-to-electric pivot. Robert Playter led the company until February 2026, and Rohit Prasad became CEO in October 2026. Hyundai is the main owner.",
     description:
       "Spot is the world's most widely deployed commercial quadruped robot. Boston Dynamics placed over 150 units through an early-adopter lease program before opening general sales in the United States on 16 June 2020, when the Spot Explorer kit, with two batteries, a charger and a tablet controller, listed at US$74,500. The current robot weighs 33.8 kg with its battery, walks at up to 1.6 m/s, carries up to 20.4 kg of payload, climbs 30 cm steps and 30-degree slopes, is rated IP54 and runs about 90 minutes on a 564 Wh pack. Customers bolt on cameras, thermal sensors, gas detectors or the Spot Arm, then program autonomous inspection routes through the SDK; Boston Dynamics says more than 1,500 Spots are now in customer hands at construction sites, power stations, factories and research labs. Spot descends from BigDog and the 2016 SpotMini, and it created a new category: the commercial mobile inspection robot.",
     specs: { height: '61 cm walking (52 to 70 cm)', weight: '33.8 kg with battery', speed: '1.6 m/s', payload: '20.4 kg max', battery: '90 min average, 564 Wh' },
@@ -150,7 +150,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'active',
     oneLiner: "The world's most agile humanoid — does parkour, backflips, and box-stacking in factories.",
-    hookLine: 'It learned to do a backflip. Now it works in a BMW car factory.',
+    hookLine: 'It learned to do a backflip. Now it is being tested on real work in a Hyundai car plant.',
     statChips: [
       { icon: '📅', text: 'Born 2013' },
       { icon: '🦾', text: '56 DoF (electric)' },
@@ -158,8 +158,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Atlas is a robot the size of a person that walks, runs, jumps, and now picks up car parts in a real factory.',
     wowFactors: [
-      'It does backflips and parkour — moves no other humanoid can match.',
-      'In 2024 it became the first humanoid to do paid work in a real factory (Hyundai).',
+      'The older hydraulic Atlas became famous for backflips and parkour.',
+      'The electric Atlas has been tested sorting parts at a Hyundai plant in the US state of Georgia.',
       "It plans whole-body motion 500 times per second, every step it takes.",
     ],
     howItWorksSteps: [
@@ -170,7 +170,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'A learning system improves performance with each demonstration.',
     ],
     popCulture: 'Atlas backflip videos rack up tens of millions of views. Featured in Tesla, BMW, and Hyundai keynotes; cameos in The Late Show and Wired.',
-    teamBehind: 'Marc Raibert (founder, now Chairman) defined Atlas. Robert Playter (CEO, ex-Olympic gymnast) led its agility era. Hyundai acquired Boston Dynamics for about US$1.1 billion in 2021.',
+    teamBehind: 'Marc Raibert, who founded the company, started the work that led to Atlas. Robert Playter led the company until February 2026, and Rohit Prasad became CEO in October 2026. Hyundai acquired Boston Dynamics for about US$1.1 billion in 2021.',
     description:
       "Boston Dynamics Atlas is the best-known research humanoid in the world. The original hydraulic Atlas debuted in 2013 and spent a decade performing parkour, backflips and dance routines that drew tens of millions of views, before Boston Dynamics retired it on 16 April 2024. The next day the company unveiled an all-electric Atlas built for work rather than demos. The electric robot stands 1.9 m tall, weighs 90 kg, has 56 degrees of freedom with continuous-rotation joints that let its head and hips swivel 180 degrees, reaches 2.3 m, lifts 50 kg instantaneously or 30 kg sustained, and runs about four hours on a battery it can swap itself. Hyundai, which acquired Boston Dynamics for about US$1.1 billion in 2021, is the first customer: Atlas is taking its first steps into a Hyundai facility for field testing on real-world parts-sequencing tasks, the stage between laboratory demonstrations and a production job.",
     specs: { height: '1.9 m (electric Atlas)', weight: '90 kg', payload: '50 kg instant, 30 kg sustained', battery: '4 h, self-swappable', reach: '2.3 m', dof: '56' },
@@ -414,7 +414,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'retired',
     oneLiner: "Honda's iconic walking humanoid — the most advanced bipedal robot of its decade.",
-    hookLine: 'It took Honda 15 years of secret research before they showed the world.',
+    hookLine: 'Honda worked on walking robots for 14 years before it showed the world ASIMO.',
     statChips: [
       { icon: '📅', text: '2000–2018' },
       { icon: '🤫', text: '14 years secret R&D' },
@@ -422,8 +422,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'ASIMO is the friendly white humanoid Honda built to prove a robot could walk like a person — and it did, on tour, for two decades.',
     wowFactors: [
-      'Honda spent ~$1 billion on Project E in secret from 1986 to 2000.',
-      'It famously tripped on stage in 2006 — the most-viewed humanoid robot video of the decade.',
+      'The work began in 1986 with E0, a pair of legs that needed several seconds for each step.',
+      'It once fell on a staircase during a live show in 2006, which reminded everyone how hard walking is.',
       'Only ~100 ASIMOs were ever built; each cost approximately $1 million.',
     ],
     howItWorksSteps: [
@@ -480,7 +480,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'active',
     oneLiner: "Tesla's general-purpose humanoid robot — targeted to cost under $20,000.",
-    hookLine: 'It works 22 hours a day in a Tesla factory. No salary. No complaints.',
+    hookLine: 'Tesla wants to build a humanoid the way it builds cars: in very large numbers.',
     statChips: [
       { icon: '🎯', text: 'Target: <$20K' },
       { icon: '🦾', text: '28 actuators' },
@@ -678,7 +678,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'active',
     oneLiner: "Figure AI's second-generation humanoid — already working in BMW's South Carolina factory.",
-    hookLine: 'It works on the BMW assembly line. The factory pays Figure by the part.',
+    hookLine: 'It has been tested on real work in a BMW car factory.',
     statChips: [
       { icon: '🏭', text: 'BMW factory' },
       { icon: '💰', text: '$2.6B valuation' },
@@ -686,7 +686,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Figure 02 is the first humanoid robot to actually get paid for factory work — and it talks to you in OpenAI voice.',
     wowFactors: [
-      'First humanoid to do real factory work alongside humans (BMW Spartanburg).',
+      'It was tried out at the BMW plant in Spartanburg, USA, fitting sheet-metal parts.',
       'Microsoft, OpenAI, Bezos, and NVIDIA all invested in the 2024 round.',
       'Conversational voice powered by OpenAI GPT models, embedded in the robot.',
     ],
@@ -818,7 +818,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: "Pepper is a 120-cm humanoid robot designed to live with humans — it looks at your face, hears your voice tone, and tries to be your friend.",
     wowFactors: [
-      'First humanoid robot designed to live and interact with humans.',
+      'It was designed to talk with people, not to lift or carry things.',
       'Two Peppers were "married" in a Tokyo Shinto ceremony in 2015 as a publicity stunt.',
       'SoftBank deployed Pepper across 2,000+ enterprise sites — banks, hotels, schools.',
     ],
@@ -1008,7 +1008,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'active',
     oneLiner: "ISRO's space-qualified female humanoid — built to fly on India's Gaganyaan crewed mission.",
-    hookLine: "India's first space astronaut robot — she speaks six languages and is about to fly to space.",
+    hookLine: "India's half-humanoid robot, built to fly on test flights before Indian astronauts do.",
     statChips: [
       { icon: '🇮🇳', text: 'ISRO-built' },
       { icon: '🚀', text: 'Gaganyaan mission' },
@@ -1415,7 +1415,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Mitra is a wheeled social robot designed in India for Indian customer-facing contexts — hospitals, hotels, retail floors.',
     wowFactors: [
       'Mitra speaks Hindi, English, Telugu, Tamil and Kannada — and switches between them mid-conversation.',
-      'It was the first robot to greet a sitting US presidential family member on Indian soil.',
+      'It greeted Prime Minister Modi and Ivanka Trump at a summit in Hyderabad in 2017.',
       'A standard Mitra deployment costs roughly one-third of an equivalent Pepper setup.',
     ],
     howItWorksSteps: [

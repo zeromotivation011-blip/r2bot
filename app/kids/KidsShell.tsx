@@ -148,13 +148,15 @@ function KidsShellInner({ children }: { children: React.ReactNode }) {
         }
         .kids-main {
           position: relative; z-index: 1;
-          padding-bottom: 60px;
+          padding-bottom: 110px;
         }
         @media (max-width: 640px) {
-          .kids-nav { padding: 10px 12px; }
+          .kids-nav { padding: 8px 10px; gap: 6px; }
+          .kids-nav-links { flex-wrap: nowrap; }
+          .kids-nav-brand { display: none; }
           .kids-nav-brand-text { display: none; }
-          .kids-nav-link { padding: 0 10px; font-size: 13px; }
-          .kids-nav-stars { padding: 8px 10px; font-size: 13px; }
+          .kids-nav-link { padding: 0 9px; font-size: 13px; white-space: nowrap; }
+          .kids-nav-stars { padding: 8px 10px; font-size: 13px; white-space: nowrap; }
         }
         .kids-voice-toggle {
           position: fixed;

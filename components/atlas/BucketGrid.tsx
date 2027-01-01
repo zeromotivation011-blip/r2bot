@@ -40,7 +40,7 @@ export function BucketGrid({
           margin: '0 0 12px',
         }}
       >
-        Explore by bucket
+        Browse by area
       </p>
       <div
         style={{

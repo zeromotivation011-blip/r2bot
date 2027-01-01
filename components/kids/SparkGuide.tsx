@@ -90,7 +90,7 @@ export function SparkGuide() {
       style={{
         position: 'fixed',
         right: 16,
-        bottom: 88,
+        bottom: 'calc(16px + var(--tabs, 0px))',
         zIndex: 60,
       }}
     >
