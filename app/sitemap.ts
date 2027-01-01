@@ -17,6 +17,7 @@ import { listPublishedCourses, hasVideo } from '@/lib/courses';
 import { loadLessonNote } from '@/lib/course-notes';
 import { GROUP_UPDATED, PAGE_UPDATED, pageUpdated as at } from '@/lib/content-dates';
 import { WEEKLY } from '@/lib/weekly';
+import { LESSONS, lessonPath } from '@/lib/lessons';
 import { ATLAS_ROBOTS_REDIRECTED } from '@/lib/canonical-map';
 import { getAllDailyLifeArticles } from '@/lib/daily-life-articles/loader';
 import { listTranslations, atlasPath } from '@/lib/atlas-i18n';
@@ -172,8 +173,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/app`, lastModified: at('/app'), changeFrequency: 'yearly' as const, priority: 0.5 },
     { url: `${BASE}/history`, lastModified: at('/history'), changeFrequency: 'yearly' as const, priority: 0.7 },
     { url: `${BASE}/explore`, lastModified: at('/explore'), changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${BASE}/learn/how-a-drone-hovers`, lastModified: at('/learn/how-a-drone-hovers'), changeFrequency: 'monthly' as const, priority: 0.8 },
-    { url: `${BASE}/hi/learn/how-a-drone-hovers`, lastModified: at('/hi/learn/how-a-drone-hovers'), changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...LESSONS.flatMap((l) => (['en', 'hi'] as const).map((lang) => ({ url: `${BASE}${lessonPath(l.slug, lang)}`, lastModified: at(lessonPath(l.slug, lang)), changeFrequency: 'monthly' as const, priority: lang === 'en' ? 0.8 : 0.7 }))),
     ...WEEKLY.map((w) => ({ url: `${BASE}/news/weekly/${w.slug}`, lastModified: new Date(w.date), changeFrequency: 'yearly' as const, priority: 0.7 })),
     { url: `${BASE}/learn/ros2-cheatsheet`, lastModified: at('/learn/ros2-cheatsheet'), changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${BASE}/compare`, lastModified: at('/compare'), changeFrequency: 'monthly' as const, priority: 0.7 },

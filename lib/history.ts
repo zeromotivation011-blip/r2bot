@@ -15,7 +15,7 @@ export const MOMENTS: Moment[] = [
     year: '1921', title: 'A play gives robots their name',
     what: 'Karel Čapek’s play R.U.R. was first performed in January 1921. Its workers were called robots, from the Czech word robota, which means forced labour. They were not metal machines. They were made of artificial flesh.',
     today: 'We still use his word, and we still argue about his question: what happens when the machines do all the work?',
-    link: { label: 'What is a robot?', href: '/shorts/what-is-a-robot' },
+    link: { label: 'What makes a machine a robot?', href: '/learn/what-makes-a-robot' },
     sources: [{ name: 'MIT Press Reader', url: 'https://thereader.mitpress.mit.edu/origin-word-robot-rur' }],
   },
   {

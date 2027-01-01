@@ -86,7 +86,7 @@ export default function WorldMapClient() {
       <header className="wm-header">
         <Link href="/kids" className="wm-back" aria-label="Back to home">‹ Back</Link>
         <h1 className="wm-title">Robot World</h1>
-        <div className="wm-stars" aria-label={`${stars} stars`}>⭐ {stars} / 50</div>
+        <div className="wm-stars" aria-label={`${stars} stars`}>⭐ {stars}</div>
       </header>
 
       <div className="wm-canvas-wrap">

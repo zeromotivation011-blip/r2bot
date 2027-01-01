@@ -81,7 +81,7 @@ export default function ZoneClient() {
                 </div>
                 <Link
                   href={`/kids/world/${zone.id}/${l.id}`}
-                  className="play-btn"
+                  className="lvl-btn"
                   onClick={() => playSound('click')}
                 >
                   {done ? 'Replay' : isCurrent ? 'Play →' : 'Open'}
@@ -119,7 +119,7 @@ export default function ZoneClient() {
       <style jsx>{`
         .zone-root { min-height: 100vh; padding: 20px 16px 60px; }
         .zone-shell { max-width: 720px; margin: 0 auto; }
-        .back-btn {
+        .zone-root :global(.back-btn) {
           display: inline-block;
           min-height: 48px;
           padding: 0 16px;
@@ -183,7 +183,7 @@ export default function ZoneClient() {
           border: 1px solid #4c1d95;
         }
         .chip-done { background: #10b981; color: #022c22; border-color: #065f46; }
-        .play-btn {
+        .zone-root :global(.lvl-btn) {
           min-height: 56px;
           padding: 0 18px;
           background: linear-gradient(135deg, #FF8A4C, #FC6818);

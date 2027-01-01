@@ -179,7 +179,7 @@ Replaces the four-link menu of 30 Dec 2026. Do not add menu items without his ap
 - The app (Ravi, 2 Jan 2027): one app, R2BOT, is the whole website, with Kids inside it. `components/app/AppShell.tsx`
   shows bottom tabs when opened as an app, `public/sw.js` keeps opened pages readable offline, and the Android
   wrapper (`in.r2bot.app`) is verified by `public/.well-known/assetlinks.json`. No analytics inside the app.
-Model lesson: `components/lesson/DroneLesson.tsx`. Kept out of search: /zh, /lab, /showcase, /challenge,
+Path lessons: text in `lib/lessons.ts`, one component `components/lesson/Lesson.tsx`. Small simulators: `components/sims/` (run `npx tsx scripts/check-sims.ts` after any change; it also fails on missing Hindi). Kept out of search: /zh, /lab, /showcase, /challenge,
 /workspace, /copilot. Hosting is Cloudflare (branch `cloudflare-live` deploys); the Vercel lines in this file are history.
 
 ---

@@ -99,7 +99,7 @@ export function LineFollowerVisual() {
   return (
     <div className="r2-card" style={{ padding: 16 }}>
       <p className="m-0 mb-3 font-semibold">Your challenge: finish one full lap without losing the black line.</p>
-      <canvas ref={canvas} width={W} height={H} role="img" aria-label="A small robot following a black line around a track" className="block w-full rounded-xl" />
+      <canvas ref={canvas} width={W} height={H} role="img" aria-label="A small robot following a black line around a track" className="r2-stage block w-full rounded-xl" />
       <p role="status" className={`my-3 min-h-[3rem] ${view === 'win' ? 'font-semibold text-emerald-400' : view === 'lost' ? 'font-semibold text-amber-300' : 'text-slate-300'}`}>{SAY[view]}</p>
       <div className="mb-3 flex flex-wrap gap-6 text-sm text-slate-300">
         <p className="m-0"><span>Last lap</span> <strong className="text-white">{lap ? `${lap.toFixed(1)} s` : '–'}</strong></p>

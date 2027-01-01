@@ -51,6 +51,46 @@ export const SIMULATOR_USES: Record<'en' | 'hi', Record<SimulatorId, SimulatorUs
       withIt: 'A small robot can carry parts along a painted line, find its own way round bends and come back to the middle after every small mistake.',
       withoutIt: 'It drives straight and leaves the line at the first bend. With steering that is too weak for its speed, it turns too late and gets lost.',
     },
+    'gear-ratio': {
+      withIt: 'A small, light motor can lift a heavy arm or push a robot up a ramp. The gear trades speed the robot does not need for strength it does.',
+      withoutIt: 'The motor stalls. It stands still, draws a lot of current and gets hot, and the arm never moves.',
+    },
+    'distance-sensor': {
+      withIt: 'The robot knows how far the wall is, and starts braking early enough for its speed. Parking sensors in cars use the same echo.',
+      withoutIt: 'It finds the wall by hitting it. Or it knows the distance but brakes at the same point at every speed, and crashes when it goes fast.',
+    },
+    'two-wheel-robot': {
+      withIt: 'Two motors are enough to go forward, turn and even spin on the spot. Robot vacuums and many delivery robots move this way.',
+      withoutIt: 'A robot with one drive speed for both wheels can only go straight. It needs a separate steering part, like a car, and cannot turn round in a narrow corridor.',
+    },
+    'self-balancing-robot': {
+      withIt: 'A tall, narrow robot can stand on two wheels, take a push and recover. Walking robots solve a harder version of the same problem.',
+      withoutIt: 'The robot needs a wide, heavy base to stay up, or it falls at the first bump.',
+    },
+    'robot-vacuum': {
+      withIt: 'With a map and planned rows, the robot visits each spot once, finishes sooner and can go back to its charger.',
+      withoutIt: 'It cleans the middle of the room many times while one corner stays dirty, and the battery may run out first.',
+    },
+    'teach-a-robot': {
+      withIt: 'With varied examples the robot can sort fruit it has never seen before, without anyone writing a rule for each one.',
+      withoutIt: 'If it has seen only red apples, it calls a green apple a banana, and it cannot tell you that it is unsure.',
+    },
+    'robot-battery': {
+      withIt: 'The robot finishes its round and comes home, because its speed, load and battery were chosen together.',
+      withoutIt: 'It stops halfway with a parcel on board. Or it carries a battery so large that it has less room for the job.',
+    },
+    'line-detection': {
+      withIt: 'The robot finds the line in sun and in shade, because it compares each spot with what is around it.',
+      withoutIt: 'A robot tuned in a bright room takes the first shadow for a line and drives off the path.',
+    },
+    'robot-gripper': {
+      withIt: 'One hand can pack eggs, cups and bottles, because it squeezes just enough for each.',
+      withoutIt: 'A fixed squeeze drops the heavy bottle or breaks the egg. There is often no single setting that suits everything.',
+    },
+    'robot-swarm': {
+      withIt: 'Many cheap robots can search a field or fly a light show together. If one fails, the others carry on.',
+      withoutIt: 'One leader has to control everyone. If it breaks or loses its signal, the whole group stops.',
+    },
   },
   hi: {
     pid: {
@@ -96,6 +136,46 @@ export const SIMULATOR_USES: Record<'en' | 'hi', Record<SimulatorId, SimulatorUs
     'line-follower': {
       withIt: 'छोटा रोबोट ज़मीन पर बनी लाइन के सहारे सामान पहुँचा सकता है, मोड़ खुद पार कर सकता है और हर छोटी चूक के बाद बीच में लौट आता है।',
       withoutIt: 'वह सीधा चलता है और पहले ही मोड़ पर लाइन छोड़ देता है। रफ़्तार के मुकाबले मोड़ने की ताकत कम हो, तो वह देर से मुड़ता है और भटक जाता है।',
+    },
+    'gear-ratio': {
+      withIt: 'छोटी और हल्की मोटर भी भारी बाँह उठा सकती है या रोबोट को ढलान पर चढ़ा सकती है। गियर फ़ालतू रफ़्तार देकर ज़रूरी ताकत देता है।',
+      withoutIt: 'मोटर अटक जाती है। वह रुकी रहती है, बहुत करंट खींचती है, गर्म होती है और बाँह हिलती तक नहीं।',
+    },
+    'distance-sensor': {
+      withIt: 'रोबोट को पता होता है कि दीवार कितनी दूर है और वह अपनी रफ़्तार के हिसाब से समय पर ब्रेक लगाता है। कारों के पार्किंग सेंसर भी यही गूँज इस्तेमाल करते हैं।',
+      withoutIt: 'उसे दीवार का पता टकराकर चलता है। या वह हर रफ़्तार पर एक ही जगह ब्रेक लगाता है और तेज़ चलने पर टकरा जाता है।',
+    },
+    'two-wheel-robot': {
+      withIt: 'आगे बढ़ने, मुड़ने और अपनी जगह घूमने के लिए दो मोटर काफ़ी हैं। रोबोट वैक्यूम और कई डिलीवरी रोबोट ऐसे ही चलते हैं।',
+      withoutIt: 'दोनों पहियों की एक ही रफ़्तार हो, तो रोबोट सिर्फ़ सीधा चल सकता है। उसे कार जैसा अलग स्टीयरिंग चाहिए और वह तंग गलियारे में घूम नहीं सकता।',
+    },
+    'self-balancing-robot': {
+      withIt: 'ऊँचा और पतला रोबोट दो पहियों पर खड़ा रह सकता है और धक्का खाकर भी संभल जाता है। चलने वाले रोबोट इसी सवाल का कठिन रूप हल करते हैं।',
+      withoutIt: 'रोबोट को खड़ा रहने के लिए चौड़ा और भारी आधार चाहिए, वरना वह पहले ही झटके में गिर जाता है।',
+    },
+    'robot-vacuum': {
+      withIt: 'नक्शे और कतारों के साथ रोबोट हर जगह एक बार जाता है, जल्दी काम पूरा करता है और चार्जर तक लौट सकता है।',
+      withoutIt: 'वह कमरे के बीच का हिस्सा कई बार साफ़ करता है, जबकि एक कोना गंदा रह जाता है, और बैटरी पहले ख़त्म हो सकती है।',
+    },
+    'teach-a-robot': {
+      withIt: 'अलग-अलग उदाहरण मिलें, तो रोबोट ऐसे फल भी छाँट सकता है जो उसने पहले नहीं देखे, और हर फल के लिए नियम लिखना नहीं पड़ता।',
+      withoutIt: 'अगर उसने सिर्फ़ लाल सेब देखे हैं, तो वह हरे सेब को केला कहेगा, और यह भी नहीं बताएगा कि उसे पक्का नहीं पता।',
+    },
+    'robot-battery': {
+      withIt: 'रोबोट अपना चक्कर पूरा करके लौट आता है, क्योंकि उसकी रफ़्तार, वज़न और बैटरी साथ में सोचकर चुनी गई थीं।',
+      withoutIt: 'वह पार्सल लिए बीच रास्ते में रुक जाता है। या इतनी बड़ी बैटरी ढोता है कि काम के लिए जगह ही नहीं बचती।',
+    },
+    'line-detection': {
+      withIt: 'रोबोट धूप और छाया दोनों में लाइन खोज लेता है, क्योंकि वह हर जगह की तुलना उसके आसपास से करता है।',
+      withoutIt: 'तेज़ रोशनी वाले कमरे में सेट किया गया रोबोट पहली छाया को ही लाइन समझकर रास्ता छोड़ देता है।',
+    },
+    'robot-gripper': {
+      withIt: 'एक ही हाथ अंडे, कप और बोतलें पैक कर सकता है, क्योंकि वह हर चीज़ को बस ज़रूरत भर दबाता है।',
+      withoutIt: 'एक ही तय दबाव से भारी बोतल गिर जाती है या अंडा टूट जाता है। अक्सर कोई एक सेटिंग सबके लिए सही नहीं होती।',
+    },
+    'robot-swarm': {
+      withIt: 'कई सस्ते रोबोट मिलकर खेत में खोज कर सकते हैं या रोशनी का शो दिखा सकते हैं। एक ख़राब हो, तो बाकी काम करते रहते हैं।',
+      withoutIt: 'एक मुखिया को सबको चलाना पड़ता है। वह ख़राब हो या उसका सिग्नल टूटे, तो पूरा झुंड रुक जाता है।',
     },
   },
 }

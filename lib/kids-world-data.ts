@@ -1,5 +1,6 @@
 // lib/kids-world-data.ts
-// Robot World — 6 zones, 14 levels, 6 boss challenges, 6 robot parts.
+// Robot World — 6 zones, 18 levels, 6 boss challenges, 6 robot parts.
+// Facts told to children must be true and checkable: no numbers without a source.
 // Ages 5-14. Indian context. No jargon.
 
 export type SparkMood = 'happy' | 'excited' | 'thinking' | 'proud' | 'surprised'
@@ -133,7 +134,7 @@ const sparkGarden: KidsZone = {
       analogy:
         "You know how your pressure cooker whistles by itself when the food is ready? It got instructions (the whistle setting) and does its job on its own. That's like a robot!",
       realRobotExample:
-        'The dishwasher at fancy restaurants — it washes 500 plates a night all by itself!',
+        'A robot vacuum: you press one button, and it finds its own way around the room.',
       activities: [
         {
           type: 'spot-the-robot',
@@ -162,7 +163,7 @@ const sparkGarden: KidsZone = {
       ],
       starReward: 3,
       funFact:
-        'South Korea has 1,012 robots for every 10,000 workers. India has 4. YOU could help change that! 🇮🇳',
+        'India has sent a robot to the Moon! A small rover called Pragyan drove there in 2023. 🇮🇳',
       sparkSays: [
         "Hi! I'm SPARK! I'm a robot — and today YOU'RE going to learn what that means!",
         'Psst… your pressure cooker is kind of a robot! Shh, don\'t tell it I said that.',
@@ -199,10 +200,10 @@ const sparkGarden: KidsZone = {
         },
       ],
       starReward: 3,
-      funFact: "A robot's camera can see in complete darkness using infrared — like a superpower you don't have! 😎",
+      funFact: 'Bats find their way in the dark by listening to echoes. Some robots do the same! 🦇',
       sparkSays: [
         'Did you know I have a camera, microphone AND ultrasonic sensor? I am basically a superhero!',
-        "Your nose can smell samosas from two streets away — a gas sensor smells things YOU can't even smell.",
+        'Your nose can smell samosas. A gas sensor can notice some gases that you cannot smell.',
       ],
     },
     {
@@ -239,7 +240,7 @@ const sparkGarden: KidsZone = {
       ],
       starReward: 3,
       funFact:
-        'The robot arm that builds iPhones moves with 0.01mm precision — 10× thinner than a human hair! 🤯',
+        'You have hundreds of muscles to move your body. Many robot arms have just six motors! 💪',
       sparkSays: [
         'I have 6 motors just to move my arm! How many can you count in your body?',
         'Every whirring sound from a machine — that\'s a motor at work! Listen for them today!',
@@ -282,7 +283,7 @@ const robotHome: KidsZone = {
         'You live with robots every day — pressure cooker, mixer grinder, washing machine, microwave. They each get instructions and do their job without you doing it manually every time.',
       analogy:
         "Your amma's washing machine: she puts clothes in, sets temperature, presses start. The machine does the rest — wash, rinse, spin — all by itself. That IS a robot.",
-      realRobotExample: 'The world\'s most used household robot is the washing machine — 700 million homes have one!',
+      realRobotExample: 'A washing machine feels how much water is inside, then decides when to wash, rinse and spin.',
       activities: [
         {
           type: 'spot-the-robot',
@@ -297,7 +298,7 @@ const robotHome: KidsZone = {
         },
       ],
       starReward: 3,
-      funFact: 'The average Indian home has 8–12 robots. You\'re already living in a robot house! 🏠🤖',
+      funFact: 'People do not all agree on what counts as a robot. Some say a dishwasher does. What do you think? 🤔',
       sparkSays: [
         'Your washing machine is my COUSIN!',
         'I bet your pressure cooker has been working harder than me all morning!',
@@ -348,11 +349,44 @@ const robotHome: KidsZone = {
       ],
       starReward: 4,
       funFact:
-        'An Arduino brain makes 16 MILLION decisions per second. Your brain makes about 100 decisions per second. Robot wins on speed — you win on wisdom! 😄',
+        'The clock inside an Arduino UNO ticks 16 million times every second! ⏱️',
       sparkSays: [
-        'My brain runs at 16 million cycles per second — but I still can\'t beat you at chess!',
+        'My brain is fast at counting. You are better at ideas!',
         'SENSE → THINK → ACT. That\'s literally how I work. Now you know my secret!',
       ],
+    },
+    {
+      id: 'robot-rules',
+      title: 'Same Every Time',
+      emoji: '🔁',
+      duration: '5 min',
+      storyHook: 'Spark made tea five times. Every cup was exactly the same. How?',
+      conceptName: 'Robots follow rules',
+      laymanExplanation:
+        'A robot does the same steps in the same way every time. That is great for boring jobs, but it does not notice when something odd happens unless you tell it.',
+      analogy:
+        'Think of a song on repeat. It never gets tired and never changes. But it also does not know if you have left the room.',
+      realRobotExample:
+        'In many car factories, robot arms join metal parts at the same spots on car after car.',
+      activities: [
+        {
+          type: 'drag-sort',
+          instruction: 'Who should do this job? Sort them!',
+          content: { items: ['Lift the same heavy box all day', 'Comfort a sad friend', 'Put a lid on every bottle', 'Think up a new game'], categories: ['Good for a robot', 'Good for a person'], answers: { 'Lift the same heavy box all day': 'Good for a robot', 'Comfort a sad friend': 'Good for a person', 'Put a lid on every bottle': 'Good for a robot', 'Think up a new game': 'Good for a person' } } satisfies DragSortContent,
+          successMessage: 'Yes! Robots are good at the same job again and again. People are good at caring and inventing.',
+          tryAgainMessage: 'Ask: is it the same every time? Then a robot can help.',
+        },
+        {
+          type: 'fill-blank',
+          instruction: 'Help Spark finish the sentence.',
+          content: { prompt: 'A robot puts lids on bottles. One bottle is missing. What does a simple robot do?', options: ['It puts a lid on nothing', 'It looks for the bottle', 'It asks for help'], correct: 0, hint: 'Nobody told it what to do when a bottle is missing.' } satisfies FillBlankContent,
+          successMessage: 'Right! It only follows its rules. Somebody has to add a rule for missing bottles.',
+          tryAgainMessage: 'Remember, a simple robot does only what it was told.',
+        },
+      ],
+      starReward: 4,
+      funFact: 'The word robot comes from a play from about a hundred years ago. It comes from a Czech word for hard, forced work.',
+      sparkSays: ['I never get bored. But I also never get jokes!', 'If something strange happens, I need a rule for it.'],
     },
   ],
   bossChallenge: {
@@ -432,9 +466,75 @@ const buildItBay: KidsZone = {
       starReward: 5,
       funFact: 'The Mars Perseverance Rover has 17 cameras — more eyes than any creature on Earth OR Mars! 👁️×17',
       sparkSays: [
-        'Every robot ever made has my same 4 parts. Every. Single. One. We\'re all cousins!',
+        'Most robots have the same 4 parts as me. We are all cousins!',
         'A bee has sensors (eyes/antennae), brain, actuators (wings/legs), power (honey energy). Bees are biological robots! 🐝',
       ],
+    },
+    {
+      id: 'strong-gears',
+      title: 'Strong or Fast?',
+      emoji: '⚙️',
+      duration: '6 min',
+      storyHook: 'Spark cannot climb the hill. The motor is spinning, but the wheels are stuck!',
+      conceptName: 'Gears',
+      laymanExplanation:
+        'Gears are wheels with teeth. A small gear turning a big gear makes the robot slower but stronger.',
+      analogy:
+        'On a bicycle you use an easy gear to go uphill. Your feet go round many times and the wheel turns slowly, but you get up the hill.',
+      realRobotExample:
+        'Robot arms have gears inside their joints, so a small motor can lift something heavy.',
+      activities: [
+        {
+          type: 'drag-sort',
+          instruction: 'Which gears does each robot need?',
+          content: { items: ['Robot pulling a heavy cart', 'Robot racing on a flat track', 'Robot climbing a ramp', 'Robot chasing a ball'], categories: ['Strong gears', 'Fast gears'], answers: { 'Robot pulling a heavy cart': 'Strong gears', 'Robot racing on a flat track': 'Fast gears', 'Robot climbing a ramp': 'Strong gears', 'Robot chasing a ball': 'Fast gears' } } satisfies DragSortContent,
+          successMessage: 'Great choices! You cannot have the most strength and the most speed at the same time.',
+          tryAgainMessage: 'Is the job heavy or uphill? Then it needs strength.',
+        },
+        {
+          type: 'fill-blank',
+          instruction: 'What happens next?',
+          content: { prompt: 'A small gear turns a bigger gear. The bigger gear turns...', options: ['faster and weaker', 'slower and stronger', 'not at all'], correct: 1, hint: 'Think of the easy gear on a bicycle.' } satisfies FillBlankContent,
+          successMessage: 'Yes! Slower and stronger.',
+          tryAgainMessage: 'Think about your feet and the wheel on a steep hill.',
+        },
+      ],
+      starReward: 5,
+      funFact: 'A bicycle, a wall clock and a robot arm can all have gears in them.',
+      sparkSays: ['Small motor, big job? I use gears!', 'Strong or fast? Pick one. You cannot have the most of both.'],
+    },
+    {
+      id: 'gentle-hands',
+      title: 'Gentle Hands',
+      emoji: '🥚',
+      duration: '6 min',
+      storyHook: 'Spark wants to help make breakfast. First problem: the eggs!',
+      conceptName: 'Robot grippers',
+      laymanExplanation:
+        'A robot hand is called a gripper. It must hold hard enough so things do not slip, but softly enough so they do not break.',
+      analogy:
+        'You hold an egg softly and a hammer tightly. You do it without thinking. A robot has to be told.',
+      realRobotExample:
+        'Some robots that pick fruit have soft, bendy fingers so they do not bruise it.',
+      activities: [
+        {
+          type: 'match-pairs',
+          instruction: 'Match each thing to the best robot hand.',
+          content: { pairs: [{ left: '🥚 Egg', right: 'Soft fingers' }, { left: '📄 Sheet of glass', right: 'Suction cup' }, { left: '🔩 Steel nail', right: 'Magnet' }] } satisfies MatchPairsContent,
+          successMessage: 'Perfect! Different jobs need different hands.',
+          tryAgainMessage: 'What sticks to steel? What can hold something flat and smooth?',
+        },
+        {
+          type: 'sequence-builder',
+          instruction: 'Put the steps in order so the egg stays safe.',
+          content: { situation: 'Spark must move one egg to the bowl', correctOrder: ['Open the fingers and move to the egg', 'Close slowly until the fingers touch it', 'Hold softly and lift', 'Open the fingers over the bowl'] } satisfies SequenceBuilderContent,
+          successMessage: 'The egg is safe. Breakfast is saved!',
+          tryAgainMessage: 'You cannot lift before you hold. And hold before you let go!',
+        },
+      ],
+      starReward: 5,
+      funFact: 'Suction cups can lift flat, smooth things that are hard to hold with fingers.',
+      sparkSays: ['Too tight: crack! Too loose: splat!', 'My fingers feel how hard I am squeezing.'],
     },
   ],
   bossChallenge: {
@@ -474,7 +574,7 @@ const thinkTank: KidsZone = {
       analogy:
         "IF it rains → take umbrella. IF amma calls → answer FAST. IF dabbawala arrives → grab tiffin. Robots think the same way — just written as code.",
       realRobotExample:
-        "Ola dispatch: IF driver within 2 km AND rating > 4.5 → assign this driver. Millions of these IF-THEN checks per second!",
+        'A robot vacuum: IF it bumps into a chair, THEN it backs up and turns.',
       activities: [
         {
           type: 'fill-blank',
@@ -503,9 +603,9 @@ const thinkTank: KidsZone = {
       ],
       starReward: 5,
       funFact:
-        'Every time you open Amazon and see product recommendations — an AI runs 50+ IF-THEN checks about your history in milliseconds. You just learned how it works! 🛒',
+        'An automatic door uses a simple rule: IF someone is near, THEN open. 🚪',
       sparkSays: [
-        'I run about 10,000 IF-THEN checks every second. Right now I\'m checking: IF kid is learning → THEN feel proud! ✅',
+        'Right now I am checking: IF you are learning, THEN I feel proud! ✅',
         'When you dodged that ball earlier — that was IF ball_coming → THEN duck. Instant!',
       ],
     },
@@ -538,11 +638,44 @@ const thinkTank: KidsZone = {
       ],
       starReward: 4,
       funFact:
-        'The code running your YouTube app contains thousands of loops — one is running RIGHT NOW checking if you paused or liked the video. Loops never stop! 🔄',
+        'A traffic light is a loop: green, yellow, red, and then green again, all day long! 🚦',
       sparkSays: [
         'Loops changed everything in programming. Before loops: code for 100 plants was HUGE. After loops: 3 lines.',
         'I use a loop just to walk — left, right, left, right — REPEAT forever until I reach the destination!',
       ],
+    },
+    {
+      id: 'teach-by-examples',
+      title: 'Teach Spark With Pictures',
+      emoji: '🍎',
+      duration: '7 min',
+      storyHook: 'Spark has never seen fruit. You are the teacher today!',
+      conceptName: 'Learning from examples',
+      laymanExplanation:
+        'Some robots learn from examples instead of rules. You show them many pictures and tell them what each one is. Then they guess about new ones.',
+      analogy:
+        'You learned what a dog is by seeing many dogs: big, small, fluffy, spotty. Nobody gave you a list of rules.',
+      realRobotExample:
+        'Some farms use cameras that learned from thousands of pictures to sort ripe fruit from unripe fruit.',
+      activities: [
+        {
+          type: 'fill-blank',
+          instruction: 'What will Spark say?',
+          content: { prompt: 'You showed Spark only RED apples. Now it sees a GREEN apple. What might happen?', options: ['It always knows it is an apple', 'It may think it is not an apple', 'It turns the apple red'], correct: 1, hint: 'Spark has never seen a green one.' } satisfies FillBlankContent,
+          successMessage: 'Right! It only knows what it has seen.',
+          tryAgainMessage: 'Think about which pictures Spark has seen so far.',
+        },
+        {
+          type: 'fill-blank',
+          instruction: 'Be a good teacher!',
+          content: { prompt: 'Which set of pictures will teach Spark best?', options: ['The same red apple ten times', 'Red, green, big, small and cut apples', 'Only pictures of bananas'], correct: 1, hint: 'Different examples help the most.' } satisfies FillBlankContent,
+          successMessage: 'Excellent teaching! Many different examples work best.',
+          tryAgainMessage: 'Would one picture, shown ten times, teach you anything new?',
+        },
+      ],
+      starReward: 5,
+      funFact: 'A robot that learns from pictures can still be wrong, and it may not know that it is wrong. So people check.',
+      sparkSays: ['Show me lots of different ones!', 'If I get it wrong, maybe I have not seen one like that yet.'],
     },
   ],
   bossChallenge: {
@@ -582,7 +715,7 @@ const codeCave: KidsZone = {
       analogy:
         "Like giving an auto-rickshaw bhaiya directions: 'Straight, left at the temple, third building on the right.' Code is the same — step, step, step. No skipping!",
       realRobotExample:
-        'Scratch (made by MIT) is used by 100 million kids worldwide. NASA uses similar block-based tools to test satellite programs!',
+        'Scratch, made at MIT, lets you build programs from blocks just like these.',
       activities: [
         {
           type: 'mini-simulate',
@@ -607,17 +740,76 @@ const codeCave: KidsZone = {
             startHeading: 'right',
             hint: 'Go forward, then turn right, then forward again!',
           } satisfies MiniSimulateContent,
-          successMessage: 'You just used a TURN! That\'s how every self-driving car works!',
+          successMessage: 'You just used a TURN! Now your robot can go anywhere on the grid.',
           tryAgainMessage: 'Try turning when you reach the right column. Then go forward!',
         },
       ],
       starReward: 6,
       funFact:
-        'The average smartphone app has 50,000 lines of code. You just wrote your first 8 lines — only 49,992 to go! 😂',
+        'Scratch, the block-coding tool from MIT, is free, and children all over the world use it. 🐱',
       sparkSays: [
         'I moved because of YOUR code! You\'re my programmer now!',
-        'The first computer program was written in 1843 by Ada Lovelace — a woman! Before computers even existed! 🌟',
+        'In 1843 Ada Lovelace published what many call the first computer program, long before computers like ours! 🌟',
       ],
+    },
+    {
+      id: 'find-the-bug',
+      title: 'Catch the Bug',
+      emoji: '🐞',
+      duration: '8 min',
+      storyHook: 'Spark keeps bumping into the wall. There is a mistake hiding in the code!',
+      conceptName: 'Debugging',
+      laymanExplanation:
+        'A mistake in code is called a bug. Finding it and fixing it is called debugging. Everyone who writes code does it every day.',
+      analogy:
+        'If a friend gets lost on the way to your house, you do not build a new house. You find the wrong turn and fix it.',
+      realRobotExample:
+        'Before a rover on Mars gets its commands, people on Earth test them on a computer first, to catch mistakes.',
+      activities: [
+        {
+          type: 'fill-blank',
+          instruction: 'Find the bug!',
+          content: { prompt: 'Spark must go forward, turn RIGHT, go forward. The code says: 1 forward, 2 turn left, 3 forward. Which step has the bug?', options: ['Step 1', 'Step 2', 'Step 3'], correct: 1, hint: 'Compare each step with what Spark should do.' } satisfies FillBlankContent,
+          successMessage: 'You caught it! Change only that step.',
+          tryAgainMessage: 'Read the steps one by one. Which one does not match?',
+        },
+        {
+          type: 'mini-simulate',
+          instruction: 'Now drive round the wall to the star!',
+          content: { gridSize: 5, start: [0, 2], goal: [4, 2], startHeading: 'right', obstacles: [[2, 2], [2, 3]], hint: 'Go round the top of the wall.' } satisfies MiniSimulateContent,
+          successMessage: 'Round the wall and home! You tested, fixed and won.',
+          tryAgainMessage: 'Run it, see where it bumps, and fix only that step.',
+        },
+      ],
+      starReward: 6,
+      funFact: 'In 1947 engineers in the USA found a real moth stuck inside a computer and taped it into their notebook.',
+      sparkSays: ['Bugs are normal. Every programmer has them!', 'Run it. Watch it. Fix one thing. Run it again.'],
+    },
+    {
+      id: 'long-way-round',
+      title: 'The Crystal Path',
+      emoji: '💎',
+      duration: '8 min',
+      storyHook: 'The cave is full of crystals. One wrong step and... clink!',
+      conceptName: 'Planning a path',
+      laymanExplanation:
+        'Before it moves, a robot can plan the whole path in its head. Then it follows the plan step by step.',
+      analogy:
+        'Before you cross a stream on stones, you look and choose which stones to step on.',
+      realRobotExample:
+        'A robot vacuum with a map plans its rows before it starts cleaning.',
+      activities: [
+        {
+          type: 'mini-simulate',
+          instruction: 'Plan first, then go. Reach the star!',
+          content: { gridSize: 6, start: [0, 0], goal: [5, 5], startHeading: 'right', obstacles: [[2, 0], [2, 1], [2, 2], [4, 3], [4, 4], [4, 5]], hint: 'Go down first, then across, then look for the gap.' } satisfies MiniSimulateContent,
+          successMessage: 'What a path! You planned it like a real robot.',
+          tryAgainMessage: 'Trace the path with your finger before you add the steps.',
+        },
+      ],
+      starReward: 6,
+      funFact: 'There is often more than one good path. Robots usually look for the shortest safe one.',
+      sparkSays: ['I look at the whole map before I take one step.', 'A longer safe path is better than a short crash!'],
     },
   ],
   bossChallenge: {
@@ -657,7 +849,7 @@ const launchPad: KidsZone = {
       analogy:
         'Block code is like training wheels. Python is riding without them. The road is the same — you\'re just going faster and further.',
       realRobotExample:
-        'The Raspberry Pi robot brain runs Python. ROS (Robot Operating System) uses Python. Every robotics competition in India accepts Python code.',
+        'The Raspberry Pi, a small computer used in many robots, runs Python. So does ROS, the software many robot builders use.',
       activities: [
         {
           type: 'fill-blank',
@@ -689,8 +881,74 @@ const launchPad: KidsZone = {
         'Python was named after Monty Python\'s Flying Circus — a British comedy show. The creator wanted programming to be fun! 😄🐍',
       sparkSays: [
         'You just wrote Python! I run on Python. You\'re now speaking my language!',
-        'Most Python programmers started older than you. You\'re ahead!',
+        'Every programmer started with a first line. This is yours!',
       ],
+    },
+    {
+      id: 'python-loop',
+      title: 'Say It Once, Do It Ten Times',
+      emoji: '🐍',
+      duration: '8 min',
+      storyHook: 'Spark must water ten plants. Do you want to write the same line ten times?',
+      conceptName: 'Loops in Python',
+      laymanExplanation:
+        'A loop tells Python to repeat something. "for i in range(10):" means: do the next part ten times.',
+      analogy:
+        'Your teacher says "clap ten times". She does not say "clap, clap, clap..." That is a loop.',
+      realRobotExample:
+        'A robot that checks its distance sensor does it in a loop, again and again, while it drives.',
+      activities: [
+        {
+          type: 'fill-blank',
+          instruction: 'Read the code.',
+          content: { prompt: 'for i in range(3):\n    robot.beep()\n\nHow many beeps?', options: ['1', '3', '10'], correct: 1, hint: 'Look at the number in range.' } satisfies FillBlankContent,
+          successMessage: 'Three beeps! You can read a loop.',
+          tryAgainMessage: 'The number inside range( ) tells you how many times.',
+        },
+        {
+          type: 'fill-blank',
+          instruction: 'Fix the code.',
+          content: { prompt: 'Spark should draw a square. A square has 4 sides. Fill the gap:\n\nfor i in range(__):\n    robot.forward()\n    robot.turn_right()', options: ['2', '3', '4'], correct: 2, hint: 'One forward and one turn for each side.' } satisfies FillBlankContent,
+          successMessage: 'A perfect square from three short lines!',
+          tryAgainMessage: 'Count the sides of a square.',
+        },
+      ],
+      starReward: 7,
+      funFact: 'In Python the spaces at the start of a line matter. They show what is inside the loop.',
+      sparkSays: ['Why write it ten times? Use a loop!', 'Change one number and I make a different shape.'],
+    },
+    {
+      id: 'safe-robot',
+      title: 'Safety First',
+      emoji: '🛑',
+      duration: '7 min',
+      storyHook: 'Spark is going to work next to people. What must it know first?',
+      conceptName: 'Safe robots',
+      laymanExplanation:
+        'A robot that works near people must be able to stop. It needs sensors to notice people, and a big red button that stops it at once.',
+      analogy:
+        'A swing is fun, but you look before you walk past one. Moving machines need the same care.',
+      realRobotExample:
+        'Many factory robots stand behind fences. Others are made to slow down or stop when a person comes close.',
+      activities: [
+        {
+          type: 'sequence-builder',
+          instruction: 'A person walks close to the robot. Put the steps in order.',
+          content: { situation: 'A person steps into the robot\'s space', correctOrder: ['Sensor notices the person', 'Robot slows down and stops', 'Person walks away', 'Robot checks that it is clear', 'Robot starts again'] } satisfies SequenceBuilderContent,
+          successMessage: 'Safe and smart. That robot can work with people.',
+          tryAgainMessage: 'What must it do before anything else? Notice the person!',
+        },
+        {
+          type: 'drag-sort',
+          instruction: 'Safe or not safe?',
+          content: { items: ['Press the red button if something goes wrong', 'Put your hand near moving gears', 'Ask an adult before you open a battery', 'Tie back long hair near motors'], categories: ['Safe', 'Not safe'], answers: { 'Press the red button if something goes wrong': 'Safe', 'Put your hand near moving gears': 'Not safe', 'Ask an adult before you open a battery': 'Safe', 'Tie back long hair near motors': 'Safe' } } satisfies DragSortContent,
+          successMessage: 'You are ready for the workshop!',
+          tryAgainMessage: 'Think about what could get caught or hurt.',
+        },
+      ],
+      starReward: 7,
+      funFact: 'The red stop button has a name: the emergency stop, or e-stop.',
+      sparkSays: ['If I cannot see you, I should not move.', 'Stopping is the most important thing I can do.'],
     },
   ],
   bossChallenge: {
@@ -780,26 +1038,16 @@ export const TRY_AGAIN = [
 // Spark random tips (for the floating guide)
 // ────────────────────────────────────────────────────────────────────────────
 export const SPARK_TIPS = [
-  'Did you know every ATM is secretly a robot? 🏧',
-  'The Roomba vacuum was invented in 2002 — only 22 years old!',
-  'India has 4 robots per 10,000 workers. South Korea has 1,012. Big opportunity!',
-  'Mars Perseverance Rover is controlled from Earth — with a 20 MINUTE signal delay!',
-  'Ada Lovelace wrote the first computer program in 1843 — before computers existed!',
-  'The world\'s fastest robot runs 45 km/h — faster than Usain Bolt! 🏃',
-  'The robot that built your phone screen has 8 motors in one arm!',
-  'A Boeing 787 has more code than your laptop runs in a year — 14 million lines!',
-  'The first humanoid robot, WABOT-1, was built in 1973 in Japan.',
-  'Self-driving cars decide what to do 1,000 times per second!',
-  'A bee has eyes (sensor), brain (think) and wings (actuators) — it\'s a biological robot! 🐝',
-  'The DJI drone is a flying robot — and India is one of its biggest markets.',
-  'ISRO\'s rovers are robots — programmed entirely by Indian engineers! 🇮🇳',
-  'A washing machine uses 8 sensors to decide when to stop washing!',
-  'The world has 4.28 million industrial robots — and we just keep building more.',
-  'NASA\'s rovers can wait 18 months for a new instruction. Patience!',
-  'The smart fridge in fancy homes can order milk by itself when you\'re running low!',
-  'In 1997, IBM Deep Blue (a chess robot) beat the world champion!',
-  'Pixar\'s Wall-E is fictional but inspired by real garbage-sorting robots!',
-  'Most surgery robots are controlled by surgeons — but they don\'t shake like human hands.',
-  'A robot in a Japanese factory can build a car in 17 hours, working non-stop.',
-  'Boston Dynamics Spot can climb stairs better than most humans on bad knees! 🐕',
+  'A robot senses, thinks and acts. Then it does it all again!',
+  'India\'s rover Pragyan drove on the Moon in 2023! 🇮🇳',
+  'A rover on Mars cannot be steered live. The signal takes minutes to get there!',
+  'The first factory robot started work in 1961.',
+  'A little helicopter called Ingenuity flew on Mars 72 times! 🚁',
+  'Some robots measure distance with an echo, just like a bat. 🦇',
+  'The first humanoid robot, WABOT-1, was built in Japan in 1973.',
+  'Stuck? Run it, watch it, and fix just one thing.',
+  'Finding and fixing mistakes has a name: debugging! 🐞',
+  'An automatic door follows a rule: IF someone is near, THEN open.',
+  'A drone stays in one place by fixing tiny mistakes again and again.',
+  'In 1997, a computer called Deep Blue beat the world chess champion! ♟️',
 ]

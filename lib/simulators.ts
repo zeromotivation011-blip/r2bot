@@ -25,6 +25,16 @@ export type SimulatorId =
   | 'sense-think-act'
   | 'robot-types'
   | 'line-follower'
+  | 'gear-ratio'
+  | 'distance-sensor'
+  | 'two-wheel-robot'
+  | 'self-balancing-robot'
+  | 'robot-vacuum'
+  | 'teach-a-robot'
+  | 'robot-battery'
+  | 'line-detection'
+  | 'robot-gripper'
+  | 'robot-swarm'
 
 export type Simulator = {
   /** URL slug — also the anchor id on the /visualizer index page. */
@@ -349,6 +359,216 @@ export const SIMULATORS: Simulator[] = [
     ],
     accent: '#FC6818',
     featured: true,
+  },
+  {
+    id: 'gear-ratio',
+    title: 'Gear Ratio',
+    heading: 'Gear Ratio Simulator: Strong or Fast?',
+    blurb: 'Like the low gear on a bicycle going uphill. Pick a gear and lift a heavy box with a small motor.',
+    description:
+      'Free gear ratio simulator: change the gear size, lift a heavy box with a small motor, and see why more strength always means less speed. Runs in your browser.',
+    keywords: ['gear ratio simulator', 'gear ratio explained', 'gears torque and speed interactive'],
+    whatYouCanDo: [
+      'Start with no gearing and watch the motor get stuck',
+      'Use a bigger gear and see the box rise, slowly',
+      'Find the one gear that lifts the box fastest',
+    ],
+    lesson: { href: '/shorts/gears', title: 'Gears in one minute' },
+    related: [
+      { href: '/atlas/concept/gear-ratio', label: 'Gear Ratio' },
+      { href: '/atlas/concept/torque', label: 'Torque' },
+      { href: '/tools/motor-torque-calculator', label: 'Motor torque calculator' },
+    ],
+    accent: '#22D3EE',
+  },
+  {
+    id: 'distance-sensor',
+    title: 'Distance Sensor',
+    heading: 'Ultrasonic Distance Sensor Simulator: Stop Before the Wall',
+    blurb: 'Like a bat, it shouts and listens for the echo. Choose when to brake, and stop close to the wall without a crash.',
+    description:
+      'Free ultrasonic sensor simulator: a robot times its echo to measure distance. Choose its speed and braking point, and stop just before the wall.',
+    keywords: ['ultrasonic sensor simulator', 'obstacle avoiding robot simulation', 'how robots measure distance'],
+    whatYouCanDo: [
+      'Watch the sound go out and the echo come back',
+      'Brake too late and see why a faster robot needs more room',
+      'Stop less than 15 cm from the wall',
+    ],
+    lesson: { href: '/shorts/ultrasonic-sensor', title: 'The echo sensor in one minute' },
+    related: [
+      { href: '/atlas/concept/ultrasonic-sensor', label: 'Ultrasonic Sensor' },
+      { href: '/atlas/concept/time-of-flight-sensor', label: 'Time-of-Flight Sensor' },
+      { href: '/atlas/concept/lidar', label: 'LiDAR' },
+    ],
+    accent: '#FACC15',
+  },
+  {
+    id: 'two-wheel-robot',
+    title: 'Two-Wheel Driving',
+    heading: 'Two-Wheel Robot Simulator: Steer Without a Steering Wheel',
+    blurb: 'Like turning a shopping trolley by pushing one side harder. Set the speed of each wheel and collect the stars.',
+    description:
+      'Free differential drive simulator: set the left and right wheel speeds, watch the robot go straight, turn or spin on the spot, and collect three stars.',
+    keywords: ['differential drive simulator', 'two wheel robot simulation', 'how robots turn'],
+    whatYouCanDo: [
+      'Give both wheels the same speed and go straight',
+      'Make one wheel faster and see which way it turns',
+      'Spin on the spot with one wheel forward and one back',
+    ],
+    lesson: { href: '/shorts/wheels-vs-legs', title: 'Wheels or legs, in one minute' },
+    related: [
+      { href: '/atlas/concept/differential-drive', label: 'Differential Drive' },
+      { href: '/visualizer/line-follower', label: 'Line follower simulator' },
+      { href: '/build/line-follower', label: 'Build a real line follower' },
+    ],
+    accent: '#34D399',
+  },
+  {
+    id: 'self-balancing-robot',
+    title: 'Balancing Robot',
+    heading: 'Self-Balancing Robot Simulator: Push It, Keep It Standing',
+    blurb: 'Like balancing a broom on your palm. Set how the robot catches itself, then give it a push.',
+    description:
+      'Free self-balancing robot simulator: set how hard it drives under its own lean, give it a push and see if it stays up. Try it in your browser.',
+    keywords: ['self balancing robot simulator', 'inverted pendulum simulation', 'how balancing robots work'],
+    whatYouCanDo: [
+      'Use too little drive and watch it fall',
+      'Add drive without calm and see it rock back and forth',
+      'Push it and keep it standing for four seconds',
+    ],
+    lesson: { href: '/shorts/balance-moving-bus', title: 'Balancing on a moving bus, in one minute' },
+    related: [
+      { href: '/visualizer/pid', label: 'PID tuner' },
+      { href: '/atlas/concept/imu-sensor', label: 'IMU Sensor' },
+      { href: '/learn/how-a-drone-hovers', label: 'How a drone hovers' },
+    ],
+    accent: '#FC6818',
+  },
+  {
+    id: 'robot-vacuum',
+    title: 'Robot Vacuum',
+    heading: 'Robot Vacuum Simulator: Random or Rows?',
+    blurb: 'You would mop a room in rows, not by wandering about. See what happens when a robot does each.',
+    description:
+      'Free robot vacuum simulator: compare random bouncing with neat rows, watch the floor get clean, and see how much time a map saves.',
+    keywords: ['robot vacuum simulator', 'coverage path planning simulation', 'how robot vacuums navigate'],
+    whatYouCanDo: [
+      'Let it bounce about and watch the last few spots take longest',
+      'Switch to neat rows and compare the time',
+      'Look at how it gets round the furniture',
+    ],
+    lesson: { href: '/shorts/vacuum-corners', title: 'Why vacuums miss corners, in one minute' },
+    related: [
+      { href: '/atlas/concept/path-planning', label: 'Path Planning' },
+      { href: '/visualizer/slam', label: 'SLAM simulator: how it makes the map' },
+      { href: '/daily-life', label: 'Robots in daily life' },
+    ],
+    accent: '#A56BFF',
+  },
+  {
+    id: 'teach-a-robot',
+    title: 'Teach a Robot',
+    heading: 'Teach a Robot to Sort Fruit: Machine Learning You Can Touch',
+    blurb: 'Like teaching a small child with examples. Show it fruit, then see what it gets wrong and why.',
+    description:
+      'Free machine learning game: teach a robot to tell apples from bananas by showing examples, and find out why unusual examples matter most.',
+    keywords: ['machine learning simulator for beginners', 'teach a robot game', 'machine learning for kids interactive'],
+    whatYouCanDo: [
+      'Show it one apple and watch it call everything an apple',
+      'Add a banana and see the two areas appear',
+      'Show a green apple and a red banana to fix its mistakes',
+    ],
+    lesson: { href: '/shorts/fruit-recognition', title: 'How robots recognise fruit, in one minute' },
+    related: [
+      { href: '/atlas/concept/machine-learning', label: 'Machine Learning' },
+      { href: '/atlas/concept/computer-vision', label: 'Computer Vision' },
+      { href: '/ai-robotics', label: 'AI and robotics guides' },
+    ],
+    accent: '#F43F5E',
+  },
+  {
+    id: 'robot-battery',
+    title: 'Robot Battery',
+    heading: 'Robot Battery Life Simulator: Can It Reach the House?',
+    blurb: 'Like choosing how much water to carry on a long walk. Pick the battery, speed and load for a delivery.',
+    description:
+      'Free robot battery life simulator: choose battery size, speed and load, and see how far a delivery robot gets. Find out why slowest is not the best.',
+    keywords: ['robot battery life calculator', 'robot battery simulator', 'how long does a robot battery last'],
+    whatYouCanDo: [
+      'Drive fast and watch the battery drain',
+      'Drive very slowly and find out why that fails too',
+      'Deliver the parcel with the smallest battery you can',
+    ],
+    lesson: { href: '/shorts/robot-battery-life', title: 'Robot battery life in one minute' },
+    related: [
+      { href: '/atlas/concept/battery-power-systems', label: 'Battery Power Systems' },
+      { href: '/atlas/concept/lipo-battery', label: 'LiPo Battery' },
+      { href: '/tools/motor-torque-calculator', label: 'Motor torque calculator' },
+    ],
+    accent: '#84CC16',
+  },
+  {
+    id: 'line-detection',
+    title: 'Robot Eyes',
+    heading: 'Robot Vision Simulator: Find the Line in the Shadow',
+    blurb: 'You can read a page with your hand’s shadow on it. For a robot camera, that is hard. Help it.',
+    description:
+      'Free robot vision simulator: see a camera picture as numbers, set how dark counts as a line, add a shadow and learn the trick real robots use.',
+    keywords: ['robot vision simulator', 'image thresholding interactive', 'computer vision for beginners'],
+    whatYouCanDo: [
+      'Slide the limit until the robot sees only the line',
+      'Add a shadow and watch a good setting fail',
+      'Compare each spot with its neighbours and fix it',
+    ],
+    lesson: { href: '/shorts/computer-vision', title: 'Computer vision in one minute' },
+    related: [
+      { href: '/atlas/concept/computer-vision', label: 'Computer Vision' },
+      { href: '/atlas/concept/image-segmentation', label: 'Image Segmentation' },
+      { href: '/build/vision-line-follower', label: 'Build a camera line follower' },
+    ],
+    accent: '#38BDF8',
+  },
+  {
+    id: 'robot-gripper',
+    title: 'Robot Gripper',
+    heading: 'Robot Gripper Simulator: Lift an Egg Without Breaking It',
+    blurb: 'You hold an egg and a steel bottle differently without thinking. A robot has to be told how hard to squeeze.',
+    description:
+      'Free robot gripper simulator: choose the squeeze and the fingertips, lift an egg, a paper cup and a steel bottle, and see what slips or breaks.',
+    keywords: ['robot gripper simulator', 'robot grip force', 'how robots pick up an egg'],
+    whatYouCanDo: [
+      'Squeeze the egg too hard, then too softly',
+      'Lift the full paper cup with metal tips, then with rubber',
+      'Find a squeeze that works for all three things',
+    ],
+    lesson: { href: '/shorts/robot-hand-egg', title: 'A robot hand and an egg, in one minute' },
+    related: [
+      { href: '/atlas/concept/gripper', label: 'Gripper' },
+      { href: '/atlas/concept/friction-model', label: 'Friction Model' },
+      { href: '/atlas/concept/tactile-sensor', label: 'Tactile Sensor' },
+    ],
+    accent: '#FB923C',
+  },
+  {
+    id: 'robot-swarm',
+    title: 'Robot Swarm',
+    heading: 'Robot Swarm Simulator: A Group With No Leader',
+    blurb: 'Like a flock of birds turning together. Give every robot three simple rules and watch a group appear.',
+    description:
+      'Free robot swarm simulator: give 36 robots three simple rules and watch them move as one group, with no leader. Runs in your browser.',
+    keywords: ['robot swarm simulator', 'boids simulation online', 'swarm robotics explained'],
+    whatYouCanDo: [
+      'Start with no shared rules and see 36 separate robots',
+      'Let them copy their neighbours and watch a direction appear',
+      'Balance space against closeness to get one calm group',
+    ],
+    lesson: { href: '/shorts/swarm-robotics', title: 'Robot swarms in one minute' },
+    related: [
+      { href: '/atlas/concept/swarm-robotics', label: 'Swarm Robotics' },
+      { href: '/learn/how-a-drone-hovers', label: 'How one drone hovers' },
+      { href: '/explore', label: 'Explore more topics' },
+    ],
+    accent: '#2DD4BF',
   },
 ]
 

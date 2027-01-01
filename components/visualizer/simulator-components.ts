@@ -34,4 +34,14 @@ export const COMPONENTS: Record<SimulatorId, React.ComponentType> = {
   'line-follower': dynamic(() =>
     import('@/components/visuals/LineFollowerVisual').then((m) => m.LineFollowerVisual),
   ),
+  'gear-ratio': dynamic(() => import('@/components/sims/pages/Gears').then((m) => m.Gears)),
+  'distance-sensor': dynamic(() => import('@/components/sims/pages/Distance').then((m) => m.Distance)),
+  'two-wheel-robot': dynamic(() => import('@/components/sims/pages/Steering').then((m) => m.Steering)),
+  'self-balancing-robot': dynamic(() => import('@/components/sims/pages/Balance').then((m) => m.Balance)),
+  'robot-vacuum': dynamic(() => import('@/components/sims/pages/Cleaning').then((m) => m.Cleaning)),
+  'teach-a-robot': dynamic(() => import('@/components/sims/pages/Teach').then((m) => m.Teach)),
+  'robot-battery': dynamic(() => import('@/components/sims/pages/Battery').then((m) => m.Battery)),
+  'line-detection': dynamic(() => import('@/components/sims/pages/Vision').then((m) => m.Vision)),
+  'robot-gripper': dynamic(() => import('@/components/sims/pages/Gripper').then((m) => m.Gripper)),
+  'robot-swarm': dynamic(() => import('@/components/sims/pages/Swarm').then((m) => m.Swarm)),
 }
