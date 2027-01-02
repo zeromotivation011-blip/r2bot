@@ -9,13 +9,11 @@ seeAlso:
   - behavior-cloning
   - vision-language-action-model
 sources:
-  - title: >-
-      Argall et al. — A survey of robot learning from demonstration (Robotics
-      and Autonomous Systems, 2009)
+  - title: 'Zhao et al.: fine two-handed tasks with low-cost robot arms (2023)'
+    url: 'https://arxiv.org/abs/2304.13705'
+  - title: 'Argall et al.: robot learning from demonstration, a survey (2009)'
     url: 'https://www.sciencedirect.com/science/article/pii/S0921889008001772'
-  - title: Stanford ILIAD Group — Imitation learning research
-    url: 'https://iliad.stanford.edu/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - machine-learning
   - robot-learning
@@ -23,10 +21,9 @@ tags:
 difficulty: 3
 laymanExplanation: >-
   Think about how you learnt to tie your shoelaces. Nobody gave you a manual
-  with force equations and finger-position coordinates. Someone sat next to you,
-  did it slowly in front of you, maybe guided your hands through the motion, and
-  you copied. After enough repetitions, it clicked. Learning by watching and
-  imitating is one of the most natural things humans a
+  with force equations and finger-position coordinates. Someone sat next to
+  you, did it slowly in front of you, maybe guided your hands through the
+  motion, and you copied. After enough repetitions, it clicked.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -64,7 +61,7 @@ For simple, well-defined tasks in controlled environments, programming works fin
 
 ## A real example
 
-In 2023, researchers at Google and Stanford released demonstrations of robotic manipulation — a human teleoperated a robot arm to stack blocks, sort objects, and handle fragile items. Imitation learning on those demonstrations produced robots that could generalise the tasks to novel objects they had never seen during training.
+In 2023, a team from Stanford, Berkeley and Meta built a low-cost pair of robot arms called ALOHA. A person moved two small arms, and the robot's arms copied. From about ten minutes of such examples per task, the robot learned fiddly jobs, such as opening a small sauce cup and putting a battery in its slot, and got them right 80 to 90% of the time.
 
 ## The honest limitation
 
@@ -72,4 +69,4 @@ Imitation learning is only as good as the demonstrations it receives. Bad habits
 
 ---
 
-*Researchers are exploring whether a robot trained on millions of internet videos of humans cooking, folding, and building things could learn general-purpose manipulation skills purely by watching.*
+**With it**, someone who cannot write code can teach a robot by showing. **Without it**, an engineer has to describe every movement.

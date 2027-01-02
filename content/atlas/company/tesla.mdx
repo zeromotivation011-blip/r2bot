@@ -1,32 +1,30 @@
 ---
 title: Tesla (the robotics company)
 summary: >-
-  Tesla is best known as a car company, but it builds the largest fleet of
-  self-driving robots on Earth — and it's now building humanoid ones too. The
-  most ambitious bet in robotics today.
+  Tesla is a car company that also works on robots: driver assistance and
+  driverless taxis that use cameras, and a humanoid robot called Optimus.
 seeAlso:
   - optimus
   - computer-vision
   - reinforcement-learning
   - humanoid-robot
 sources:
-  - title: Tesla AI
+  - title: 'The Next Web: Waymo in 2026, sensors and fleet'
+    url: 'https://thenextweb.com/news/waymo-7000-robotaxis-15-us-cities-2026-review'
+  - title: 'TeslAnt: Tesla shows Optimus Gen 3 (31 December 2026)'
+    url: 'https://teslant.com/en/news/tesla-optimus-gen-3-unveiled-video-football-sofa-autonomous-no-price-no-sale-date-2026-12'
+  - title: 'Tesla: third quarter 2026 update (SEC filing)'
+    url: 'https://www.sec.gov/Archives/edgar/data/0001318605/000162828026066738/exhibit9914.htm'
+  - title: 'Tesla: AI and robotics'
     url: 'https://www.tesla.com/AI'
-  - title: Tesla Investor Day 2023 — AI/robotics deep dive
-    url: 'https://www.tesla.com/2023investorday'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - companies
   - frontier
 difficulty: 3
 laymanExplanation: >-
-  Tesla is best known as a car company, but it builds the largest fleet of
-  self-driving robots on Earth — every car it makes — and it's now building
-  humanoid ones too. The most ambitious bet in robotics today, depending who you
-  ask.
-whyItMatters: >-
-  Without tesla (the robotics company), many company systems in robotics simply
-  couldn't work.
+  Tesla makes electric cars. It also works on two kinds of robot: cars that
+  drive themselves, and Optimus, a robot shaped like a person.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -41,42 +39,35 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Tesla is best known as a car company, but it builds the largest fleet of
-  self-driving robots on Earth — and it's now building humanoid ones too. The
-  most ambitious bet in robotics today.
+  Tesla is a car company that also works on robots: driver assistance and
+  driverless taxis that use cameras, and a humanoid robot called Optimus.
 slug: tesla
 bucket: company
 ---
 
-Tesla is best known as a car company, but it builds the largest fleet of self-driving robots on Earth — every car it makes — and it's now building humanoid ones too. The most ambitious bet in [robotics](/atlas/concept/robotics) today, depending who you ask.
+Tesla is known for electric cars. It also works on two kinds of [robot](/atlas/concept/robot): cars that drive themselves, and a humanoid called [Optimus](/atlas/robot/optimus).
 
-## Two robotics products in one company
+## Cars that drive themselves
 
-**Self-driving cars.** Every Tesla on the road runs the same Full Self-Driving stack: eight cameras, no [lidar](/atlas/concept/lidar), a custom inference chip, and a [neural network](/atlas/concept/neural-network) trained on data from millions of Teslas worldwide. As of 2026, FSD is licensed but supervised — the driver must still pay attention. The unsupervised version (robotaxi) is in pilot in Austin and a few other cities.
+Tesla sells a driver-assistance system called Full Self-Driving (Supervised). The name can confuse people. In a car you buy, **the driver must keep watching the road** and be ready to take over.
 
-**Humanoid robots.** [Optimus](/atlas/robot/optimus), Tesla's bipedal humanoid, is in mass-production prototype as of late 2025. Tesla claims an eventual price target of $20-30k per [robot](/atlas/concept/robot), manufactured at automotive volumes. The latest generation (Optimus Gen 3) is walking, picking up objects, and starting to do useful work on Tesla factory floors.
+Tesla also runs a taxi service with cars that drive themselves. At the end of 2026 it had about 3,000 cars in eight US cities. [Waymo](/atlas/company/waymo), the largest service in the US, had more than 7,000 in 15 cities.
 
-## Why this matters more than the cars
+The two companies see the road differently:
 
-The car business funds the robotics ambition. The robotics ambition — if it works — is much larger than the car business. Elon Musk's framing: there are roughly 1.5 billion cars in the world. There could be 10+ billion humanoids.
+- **Tesla** relies on cameras, and does not use [lidar](/atlas/concept/lidar).
+- **Waymo** uses cameras, lidar and radar together.
 
-Tesla's specific bet on humanoids is that the same vision-language-action architecture (and the same training data pipeline) that drives a car will, with modifications, drive a humanoid body. If true, Tesla skips the decades of bespoke humanoid engineering that [Boston Dynamics](/atlas/company/boston-dynamics) had to do.
+**With cameras alone**, the car is cheaper to build. **Without lidar or radar**, there is no second kind of sensor to check what the cameras think they see. Which way is better is still argued about.
 
-If false — if humanoids really do need separate engineering from cars — Tesla's lead is much smaller than it looks.
+## The humanoid
 
-## The Tesla difference
+Optimus is Tesla's robot shaped like a person. On 31 December 2026 Tesla published the first video of its third version. The robots play football, carry a sofa and pick things off shelves. Tesla says nobody was controlling them from a distance. No one outside Tesla has confirmed that.
 
-Tesla doesn't use [ROS](/atlas/concept/ros). Doesn't use external suppliers for AI chips. Doesn't use lidar. Doesn't open-source meaningful parts of its stack. The whole engineering culture is vertical integration to the point of obsession.
+Tesla has installed a production line in California that it says could build up to a million robots a year. That is the size of the line, not the number being built. There is no price yet and you cannot buy one.
 
-This makes Tesla either the inevitable winner (vertical integration cuts costs and time) or a fragile single-team bet (no second source on anything).
+## The big idea behind both
 
-## What to watch in 2026-2027
+A car that drives itself and a robot that walks have the same basic problem: look at the world through cameras, understand it, and decide how to move. Tesla's bet is that much of what it learns from cars will help the humanoid.
 
-- Optimus in actual external customer hands (not just Tesla factories)
-- Robotaxi commercial launch beyond pilot cities
-- The unit economics of Optimus once it scales beyond Tesla
-- Whether other automakers (Toyota, GM, Hyundai) catch up on the [autonomy](/atlas/concept/autonomy) stack
-
----
-
-*See Optimus for the technical specs of Tesla's humanoid. See [Tesla Optimus walking explained](/lens/tesla-optimus-walking-explained) for the 4-minute decode of the reveal video.*
+It may be right. But a car only has to steer, speed up and brake, while a humanoid has to balance and use its hands. Those are hard problems of their own.

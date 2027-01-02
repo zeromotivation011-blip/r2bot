@@ -7,13 +7,11 @@ summary: >-
   and cameras to understand a scene in real time.
 seeAlso: []
 sources:
-  - title: >-
-      Redmon et al. — You Only Look Once: Unified, Real-Time Object Detection
-      (CVPR 2016)
+  - title: 'Redmon et al.: You Only Look Once (2016)'
     url: 'https://arxiv.org/abs/1506.02640'
-  - title: Papers With Code — Object Detection
-    url: 'https://paperswithcode.com/task/object-detection'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'COCO: the picture collection many detectors are tested on'
+    url: 'https://cocodataset.org/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - perception
   - computer-vision
@@ -21,10 +19,10 @@ tags:
 difficulty: 3
 laymanExplanation: >-
   Picture a security guard watching a car park on a dozen screens
-  simultaneously. Every few seconds, their eyes sweep each screen, spot anything
-  interesting — a person, a vehicle, a bag left unattended — and mentally draw a
-  circle around it. They do not describe every pixel of the image; they just say
-  where the things are and what they are. Object detection is
+  simultaneously. Every few seconds, their eyes sweep each screen, spot
+  anything interesting — a person, a vehicle, a bag left unattended — and
+  mentally draw a circle around it. They do not describe every pixel of the
+  image; they just say where the things are and what they are.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -58,11 +56,15 @@ A simpler task is image classification: "is there a cat in this photo?" Object d
 
 Modern detectors use deep convolutional neural networks. The most influential family is **YOLO** (You Only Look Once), first published in 2016. Before YOLO, detection was a two-step process — first propose regions, then classify each region — which was too slow for real-time use. YOLO reframed detection as a single regression problem: one pass through the network produces all boxes and labels at once.
 
-YOLOv8 and its successors can detect objects at 30–100 frames per second on a consumer GPU, fast enough for live video.
+The first version already ran at 45 frames per second on a graphics card of its day, fast enough for live video. Newer versions are more accurate, and small ones run on a robot's own computer.
 
 ## Real-world example
 
-The automatic checkout cameras at Amazon Fresh stores use object detection. As a shopper picks an item off the shelf and places it in their bag, the ceiling cameras detect which product was touched, match it to a database of product images, and add it to a virtual basket. No barcode scanning required.
+A sorting robot at a recycling plant watches a moving belt. In every picture, the detector draws a box around each bottle, can and carton, and says which is which. The arm then picks out the bottles.
+
+**With detection**, the belt can carry a messy mix. **Without it**, everything has to arrive already sorted and in the right place.
+
+It also makes mistakes. A crushed bottle under a bag may be missed, so the robot needs a rule for "not sure": leave it for a person.
 
 ## Why robots need it
 

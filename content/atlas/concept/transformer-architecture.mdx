@@ -6,10 +6,12 @@ summary: >-
 category: ai-and-perception
 bucket: ai-machine-learning
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Transformer (deep learning)'
-    url: 'https://en.wikipedia.org/wiki/Transformer_(deep_learning)'
+  - title: 'Vaswani et al.: Attention Is All You Need (2017)'
+    url: 'https://arxiv.org/abs/1706.03762'
+  - title: 'Google DeepMind: RT-2'
+    url: 'https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/'
 tags:
   - transformer
   - attention
@@ -58,7 +60,7 @@ The Transformer is a neural network architecture built around self-attention —
 
 ## How It Works
 
-Input tokens (words, image patches, or robot observations) get embedded as vectors. The self-attention layer computes how strongly each token relates to every other token, producing weighted combinations. Multi-head attention runs this in parallel across many subspaces. Layers stack with feed-forward networks and residual connections. Transformers scale extraordinarily well — bigger models trained on more data keep improving — which is why they have replaced CNNs and RNNs in most domains.
+Input tokens (words, image patches, or robot observations) get embedded as vectors. The self-attention layer computes how strongly each token relates to every other token, producing weighted combinations. Multi-head attention runs this in parallel across many subspaces. Layers stack with feed-forward networks and residual connections. Transformers scale extraordinarily well — bigger models trained on more data keep improving — which is why they have taken over language and much of vision.
 
 ## The attention mechanism, precisely
 
@@ -86,7 +88,7 @@ Google DeepMind's RT-1 and RT-2 use transformers to turn camera pictures and a s
 
 ## Why It Matters for Robotics
 
-Transformers are the foundation of the AI revolution sweeping robotics. Foundation models that act as 'robot brains' are all transformer-based. Any cutting-edge robotics-AI role today requires deep understanding of transformer architecture.
+Transformers are behind much of the recent progress in robot learning. Most of the large models that control robots today are built on them. **With one**, a robot can follow a sentence like "put the cup next to the plate". **Without one**, someone has to program that job as a separate skill. The price is a lot of training data and a powerful computer.
 
 
 ## Quick Quiz

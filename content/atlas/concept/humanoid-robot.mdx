@@ -2,9 +2,9 @@
 title: Humanoid robot
 category: robot-types
 summary: >-
-  A humanoid robot is a robot built in the rough shape of a human body — two
-  legs, two arms, a head with cameras. It's the hardest robot shape to build,
-  and possibly the most useful.
+  A humanoid robot is a robot shaped roughly like a person, with two arms and
+  a head, and usually two legs. It can use places made for people, but it is
+  one of the hardest kinds to build.
 seeAlso:
   - optimus
   - atlas
@@ -13,17 +13,22 @@ seeAlso:
   - reinforcement-learning
   - chassis
 sources:
-  - title: IEEE Spectrum — Humanoid Robotics
-    url: 'https://spectrum.ieee.org/tag/humanoid-robots'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'The Robot Report: Atlas pilot at the Hyundai plant (December 2026)'
+    url: 'https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/'
+  - title: 'Boston Dynamics: the product version of Atlas (January 2026)'
+    url: 'https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/'
+  - title: 'TeslAnt: Tesla shows Optimus Gen 3 (31 December 2026)'
+    url: 'https://teslant.com/en/news/tesla-optimus-gen-3-unveiled-video-football-sofa-autonomous-no-price-no-sale-date-2026-12'
+  - title: 'arXiv: teaching small humanoids football with reinforcement learning'
+    url: 'https://arxiv.org/html/2304.13653v2'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - robots
   - frontier
 difficulty: 3
 laymanExplanation: >-
-  A humanoid robot is a robot built in the rough shape of a human body — two
-  legs, two arms, a head with cameras. It's the hardest robot shape to build,
-  and possibly the most useful.
+  A humanoid robot has the shape of a person. Stairs, doors and tools are made
+  for our bodies, so a robot with the same shape could use them too.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -38,62 +43,54 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  A humanoid robot is a robot built in the rough shape of a human body — two
-  legs, two arms, a head with cameras. It's the hardest robot shape to build,
-  and possibly the most useful.
+  A humanoid robot is a robot shaped roughly like a person, with two arms and
+  a head, and usually two legs. It can use places made for people, but it is
+  one of the hardest kinds to build.
 slug: humanoid-robot
 bucket: concept
 ---
 
-A humanoid [robot](/atlas/concept/robot) is a robot built in the rough shape of a human body — two legs, two arms, a head with cameras. It's the hardest robot shape to build, and possibly the most useful.
+A humanoid [robot](/atlas/concept/robot) is shaped roughly like a person: two arms, a head with cameras, and usually two legs.
 
-## Why bother making robots human-shaped?
+## Why copy the human shape?
 
-The world is designed for humans. Door handles are at hand height. Stairs are sized for feet. Chairs, tools, vehicles — all assume a human-shaped operator. A robot in the same shape can use them all without redesigning anything.
+Because the world is built for it. Stairs fit our feet. Door handles are at the height of our hands. Tools, chairs and shelves all expect a human body.
 
-The economic argument is stronger than it sounds. The alternative is to redesign every workplace and home around specialised robots. That's expensive at small scale and politically impossible at large scale. A humanoid that can use existing infrastructure is, in theory, infinitely deployable.
+**With a human shape**, one robot could in theory use all of these. **Without it**, you either change the building or buy a different machine for every job. Often that is still the better choice: a wheeled robot is cheaper, steadier and runs for longer on a flat floor.
 
-## Why it's so hard
+## Why it is so hard
 
-**Balance.** Two legs is the unstable case. Four legs is stable (it's static). Two legs is dynamic — you're falling forward and catching yourself with every step. This is the problem [Marc Raibert](/atlas/person/marc-raibert) and [Boston Dynamics](/atlas/company/boston-dynamics) spent 30 years solving.
+**Balance.** A table stands still on four legs. A person on two feet is always making small corrections. Walking is a series of small falls, each caught by the next step.
 
-**Mass.** A humanoid is top-heavy — most of the weight is in the torso. Tipping over is constant risk.
+**Energy.** Standing and walking use power all the time. The newest [Atlas](/atlas/robot/atlas) runs for about four hours on a battery.
 
-**Energy.** Walking is energy-hungry. Current humanoid batteries last 1-4 hours.
+**Hands.** Your hand can find a key in a pocket without looking. Robot hands have far less feeling and control, and many useful jobs depend on hands.
 
-**Hands.** A human hand has 22+ [degrees of freedom](/atlas/concept/degrees-of-freedom). A robotic equivalent has 5-22 degrees of freedom and roughly 1/100 the dexterity. Hands are the bottleneck on what humanoids can actually *do*.
+**Safety.** If a wheeled robot loses power, it stops. If a humanoid loses power, it can fall on someone.
 
-**Cost.** A high-end humanoid in 2026 still costs $20,000-$200,000. For most jobs, that's hard to justify against a $30,000-a-year human.
+## Who is making them
 
-## Who's making them
+- **[Boston Dynamics](/atlas/company/boston-dynamics):** Atlas, tested in a Hyundai car plant.
+- **[Tesla](/atlas/company/tesla):** [Optimus](/atlas/robot/optimus), not on sale.
+- **[Agility Robotics](/atlas/company/agility-robotics):** [Digit](/atlas/robot/digit), made for warehouses.
+- **[Figure](/atlas/company/figure-ai):** made for factories and homes.
+- **[Unitree](/atlas/company/unitree):** smaller, lower-priced robots, popular with universities.
+- **1X:** NEO, made for homes.
 
-The 2026 humanoid race has roughly seven serious players:
+There are many others, especially in China.
 
-- **[Tesla](/atlas/company/tesla) [Optimus](/atlas/robot/optimus)** — the volume bet, target $20-30k
-- **Figure** — the enterprise bet (Figure 02, Figure 03)
-- **Boston [Dynamics](/atlas/concept/dynamics)** — [Atlas](/atlas/robot/atlas) (electric, Hyundai factories)
-- **1X** — NEO, focused on home use
-- **Agility [Robotics](/atlas/concept/robotics)** — Digit, focused on warehouses
-- **[Unitree](/atlas/company/unitree)** — H1, the price-disrupter from China
-- **Apptronik** — Apollo, partnered with Mercedes
+## How good are they today?
 
-There are 30+ others in stealth or early stage.
+Here is a real result. In December 2026 Atlas spent a week sorting car parts. It finished 98% of the job, at about half the speed the factory needs, and a person had to help about every 20 minutes.
 
-## What humanoids are good at today (2026)
+So they are good at practised jobs in a tidy place. They still struggle with surprises, small fiddly objects and long days.
 
-- Pick-and-place in structured environments
-- Walking on flat or modestly uneven ground
-- Mimicking a human demo via [teleoperation](/atlas/concept/teleoperation)
-- Looking cool on YouTube
+## How to watch a robot video
 
-## What they're still bad at
+Next time you see an amazing humanoid video, ask three questions:
 
-- Anything unrehearsed
-- Stairs (especially descending)
-- Long-duration tasks (battery)
-- Anything requiring fine dexterity in hands
-- Operating safely near children, pets, or unpredictable people
+1. Is someone controlling it from a distance?
+2. Is the video speeded up?
+3. How many times did they try before it worked?
 
----
-
-*Curious what specifically changed between Optimus Gen 2 and Gen 3? Read [Tesla Optimus walking explained in 4 min](/lens/tesla-optimus-walking-explained).*
+If the video does not say, you do not know.

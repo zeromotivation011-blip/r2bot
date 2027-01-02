@@ -9,13 +9,13 @@ summary: >-
 seeAlso:
   - vision-language-action-model
 sources:
-  - title: >-
-      Bommasani et al. — On the Opportunities and Risks of Foundation Models
-      (Stanford HAI, 2021)
+  - title: 'Bommasani et al.: Opportunities and Risks of Foundation Models (2021)'
     url: 'https://arxiv.org/abs/2108.07258'
-  - title: 'Google DeepMind — RT-2: Vision-Language-Action Models'
-    url: 'https://robotics-transformer2.github.io/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'Google DeepMind: RT-2'
+    url: 'https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/'
+  - title: 'Boston Dynamics: Atlas and Google DeepMind (January 2026)'
+    url: 'https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - ai
   - robot-learning
@@ -26,10 +26,7 @@ laymanExplanation: >-
   answering questions well, but by answering questions it had never been
   specifically trained to answer. It could write a limerick, then translate a
   legal clause, then explain orbital mechanics — tasks that look completely
-  different on the surface. That generality came from training on an 
-whyItMatters: >-
-  Without foundation models in robotics, many concept systems in robotics simply
-  couldn't work.
+  different on the surface.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -58,16 +55,16 @@ A **foundation model** is a large AI system trained on such a wide and varied da
 
 ## Why this is a big deal
 
-Traditional robot learning trains one model per task, in one environment. A model trained to pick up apples cannot pick up oranges without being retrained. Foundation models, because they are pretrained on vast data, may generalise across tasks, objects, and environments in ways task-specific models cannot.
+Traditional robot learning trains one model per task, in one environment. A model trained only to pick up apples may fail with oranges. Foundation models, because they are pretrained on vast data, may generalise across tasks, objects, and environments in ways task-specific models cannot.
 
 ## RT-2: a concrete example
 
-In 2023, Google DeepMind published RT-2 (Robotics Transformer 2), a [vision-language-action model](/atlas/concept/vision-language-action-model). It was built by taking a large vision-language model already trained on billions of internet images and text, and fine-tuning it to output robot arm commands. The result: the robot could follow instructions like "move the extinct animal to the left" — identifying that a toy dinosaur was the extinct animal, a concept it had inferred from its internet-scale pretraining, not from robot-specific data.
+In 2023, Google DeepMind published RT-2 (Robotics Transformer 2), a [vision-language-action model](/atlas/concept/vision-language-action-model). It was built by taking a large vision-language model already trained on billions of internet images and text, and fine-tuning it to output robot arm commands. The result: told to "pick up the extinct animal", the robot picked up a toy dinosaur. Nobody had taught it that with a robot. It knew it from the web.
 
 ## The honest state of play
 
-Foundation models for robotics are exciting but early-stage. They are slower, more expensive to run, and less reliable than narrow specialist models on well-defined tasks. The field is genuinely unsettled about how far the approach will scale. What is not in dispute is the direction: most major robotics labs — Google DeepMind, Physical Intelligence, [Boston Dynamics](/atlas/company/boston-dynamics) — are investing heavily in it.
+Foundation models for robotics are exciting but early-stage. They are slower, more expensive to run, and less reliable than narrow specialist models on well-defined tasks. The field is genuinely unsettled about how far the approach will scale. What is not in dispute is the direction: many robotics teams are working on it. [Boston Dynamics](/atlas/company/boston-dynamics) and Google DeepMind, for example, announced in January 2026 that they would put such models into the Atlas humanoid.
 
 ---
 
-*If a robot foundation model trained on internet video of humans cooking could one day be deployed directly into a kitchen with no task-specific training, the economics of robotics would change entirely.*
+**With a foundation model**, you can ask for something new in plain words and the robot may manage it. **Without one**, each new job needs its own training.

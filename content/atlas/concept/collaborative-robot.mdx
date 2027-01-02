@@ -7,11 +7,11 @@ summary: >-
   without a physical barrier between them.
 seeAlso: []
 sources:
-  - title: 'ISO/TS 15066 — Robots and robotic devices: Collaborative robots'
-    url: 'https://www.iso.org/standard/62996.html'
-  - title: Universal Robots — What is a collaborative robot?
-    url: 'https://www.universal-robots.com/blog/what-is-a-collaborative-robot/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'A3: what changed in ISO 10218 in 2025'
+    url: 'https://www.automate.org/robotics/news/updated-iso-10218-major-advancements-in-industrial-robot-safety-standards-now-available/anc'
+  - title: 'Universal Robots: UR5e datasheet'
+    url: 'https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - collaboration
   - safety
@@ -51,27 +51,27 @@ Collaborative robots — and the broader category of **collaborative [robotics](
 
 A collaborative robot is designed from the ground up to share space with people. It senses when a human is near, slows down, adjusts its path, or stops altogether. The safety logic is baked into the hardware and software, not just bolted on as an afterthought.
 
-## Four collaboration modes (per ISO/TS 15066)
+## Four ways to work together
 
-The international safety standard defines four ways a robot can collaborate with a human, ranging from cautious to close:
+Robot safety rules describe four ways. They used to be in a separate document, ISO/TS 15066, and since 2025 they are part of [ISO 10218](/atlas/concept/iso-10218):
 
 - **Safety-rated monitored stop** — the robot freezes whenever a human enters its zone and restarts when they leave.
 - **Hand guiding** — a human physically takes hold of the robot and steers it; the robot follows smoothly, like pushing a shopping trolley that weighs nothing.
 - **Speed and separation monitoring** — the robot watches the distance to the nearest human and slows down as they approach.
-- **Power and force limiting** — the robot runs continuously but its joints are capped so a collision cannot injure a human. This is the mode associated with cobots.
+- **Power and force limiting** — the robot runs continuously but its force is limited, so that a bump should not injure a person. This is the mode associated with cobots.
 
 ## Cobots as the canonical example
 
-A **[cobot](/atlas/concept/cobot)** (collaborative robot) is the most commercially successful form of collaborative robot — a lightweight robotic arm with torque sensors in every [joint](/atlas/concept/joint) that detect an unexpected force and stop within milliseconds. Universal Robots, founded in Denmark in 2005, created the commercial cobot category and its UR3, UR5, and UR10 arms remain the industry benchmark. The key innovation is not just the sensors but the philosophy: a cobot is safe enough that its risk assessment, in many applications, permits human co-presence without any cage at all.
+A **[cobot](/atlas/concept/cobot)** (collaborative robot) is the most commercially successful form of collaborative robot — a light robot arm that notices an unexpected push and stops. Universal Robots, founded in Denmark in 2005, made the idea popular with small arms such as the UR5. One warning: a cobot is not safe by itself. If it holds a knife or a hot part, it still needs protection around it. The whole job has to be checked, not only the arm.
 
-But collaborative robotics is bigger than cobots. Mobile collaborative platforms — robots on wheels that navigate alongside workers — are increasingly common in hospitals and warehouses. Some surgical systems qualify as collaborative under a broader reading of the term. Even large industrial arms can be made collaborative by adding the right sensors and control software.
+But collaborative robotics is bigger than cobots. Mobile collaborative platforms — robots on wheels that navigate alongside workers — are increasingly common in hospitals and warehouses. Even large industrial arms can be made collaborative by adding the right sensors and control software.
 
 ## Why this matters
 
-The economics shift significantly when you remove the cage. A traditional [industrial robot](/atlas/concept/industrial-robot) requires a protected cell: fencing, light curtains, floor sensors, safety-rated PLCs, and an integration project that can cost more than the robot itself. A collaborative robot can be deployed on a bench, programmed by a non-specialist in a day, and repositioned to a different task next week. For smaller manufacturers running short production batches, this flexibility changes what automation is even viable.
+The economics shift significantly when you remove the cage. A traditional [industrial robot](/atlas/concept/industrial-robot) requires a protected cell: fencing, light curtains, floor sensors, safety-rated PLCs, and an integration project that can cost more than the robot itself. A collaborative robot can be deployed on a bench, taught a simple job without writing code, and moved to a different task later. For smaller manufacturers running short production batches, this flexibility changes what automation is even viable.
 
 The limitation is speed. Collaborative safety modes require limiting power and velocity, which means collaborative robots are slower than their full-speed industrial counterparts. For high-volume, single-task work, a caged industrial robot is still faster and cheaper per part.
 
 ---
 
-*The cage was never about robots — it was about what we hadn't yet taught robots to notice.*
+*Next: [how a cobot arm works](/atlas/concept/cobot).*

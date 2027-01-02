@@ -180,7 +180,7 @@ export const COMPARISONS: Comparison[] = [
       { aspect: 'Who it is for', a: 'Enterprises and universities: manufacturing, energy, construction, public safety, research labs', b: 'Developers, students, hobbyists and labs — the quadruped you can actually afford', c: 'Industrial operators: oil & gas, chemicals, power, mining, rail — inspection as a service', verdict: 'tie' },
     ],
     chooseA: [
-      'You need a platform that has already shipped to 1,500+ customers, with a support organisation behind it.',
+      'You need a platform with about 2,000 units in use, with a support organisation behind it.',
       'Payload matters: an arm, a PTZ camera, a gas sensor and a compute box at the same time.',
       'Your team wants a documented, versioned API in Python and the robot will be programmed, not just driven.',
       'The budget is a grant or a capex line, not a credit card.',

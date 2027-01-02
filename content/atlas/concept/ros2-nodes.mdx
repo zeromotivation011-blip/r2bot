@@ -1,11 +1,10 @@
 ---
 title: ROS2 Nodes
 summary: >-
-  A ROS2 node is a single-process unit of computation that publishes and
-  subscribes to topics, services, and actions. Nodes are the building blocks of
+  A ROS2 node is one small part of a robot's software that does one job and talks to other nodes through topics, services and actions. Nodes are the building blocks of
   every ROS2 robot.
 category: control
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'ROS 2 documentation: Nodes'
     url: 'https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html'
@@ -39,8 +38,7 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  A ROS2 node is a single-process unit of computation that publishes and
-  subscribes to topics, services, and actions. Nodes are the building blocks of
+  A ROS2 node is one small part of a robot's software that does one job and talks to other nodes through topics, services and actions. Nodes are the building blocks of
   every ROS2 robot.
 slug: ros2-nodes
 bucket: concept
@@ -50,7 +48,7 @@ bucket: concept
 
 ## What is it?
 
-A ROS2 node is a process — a single program — that performs one focused task in a robot. Examples: read a camera, run a navigation stack, control a motor. A real robot typically runs 20–100 nodes simultaneously, each communicating over topics, services, and actions.
+A ROS2 node is one small part of a robot's software that does one job: read a camera, plan a path, control a motor. A robot runs many nodes at once, and they talk to each other through topics, services and actions. Often each node is its own program, but several can also share one.
 
 ## How it works
 
@@ -58,7 +56,7 @@ When a node starts, it registers itself with the ROS2 graph by name. It can then
 
 ## A real example
 
-A small delivery robot might have one node that reads the lidar, one that works out where the robot is, one that plans a path and one that drives the motors. If the camera node crashes, the others can keep running.
+A small delivery robot might have one node that reads the lidar, one that works out where the robot is, one that plans a path and one that drives the motors. If each runs as its own program and the lidar one crashes, the others can keep running and the robot can stop safely.
 
 ## Why it matters for robotics
 

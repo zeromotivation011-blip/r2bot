@@ -5,9 +5,9 @@ prerequisites:
   - deep-learning
 category: ai-and-perception
 summary: >-
-  Reinforcement learning is how you teach a robot a skill by letting it try
-  millions of times, rewarding it when it gets closer and punishing it when it
-  gets worse. It's how Unitree H1 learned to run.
+  Reinforcement learning is how a robot learns a skill by trying it many
+  times, usually in simulation, and getting a score for each try. Actions that
+  lead to a better score become more likely.
 seeAlso:
   - robot
   - slam
@@ -15,25 +15,25 @@ seeAlso:
   - atlas
   - machine-learning
 sources:
-  - title: 'Sutton & Barto — Reinforcement Learning, 2nd edition'
+  - title: 'Sutton and Barto: Reinforcement Learning, 2nd edition'
     url: 'http://incompleteideas.net/book/the-book-2nd.html'
-  - title: OpenAI Gym (now Gymnasium)
-    url: 'https://gymnasium.farama.org/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'Haarnoja et al.: football skills for a small humanoid'
+    url: 'https://arxiv.org/html/2304.13653v2'
+  - title: 'Hwangbo et al.: agile skills for legged robots'
+    url: 'https://arxiv.org/pdf/1901.08652'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - ai
   - intermediate
 difficulty: 3
 laymanExplanation: >-
-  Reinforcement learning is how you teach a robot a skill by letting it try
-  millions of times, rewarding it when it gets closer to the goal and punishing
-  it when it gets worse. It's how Unitree's H1 learned to run. It's how Boston
-  Dynamics tuned Atlas's parkour. It's how DeepMind taught a humanoid to play
-  football.
+  Think of teaching a dog a trick with treats. The robot tries something, gets
+  a score, and does more of what scored well. It does this thousands or
+  millions of times in a simulator, where falling over costs nothing.
 realRobotsThatUseThis:
-  - Tesla Optimus
-  - OpenAI robotic hand
-  - Boston Dynamics Atlas (later versions)
+  - ANYmal (ETH Zurich)
+  - Small humanoids playing football (Google DeepMind)
+  - OpenAI robot hand
 indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
@@ -58,20 +58,20 @@ industryApplications:
   - autonomous driving
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Reinforcement learning is how you teach a robot a skill by letting it try
-  millions of times, rewarding it when it gets closer and punishing it when it
-  gets worse. It's how Unitree H1 learned to run.
+  Reinforcement learning is how a robot learns a skill by trying it many
+  times, usually in simulation, and getting a score for each try. Actions that
+  lead to a better score become more likely.
 slug: reinforcement-learning
 bucket: concept
 ---
 
-Reinforcement learning is how you teach a [robot](/atlas/concept/robot) a skill by letting it try millions of times, rewarding it when it gets closer to the goal and punishing it when it gets worse. It's how [Unitree](/atlas/company/unitree)'s H1 learned to run. It's how [Boston Dynamics](/atlas/company/boston-dynamics) tuned [Atlas](/atlas/robot/atlas)'s parkour. It's how DeepMind taught a humanoid to play football.
+Reinforcement learning is how you teach a [robot](/atlas/concept/robot) a skill by letting it try millions of times, giving it a higher score when it gets closer to the goal and a lower one when it gets worse. Google DeepMind used it to teach small humanoid robots to play one-against-one football. They learned in simulation, and then walked much faster on real robots than a hand-written program could make them.
 
 ## The recipe
 
 You need three things to do reinforcement learning (RL):
 
-1. **An environment** — usually a physics simulator ([NVIDIA](/atlas/company/nvidia) Isaac Sim, MuJoCo, Gazebo). Real robots are too expensive to break millions of times.
+1. **An environment** — usually a physics simulator (such as [NVIDIA](/atlas/company/nvidia) Isaac Lab or MuJoCo). Real robots are too expensive to break millions of times.
 2. **A reward function** — a number that says how well the robot is doing. Higher is better. Designing the reward is the art of RL.
 3. **A policy** — a [neural network](/atlas/concept/neural-network) that takes the robot's current state ([joint](/atlas/concept/joint) angles, sensors, target) and outputs the next action (joint torques, velocities). The policy starts random and improves over time.
 
@@ -83,9 +83,9 @@ Three things came together around 2018-2020:
 
 - **Big neural networks** ([deep learning](/atlas/concept/deep-learning)) can represent complex policies that older RL couldn't.
 - **Fast GPU simulators** can run thousands of robot lives per second on a single GPU.
-- **[Sim-to-real](/atlas/concept/sim-to-real) techniques** (domain randomisation, system identification) finally let policies trained in simulation work on real robots without re-training.
+- **[Sim-to-real](/atlas/concept/sim-to-real) techniques** (domain randomisation, system identification) made it far more likely that a skill learned in simulation works on a real robot.
 
-Before this convergence, RL was a research curiosity. After it, RL became how nearly every legged robot is trained.
+Before this, RL on real robots was rare. Today it is a common way to teach legged robots to walk. An early example is ANYmal, a four-legged robot from ETH Zurich, which learned to follow commands and get up after a fall.
 
 ## Where it works (and where it doesn't)
 
@@ -93,8 +93,8 @@ Before this convergence, RL was a research curiosity. After it, RL became how ne
 
 **Doesn't work well (yet):** open-ended tasks ("clean the kitchen"), long-horizon planning ("assemble a chair"), tasks involving humans (because humans behave unpredictably and can't be cheaply simulated).
 
-For the open-ended problems, the field is moving toward **VLA models** — vision-language-action neural networks that combine RL with [imitation learning](/atlas/concept/imitation-learning) from human demos. [Tesla](/atlas/company/tesla)'s [Optimus](/atlas/robot/optimus), Figure 03, and 1X NEO all use VLA architectures.
+For the open-ended problems, the field is moving toward **VLA models** — vision-language-action neural networks. They mostly learn from human examples ([imitation learning](/atlas/concept/imitation-learning)), and RL is sometimes used afterwards to polish them.
 
 ---
 
-*Curious about the simulator side? NVIDIA Isaac is the most-used platform for sim-to-real these days.*
+*Next: how a skill moves from simulation to a real robot, in [sim-to-real](/atlas/concept/sim-to-real).*

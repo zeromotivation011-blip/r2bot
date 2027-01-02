@@ -7,11 +7,11 @@ summary: >-
   sonar into a structured model that can be used for navigation and planning.
 seeAlso: []
 sources:
-  - title: 'Thrun, Burgard, Fox — Probabilistic Robotics (MIT Press)'
-    url: 'https://mitpress.mit.edu/9780262201629/probabilistic-robotics/'
-  - title: 'Cadena et al. — Past, Present, and Future of SLAM (IEEE T-RO 2016)'
-    url: 'https://ieeexplore.ieee.org/document/7747236'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'Cadena et al.: Past, Present, and Future of SLAM (2016)'
+    url: 'https://arxiv.org/abs/1606.05830'
+  - title: 'SLAM Toolbox: mapping with lidar in ROS 2'
+    url: 'https://github.com/SteveMacenski/slam_toolbox'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - navigation
   - autonomy
@@ -61,7 +61,7 @@ The catch: the robot needs to know its position to build a map, but it needs a m
 
 ## A real example: iRobot Roomba and beyond
 
-The iRobot Roomba j-series uses a visual-inertial [odometry](/atlas/concept/odometry) system to build a floor plan of your home during its first cleaning run. It stores the map so future runs can be more efficient — covering every patch systematically rather than randomly bouncing. Industrial robots like the MiR series build high-precision lidar maps of factory floors and update them dynamically as workers rearrange equipment.
+The iRobot Roomba j-series uses a visual-inertial [odometry](/atlas/concept/odometry) system to build a floor plan of your home during its first cleaning run. It stores the map so future runs can be more efficient — covering the floor in neat rows rather than bouncing around. Factory and warehouse robots do the same with lidar: someone drives the robot round once, and it keeps the map.
 
 ## Why mapping quality matters
 
@@ -69,4 +69,4 @@ A map that is even slightly distorted — perhaps because loop closures (recogni
 
 ---
 
-*The first probabilistic occupancy grid was proposed by Alberto Elfes and Hans Moravec at Carnegie Mellon in 1985, and it remains the dominant map format for indoor robots four decades later.*
+*The first probabilistic occupancy grid was proposed by Alberto Elfes and Hans Moravec at Carnegie Mellon in 1985, and indoor robots still use the idea today.*

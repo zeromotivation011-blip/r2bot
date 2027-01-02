@@ -7,11 +7,11 @@ summary: >-
   a precise three-dimensional map of the environment.
 seeAlso: []
 sources:
-  - title: Velodyne Lidar — Understanding Point Clouds
-    url: 'https://velodynelidar.com/blog/what-is-a-point-cloud/'
-  - title: Open3D — Open-source library for 3D data processing
-    url: 'http://www.open3d.org/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'Open3D: working with point clouds'
+    url: 'https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html'
+  - title: 'NASA: What is lidar?'
+    url: 'https://www.nasa.gov/missions/icesat-2/what-is-lidar'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - perception
   - sensors
@@ -21,8 +21,7 @@ laymanExplanation: >-
   Imagine pressing a piece of tracing paper against a brick wall and dotting
   every pore, every groove, every bump with a pencil. Lift the paper away and
   you have a flat scatter of dots that, together, describe the wall's surface
-  with surprising accuracy. Now do the same thing in three dimensions — instead
-  of a flat paper, a sphere of dots radiating outward fro
+  with surprising accuracy.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -63,7 +62,7 @@ Raw point clouds are too large and unstructured to act on directly. A standard p
 
 ## A real example
 
-When a construction company wants to document a partially-built structure, a surveyor walks the site with a handheld lidar scanner. The resulting point cloud captures every beam, pipe, and wall at millimetre accuracy. Engineers back at the office overlay this cloud on the original CAD model to see exactly where the construction deviates from the plan — work that used to take weeks of manual measurement now takes hours.
+When a construction company wants to document a partially-built structure, a surveyor walks the site with a handheld lidar scanner. The resulting point cloud captures the beams, pipes and walls, usually to within a few centimetres or better. Engineers back at the office overlay this cloud on the original CAD model to see exactly where the construction deviates from the plan . Measuring all of that by hand would take far longer.
 
 ## Why it matters for robots
 
@@ -71,4 +70,4 @@ A [robot](/atlas/concept/robot) cannot grasp what it cannot locate in 3D space. 
 
 ---
 
-*The same point-cloud techniques used by self-driving cars are being applied to ancient ruins — archaeologists now scan crumbling temples into digital 3D archives before they deteriorate further.*
+*Scanning is not only for robots. Old buildings are scanned the same way, so that there is an exact record if they are ever damaged.*

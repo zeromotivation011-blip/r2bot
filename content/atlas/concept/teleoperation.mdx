@@ -9,26 +9,25 @@ summary: >-
 seeAlso:
   - sense-think-act-loop
 sources:
-  - title: NASA — Robonaut and Remote Operations
-    url: 'https://robonaut.jsc.nasa.gov/'
-  - title: IEEE Spectrum — Teleoperation and Haptics
-    url: 'https://spectrum.ieee.org/tag/teleoperation'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'IEEE Spectrum: robots enter Fukushima reactors (April 2011)'
+    url: 'https://spectrum.ieee.org/robots-enter-fukushima-reactors-detect-high-radiation'
+  - title: 'IEEE Spectrum: diary of a Fukushima robot operator'
+    url: 'https://spectrum.ieee.org/fukushima-robot-operator-diaries'
+  - title: 'NASA: Perseverance sets the off-world driving record (October 2026)'
+    url: 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - fundamentals
   - human-robot-interaction
   - control
 difficulty: 3
 laymanExplanation: >-
-  On 11 March 2011, an earthquake and tsunami struck the Fukushima Daiichi
-  nuclear power plant in Japan. In the days that followed, some of the first
-  responders who entered the reactor buildings were not human — they were
-  tracked robots, controlled by operators sitting safely outside the radiation
-  zone, using joysticks and camera feeds to guide the machines th
+  In April 2011 two small robots drove into the damaged Fukushima nuclear
+  plant in Japan. People steered them from a safe distance and saw through
+  their cameras. That is teleoperation: your decisions, the robot's body.
 realRobotsThatUseThis:
   - Da Vinci Surgical
-  - Mars rovers (with 20-min delay)
-  - DRDO Daksh
+  - PackBot at Fukushima
 indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
@@ -42,8 +41,7 @@ quizQuestion:
     - Heat
   answer: 1
   explanation: >-
-    Mars is 4–20 light-minutes away. Round-trip latency makes real-time control
-    impossible — operators send commands in batches.
+    A signal takes about 3 to 22 minutes to reach Mars, one way. Nobody can steer with a joystick like that, so operators send a plan and the rover carries it out.
 mindBlowingFact: ''
 industryApplications:
   - surgery
@@ -61,7 +59,7 @@ slug: teleoperation
 bucket: concept
 ---
 
-On 11 March 2011, an earthquake and tsunami struck the Fukushima Daiichi nuclear power plant in Japan. In the days that followed, some of the first responders who entered the reactor buildings were not human — they were tracked robots, controlled by operators sitting safely outside the radiation zone, using joysticks and [camera](/atlas/concept/camera-vision) feeds to guide the machines through rubble and read instrument panels. The operators' hands never entered the building. Their agency did.
+On 11 March 2011, an earthquake and tsunami struck the Fukushima Daiichi nuclear power plant in Japan. Five weeks later, on 17 April, two small tracked robots called PackBots rolled into the reactor buildings. People controlled them from a safe distance, using [camera](/atlas/concept/camera-vision) pictures, and the robots sent back the first video and radiation readings from inside.
 
 This is **teleoperation** — controlling a [robot](/atlas/concept/robot) from a distance, with a human making the decisions in real time. The word fuses the Greek *tele* (far) and *operation*. It is distinct from both full [autonomy](/atlas/concept/autonomy) (where the robot decides on its own) and simple remote control (which implies the human is just issuing movement commands to a dumb machine). In teleoperation, the human provides intelligence; the robot provides physical presence somewhere the human cannot or should not be.
 
@@ -71,9 +69,9 @@ A teleoperation system has three essential components. First, a **command interf
 
 ## Time delay: the central engineering challenge
 
-When the distance is small — a surgeon at a console controlling arms across a sterile field, as in the da Vinci Surgical System — the communication delay is essentially zero and teleoperation is smooth and intuitive. When the distance is large, delay becomes the defining constraint. Controlling a robot on the surface of Mars from Earth involves a one-way signal travel time of between 3 and 22 minutes, depending on orbital positions. You cannot drive a Mars rover in real time; every command requires a wait-and-see cycle. NASA's Curiosity and Perseverance rovers handle this by executing pre-planned sequences of moves, with human oversight happening in discrete review sessions.
+When the distance is small — a surgeon at a console controlling arms across a sterile field, as in the da Vinci Surgical System — the communication delay is essentially zero and teleoperation is smooth and intuitive. When the distance is large, delay becomes the defining constraint. Controlling a robot on the surface of Mars from Earth involves a one-way signal travel time of between 3 and 22 minutes, depending on orbital positions. You cannot drive a Mars rover in real time; every command requires a wait-and-see cycle. So the team sends a plan for the day, and the rover carries it out alone. Perseverance also steers itself around rocks: more than 90% of its driving has used its own navigation.
 
-Even at terrestrial distances, a delay of more than about 200 milliseconds makes teleoperation noticeably awkward, and delays over 500 milliseconds make it genuinely dangerous. Techniques like **predictive displays** (showing the operator a simulation of where the robot will be based on their current input, rather than waiting for the delayed camera feed) help bridge the gap.
+Even on Earth, a delay of a few tenths of a second makes the work awkward, and longer delays can make it dangerous, because the robot keeps moving while the picture is late. Techniques like **predictive displays** (showing the operator a simulation of where the robot will be based on their current input, rather than waiting for the delayed camera feed) help bridge the gap.
 
 ## Teleoperation versus autonomy
 
@@ -81,4 +79,4 @@ The two are not mutually exclusive. Most sophisticated field robots combine them
 
 ---
 
-*As robots become more capable, does it become less ethical to send them into danger — or does that question only apply to robots that can suffer?*
+**With teleoperation**, a person can look inside a damaged building without going in. **Without it**, either someone takes the risk or nobody knows what is there.

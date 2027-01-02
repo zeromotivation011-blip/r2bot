@@ -2,31 +2,27 @@
 title: Cobot (collaborative robot)
 category: robot-types
 summary: >-
-  A cobot is a robotic arm designed to share workspace safely with humans. Soft
-  joints, force sensors, and slow speeds let it work next to a person without a
-  safety cage.
+  A cobot is a robotic arm designed to share workspace safely with humans. It moves with limited force and speed, and stops when it feels a bump, so many jobs need no safety cage.
 seeAlso:
   - industrial-robot
   - robot
   - servo-motor
 sources:
-  - title: Universal Robots — cobot pioneer
-    url: 'https://www.universal-robots.com/'
-  - title: ISO 10218 / TS 15066 — collaborative-robot safety standards
-    url: 'https://www.iso.org/standard/41571.html'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'A3: what changed in ISO 10218 in 2025'
+    url: 'https://www.automate.org/robotics/news/updated-iso-10218-major-advancements-in-industrial-robot-safety-standards-now-available/anc'
+  - title: 'Universal Robots: UR5e datasheet'
+    url: 'https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/'
+  - title: 'Hartmann et al.: comparing the 2011 and 2025 editions of ISO 10218'
+    url: 'https://www.arxiv.org/pdf/2602.17822'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - robots
   - intermediate
 difficulty: 3
 laymanExplanation: >-
-  A cobot — short for *collaborative robot* — is a robotic arm designed to share
-  its workspace safely with humans. The big trick: it doesn't need a safety
-  cage. A human can stand next to it, hand it parts, work alongside it. If the
-  cobot bumps the human, it stops instantly without doing harm.
-whyItMatters: >-
-  Without cobot (collaborative robot), many concept systems in robotics simply
-  couldn't work.
+  A cobot is a robot arm made to work near people. It moves gently, feels a
+  bump and stops. You can often teach it by holding its arm and showing it the
+  movement.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -41,16 +37,14 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  A cobot is a robotic arm designed to share workspace safely with humans. Soft
-  joints, force sensors, and slow speeds let it work next to a person without a
-  safety cage.
+  A cobot is a robotic arm designed to share workspace safely with humans. It moves with limited force and speed, and stops when it feels a bump, so many jobs need no safety cage.
 slug: cobot
 bucket: concept
 ---
 
-A cobot — short for *[collaborative robot](/atlas/concept/collaborative-robot)* — is a robotic arm designed to share its workspace safely with humans. The big trick: it doesn't need a safety cage. A human can stand next to it, hand it parts, work alongside it. If the cobot bumps the human, it stops instantly without doing harm.
+A cobot — short for *[collaborative robot](/atlas/concept/collaborative-robot)* — is a robotic arm designed to share its workspace safely with humans. For many jobs it needs no safety cage. A person can stand next to it and hand it parts. If it bumps into someone, it notices and stops.
 
-That changes the economics of factory floors completely.
+That makes a robot possible in a small workshop, not only in a big factory.
 
 ## How a cobot is safe
 
@@ -58,12 +52,12 @@ A traditional [industrial robot](/atlas/concept/industrial-robot) is dangerous b
 
 A cobot is engineered the opposite way:
 
-- **Force-and-torque sensing in every [joint](/atlas/concept/joint).** If anything resists the motion, the cobot detects the resistance instantly and stops.
-- **Limited power.** Motors are sized so that even at full speed, the impact energy on a human is below an internationally-standardised safety threshold (ISO TS 15066).
-- **Rounded mechanical design.** No sharp edges, no pinch points.
-- **Slow speeds.** Most cobots top out at 1 m/s end-effector speed; many run much slower.
+- **It feels a push.** Sensors in the [joints](/atlas/concept/joint), or the current in the motors, show when something is in the way, and the arm stops.
+- **Limited power.** Force and speed are kept under limits. The limits come from safety rules that are now part of [ISO 10218](/atlas/concept/iso-10218).
+- **Rounded mechanical design.** Few sharp edges, and fewer places to trap a finger.
+- **Slow speeds.** Near people they usually run much slower than they could.
 
-The combination means a human can poke a moving cobot and the worst that happens is a bruise. Compare that to an old-school industrial [robot](/atlas/concept/robot), which could take a head off.
+**But the arm is only half the story.** A cobot holding a knife, a hot part or a heavy box is not safe just because it is a cobot. Somebody has to check the whole job before people work next to it.
 
 ## What they're good for
 
@@ -74,20 +68,18 @@ Cobots fill the **small-batch, high-mix** segment that's awkward for traditional
 - Pick-and-place in a research lab
 - Assembly tasks that require human dexterity *and* robot precision side by side
 
-A traditional robot is overkill for these — the cage and integration cost more than the work it saves. A cobot can be set up in a day, programmed by demonstration (just guide its arm through the motion you want), and start paying for itself in weeks.
+For jobs like these, a big robot with a cage can cost more than it saves. A cobot can often be taught by hand: you hold its arm and guide it through the movement.
 
 ## The market
 
-- **Universal Robots** (Denmark, owned by Teradyne) created the cobot category in 2008 and still leads — roughly 50% market share.
-- **Doosan Robotics** (South Korea), **Techman** (Taiwan), **Franka Emika** (Germany), and **Yaskawa Motoman HC series** are the other major players.
-- Chinese manufacturers (AUBO, Han's Robot) are scaling fast.
-
-Cobots are roughly 7% of all industrial-robot units shipped in 2026, but the fastest-growing segment — about 25% annual growth.
+- **Universal Robots** (Denmark, owned by Teradyne) sold its first cobot in 2008 and made the idea popular. Its UR5e lifts 5 kg and reaches 85 cm.
+- **Doosan Robotics** (South Korea), **Techman** (Taiwan), **Franka Emika** (Germany), and **Yaskawa Motoman HC series** also make them.
+- **AUBO** and **Han's Robot** are two of the Chinese makers.
 
 ## Where they don't fit
 
-Cobots are slow. For high-volume, high-repetition jobs (welding 5,000 car doors a shift), traditional industrial robots are 5-10× more productive. Cobots and industrial robots are complements, not competitors.
+Cobots are slow. For high-volume, high-repetition jobs (welding 5,000 car doors a shift), a traditional industrial robot gets far more done. Cobots and industrial robots are complements, not competitors.
 
 ---
 
-*Industrial robotics' big-iron cousin is the industrial robot — same arm shape, very different safety philosophy.*
+*Next: the bigger, faster cousin, the [industrial robot](/atlas/concept/industrial-robot).*

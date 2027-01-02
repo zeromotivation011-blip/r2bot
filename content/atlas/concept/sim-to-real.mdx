@@ -9,13 +9,15 @@ seeAlso:
   - sim-to-real-transfer
   - physics-engine
 sources:
-  - title: OpenAI — Learning Dexterous In-Hand Manipulation (2019)
-    url: 'https://arxiv.org/abs/1808.00177'
-  - title: >-
-      Zhao et al. — Sim-to-Real Transfer in Deep Reinforcement Learning for
-      Robotics: a Survey (2020)
-    url: 'https://arxiv.org/abs/2009.05963'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'OpenAI: Solving Rubik''s Cube with a robot hand (2019)'
+    url: 'https://arxiv.org/abs/1910.07113'
+  - title: 'VentureBeat: the robot hand and its 13,000 years of practice'
+    url: 'https://venturebeat.com/2019/10/15/openai-teaches-a-robotic-hand-to-solve-a-rubiks-cube/'
+  - title: 'Zhao et al.: Sim-to-real transfer, a survey (2020)'
+    url: 'https://arxiv.org/abs/2009.13303'
+  - title: 'Haarnoja et al.: football skills for a small humanoid'
+    url: 'https://arxiv.org/html/2304.13653v2'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - robot-learning
   - simulation
@@ -25,8 +27,7 @@ laymanExplanation: >-
   Training a robot to walk by letting it fall over and recover, over and over
   again, is the most natural way to learn locomotion. But a real robot is
   expensive, its joints wear out, and a single training run might require
-  millions of attempts. The obvious solution: teach it in a computer simulation,
-  where gravity is free, crashes cost nothing, and you can run 
+  millions of attempts.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -48,7 +49,7 @@ slug: sim-to-real
 bucket: concept
 ---
 
-Training a [robot](/atlas/concept/robot) to walk by letting it fall over and recover, over and over again, is the most natural way to learn locomotion. But a real robot is expensive, its joints wear out, and a single training run might require millions of attempts. The obvious solution: teach it in a computer simulation, where gravity is free, crashes cost nothing, and you can run a thousand copies of the robot in parallel overnight. The catch comes the moment you switch on the real robot and it does not work.
+Training a [robot](/atlas/concept/robot) to walk by letting it fall over and recover, over and over again, is the most natural way to learn locomotion. But a real robot is expensive, its joints wear out, and a single training run might require millions of attempts. The obvious solution: teach it in a computer simulation, where crashes cost nothing, and you can run a thousand copies of the robot in parallel overnight. The catch comes the moment you switch on the real robot and it does not work.
 
 That gap between simulated competence and real-world performance is called the **sim-to-real transfer problem** — and the collection of techniques used to bridge it goes by the shorthand **sim-to-real**.
 
@@ -60,18 +61,20 @@ A physics simulation is a mathematical approximation of the real world. It canno
 
 **Domain randomisation** deliberately injects noise into the simulation: random friction values, random masses, random lighting, random visual textures. If the policy learns to work across all these variations, it encounters nothing surprising in reality because reality is just one more sample from that range of environments.
 
-**Domain adaptation** takes the opposite approach — make the simulation look and behave as much like reality as possible, using more accurate physics engines (MuJoCo, Isaac Sim) and photorealistic rendering.
+**System identification** takes the opposite approach: measure the real robot carefully, such as its weight, friction and motor delay, and put those numbers into the simulation so the two behave alike.
+
+**Domain adaptation** teaches the learned model to treat simulated and real data as the same thing, for example by making simulated pictures look like real ones.
 
 **Real-world fine-tuning** uses sim training to produce a good starting policy, then refines it with a small amount of real-world experience. The simulation does the heavy lifting; real data provides the correction.
 
 ## A landmark example
 
-In 2019, OpenAI trained a robotic hand to solve a Rubik's cube in simulation, running the equivalent of 10,000 years of experience in parallel across a large computing cluster, then deployed the trained policy directly on a physical hand. The key to transfer was aggressive domain randomisation — the simulation randomised over hundreds of physical parameters simultaneously.
+In 2019, OpenAI trained a robotic hand to solve a Rubik's cube in simulation, collecting about 13,000 years of simulated practice on many computers at once, and then ran what it learned on a real hand. The key was domain randomisation that got harder automatically: each time the hand coped, the simulation became a little stranger. The cube's moves were worked out by an ordinary solving program. What the hand learned was how to hold and turn it.
 
 ## Why it matters
 
-Without sim-to-real techniques, robot training would be slow, expensive, and limited to simple tasks. With them, researchers can solve problems in days of simulation time that would take years in reality.
+**With it**, a robot can practise for years in a few days and arrive already able to walk. **Without it**, every mistake happens on a real machine, slowly, and something breaks.
 
 ---
 
-*The same domain-randomisation technique used to train robot hands is now being applied to train entire humanoid robots to walk on terrain the simulation never showed them.*
+*Google DeepMind used the same idea to teach small humanoid robots to play football: trained in simulation, then run on real robots with no extra training.*

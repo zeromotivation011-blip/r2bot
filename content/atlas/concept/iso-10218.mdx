@@ -1,14 +1,18 @@
 ---
 title: ISO 10218 — Industrial Robot Safety Standard
 summary: >-
-  ISO 10218 is the international standard for industrial robot safety. It
-  governs robot design (Part 1) and integration into a workplace (Part 2).
-  Mandatory for European factories.
+  ISO 10218 is the international safety standard for industrial robots. Part 1
+  is about the robot itself. Part 2 is about the whole installation around it.
+  Both parts were updated in 2025.
 category: applications
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ISO 10218'
-    url: 'https://en.wikipedia.org/wiki/ISO_10218'
+  - title: 'A3: what changed in ISO 10218 in 2025'
+    url: 'https://www.automate.org/robotics/news/updated-iso-10218-major-advancements-in-industrial-robot-safety-standards-now-available/anc'
+  - title: 'ANSI: ISO 10218-1:2025 explained'
+    url: 'https://blog.ansi.org/ansi/iso-10218-1-2025-robots-and-robotic-devices-safety/'
+  - title: 'Hartmann et al.: comparing the 2011 and 2025 editions'
+    url: 'https://www.arxiv.org/pdf/2602.17822'
 tags:
   - safety
   - iso
@@ -19,10 +23,9 @@ seeAlso:
   - functional-safety
 difficulty: 3
 laymanExplanation: >-
-  ISO 10218 is the international standard 'Robots and robotic devices — Safety
-  requirements for industrial robots.' Part 1 covers requirements for the robot
-  manufacturer; Part 2 covers requirements for the system integrator and end
-  user.
+  ISO 10218 is the rule book for keeping people safe around factory robots.
+  One part is for the company that makes the robot, the other for the company
+  that sets it up.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -37,33 +40,40 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  ISO 10218 is the international standard for industrial robot safety. It
-  governs robot design (Part 1) and integration into a workplace (Part 2).
-  Mandatory for European factories.
+  ISO 10218 is the international safety standard for industrial robots. Part 1
+  is about the robot itself. Part 2 is about the whole installation around it.
+  Both parts were updated in 2025.
 slug: iso-10218
 bucket: concept
 ---
 
-# ISO 10218 — Industrial Robot Safety Standard
+A factory robot can be stronger and faster than any person. ISO 10218 is the international standard that says how to keep people safe around one.
 
-## What is it?
+## Two parts, two jobs
 
-ISO 10218 is the international standard 'Robots and robotic devices — Safety requirements for industrial robots.' Part 1 covers requirements for the robot manufacturer; Part 2 covers requirements for the system integrator and end user.
-
-## How it works
-
-Part 1 mandates inherently safe design — emergency stops, safety-rated control systems, mode switches between manual and automatic, and protective stops. Part 2 specifies risk assessment, perimeter fencing or proximity scanners, training, and operating procedures. Compliance is typically demonstrated through CE marking in Europe.
+- **Part 1 is for the robot maker.** The robot itself must have safe controls: an emergency stop, a slow mode for teaching it, and a safe way to stop when something goes wrong.
+- **Part 2 is for the company that sets it up.** It covers the whole installation: fences, doors, sensors, the tool on the end of the arm, and how people load and unload it.
 
 ## A real example
 
-A factory that adds a welding robot has to look at more than the arm. The standard has one part for the robot itself and another for the finished installation, including fences, doors and emergency stops.
+Think of a factory that buys a welding robot. The robot may be perfectly safe by its own design. But it now holds a hot tool, and a worker has to reach in to change parts. Part 2 makes the company think about that before anyone is hurt: what could go wrong, how badly, and what will prevent it. This is called a **risk assessment**.
 
-## Why it matters for robotics
+**With it**, the door to the robot stops the robot when it opens. **Without it**, people find the danger by accident.
 
-Without ISO 10218 compliance, an industrial robot is illegal to sell in many markets. Safety-engineering skills (and an understanding of ISO 10218) are essential for robotics integrators.
+## What changed in 2025
+
+The standard was updated in 2025, the first big change since 2011.
+
+- The rules for robots that work next to people used to be in a separate document, ISO/TS 15066. They are now part of ISO 10218.
+- It is clearer about how reliable the safety electronics must be. See [functional safety](/atlas/concept/functional-safety).
+- It now covers cyber security, where that affects safety.
+
+## Is it the law?
+
+A standard is not a law by itself. But safety laws in many countries ask companies to show that a machine is safe, and following the standard is the usual way to show it. What you must do depends on where you are, so check your local rules.
 
 ## See also
 
-- [Robot Safety](/atlas/concept/robot-safety)
-- [Collaborative Robot Safety](/atlas/concept/collaborative-robot-safety)
-- [Functional Safety](/atlas/concept/functional-safety)
+- [Robot safety](/atlas/concept/robot-safety)
+- [Collaborative robot safety](/atlas/concept/collaborative-robot-safety)
+- [Functional safety](/atlas/concept/functional-safety)

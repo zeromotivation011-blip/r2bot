@@ -8,14 +8,11 @@ summary: >-
   wheel encoders, motor data, or inertial sensors.
 seeAlso: []
 sources:
-  - title: 'Thrun, Burgard, Fox — Probabilistic Robotics (MIT Press)'
-    url: 'https://mitpress.mit.edu/9780262201629/probabilistic-robotics/'
-  - title: >-
-      Siegwart, Nourbakhsh, Scaramuzza — Introduction to Autonomous Mobile
-      Robots
-    url: >-
-      https://mitpress.mit.edu/9780262015356/introduction-to-autonomous-mobile-robots/
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'Siegwart, Nourbakhsh, Scaramuzza: Introduction to Autonomous Mobile Robots'
+    url: 'https://mitpress.mit.edu/9780262015356/introduction-to-autonomous-mobile-robots/'
+  - title: 'NASA JPL: the rover that leaves tracks in Morse code'
+    url: 'https://www.jpl.nasa.gov/news/rover-leaves-tracks-in-morse-code/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - navigation
   - sensors
@@ -24,9 +21,9 @@ difficulty: 3
 laymanExplanation: >-
   Before GPS, sailors estimated their position at sea using a technique called
   dead reckoning: start from a known point, record your speed and heading, and
-  keep a running total of where you must be. If you sailed north at 10 knots for
-  two hours, you were roughly 20 nautical miles north of where you started. It's
-  not perfect — currents and wind introduce errors
+  keep a running total of where you must be. If you sailed north at 10 knots
+  for two hours, you were roughly 20 nautical miles north of where you
+  started.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -66,8 +63,8 @@ This is why odometry is almost always fused with other sensors — [lidar](/atla
 
 ## Visual and inertial odometry
 
-Wheel-based odometry isn't the only kind. **Visual odometry** tracks features in [camera](/atlas/concept/camera-vision) images to estimate motion, useful on legged robots or drones that have no wheels. **Inertial odometry** integrates accelerometer and gyroscope readings from an IMU. Both suffer the same drift problem as wheel odometry, but combining all three (wheel + visual + inertial) in a **[sensor fusion](/atlas/concept/sensor-fusion)** pipeline produces estimates accurate enough for warehouse navigation, Mars rover operations, and consumer robot vacuums.
+Wheel-based odometry isn't the only kind. **Visual odometry** tracks features in [camera](/atlas/concept/camera-vision) images to estimate motion, useful on legged robots or drones that have no wheels. **Inertial odometry** integrates accelerometer and gyroscope readings from an IMU. Both suffer the same drift problem as wheel odometry, but combining all three (wheel + visual + inertial) in a **[sensor fusion](/atlas/concept/sensor-fusion)** pipeline gives a much steadier estimate than any one of them alone.
 
 ---
 
-*NASA's Mars rovers Spirit and Opportunity relied heavily on odometry for short-range navigation because GPS doesn't exist on Mars — their wheels even had deliberate cutout patterns to help cameras measure ground slip.*
+*There is no GPS on Mars. The wheels of NASA's Curiosity rover have holes that leave a pattern in the sand, and its cameras use the pattern to check how far it really moved. The pattern is Morse code for JPL, the laboratory that built it.*

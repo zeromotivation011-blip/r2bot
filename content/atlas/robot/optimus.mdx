@@ -1,8 +1,8 @@
 ---
 title: Optimus (Tesla)
 summary: >-
-  Optimus is the humanoid robot Tesla is building to do general-purpose work —
-  in their factories first, and eventually in homes.
+  Optimus is a humanoid robot being developed by Tesla. The third version was
+  first shown on 31 December 2026. It is not on sale.
 seeAlso:
   - atlas
   - boston-dynamics
@@ -10,19 +10,21 @@ seeAlso:
   - slam
   - servo-motor
 sources:
-  - title: Tesla — Optimus product page
-    url: 'https://www.tesla.com/AI'
-  - title: IEEE Spectrum — Tesla Optimus coverage
-    url: 'https://spectrum.ieee.org/tag/tesla-optimus'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'TeslAnt: Tesla shows Optimus Gen 3 (31 December 2026)'
+    url: 'https://teslant.com/en/news/tesla-optimus-gen-3-unveiled-video-football-sofa-autonomous-no-price-no-sale-date-2026-12'
+  - title: 'Wikipedia: Optimus (robot), history and dates'
+    url: 'https://en.wikipedia.org/wiki/Optimus_(robot)'
+  - title: 'Tesla: third quarter 2026 update (SEC filing)'
+    url: 'https://www.sec.gov/Archives/edgar/data/0001318605/000162828026066738/exhibit9914.htm'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - robots
   - humanoid
   - frontier
 difficulty: 3
 laymanExplanation: >-
-  Optimus is the humanoid robot Tesla is building to do general-purpose physical
-  work — in their factories first, and eventually in homes.
+  Optimus is Tesla's robot shaped like a person. Tesla wants it to do simple
+  jobs in factories first. You cannot buy one yet.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -37,50 +39,45 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Optimus is the humanoid robot Tesla is building to do general-purpose work —
-  in their factories first, and eventually in homes.
+  Optimus is a humanoid robot being developed by Tesla. The third version was
+  first shown on 31 December 2026. It is not on sale.
 slug: optimus
 bucket: robot
 ---
 
-Optimus is the [humanoid robot](/atlas/concept/humanoid-robot) [Tesla](/atlas/company/tesla) is building to do general-purpose physical work — in their factories first, and eventually in homes.
+Optimus is a [humanoid robot](/atlas/concept/humanoid-robot) being developed by [Tesla](/atlas/company/tesla). Tesla wants it to do simple, repeated jobs: in its own factories first, and one day in homes.
 
-It's officially called *Tesla Bot*, but everyone calls it Optimus, after Tesla's announcement at AI Day in 2021.
+## The story so far
 
-## Why Tesla, of all companies
+- **2021:** Tesla announced the idea.
+- **2023:** the second version was shown walking and handling an egg.
+- **2024:** Optimus robots served drinks at a Tesla event. It later came out that people were controlling much of what they did from a distance.
+- **October 2026:** early production of the third version began in California.
+- **31 December 2026:** Tesla published the first video of it.
 
-Elon Musk's argument is simple: Tesla already makes the world's most advanced moving robots — the cars themselves. Self-driving software, electric motors, batteries, [computer vision](/atlas/concept/computer-vision), mass manufacturing. A humanoid [robot](/atlas/concept/robot) is, in his framing, "a car that walks." The same factory that turns out 5,000 cars a day could, in principle, turn out humanoid robots at similar scale and similar cost.
+## What the newest one can do
 
-Whether that's true is the trillion-dollar question of the next decade.
+In the video, Optimus robots play football, walk up a slope, carry a sofa together, and pick groceries off a shelf. When a grip fails, a robot adjusts its hand and tries again.
 
-## What it actually is
+Tesla says the robots did this on their own. Two things to remember:
 
-The current Optimus (Gen 2, with Gen 3 being shown in late 2025) is about 1.73 m tall, weighs around 57 kg, and walks on two legs at about 8 km/h. It has 28 actuated joints — that's the number of motors moving the robot around. Each motor is a custom Tesla design, not an off-the-shelf part. The hands have 22 [degrees of freedom](/atlas/concept/degrees-of-freedom) each, which is roughly human-equivalent.
+- No one outside Tesla has checked it.
+- Tesla does not say how many tries each scene took.
 
-The "brain" is a smaller version of Tesla's full self-driving computer. The same neural networks that learn to drive a car are being adapted to control a body — what's called a **vision-language-action model** or VLA.
+Tesla has not said how tall or heavy this version is, how much it can lift, or how long the battery lasts.
 
-## The training trick
+## Can I buy one?
 
-Tesla's most interesting bet isn't the hardware. It's the training. They have a fleet of millions of cars sending back video and driving data. They have a humanoid that needs to learn how to manipulate objects. The same kind of large-scale, self-supervised [neural network](/atlas/concept/neural-network) training that taught Tesla cars to drive is now being pointed at the humanoid.
+No. There is no price and no sale date. Elon Musk, who runs Tesla, expects the first deliveries to other companies around the end of 2027. Earlier dates for Optimus have been missed several times, so treat this as a hope.
 
-Where other humanoid companies hand-program behaviours, Tesla wants to *teach* the robot by showing it humans doing things. If that works, Optimus could pick up new tasks the way a person does — by watching and trying.
+Tesla also says its new production line could build up to a million robots a year. That is what the line could do one day, not what it does now.
 
-## What it can do today
+## How it learns
 
-As of public demos in 2025, Optimus could walk on flat ground, pick up small objects, sort batteries into trays, and do simple manipulation tasks. It still falls. It still moves slowly. It still needs a human in the loop for anything new.
+Writing a rule for every hand movement would take forever. Instead, the robot learns from many examples, and a [neural network](/atlas/concept/neural-network) turns what its cameras see into movement. This is called [imitation learning](/atlas/concept/imitation-learning) when the examples come from people.
 
-The Gen 3 demos in late 2025 added natural-feeling walking (heel-strike, toe-off) and the ability to recover from light pushes — both significant steps toward something that could work alongside humans.
+**With learning**, a robot can cope with a cup that is not quite where it expected. **Without it**, a cup moved by a few centimetres can make the job fail.
 
-## What Musk says it costs
+## How it compares
 
-Tesla's stated target is to sell Optimus for $20,000-30,000 once it's in mass production — cheaper than most cars. Whether that's achievable depends on whether they can keep the parts list mostly off-the-shelf and the manufacturing fully automated.
-
-For comparison, [Boston Dynamics](/atlas/company/boston-dynamics)' [Atlas](/atlas/robot/atlas) has never been sold to anyone (yet) — it's been a research platform. Figure 02 prices are confidential but estimated at $50-100k. [Unitree](/atlas/company/unitree)'s H1 humanoid has been offered at prices in the tens of thousands of dollars — clearly a target Tesla is trying to undercut.
-
-## Why it matters
-
-If Optimus works at the price Tesla promises, the world has a general-purpose humanoid worker for less than a year's salary in most rich countries. The implications — for factory work, elderly care, dangerous jobs, and the labour market more broadly — are why every major car company and several AI labs now have a humanoid project.
-
----
-
-*Curious about the robot that started the modern humanoid race? Read Atlas (Boston [Dynamics](/atlas/concept/dynamics)).*
+[Atlas](/atlas/robot/atlas), from [Boston Dynamics](/atlas/company/boston-dynamics), has published results from a real car factory: 98% of the job done, at about half the speed needed. Tesla has shown videos, but no numbers like these. That makes the two hard to compare fairly today.

@@ -13,23 +13,19 @@ seeAlso:
   - mobile-robot
   - servo-motor
 sources:
-  - title: Universal Robots UR5e datasheet
-    url: 'https://www.universal-robots.com/products/ur5-robot/'
-  - title: Systemantics — Indian collaborative arms
-    url: 'https://systemantics.com/'
-lastReviewed: 2026-05-21T00:00:00.000Z
+  - title: 'Universal Robots: UR5e datasheet'
+    url: 'https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - robot-types
   - intermediate
 difficulty: 3
 laymanExplanation: >-
-  A **robot arm** (formally: manipulator) is an articulated chain of rigid links
-  connected by powered joints, ending in an **end-effector** — gripper, vacuum
-  cup, welder, paint nozzle. The arm positions the end-effector somewhere in 3D
-  space. That's it. Everything else is detail.
-whyItMatters: >-
-  Without robot arm (manipulator), many concept systems in robotics simply
-  couldn't work.
+  A robot arm is a chain of stiff parts joined by motors, a bit like your
+  shoulder, elbow and wrist. On the end is a tool: a gripper, a welder or a
+  paint nozzle.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -62,34 +58,25 @@ The set of points the end-effector can reach. Drawing the workspace is one of th
 
 ## Payload
 
-The maximum weight the arm can lift *at full extension*. UR5e is 5kg. The same arm folded close to the base can lift much more — payload is rated at the worst case.
+The most weight the arm is allowed to carry, **including the gripper**. A UR5e is rated for 5 kg, so a 1 kg gripper leaves 4 kg for the part. Never go above the rating, even close to the base. If the load sticks out far from the wrist, the limit is lower still, and the datasheet has a chart for it.
 
 ## The arm family tree
 
 - **SCARA** (Selective Compliance Assembly Robot Arm) — 4-DOF, fast, top-down, used in electronics assembly.
-- **6-DOF articulated** — the classic — Universal Robots, KUKA, ABB, Systemantics SyMo.
-- **Cartesian / gantry** — translation-only joints. Slow but precise, big workspace. Plotters, 3D printers, CNC.
-- **Delta** — 3 parallel arms, ultra-fast pick-and-place (food packaging).
+- **6-DOF articulated** — the classic shape, made by Universal Robots, KUKA, ABB and many others.
+- **Cartesian / gantry** — translation-only joints. Simple, precise, and easy to make large. Plotters, 3D printers, CNC.
+- **Delta** — 3 arms working together, very fast pick-and-place (food packaging).
 - **Soft / continuum** — research-grade, biologically inspired.
 
 ## Collaborative vs industrial
 
 - **Industrial** (KUKA, FANUC) — fast, strong, dangerous. Operate behind cages.
-- **Collaborative** (Universal Robots, Franka, Systemantics) — force-limited, designed to work alongside humans. Slower but safer. Driving the explosion of arms in SMEs.
-
-## In India
-
-- **Systemantics** (Bangalore) — designs and manufactures 6-DOF collaborative arms. India's most advanced indigenous manipulator company.
-- **Bharat Forge KSSL** (Pune) — heavy-industrial-arm manufacturing.
-- **TAL Manufacturing** (Tata, Pune) — TAL BRABO industrial arm.
-- **CMR Surgical's India arm** — research on surgical manipulators.
-
-A 6-DOF collaborative arm costs tens of thousands of dollars; smaller companies increasingly choose such arms for automation.
+- **Collaborative** (Universal Robots, Franka) — force-limited, designed to work alongside humans. Slower, and popular with smaller companies.
 
 ## See it in action
 
-> Open the [3D Robot Explorer](/visualizer/robots) and toggle to the UR5 arm. Drag the joint sliders — watch the end-effector trace out the workspace. The math behind it is in the [[kinematics]] entry.
+> Open the [3D Robot Explorer](/visualizer/robots) and toggle to the UR5 arm. Drag the joint sliders — watch the end-effector trace out the workspace. The maths behind it is in the [kinematics](/atlas/concept/kinematics) entry.
 
 ## Related concepts
 
-[[kinematics]] · [[inverse-kinematics]] · [[servo-motor]] · [[mobile-robot]] · [[ros2]]
+[Kinematics](/atlas/concept/kinematics) · [Inverse kinematics](/atlas/concept/inverse-kinematics) · [Servo motor](/atlas/concept/servo-motor) · [Mobile robot](/atlas/concept/mobile-robot) · [ROS 2](/atlas/concept/ros2)

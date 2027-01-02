@@ -8,13 +8,11 @@ summary: >-
 seeAlso:
   - fuzzy-logic
 sources:
-  - title: 'Siciliano et al. — Robotics: Modelling, Planning and Control'
-    url: 'https://www.springer.com/gp/book/9781846286414'
-  - title: >-
-      Biagiotti & Melchiorri — Trajectory Planning for Automatic Machines and
-      Robots
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
+  - title: 'Biagiotti and Melchiorri: Trajectory Planning for Automatic Machines and Robots'
     url: 'https://link.springer.com/book/10.1007/978-3-540-85629-0'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - control
   - motion
@@ -59,7 +57,7 @@ The distinction matters enormously for real hardware. A motor can only follow co
 
 ## Smooth curves: why simple isn't enough
 
-The most obvious trajectory between two arm poses would be a straight line in joint space. But a straight line has instantaneous velocity changes at start and stop — mathematically, infinite acceleration — which would violently jerk the arm and stress the gearboxes. Instead, engineers use **polynomial trajectories** (cubic or quintic splines) that smoothly ramp velocity up from zero, cruise, then taper back to zero at the goal. The result is a smooth S-shaped velocity profile and no mechanical shock.
+The most obvious way to move between two poses is at one constant speed. But then the speed has to jump from zero at the start and back to zero at the end — mathematically, infinite acceleration — which would violently jerk the arm and stress the gearboxes. Instead, engineers use **polynomial trajectories** (cubic or quintic splines) that smoothly ramp velocity up from zero, cruise, then taper back to zero at the goal. The result is a smooth S-shaped velocity profile and no mechanical shock.
 
 ## A real example: CNC machining
 
@@ -67,8 +65,8 @@ A 5-axis CNC milling machine cutting a turbine blade follows a trajectory planne
 
 ## Why trajectory matters in robotics
 
-An arm that follows a valid trajectory can be tuned for speed (compress the time scale), safety (expand it), or energy efficiency (optimise the shape). Autonomous vehicles plan trajectories that passengers find comfortable — low jerk, predictable braking. Surgical robots plan trajectories that minimise tissue stress. The trajectory is where physics, control, and application requirements meet.
+An arm that follows a valid trajectory can be tuned for speed (compress the time scale), safety (expand it), or energy efficiency (optimise the shape). Autonomous vehicles plan trajectories that passengers find comfortable — low jerk, predictable braking. The trajectory is where physics, control, and application requirements meet.
 
 ---
 
-*The concept of "jerk" — the rate of change of acceleration — was formalised partly because engineers noticed that smooth trajectories feel better to humans and cause less wear on machines.*
+*The word for a sudden change in acceleration is "jerk". You feel it when a bus driver stamps on the brake. Smooth trajectories keep it low.*

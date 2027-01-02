@@ -87,7 +87,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     hookLine: 'This robot dog walks into places that are too dangerous for people.',
     statChips: [
       { icon: '📅', text: 'Born 2019' },
-      { icon: '🌍', text: '1,500+ in customer hands' },
+      { icon: '🌍', text: 'About 2,000 in use' },
       { icon: '⚡', text: '90 min battery' },
     ],
     inOneSentence: "Spot is a robot dog that walks into dangerous places, looks around, and walks back out.",
@@ -106,7 +106,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: "Spot became famous through Boston Dynamics videos of it dancing and climbing stairs. The New York police tried one and sent it back in 2021 after public complaints, then brought the robot back in 2023.",
     teamBehind: "Marc Raibert, who founded Boston Dynamics in 1992, drove Spot's hydraulic-to-electric pivot. Robert Playter led the company until February 2026, and Rohit Prasad became CEO in October 2026. Hyundai is the main owner.",
     description:
-      "Spot is the world's most widely deployed commercial quadruped robot. Boston Dynamics placed over 150 units through an early-adopter lease program before opening general sales in the United States on 16 June 2020, when the Spot Explorer kit, with two batteries, a charger and a tablet controller, listed at US$74,500. The current robot weighs 33.8 kg with its battery, walks at up to 1.6 m/s, carries up to 20.4 kg of payload, climbs 30 cm steps and 30-degree slopes, is rated IP54 and runs about 90 minutes on a 564 Wh pack. Customers bolt on cameras, thermal sensors, gas detectors or the Spot Arm, then program autonomous inspection routes through the SDK; Boston Dynamics says more than 1,500 Spots are now in customer hands at construction sites, power stations, factories and research labs. Spot descends from BigDog and the 2016 SpotMini, and it created a new category: the commercial mobile inspection robot.",
+      "Spot is the world's most widely deployed commercial quadruped robot. Boston Dynamics placed over 150 units through an early-adopter lease program before opening general sales in the United States on 16 June 2020, when the Spot Explorer kit, with two batteries, a charger and a tablet controller, listed at US$74,500. The current robot weighs 33.8 kg with its battery, walks at up to 1.6 m/s, carries up to 20.4 kg of payload, climbs 30 cm steps and 30-degree slopes, is rated IP54 and runs about 90 minutes on a 564 Wh pack. Customers bolt on cameras, thermal sensors, gas detectors or the Spot Arm, then program autonomous inspection routes through the SDK; Boston Dynamics said in November 2025 that roughly 2,000 Spots were in use, at construction sites, power stations, factories and research labs. Spot descends from BigDog and the 2016 SpotMini, and it created a new category: the commercial mobile inspection robot.",
     specs: { height: '61 cm walking (52 to 70 cm)', weight: '33.8 kg with battery', speed: '1.6 m/s', payload: '20.4 kg max', battery: '90 min average, 564 Wh' },
     capabilities: [
       'Autonomous patrol and inspection',
@@ -125,7 +125,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     imageAlt: 'Boston Dynamics Spot quadruped robot dog walking on an industrial site',
     metaTitle: "Spot by Boston Dynamics — Specs, Price & How It Works",
     metaDescription:
-      "Boston Dynamics Spot robot dog: 33.8 kg, 1.6 m/s, 20 kg payload, 90-minute battery, US$74,500 at launch, 1,500+ in customer hands. Sourced specs.",
+      "Boston Dynamics Spot robot dog: 33.8 kg, 1.6 m/s, 20 kg payload, 90-minute battery, US$74,500 at launch, about 2,000 in use. Sourced specs.",
     atlasSlug: 'quadruped-robot',
     atlasLearnLinks: [
       { label: 'Quadruped Robot — Atlas', href: '/atlas/concept/quadruped-robot' },
@@ -134,6 +134,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     sources: [
       { name: "Boston Dynamics — Spot product page and specifications", url: 'https://bostondynamics.com/products/spot/' },
+      { name: "Bloomberg — robot dogs in policing, with the number of Spots in use (Nov 2025, copy at the University of Washington)", url: 'https://techpolicylab.uw.edu/wp-content/uploads/2025/12/Boston-Dynamic-Robot-Dogs-Increasingly-Used-By-Police-Departments-Bloomberg-1.pdf' },
       { name: "VentureBeat — Boston Dynamics starts selling Spot for $74,500 (16 Jun 2020)", url: 'https://venturebeat.com/ai/boston-dynamics-buy-spot-robot-74500' },
     ],
     lastVerified: '2027-01-02',
@@ -159,7 +160,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     inOneSentence: 'Atlas is a robot the size of a person that walks, runs, jumps, and now picks up car parts in a real factory.',
     wowFactors: [
       "The older hydraulic Atlas became famous for backflips and parkour.",
-      "The electric Atlas has been tested sorting parts at a Hyundai plant in the US state of Georgia.",
+      "In December 2026 it spent a week sorting car parts at a Hyundai plant and finished 98% of the job, at about half the speed the factory needs.",
       "Some of its joints can turn all the way round, which human joints cannot do.",
     ],
     howItWorksSteps: [
@@ -172,7 +173,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: "Videos of the older Atlas running, jumping and doing backflips made it one of the best-known robots in the world.",
     teamBehind: 'Marc Raibert, who founded the company, started the work that led to Atlas. Robert Playter led the company until February 2026, and Rohit Prasad became CEO in October 2026. Hyundai acquired Boston Dynamics for about US$1.1 billion in 2021.',
     description:
-      "Boston Dynamics Atlas is the best-known research humanoid in the world. The original hydraulic Atlas debuted in 2013 and spent a decade performing parkour, backflips and dance routines that drew tens of millions of views, before Boston Dynamics retired it on 16 April 2024. The next day the company unveiled an all-electric Atlas built for work rather than demos. The electric robot stands 1.9 m tall, weighs 90 kg, has 56 degrees of freedom with continuous-rotation joints that let its head and hips swivel 180 degrees, reaches 2.3 m, lifts 50 kg instantaneously or 30 kg sustained, and runs about four hours on a battery it can swap itself. Hyundai, which acquired Boston Dynamics for about US$1.1 billion in 2021, is the first customer: Atlas is taking its first steps into a Hyundai facility for field testing on real-world parts-sequencing tasks, the stage between laboratory demonstrations and a production job.",
+      "Boston Dynamics Atlas is the best-known research humanoid in the world. The original hydraulic Atlas debuted in 2013 and spent a decade performing parkour, backflips and dance routines that drew tens of millions of views, before Boston Dynamics retired it on 16 April 2024. The next day the company unveiled an all-electric Atlas built for work rather than demos. The electric robot stands 1.9 m tall, weighs 90 kg, has 56 degrees of freedom with continuous-rotation joints that let its head and hips swivel 180 degrees, reaches 2.3 m, lifts 50 kg instantaneously or 30 kg sustained, and runs about four hours on a battery it can swap itself. Hyundai, which acquired Boston Dynamics for about US$1.1 billion in 2021, is the first customer: in a week-long trial in December 2026 it finished 98% of a parts-sorting job, at about 30 parts an hour against the 60 the plant needs, with a person helping about every 20 minutes. Hyundai plans to start using it for this work in 2028.",
     specs: { height: '1.9 m (electric Atlas)', weight: '90 kg', payload: '50 kg instant, 30 kg sustained', battery: '4 h, self-swappable', reach: '2.3 m', dof: '56' },
     capabilities: [
       "Walking and balancing on two legs",
@@ -199,6 +200,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     sources: [
       { name: "Boston Dynamics — Atlas product page and specifications", url: 'https://bostondynamics.com/products/atlas/' },
+      { name: "The Robot Report — Atlas pilot at the Hyundai plant (Dec 2026)", url: 'https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/' },
       { name: "SingularityHub — Boston Dynamics retires hydraulic Atlas, unveils electric Atlas (17 Apr 2024)", url: 'https://singularityhub.com/2024/04/17/boston-dynamics-says-farewell-to-its-humanoid-atlas-robot-then-brings-it-back-fully-electric/' },
     ],
     lastVerified: '2027-01-02',
@@ -503,7 +505,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: "At the first announcement in 2021, a dancer in a robot suit came on stage instead of a robot. At a 2024 event the robots serving drinks were mostly controlled by people.",
     teamBehind: "Elon Musk announced Optimus in 2021. Milan Kovac led the programme until June 2025, when Ashok Elluswamy, who leads Tesla's self-driving software, took over.",
     description:
-      "Optimus is Tesla's humanoid robot, announced by Elon Musk at AI Day on 19 August 2021 with a dancer in a robot suit and named after Optimus Prime. A semi-functional prototype walked on stage at the September 2022 AI Day, several more capable units sorted objects in 2023, and on 12 December 2023 Tesla unveiled Optimus Gen 2, 10 kg lighter, able to walk 30 percent faster, with Tesla-designed actuators and sensors and new hands with 11 degrees of freedom. The planned specifications are 5 ft 8 in (173 cm), 125 lb (57 kg) and a 45 lb (20 kg) carrying capacity. At the October 2024 We, Robot event Musk estimated a price of around US$30,000, but the bartending and dancing robots there were revealed to be largely teleoperated, drawing criticism about transparency. Program head Milan Kovac left in June 2025 and was replaced by Ashok Elluswamy. In October 2026 Tesla said early production had started on a large new line in Fremont, California. The robots are kept for testing, and Musk expects deliveries to other companies to begin around the end of 2027.",
+      "Optimus is Tesla's humanoid robot, announced by Elon Musk at AI Day on 19 August 2021 with a dancer in a robot suit and named after Optimus Prime. A semi-functional prototype walked on stage at the September 2022 AI Day, several more capable units sorted objects in 2023, and on 12 December 2023 Tesla unveiled Optimus Gen 2, 10 kg lighter, able to walk 30 percent faster, with Tesla-designed actuators and sensors and new hands with 11 degrees of freedom. The planned specifications are 5 ft 8 in (173 cm), 125 lb (57 kg) and a 45 lb (20 kg) carrying capacity. At the October 2024 We, Robot event Musk estimated a price of around US$30,000, but the bartending and dancing robots there were revealed to be largely teleoperated, drawing criticism about transparency. Program head Milan Kovac left in June 2025 and was replaced by Ashok Elluswamy. In October 2026 Tesla said early production had started on a large new line in Fremont, California. On 31 December 2026 Tesla published the first video of the third version, playing football, carrying a sofa and picking groceries. Tesla says the robots acted on their own; nobody outside Tesla has confirmed it. Musk expects deliveries to other companies to begin around the end of 2027.",
     specs: { height: '173 cm (5 ft 8 in)', weight: '57 kg (125 lb)', payload: '20 kg (45 lb) carry' },
     capabilities: [
       'Bipedal walking',
@@ -529,6 +531,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       { label: 'Foundation Model Robotics — Atlas', href: '/atlas/concept/foundation-model-robotics' },
     ],
     sources: [
+      { name: "TeslAnt — Tesla shows Optimus Gen 3 (31 Dec 2026)", url: 'https://teslant.com/en/news/tesla-optimus-gen-3-unveiled-video-football-sofa-autonomous-no-price-no-sale-date-2026-12' },
       { name: "Wikipedia (via Wikiwand) — Optimus (robot)", url: 'https://www.wikiwand.com/en/Optimus_(robot)' },
       { name: "Electrek — Tesla unveils Optimus Gen 2 (12 Dec 2023)", url: 'https://electrek.co/2023/12/13/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/' },
       { name: "Not a Tesla App: Tesla begins Optimus production (Oct 2026)", url: "https://www.notateslaapp.com/news/4866/tesla-optimus-delivery-late-2027-hands-ai-problems" },

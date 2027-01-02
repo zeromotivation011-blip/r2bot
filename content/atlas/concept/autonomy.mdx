@@ -9,11 +9,13 @@ summary: >-
 seeAlso:
   - machine-learning
 sources:
-  - title: NASA — Levels of Autonomy in Robotics
-    url: 'https://www.nasa.gov/offices/oct/home/index.html'
-  - title: SAE International — Levels of Driving Automation (J3016)
+  - title: 'SAE International: levels of driving automation (J3016)'
     url: 'https://www.sae.org/standards/content/j3016_202104/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'NASA: Perseverance sets the off-world driving record (October 2026)'
+    url: 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/'
+  - title: 'The Next Web: Waymo in 2026, sensors and fleet'
+    url: 'https://thenextweb.com/news/waymo-7000-robotaxis-15-us-cities-2026-review'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - fundamentals
   - autonomy
@@ -22,9 +24,7 @@ difficulty: 3
 laymanExplanation: >-
   A thermostat turns the heating on when the temperature drops below a set
   point. Nobody would call that intelligent, but nobody has to tell it to act,
-  either — it decides on its own, based on a rule, every moment of the day. Now
-  imagine a robot that notices your home is usually empty on Tuesday afternoons
-  and adjusts the heating schedule proactively, without 
+  either — it decides on its own, based on a rule, every moment of the day.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -53,9 +53,11 @@ A thermostat turns the heating on when the temperature drops below a set point. 
 
 ## The autonomy spectrum
 
-SAE International (the Society of Automotive Engineers) formulated a six-level framework for self-driving cars that is widely borrowed across robotics. At **Level 0**, the human does everything and the machine only provides information. At **Level 2**, the machine handles some tasks (like lane-keeping) but the human must remain attentive and ready to intervene at any moment. At **Level 5**, the machine handles all situations in all conditions — the steering wheel is optional.
+For cars, the engineering body SAE International has a scale with six levels. At **Level 0**, the human does everything and the machine only provides information. At **Level 2**, the machine handles some tasks (like lane-keeping) but the human must remain attentive and ready to intervene at any moment. At **Level 5**, the machine handles all situations in all conditions — the steering wheel is optional.
 
-Most deployed robots in 2026 sit somewhere between Level 2 and Level 4. Warehouse robots from Fetch Robotics or 6 River Systems navigate autonomously within a known environment but depend on humans to handle exceptions. Waymo's robotaxi operates at Level 4 within specific geographic zones (it can handle anything within its operational design domain, but cannot go anywhere).
+The scale was made for cars, so it does not fit every robot. But the idea carries over: how much does the machine handle, and when does a person step in? A warehouse robot finds its own way around a building it knows, and calls a person when it is stuck. A Waymo taxi drives with nobody at the wheel, but only inside the areas it has been prepared for. That is Level 4.
+
+Mars is the clearest example of why it matters. A signal takes minutes to get there, so NASA's Perseverance rover has to look after itself. More than 90% of its driving has used its own navigation.
 
 ## What autonomy requires technically
 
@@ -69,4 +71,4 @@ The physical world is open-ended. A robot in a factory with a fixed layout and k
 
 ---
 
-*If a robot makes a mistake while acting autonomously, who is legally and morally responsible — the company that made it, the person who deployed it, or no one at all?*
+**With autonomy**, a robot keeps working when nobody is watching or the signal is lost. **Without it**, it stops every time it needs an answer.
