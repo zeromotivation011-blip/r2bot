@@ -63,17 +63,14 @@ LIDAR SLAM uses laser range data to simultaneously map an environment and locali
 
 At each scan, the LIDAR returns thousands of distance measurements. A scan-matching algorithm (ICP or correlative) aligns the new scan with the running map to estimate the robot's pose. Maps are stored as 2D occupancy grids (planar LIDAR) or 3D point clouds / voxel grids (3D LIDAR). Modern systems like Google Cartographer build pose graphs and run loop closure plus bundle adjustment. ROS2 ships LIDAR-SLAM stacks via the SLAM Toolbox and Cartographer packages.
 
-## Real-World Example
+## A real example
 
-Waymo, Cruise, and Indian autonomous-tractor startup TartanSense rely on LIDAR SLAM for outdoor localisation. Warehouse robots from GreyOrange and Locus Robotics use 2D LIDAR + AMCL for indoor localisation. Boston Dynamics Spot fuses LIDAR with vision for mixed environments.
+Waymo's cars carry lidar and compare what it sees with a detailed map. Indoors, a robot vacuum with a small spinning turret does a simpler version: it measures the distance to the walls and builds a floor plan as it drives.
 
 ## Why It Matters for Robotics
 
-LIDAR SLAM remains the standard for high-accuracy, all-weather localisation. Roboticists targeting warehouse, AMR, or autonomous-driving roles need to understand it intimately. Cartographer and SLAM Toolbox are common interview topics.
+LIDAR SLAM remains the standard for high-accuracy, all-weather localisation. Roboticists targeting warehouse, AMR, or autonomous-driving roles need to understand it intimately.
 
-## Try It Yourself
-
-In ROS2 Gazebo, simulate a TurtleBot4 with LIDAR. Run the SLAM Toolbox launch file and drive the robot with the teleop keyboard. Watch a map of the simulated house build up in real time on RViz — that is LIDAR SLAM in action.
 
 ## Quick Quiz
 
@@ -122,7 +119,3 @@ In ROS2 Gazebo, simulate a TurtleBot4 with LIDAR. Run the SLAM Toolbox launch fi
 - [Lidar](/atlas/concept/lidar)
 - [Occupancy Grid](/atlas/concept/occupancy-grid)
 - [Amcl](/atlas/concept/amcl)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain LIDAR SLAM in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

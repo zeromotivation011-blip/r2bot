@@ -17,7 +17,7 @@ seeAlso:
   - field-oriented-control
   - pwm-signal
   - drone
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Electronic speed control (Wikipedia)'
     url: 'https://en.wikipedia.org/wiki/Electronic_speed_control'
@@ -47,7 +47,7 @@ Every drone propeller and many robot wheels are driven by a [brushless motor](/a
 
 ## Why it's necessary
 
-A brushed motor switches its own coils mechanically as it spins. A **brushless** motor has no brushes, so *something* must energize its three phases in the right order and at the right moments to keep it turning. That job — called **commutation** — is what the ESC does electronically, using fast switching transistors, dozens of thousands of times a second.
+A brushed motor switches its own coils mechanically as it spins. A **brushless** motor has no brushes, so *something* must energize its three phases in the right order and at the right moments to keep it turning. That job — called **commutation** — is what the ESC does electronically, using fast switching transistors, often tens of thousands of times a second.
 
 ```diagram
 { "type": "flow", "title": "From throttle command to spinning motor", "nodes": ["Throttle command", "ESC commutates phases", "Timed pulses to coils", "Motor spins at target speed"], "caption": "The ESC reads a desired speed, then switches battery power to each motor phase in sequence and modulates it (via PWM) to hit that speed." }

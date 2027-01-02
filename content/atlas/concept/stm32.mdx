@@ -62,17 +62,14 @@ STM32 is STMicroelectronics' family of ARM Cortex-M microcontrollers used in cou
 
 STM32 chips run ARM Cortex-M0 through M7 cores at 24–550 MHz. They include hardware peripherals (timers, ADCs, DACs, CAN, USB, Ethernet) and DMA controllers that move data between peripherals and memory without CPU involvement. Tools include the STM32CubeIDE, HAL/LL libraries, and PlatformIO. Higher-end parts (STM32H7) include double-precision FPU and 800 KB of RAM — enough for serious motor-control algorithms and sensor fusion.
 
-## Real-World Example
+## A real example
 
-BLDC ESC controllers like VESC are based on STM32. PX4 flight controllers (Pixhawk) use STM32H7. Industrial robot end-effectors, surgical-robot subsystems, and Indian drone autopilots (Garuda Aerospace, IIT Madras eYantra) all rely on STM32.
+Many Pixhawk drone flight controllers and the open-source VESC motor controller use STM32 chips. They have timers made for motor control and run a control loop at a steady, predictable rate.
 
 ## Why It Matters for Robotics
 
-When Arduino is too slow and Raspberry Pi has too much OS overhead, STM32 is the answer. Embedded-robotics careers in India regularly hire engineers fluent in STM32 — drone autopilots, motor drivers, robotic arms all run on it.
+When Arduino is too slow and Raspberry Pi has too much OS overhead, STM32 is the answer.
 
-## Try It Yourself
-
-Buy an STM32 'Blue Pill' (STM32F103). Install PlatformIO in VS Code. Blink an LED at 1 MHz using a hardware timer — something Arduino cannot do without bit-banging. Then implement an interrupt-driven PWM motor controller.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ Buy an STM32 'Blue Pill' (STM32F103). Install PlatformIO in VS Code. Blink an LE
 - [Arduino Control](/atlas/concept/arduino-control)
 - [Esp32 Robotics](/atlas/concept/esp32-robotics)
 - [Real Time Computing](/atlas/concept/real-time-computing)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain STM32 in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

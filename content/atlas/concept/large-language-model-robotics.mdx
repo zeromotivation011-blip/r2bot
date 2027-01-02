@@ -62,17 +62,14 @@ Large Language Models (LLMs) like GPT-4, Claude, and Gemini are billion-to-trill
 
 An LLM takes a text prompt (and optionally images) and predicts the next token over and over. In robotics it is paired with the robot stack two ways. **Code generation**: ask the LLM 'pick up the red cup' and it writes a few lines of Python that call existing robot primitives. **High-level planning**: the LLM breaks a complex goal into subgoals (find object → grasp → move → release) that lower-level controllers execute. Recent vision-language-action models like RT-2 and OpenVLA combine LLMs with image inputs and direct action outputs.
 
-## Real-World Example
+## A real example
 
-Figure 02 uses OpenAI's GPT for natural-language conversation. RT-2 maps language + image to motor actions. R2BOT's own Co-pilot uses Anthropic's Claude. Indian assistive-robotics startups like Manipal Hospital's pilot use LLM planners for elderly-care robots.
+In 2022 Google's SayCan project let a robot respond to "I spilled my drink, can you help?" The language model suggested useful steps, and the robot's own skills decided which were possible. In 2023 RT-2 went further and produced robot actions directly from pictures and words.
 
 ## Why It Matters for Robotics
 
-LLMs have made conversation-driven robotics a reality. Every modern humanoid programme now integrates an LLM. Robotics-AI engineering roles in India increasingly require both ROS2 and LLM-integration expertise.
+LLMs have made conversation-driven robotics a reality. Every modern humanoid programme now integrates an LLM.
 
-## Try It Yourself
-
-Use the Anthropic SDK (free credits) to prompt Claude: "I have a robot with these primitives: move_to(x,y), pick(object), place(object). Write a plan to clear a table of 5 cups." Read the output — that is LLM-as-planner in action.
 
 ## Quick Quiz
 
@@ -120,7 +117,3 @@ Use the Anthropic SDK (free credits) to prompt Claude: "I have a robot with thes
 - [Foundation Model Robotics](/atlas/concept/foundation-model-robotics)
 - [Reinforcement Learning](/atlas/concept/reinforcement-learning)
 - [Embodied Ai](/atlas/concept/embodied-ai)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Large Language Models for Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

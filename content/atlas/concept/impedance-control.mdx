@@ -60,17 +60,14 @@ Impedance control programs a robot's joints to respond to external forces like a
 
 Instead of commanding a position and resisting any disturbance (stiff position control), impedance control sets a desired mechanical impedance — virtual stiffness, damping, and inertia — between the robot's tool and the world. The controller measures actual deflection and joint torque, then commands motor currents so the robot's apparent dynamics match the desired spring-damper model. This requires torque-controllable actuators or accurate joint-torque sensors.
 
-## Real-World Example
+## A real example
 
-Universal Robots cobots use joint-level impedance control to stop on contact. Franka Emika Panda's torque-sensing joints make impedance control its default mode. Surgical robots use impedance control to let the surgeon feel tissue resistance. Indian academic groups at IIT Madras and IISc develop impedance-controlled prosthetics.
+The Franka robot arm has torque sensors in all seven joints, so it can be set to behave like a soft spring. Push it with a finger and it gives way, then comes back. That helps with jobs such as fitting a peg into a hole.
 
 ## Why It Matters for Robotics
 
-Without impedance control, a robot is either rigid (and dangerous in contact) or floppy (and useless for precision). Programmable compliance is the foundation of safe human-robot interaction and dexterous manipulation — both major hiring areas globally.
+Without impedance control, a robot is either rigid (and dangerous in contact) or floppy (and useless for precision).
 
-## Try It Yourself
-
-On a 7-DOF manipulator simulator (e.g., the Franka Panda in Gazebo), enable impedance mode and "drag" the robot end-effector. Adjust the stiffness K and damping D and feel how the robot behaves — it really does respond like a programmable spring.
 
 ## Quick Quiz
 
@@ -118,7 +115,3 @@ On a 7-DOF manipulator simulator (e.g., the Franka Panda in Gazebo), enable impe
 - [Cobot](/atlas/concept/cobot)
 - [Collaborative Robot Safety](/atlas/concept/collaborative-robot-safety)
 - [Feedback Loop](/atlas/concept/feedback-loop)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Impedance Control in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

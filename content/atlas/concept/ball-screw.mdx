@@ -60,17 +60,14 @@ A ball screw is a precision threaded shaft with a matching nut filled with recir
 
 Inside the nut, dozens of small steel balls roll between the screw and nut threads. Because the contact is rolling instead of sliding, friction is tiny (around 90% efficiency vs 30–50% for a traditional lead screw). The balls recirculate through a return tube as the nut moves. Coupling a stepper or servo motor to the ball-screw shaft lets a controller command precise positions and speeds — typical pitches are 5 mm or 10 mm per revolution.
 
-## Real-World Example
+## A real example
 
-Every CNC mill, every laser cutter, every Cartesian 3D printer, and every linear-X gantry uses ball screws. SCARA pick-and-place machines for electronics assembly use them for vertical Z motion. Even semiconductor wafer steppers use ultra-precision ball screws for nanometre positioning.
+CNC machines commonly use ball screws to place a cutting tool precisely. Many SCARA robots use one combined with a spline for the up-and-down motion of the tool. Low-cost 3D printers usually use a belt or a simpler lead screw instead, because a ball screw costs more.
 
 ## Why It Matters for Robotics
 
-Ball screws are the most efficient way to translate motor torque into long-stroke linear motion. Indian additive-manufacturing and CNC retrofitting markets need engineers who understand ball-screw selection, preloading, and lifecycle.
+Ball screws are the most efficient way to translate motor torque into long-stroke linear motion.
 
-## Try It Yourself
-
-A SFU1605 ball screw kit is inexpensive. Couple it to a NEMA 17 stepper, drive it with an Arduino + A4988 driver, and watch a linear slide move with 0.01 mm precision — the same kit anchors thousands of DIY CNC builds.
 
 ## Quick Quiz
 
@@ -118,7 +115,3 @@ A SFU1605 ball screw kit is inexpensive. Couple it to a NEMA 17 stepper, drive i
 - [Rack And Pinion](/atlas/concept/rack-and-pinion)
 - [Lead Screw](/atlas/concept/lead-screw)
 - [Cnc Milling](/atlas/concept/cnc-milling)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Ball Screw in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

@@ -60,17 +60,14 @@ Pose estimation computes the 6-DOF position and orientation of an object, person
 
 There are several flavours. **2D human pose estimation** (OpenPose, MediaPipe) detects keypoints — wrists, elbows — on each detected person. **6-DOF object pose** (PoseCNN, DenseFusion) predicts an object's 3D translation and rotation from RGB or RGB-D. **Robot self-pose** uses visual odometry or SLAM. All use deep neural networks plus geometric back-end optimisation. Augmented-reality apps use marker-based pose (ArUco, AprilTag) for precise low-compute pose.
 
-## Real-World Example
+## A real example
 
-iPhone Face ID uses pose estimation to align your face. Body-tracking in MediaPipe is used in dozens of fitness apps. Robotic pick-and-place uses 6-DOF object pose to plan grasps. Drone AR overlays use marker pose. Indian motion-capture studios for film and gaming rely on body-pose estimation networks.
+Fitness apps use body-pose estimation to count your squats from the phone camera. A robot arm needs the pose of an object, meaning where it is and which way it is turned, before it can pick it up.
 
 ## Why It Matters for Robotics
 
 Without pose, a robot cannot grasp accurately, interact safely with humans, or place tools precisely. Pose estimation is the bridge from 'what is this object' to 'how do I touch it'. Every senior robotics CV role expects familiarity with 6-DOF pose pipelines.
 
-## Try It Yourself
-
-Install MediaPipe in Python (one pip install). Run their pose-detection example on your webcam — see your 33 body keypoints tracked live. Then try the same on a Bharatanatyam dance video and watch the keypoints follow every mudra.
 
 ## Quick Quiz
 
@@ -118,7 +115,3 @@ Install MediaPipe in Python (one pip install). Run their pose-detection example 
 - [Visual Odometry](/atlas/concept/visual-odometry)
 - [Computer Vision](/atlas/concept/computer-vision)
 - [Human Robot Interaction](/atlas/concept/human-robot-interaction)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Pose Estimation in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

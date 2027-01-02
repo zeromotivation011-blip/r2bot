@@ -53,9 +53,9 @@ Robot programming is the act of writing software that reads sensors, decides wha
 
 Every robot runs a main loop that, at each iteration, reads sensors, computes a decision (usually through a controller or planner), and writes actuator commands. Beginners typically start with simple loops on Arduino — `while(true) { read_sensor(); decide(); write_motor(); }` — and graduate to event-driven systems, then ROS2.
 
-## Real-world example
+## A real example
 
-Indian school robotics teams writing their first line-follower learn this loop. Engineering students build their first PID-controlled balancing robot on Arduino. Final-year projects move to ROS2 + Python.
+A line follower is a good first program. It reads two sensors, decides whether to turn left or right, sets the motors and starts again. Almost every larger robot program has the same loop inside it.
 
 ## Why it matters for robotics
 

@@ -19,7 +19,7 @@ seeAlso:
   - costmap
   - finite-state-machine
   - timed-elastic-band
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Nav2 documentation'
     url: 'https://docs.nav2.org/'
@@ -67,11 +67,11 @@ A defining feature of Nav2 is that its high-level logic is a **behavior tree** �
 
 ## Why it matters in practice
 
-Nav2 is the de-facto standard for ROS 2 mobile-robot navigation, battle-tested on real fleets (its predecessor drove a robot a full marathon distance autonomously). Using it, a team configures planners, tunes costmap layers and robot footprint, and exposes navigation as a [ROS action](/atlas/concept/ros-action) — rather than reinventing the entire stack. It's commanded simply: send a `NavigateToPose` goal and monitor progress.
+Nav2 is the de-facto standard for ROS 2 mobile-robot navigation, and its authors tested it by letting robots drive more than a marathon's distance around a busy university campus without help ([Macenski et al., 2020](https://arxiv.org/abs/2003.00368)). Using it, a team configures planners, tunes costmap layers and robot footprint, and exposes navigation as a [ROS action](/atlas/concept/ros-action) — rather than reinventing the entire stack. It's commanded simply: send a `NavigateToPose` goal and monitor progress.
 
 ## Why it matters
 
-Nav2 turns "make my robot navigate" from a multi-year project into a configuration exercise. It packages decades of navigation research into a maintained, production framework — the foundation most ROS 2 mobile robots build on.
+Nav2 turns "make my robot navigate" from building everything yourself into mostly choosing and tuning settings. It packages decades of navigation research into a maintained, production framework — the foundation most ROS 2 mobile robots build on.
 
 ## Related
 

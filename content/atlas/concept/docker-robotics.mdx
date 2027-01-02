@@ -61,17 +61,14 @@ Docker is a container technology that packages an application — your ROS2 stac
 
 You write a `Dockerfile` that starts from a base image (e.g., `ros:humble`), installs your dependencies, copies your code, and sets entry-point commands. `docker build` produces an image, `docker run` runs a container from that image with isolated filesystem and processes but shared kernel. ROS2's official images, multi-stage builds, and docker-compose make it routine to spin up a full sim+robot+test stack with one command. Devices like cameras and lidars pass through with `--device` flags.
 
-## Real-World Example
+## A real example
 
-GreyOrange ships Butler firmware updates as Docker images. PX4 SITL (software-in-the-loop) drone simulation runs in Docker. Most Indian robotics startups use Docker for both their CI and their on-robot deployment. Cloud robotics platforms (AWS RoboMaker, Husarnet) are built on Docker.
+A team can pack ROS 2, the right libraries and its own code into one container, then run the same container on a laptop, in automated tests and on the robot. New team members can start without hours of setup.
 
 ## Why It Matters for Robotics
 
-Without containerisation, 'it works on my laptop' becomes 'it crashes on the robot.' Modern robotics hires assume Docker fluency — building images, debugging container networking, and using docker-compose. Senior robotics engineers in India routinely architect multi-stage Docker pipelines for their teams.
+Without containerisation, 'it works on my laptop' becomes 'it crashes on the robot.' Modern robotics hires assume Docker fluency — building images, debugging container networking, and using docker-compose.
 
-## Try It Yourself
-
-Clone a ROS2 demo repo. Write a Dockerfile starting from `ros:humble` that copies your workspace, runs `colcon build`, and sources the install. Build with `docker build -t my-ros2-app .` and run interactively to launch your nodes — full ROS2 stack in 30 lines.
 
 ## Quick Quiz
 
@@ -119,7 +116,3 @@ Clone a ROS2 demo repo. Write a Dockerfile starting from `ros:humble` that copie
 - [Ci Cd Robotics](/atlas/concept/ci-cd-robotics)
 - [Gazebo Simulation](/atlas/concept/gazebo-simulation)
 - [Sim To Real](/atlas/concept/sim-to-real)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Docker for Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

@@ -32,6 +32,21 @@ export const REDIRECTED_ATLAS_CONCEPTS: ReadonlySet<string> = new Set([
   'ros-topic',
   // 4 Dec 2026 (task 51): merged into pwm-signal.
   'pwm',
+  // 2 Jan 2027: on hold. These pages made claims about institutes, markets and
+  // money that nobody could trace to a source. Temporary redirects in
+  // next.config.mjs; bring one back only after rewriting it from sources.
+  'agri-robot-india',
+  'automation-economics',
+  'drdo-robots',
+  'iit-bombay-robotics',
+  'iit-madras-robotics',
+  'iit-robotics-research',
+  'make-in-india-robotics',
+  'niti-aayog-robotics',
+  'robot-as-a-service',
+  'robot-roi',
+  'system-integrator',
+  'systemantics',
 ])
 
 export function isRedirectedAtlas(type: string, slug: string): boolean {

@@ -55,9 +55,9 @@ A voltage regulator is an electronic device that maintains a constant output vol
 
 Two main types: linear regulators (e.g., LM7805) drop excess voltage as heat — simple, but inefficient. Switching regulators (buck, boost, buck-boost) use rapid switching and inductors to convert voltage with 80–95% efficiency. A buck converter steps down; a boost steps up; a buck-boost can do either.
 
-## Real-world example
+## A real example
 
-Every robot has at least one switching regulator on its power distribution board. A 3S LiPo (11.1 V) typically powers a buck converter that outputs 5 V to the Arduino. Drones have several regulators for different rails.
+A three-cell LiPo pack gives about 11.1 volts, but an Arduino and its sensors need 5 or 3.3. A buck converter steps the voltage down without wasting much as heat, while the motors take the full battery voltage.
 
 ## Why it matters for robotics
 

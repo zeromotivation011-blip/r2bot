@@ -243,6 +243,19 @@ const nextConfig = {
       { source: '/atlas/concept/field-programmable-gate-array', destination: '/atlas/concept/fpga', permanent: true },
       // Same entry written twice. The fuller version (585 words vs 331, and
       // three inbound links vs one) keeps the URL.
+      // On hold since 2 Jan 2027, see lib/atlas-redirects.ts.
+      { source: '/atlas/concept/agri-robot-india', destination: '/india', permanent: false },
+      { source: '/atlas/concept/automation-economics', destination: '/careers', permanent: false },
+      { source: '/atlas/concept/drdo-robots', destination: '/robots/drdo-daksh', permanent: false },
+      { source: '/atlas/concept/iit-bombay-robotics', destination: '/india', permanent: false },
+      { source: '/atlas/concept/iit-madras-robotics', destination: '/india', permanent: false },
+      { source: '/atlas/concept/iit-robotics-research', destination: '/india', permanent: false },
+      { source: '/atlas/concept/make-in-india-robotics', destination: '/india', permanent: false },
+      { source: '/atlas/concept/niti-aayog-robotics', destination: '/india', permanent: false },
+      { source: '/atlas/concept/robot-as-a-service', destination: '/atlas/concept/autonomous-mobile-robot', permanent: false },
+      { source: '/atlas/concept/robot-roi', destination: '/careers', permanent: false },
+      { source: '/atlas/concept/system-integrator', destination: '/careers', permanent: false },
+      { source: '/atlas/concept/systemantics', destination: '/india', permanent: false },
       { source: '/atlas/concept/ce-marking-robots', destination: '/atlas/concept/ce-marking', permanent: true },
       // 22 Nov 2026: two entries owned "what is LQR". lqr-controller is the one
       // Google ranks (~900 impressions, pos 9); it was rewritten from sources and

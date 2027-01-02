@@ -61,17 +61,14 @@ A safety laser scanner is a 2D LIDAR certified for functional safety. It scans a
 
 The scanner spins a rotating mirror that pulses infrared laser at 10–30 Hz, measuring distance to anything in its plane (typically 270° field, 4–20 m range). Operators define configurable zones — protective fields that trigger safe stop, warning fields that slow the robot. Multiple field-sets can be switched dynamically based on speed or task. The scanner is certified to Performance Level d or e (ISO 13849) and SIL 2/3 (IEC 61508).
 
-## Real-World Example
+## A real example
 
-Every GreyOrange Butler, every Locus Robotics bot, and every modern industrial AGV uses a SICK microScan3 or Hokuyo UAM scanner. Indian system integrators routinely include these in AMR builds. Hospital delivery robots use them to slow near humans.
+A driverless truck in a warehouse has a safety scanner near the floor. It slows down when someone enters the outer zone and stops when they enter the inner one.
 
 ## Why It Matters for Robotics
 
-Safety scanners are the difference between a legal, deployable AMR and one that cannot pass any factory acceptance test. Engineers building or integrating mobile robots in India must understand their selection, mounting, and certification.
+Safety scanners are the difference between a legal, deployable AMR and one that cannot pass any factory acceptance test.
 
-## Try It Yourself
-
-Visit SICK's online scanner-configuration tool (free). Define a protective field and warning field on a virtual AMR layout. Simulate a person walking in — feel the click of the safe stop. That is exactly what happens in a real warehouse.
 
 ## Quick Quiz
 
@@ -119,7 +116,3 @@ Visit SICK's online scanner-configuration tool (free). Define a protective field
 - [Lidar](/atlas/concept/lidar)
 - [Robot Safety](/atlas/concept/robot-safety)
 - [Autonomous Mobile Robot](/atlas/concept/autonomous-mobile-robot)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Safety Laser Scanner for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

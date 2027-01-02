@@ -62,17 +62,14 @@ A GPS module is a small electronic board that listens to signals from GPS, GLONA
 
 Each satellite continuously broadcasts a precise time-stamped signal. The receiver picks up signals from at least four satellites, measures the tiny travel-time differences, and uses trilateration to solve for its 3D position and clock offset. A typical NEO-M8N outputs a fresh position 10 times per second, with 2–3 metre accuracy. RTK-grade GPS uses correction signals from a base station to push that accuracy below 2 cm.
 
-## Real-World Example
+## A real example
 
-Every food-delivery scooter app, every Ola/Uber ride, every Ideaforge surveillance drone uses GPS. ISRO's Pragyan rover used a GPS-like inertial+visual fix during the Chandrayaan-3 mission (no actual GPS exists at the Moon yet). Indian agricultural robots use RTK-GPS for centimetre-accurate field traversal.
+Farm machines use a more precise form of satellite positioning, called RTK, to drive rows with errors of a few centimetres. Ordinary GPS in a phone is usually right to within a few metres, which is fine for finding a street but not for following a row of plants.
 
 ## Why It Matters for Robotics
 
-GPS is the easiest way to give a robot a sense of global location — but it is the slow, low-accuracy backbone. Senior robotics roles in India almost always require you to know how to fuse GPS with IMU and odometry to produce a clean pose estimate.
+GPS is the easiest way to give a robot a sense of global location — but it is the slow, low-accuracy backbone.
 
-## Try It Yourself
-
-Connect a NEO-6M to an Arduino via UART. Read the NMEA sentences in the serial monitor — your live latitude and longitude will scroll by. Plot the data in Google Earth to see your robot or yourself trace its path.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ Connect a NEO-6M to an Arduino via UART. Read the NMEA sentences in the serial m
 - [Sensor Fusion](/atlas/concept/sensor-fusion)
 - [Slam](/atlas/concept/slam)
 - [Localisation](/atlas/concept/localisation)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain GPS Module in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

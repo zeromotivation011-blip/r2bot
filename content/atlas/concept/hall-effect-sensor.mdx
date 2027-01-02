@@ -60,17 +60,14 @@ A Hall-effect sensor outputs a voltage proportional to the strength of the magne
 
 Inside the chip, a thin semiconductor sheet carries a current. When a magnetic field crosses the sheet, the Lorentz force pushes electrons sideways, creating a tiny voltage across the sheet — the Hall voltage. Digital Hall sensors flip their output between HIGH and LOW as the field crosses a threshold (perfect for counting). Analog Hall sensors output a continuous voltage proportional to the field — used for precise BLDC rotor-angle sensing.
 
-## Real-World Example
+## A real example
 
-Every brushless motor in a drone or e-scooter has three Hall sensors arranged around its stator to detect the magnet rotor position. Reed-replacement door sensors in homes are Hall-based. Bicycle speedometers use one to count wheel rotations.
+Many brushless motors in e-bikes and scooters have three Hall sensors that tell the controller where the magnets are. Small drone motors usually leave them out, and the speed controller works out the position from the motor's own voltage instead.
 
 ## Why It Matters for Robotics
 
-Hall sensors are cheap, contactless, and immune to dust — perfect for outdoor and industrial robots. Understanding Hall-based commutation is mandatory for anyone working on BLDC drives, ESCs, or e-mobility hardware in India.
+Hall sensors are cheap, contactless, and immune to dust — perfect for outdoor and industrial robots.
 
-## Try It Yourself
-
-Wire a 49E linear Hall sensor or A3144 digital Hall to an Arduino. Wave a small fridge magnet near it — read the analog or digital pin and watch the value snap. Now mount the magnet on a spinning fan blade and count RPM.
 
 ## Quick Quiz
 
@@ -118,7 +115,3 @@ Wire a 49E linear Hall sensor or A3144 digital Hall to an Arduino. Wave a small 
 - [Brushless Motor](/atlas/concept/brushless-motor)
 - [Dc Motor](/atlas/concept/dc-motor)
 - [Magnetic Encoder](/atlas/concept/magnetic-encoder)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Hall-Effect Sensor in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

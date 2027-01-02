@@ -26,9 +26,7 @@ realRobotsThatUseThis:
   - Most DIY robots
   - RC cars
   - Industrial drives
-indianExample: >-
-  The L298N H-bridge module is in nearly every Indian school robotics kit —
-  is cheap and drives 2 motors.
+indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
 unlocksTerms: []
@@ -43,9 +41,7 @@ quizQuestion:
   explanation: >-
     The four switches around the motor form the shape of the letter H in a
     circuit diagram.
-mindBlowingFact: >-
-  Inside every Tesla, eight giant H-bridges (made of MOSFETs) control the motor
-  — pushing 800 amps per phase.
+mindBlowingFact: ''
 industryApplications:
   - robotics
   - electric vehicles
@@ -70,9 +66,9 @@ An H-bridge is an electronic circuit with four switching elements arranged in th
 
 The four switches are usually MOSFETs or BJTs. To spin the motor forward, the controller turns on the top-left and bottom-right switches. To reverse, it turns on the top-right and bottom-left. PWM applied to the switches controls speed. Care must be taken not to turn on both switches on the same side simultaneously — that creates a short circuit known as 'shoot-through'.
 
-## Real-world example
+## A real example
 
-Every L298N, TB6612, and DRV8833 chip contains an H-bridge. Some advanced robots use discrete MOSFET-based H-bridges for higher current. Even Tesla's electric car drivetrains contain massive H-bridges.
+The L298N, TB6612 and DRV8833 chips used in many small robots each contain two H-bridges, so one chip can drive two motors in both directions.
 
 ## Why it matters for robotics
 

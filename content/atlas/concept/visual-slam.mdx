@@ -63,17 +63,14 @@ Visual SLAM (vSLAM) is the family of SLAM algorithms that use only camera input 
 
 vSLAM has three parts: a tracking front-end that estimates frame-to-frame motion via feature matching (visual odometry); a local mapping module that maintains a sparse 3D point cloud and adjusts it via bundle adjustment; and a loop-closure detector that recognises previously visited places to fix drift. Famous systems include ORB-SLAM3 (sparse, feature-based), DSO (direct, photometric), and learned variants like DROID-SLAM. Adding inertial data gives visual-inertial SLAM (VI-SLAM) — much more robust.
 
-## Real-World Example
+## A real example
 
-Google ARCore and Apple ARKit are productionised vSLAM. DJI drones use VIO/vSLAM indoors. Cheaper warehouse robots (some GreyOrange variants, indoor inspection drones) use vSLAM to avoid LIDAR cost. Indian indoor-inspection startups (Aero360, Skylark Drones) build on top of ORB-SLAM3.
+Augmented-reality apps and some home robots use a camera to map a room and find their place in it. It costs less than lidar, but a dark room or a plain white wall gives the camera little to hold on to.
 
 ## Why It Matters for Robotics
 
 vSLAM is the cheapest path to autonomous indoor navigation. Combined with the ubiquity of cameras and the rise of foundation models for vision, vSLAM is at the heart of the next decade of consumer and industrial mobile robots.
 
-## Try It Yourself
-
-Install ORB-SLAM3. Feed it the TUM RGB-D dataset or a video from your phone. Watch the system build a sparse map of the environment and trace your trajectory. Compare with LIDAR-SLAM on the same scene — you'll feel the trade-offs first-hand.
 
 ## Quick Quiz
 
@@ -122,7 +119,3 @@ Install ORB-SLAM3. Feed it the TUM RGB-D dataset or a video from your phone. Wat
 - [Visual Odometry](/atlas/concept/visual-odometry)
 - [Feature Extraction](/atlas/concept/feature-extraction)
 - [Sensor Fusion](/atlas/concept/sensor-fusion)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Visual SLAM in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

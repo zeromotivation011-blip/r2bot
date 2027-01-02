@@ -63,17 +63,14 @@ Visual odometry (VO) estimates a robot's motion — translation and rotation —
 
 At each new frame, the system detects keypoints (ORB, SIFT, or learned features) and matches them to the previous frame. From the 2D-to-2D correspondences it computes the camera's motion using the essential matrix (monocular) or PnP (depth or stereo). Bundle adjustment refines pose and 3D point positions over a sliding window. With IMU fusion (visual-inertial odometry, VIO), accuracy and robustness improve dramatically. Common open-source VO/VIO systems: ORB-SLAM3, VINS-Fusion, OpenVINS.
 
-## Real-World Example
+## A real example
 
-Google ARCore and Apple ARKit use VIO to anchor AR objects in the world. DJI drones use VIO to fly indoors without GPS. Boston Dynamics Spot uses VIO for short-range navigation. Indian AR-glass startups (Dimension AR, Cosmos AR) rely on VIO for their core products.
+Augmented-reality apps on phones use visual-inertial odometry to keep a virtual chair fixed to your real floor as you walk around it. NASA's Mars rovers use visual odometry to check how far they really moved when their wheels slip.
 
 ## Why It Matters for Robotics
 
-VO unlocks navigation without GPS, expensive wheel encoders, or external trackers. It is a foundation skill for drone, AR, and indoor-robotics careers. Most modern visual-SLAM systems are built on a VO front-end.
+VO unlocks navigation without GPS, expensive wheel encoders, or external trackers. Most modern visual-SLAM systems are built on a VO front-end.
 
-## Try It Yourself
-
-Install ORB-SLAM3 on Ubuntu. Feed it a video from your phone walking around your home. Watch the system build a 3D point cloud and trace your trajectory live — your first VIO experience.
 
 ## Quick Quiz
 
@@ -122,7 +119,3 @@ Install ORB-SLAM3 on Ubuntu. Feed it a video from your phone walking around your
 - [Sensor Fusion](/atlas/concept/sensor-fusion)
 - [Optical Flow Sensor](/atlas/concept/optical-flow-sensor)
 - [Camera Vision](/atlas/concept/camera-vision)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Visual Odometry in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

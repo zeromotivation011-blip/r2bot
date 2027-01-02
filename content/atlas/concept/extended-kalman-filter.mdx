@@ -62,17 +62,14 @@ The Extended Kalman Filter (EKF) is the most-used variant of the Kalman filter i
 
 Like the standard KF, the EKF predicts and updates. But instead of multiplying with constant matrices, it computes the Jacobian of the nonlinear motion function and measurement function at the current state estimate. These Jacobians then play the role of F and H matrices in the standard KF equations. Linearisation introduces error — the EKF is no longer mathematically optimal — but for most practical robotics problems the approximation is good enough.
 
-## Real-World Example
+## A real example
 
-PX4 and ArduPilot drone autopilots use multi-state EKFs to fuse IMU, GPS, magnetometer, barometer, and airspeed. ORB-SLAM uses EKF-like updates. Tesla's earlier Autopilot stack relied on EKFs for sensor fusion. Indian drone startups like Garuda Aerospace tune EKFs as part of every product release.
+The open-source drone autopilots PX4 and ArduPilot both use an extended Kalman filter to combine the motion sensors, GPS, compass and air-pressure sensor into one estimate of where the drone is and how it is tilted.
 
 ## Why It Matters for Robotics
 
-If you ever work on a real drone or mobile robot, you will encounter EKF tuning. It is the single most common state-estimation tool deployed today. Interview questions about EKF Jacobians, divergence, and tuning are standard for senior robotics roles.
+If you ever work on a real drone or mobile robot, you will encounter EKF tuning. It is the single most common state-estimation tool deployed today.
 
-## Try It Yourself
-
-Read the PX4 ECL/EKF2 source code on GitHub — it is the production-quality EKF used in thousands of drones. Then implement a simple 2D EKF for differential-drive odometry in Python.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ Read the PX4 ECL/EKF2 source code on GitHub — it is the production-quality EKF
 - [Sensor Fusion](/atlas/concept/sensor-fusion)
 - [Slam](/atlas/concept/slam)
 - [Visual Slam](/atlas/concept/visual-slam)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Extended Kalman Filter in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

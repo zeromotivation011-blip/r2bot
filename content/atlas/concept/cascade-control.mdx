@@ -53,9 +53,9 @@ Cascade control is a control architecture with two nested feedback loops. The in
 
 The outer controller compares the desired output (e.g., joint position) with the measured output and produces a setpoint for the inner controller (e.g., desired velocity). The inner controller then closes the loop on velocity using current feedback. The inner loop is typically 5–10× faster than the outer, so disturbances are rejected quickly before they propagate.
 
-## Real-world example
+## A real example
 
-Industrial robot arms almost universally use cascade control — current loop at 20 kHz, velocity loop at 2 kHz, position loop at 200 Hz. Pressure-controlled hydraulic systems use cascade with pressure-inside-flow loops.
+A servo drive in an industrial arm usually has three loops, one inside the other: current on the inside, then speed, then position on the outside. Each inner loop runs faster than the one around it, so it can fix small errors before the outer loop notices them.
 
 ## Why it matters for robotics
 

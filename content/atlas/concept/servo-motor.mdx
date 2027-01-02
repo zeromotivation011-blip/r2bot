@@ -12,11 +12,11 @@ seeAlso:
   - optimus
   - arduino
 sources:
-  - title: Adafruit — Servo motor basics
-    url: 'https://learn.adafruit.com/adafruit-motor-shield/dc-motor'
+  - title: Adafruit, All About Servos
+    url: 'https://learn.adafruit.com/adafruit-arduino-lesson-14-servo-motors'
   - title: Hitec — RC servos technical guide
     url: 'https://hitecrcd.com/products/servos'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - actuators
   - beginner
@@ -26,12 +26,9 @@ laymanExplanation: >-
   90 degrees" and it rotates there — and *holds* — no matter what tries to push
   it back.
 realRobotsThatUseThis:
-  - Da Vinci Surgical Robot
   - KUKA KR
   - DIY Arduino robots
-indianExample: >-
-  Arduino kits sold in India come with SG90 servo motors — every student who has
-  built a robot arm has used one.
+indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
 unlocksTerms: []
@@ -46,9 +43,7 @@ quizQuestion:
   explanation: >-
     A servo decodes the width of a pulse (PWM) — a short pulse means one angle,
     a longer pulse means another.
-mindBlowingFact: >-
-  A Da Vinci surgical robot's servo motors can position a scalpel with 0.1 mm
-  accuracy — about 10× more precise than a human hand.
+mindBlowingFact: ''
 industryApplications:
   - surgery
   - manufacturing
@@ -76,7 +71,7 @@ Crack open a typical hobby servo (like an SG90, which is very cheap) and you'll 
 3. **A potentiometer** — a sensor that measures the current angle of the output shaft.
 4. **A control board** — a tiny circuit that compares "where am I" (from the potentiometer) to "where do I want to be" (from your command). If there's a difference, it powers the motor in the right direction. When they match, it stops.
 
-That's a **[closed-loop control](/atlas/concept/feedback-loop) system** — the simplest, most common form in [robotics](/atlas/concept/robotics). Even billion-dollar humanoid robots use the same idea, just with fancier sensors and motors.
+That's a **[closed-loop control](/atlas/concept/feedback-loop) system** — the simplest, most common form in [robotics](/atlas/concept/robotics). Humanoid robots use the same idea in their joints, with better sensors and much stronger motors.
 
 ## How you tell it where to go
 
@@ -87,7 +82,7 @@ For a standard hobby servo, the rule is:
 - **1.5 ms pulse** = 90° (centre)
 - **2.0 ms pulse** = 180° (the other extreme)
 
-The pulse repeats every 20 ms. The servo board measures the length of each pulse and adjusts.
+The pulse repeats about every 20 ms. The servo board measures the length of each pulse and adjusts. The exact numbers differ between models: many servos need a wider range, such as 0.5 to 2.5 ms, to turn the full 180°, so check the datasheet before you push one to its end.
 
 ## Continuous-rotation servos
 
@@ -97,12 +92,9 @@ These are popular for small wheeled robots, because you can drive them straight 
 
 ## What servos can and can't do
 
-**Can do:** precise positioning, slow movements, holding heavy weights against gravity (within their torque rating).
+**Can do:** precise positioning, steady movements, and holding a small load against gravity (within their torque rating).
 
 **Can't do:** spin really fast (most hobby servos top out at 60° per 0.1-0.2 seconds), handle very large loads without stripping their plastic gears (metal-gear servos help), or run for years under heavy load without wearing out.
 
 For serious robotics — robot arms, drones, humanoid joints — engineers move up from hobby servos to **brushless motors with encoders** and proper motor drivers. Same closed-loop idea, just much more powerful and precise.
 
----
-
-*Curious how an [Optimus](/atlas/robot/optimus) humanoid uses motors like these (just thousands of times bigger)? Read Optimus.*

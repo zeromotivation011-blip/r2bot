@@ -12,7 +12,7 @@ sources:
     url: 'https://invensense.tdk.com/products/motion-tracking/'
   - title: NASA Technical Reports — Inertial Navigation Systems
     url: 'https://ntrs.nasa.gov/citations/19890015690'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - sensors
   - orientation
@@ -29,9 +29,7 @@ realRobotsThatUseThis:
   - Self-driving cars
   - VR headsets
   - Spot by Boston Dynamics
-indianExample: >-
-  Bengaluru's Bellatrix Aerospace builds IMUs for Indian satellites — competing
-  with Honeywell and Northrop Grumman.
+indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
 unlocksTerms: []
@@ -46,9 +44,7 @@ quizQuestion:
   explanation: >-
     6-DOF IMU = accelerometer + gyro (3 axes each). 9-DOF adds a magnetometer
     for absolute heading.
-mindBlowingFact: >-
-  An aviation-grade IMU can fly a plane for 8 hours without GPS and still know
-  its position within a few hundred metres.
+mindBlowingFact: ''
 industryApplications:
   - aerospace
   - automotive
@@ -72,15 +68,15 @@ A [robot](/atlas/concept/robot) has the same capability through a component the 
 
 An **Inertial Measurement Unit** (IMU) is a small electronic package containing two types of sensors: an **accelerometer** and a **gyroscope**.
 
-An **accelerometer** measures linear acceleration — how quickly something is speeding up or slowing down along each axis (forward/backward, left/right, up/down). In practice it measures force per unit mass, which is why a stationary accelerometer on a table still reads 9.8 m/s² upward — it detects Earth's gravity pulling on it, which it cannot distinguish from upward acceleration.
+An **accelerometer** measures linear acceleration — how quickly something is speeding up or slowing down along each axis (forward/backward, left/right, up/down). In practice it measures force per unit mass, which is why an accelerometer lying still on a table reads 9.8 m/s² upward: the table is pushing it up. In free fall it reads zero. The sensor cannot tell the push of the table from being accelerated upward, so software has to subtract gravity.
 
 A **gyroscope** in an IMU is almost never the spinning-top kind from physics class. Instead it uses **MEMS technology** (Micro-Electro-Mechanical Systems): tiny vibrating structures etched into silicon that twist measurably when the chip is rotated. The rate of that twist is the angular velocity — how fast the robot is turning, in degrees per second, around each axis.
 
-Put accelerometer and gyroscope data together and you can track orientation and movement through space with no external reference at all. This process is called **dead reckoning**.
+Put accelerometer and gyroscope data together and you can track orientation and, for a short time, movement with no outside reference. This process is called **dead reckoning**.
 
 ## The drift problem
 
-IMUs have one fundamental weakness: **drift**. Every reading contains tiny errors. Integrate those errors over time (to convert acceleration into velocity and then into position) and the errors accumulate. After a few minutes of pure inertial navigation, even a good IMU can be off by metres. Spacecraft IMUs (enormously more expensive) drift by centimetres over hours. Cheap MEMS IMUs drift by metres over seconds.
+IMUs have one fundamental weakness: **drift**. Every reading contains tiny errors. Integrate those errors over time (to convert acceleration into velocity and then into position) and the errors accumulate. Position suffers most, because acceleration is added up twice. With a cheap phone-type IMU, the calculated position can be metres off within seconds. The navigation units used in aircraft and submarines drift far more slowly, but they still drift.
 
 This is why real systems fuse IMU data with other sensors — [GPS](/atlas/concept/gps-gnss) for position, magnetometers for heading, cameras or [lidar](/atlas/concept/lidar) for relative position. The IMU provides the high-speed, low-latency backbone between those slower corrections.
 

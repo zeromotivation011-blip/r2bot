@@ -63,17 +63,14 @@ A Convolutional Neural Network (CNN) is a type of neural network designed for pr
 
 A CNN stacks convolutional layers, each containing many learnable filter kernels (e.g., 3×3). Each filter convolves across the input, producing a feature map highlighting where its pattern appears. Pooling layers downsample, building larger receptive fields. Activation functions (ReLU) add nonlinearity. After many stages, fully connected layers turn the feature maps into class scores or bounding boxes. CNNs are trained by gradient descent on labelled data; modern training relies on GPUs and frameworks like PyTorch.
 
-## Real-World Example
+## A real example
 
-YOLO (You Only Look Once) is a CNN that powers real-time object detection in drones, autonomous cars, and warehouse robots. NVIDIA Jetson devices run CNNs at 30+ FPS for on-robot perception. Tesla's vision stack used CNN-only architectures for years; Indian agritech startups (Niqo Robotics, Cropin) use CNNs to detect diseased crops.
+YOLO, short for You Only Look Once, is a well-known family of CNN-based detectors. It looks at a whole picture once and marks the objects in it, fast enough for live video on suitable hardware. That makes it a common first choice for student robots that must spot people, cups or traffic signs.
 
 ## Why It Matters for Robotics
 
-CNNs were the breakthrough that made robot vision practical. Every robotics-CV role today expects CNN fluency: training, fine-tuning, deploying on edge devices. Indian engineering schools have entire courses dedicated to CNNs.
+CNNs were the breakthrough that made robot vision practical. Every robotics-CV role today expects CNN fluency: training, fine-tuning, deploying on edge devices.
 
-## Try It Yourself
-
-Open Google Colab. Train a simple CNN on the MNIST handwritten digits dataset using PyTorch in 30 lines. Achieve 98%+ accuracy in 5 minutes. Then port it to a Raspberry Pi to recognise digits from your phone's camera.
 
 ## Quick Quiz
 
@@ -122,7 +119,3 @@ Open Google Colab. Train a simple CNN on the MNIST handwritten digits dataset us
 - [Object Detection](/atlas/concept/object-detection)
 - [Semantic Segmentation](/atlas/concept/semantic-segmentation)
 - [Transformer Architecture](/atlas/concept/transformer-architecture)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Convolutional Neural Network (CNN) in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

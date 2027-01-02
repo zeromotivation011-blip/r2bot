@@ -4,7 +4,7 @@ summary: >-
   Cobots work alongside humans without cages. Safety relies on force limiting,
   speed monitoring, and ISO/TS 15066 compliance.
 category: applications
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Cobot'
     url: 'https://en.wikipedia.org/wiki/Cobot'
@@ -48,15 +48,15 @@ bucket: concept
 
 ## What is it?
 
-Cobot safety is the set of design and operational principles that allow a collaborative robot to share workspace with humans safely. Governed primarily by ISO/TS 15066, which specifies four collaboration modes: safety-monitored stop, hand guiding, speed and separation monitoring, and power and force limiting.
+Cobot safety is the set of design and operational principles that allow a collaborative robot to share workspace with humans safely. The main reference has been ISO/TS 15066, which specifies four collaboration modes: safety-monitored stop, hand guiding, speed and separation monitoring, and power and force limiting.
 
 ## How it works
 
-A cobot detects contact through current sensing or torque sensing at each joint. On unintended contact, it stops within milliseconds before causing harm. Speed-and-separation monitoring uses external scanners to slow the robot as a human approaches. Cobots are typically limited to 1.5 m/s and have rounded, low-mass arms.
+A cobot detects contact through current sensing or torque sensing at each joint. On contact it stops quickly, and its speed is kept low enough that a bump stays below set force limits. Speed-and-separation monitoring uses external scanners to slow the robot as a human approaches. Cobots usually have light, rounded arms and no sharp edges. How fast one may move near people depends on the task and on the risk assessment.
 
-## Real-world example
+## A real example
 
-Universal Robots UR5 and UR10 are the world's most-deployed cobots. ABB YuMi and FANUC CRX are popular alternatives. They operate without cages in thousands of small Indian factories.
+Small arms such as Universal Robots' UR series, ABB's YuMi and FANUC's CRX are designed for work near people. That does not make every use safe: if the arm holds a knife or a sharp metal part, the workplace may still need a fence or a scanner. The whole task is assessed, not only the robot.
 
 ## Why it matters for robotics
 

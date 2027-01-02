@@ -62,17 +62,14 @@ Sim-to-real transfer is the process of training a robot policy in simulation, wh
 
 First, an accurate enough simulator is set up (Gazebo, Isaac Sim, MuJoCo). The policy — typically a neural network — trains in sim for millions of episodes. To bridge the inevitable gap between sim and reality, engineers use domain randomisation (vary lighting, friction, masses, sensor noise during training), domain adaptation (fine-tune on a small set of real data), or system identification (match sim parameters to the real robot precisely). The result is a policy robust to the variation it will encounter in the real world.
 
-## Real-World Example
+## A real example
 
-ETH Zürich's ANYmal quadruped learned to walk in simulation and zero-shot transferred to rough terrain — a sim-to-real landmark. OpenAI's robot hand solved Rubik's Cube using sim-to-real with massive domain randomisation. Boston Dynamics increasingly trains controllers in sim before deploying to Spot.
+ETH Zurich's ANYmal robot learned to walk in simulation and then walked over mud, snow and rubble it had never practised on. In 2019 OpenAI trained a robot hand in simulation to turn a Rubik's Cube, by changing friction, sizes and weights at random so that it learned to cope.
 
 ## Why It Matters for Robotics
 
-Real-world robot data is expensive (one Spot hour costs thousands of rupees in operator time). Sim-to-real turns simulation into a cheap source of training data — a game-changer for robotics-RL. Most modern research robotics labs in India work on sim-to-real problems.
+Real-world robot data is expensive (one Spot hour costs thousands of rupees in operator time). Sim-to-real turns simulation into a cheap source of training data — a game-changer for robotics-RL.
 
-## Try It Yourself
-
-In NVIDIA Isaac Lab (free), train an Ant robot to walk using PPO for 10 minutes. Vary friction and gravity during training. Save the policy, then run it under different sim parameters — that is sim-to-real in a sim-to-sim setting.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ In NVIDIA Isaac Lab (free), train an Ant robot to walk using PPO for 10 minutes.
 - [Domain Randomisation](/atlas/concept/domain-randomisation)
 - [Gazebo Simulation](/atlas/concept/gazebo-simulation)
 - [Foundation Model Robotics](/atlas/concept/foundation-model-robotics)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Sim-to-Real Transfer in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

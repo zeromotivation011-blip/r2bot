@@ -6,7 +6,7 @@ summary: >-
 category: control
 bucket: programming-software
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'ROS 2 documentation: Parameters'
     url: 'https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html'
@@ -59,19 +59,16 @@ ROS2 parameters are typed, named configuration values that a ROS2 node exposes a
 
 ## How It Works
 
-Each node declares parameters with a default value, a type (bool, int, float, string, array), and an optional descriptor (range, read-only). The parameter daemon stores them and exposes them via a service-like API. You can list them with `ros2 param list`, get them with `ros2 param get`, and set them with `ros2 param set` — even while the node is running. Nodes can register callbacks that fire whenever a parameter changes, so runtime retuning is straightforward.
+Each node declares parameters with a default value, a type (bool, int, float, string, array), and an optional descriptor (range, read-only). There is no central store: each node keeps its own parameters and answers requests about them through ROS 2 services. You can list them with `ros2 param list`, get them with `ros2 param get`, and set them with `ros2 param set` — even while the node is running. Nodes can register callbacks that fire whenever a parameter changes, so runtime retuning is straightforward.
 
-## Real-World Example
+## A real example
 
-Every Nav2 navigation parameter — costmap inflation radius, planner tolerance, max velocity — is a ROS2 parameter. Camera drivers expose exposure and gain as parameters. ros2_control hardware drivers expose joint limits and PID gains.
+In Nav2, the robot's top speed and how far it stays from walls are parameters. You can change them in a file, or try a new value while the robot is running, without compiling anything.
 
 ## Why It Matters for Robotics
 
-ROS2 parameters separate code from configuration, making robots tunable in production without recompiling. They are a daily tool for every ROS2 engineer. Knowing how to declare, validate, and dynamically update parameters is a baseline interview expectation.
+ROS2 parameters separate code from configuration, making robots tunable in production without recompiling. They are a daily tool for every ROS2 engineer.
 
-## Try It Yourself
-
-Write a simple talker node that publishes a string at a frequency configured via a parameter. Run it, then change the frequency live with `ros2 param set /talker pub_rate 5.0` and watch the output rate change.
 
 ## Quick Quiz
 
@@ -119,7 +116,3 @@ Write a simple talker node that publishes a string at a frequency configured via
 - [Ros2 Nodes](/atlas/concept/ros2-nodes)
 - [Ros2 Launch](/atlas/concept/ros2-launch)
 - [Ros2 Services](/atlas/concept/ros2-services)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain ROS2 Parameters for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

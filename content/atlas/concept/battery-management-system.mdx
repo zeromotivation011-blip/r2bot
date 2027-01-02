@@ -62,17 +62,14 @@ A Battery Management System (BMS) is an electronic system that monitors, balance
 
 A BMS reads per-cell voltages (typically 3.0–4.2 V for Li-ion), pack current, and per-cell temperatures. Microcontrollers run safety logic: if any cell hits 4.25 V, disconnect charging; if any cell hits 2.7 V, disconnect load; if temperature exceeds 60 °C, shut down. Active or passive balancing equalises cells across the pack. State-of-charge (SoC) is estimated via coulomb counting or Kalman filtering. Communication to the host robot is via CAN or UART.
 
-## Real-World Example
+## A real example
 
-Every electric vehicle, every drone, every robot with Li-ion batteries has a BMS. Ola Electric and Ather's scooters have sophisticated BMS designs. Indian BMS startups like ION Energy build embedded BMS chips and software for the EV market. Tesla famously rolled its own BMS as a competitive moat.
+Electric cars, e-scooters, laptops and most robots with lithium-ion packs have a BMS. If one cell in the pack runs low before the others, the BMS cuts the power to protect it, even though the pack as a whole still has charge.
 
 ## Why It Matters for Robotics
 
-A bad BMS is the #1 cause of lithium fires — including the well-publicised India-EV fires of 2022. Robotics engineers working on any battery-powered platform must understand BMS basics. India's EV and drone industries are aggressively hiring BMS firmware and hardware engineers.
+Robotics engineers working on any battery-powered platform must understand BMS basics.
 
-## Try It Yourself
-
-Buy a 3S 12V BMS module and three 18650 cells. Wire them up, charge through the BMS, and measure how it stops charging at exactly 12.6 V. Then short the load and feel the BMS click off — overcurrent protection in action.
 
 ## Quick Quiz
 
@@ -120,7 +117,3 @@ Buy a 3S 12V BMS module and three 18650 cells. Wire them up, charge through the 
 - [Voltage Regulator](/atlas/concept/voltage-regulator)
 - [Robot Safety](/atlas/concept/robot-safety)
 - [Lithium Ion Battery](/atlas/concept/lithium-ion-battery)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Battery Management System (BMS) in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

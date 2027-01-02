@@ -55,13 +55,13 @@ Adaptive control is a class of controllers that update their own gains or model 
 
 An adaptive controller couples a standard control law (e.g., PID or LQR) with a parameter-adjustment mechanism. The adjustment mechanism observes the tracking error and modifies the controller gains using a known update rule — for instance, the MIT rule or Model Reference Adaptive Control (MRAC). Over time, the gains converge to values appropriate for the current operating condition.
 
-## Real-world example
+## A real example
 
-Aircraft autopilots use adaptive control to handle fuel burn-off changing aircraft weight. Robotic arms picking up unknown payloads use adaptive control to retune in real time. Tesla Autopilot's lane-keeping uses an adaptive component to handle different road surfaces.
+An aircraft gets lighter as it burns fuel, so the same control move has a bigger effect at the end of a flight than at the start. A robot arm that picks up parts of unknown weight has the same problem. An adaptive controller estimates the change while it works and adjusts its own settings.
 
 ## Why it matters for robotics
 
-Adaptive control is essential whenever conditions vary unpredictably. For real-world Indian robotics — where dust, humidity, and load vary daily — adaptive control is more practical than re-tuning PID gains every morning.
+Adaptive control is essential whenever conditions vary unpredictably.
 
 ## See also
 

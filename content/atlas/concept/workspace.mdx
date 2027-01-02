@@ -63,17 +63,14 @@ The workspace of a robot is the volume of 3D space its end-effector (the tool at
 
 Each link extends the maximum reach; each joint bends the reach into curves. By sweeping all joint angles through their limits, you trace a 3D shell — typically a partial sphere, donut, or complex solid. Numerical tools (MoveIt2, the Robotics Toolbox, custom Python scripts) plot the workspace by sampling joint space and computing forward kinematics. The dexterous workspace is smaller and is where the robot can also achieve any required tool orientation.
 
-## Real-World Example
+## A real example
 
-A KUKA KR16 industrial arm has a workspace of ~1.6 m reach — perfect for car-door welding. The da Vinci surgical robot's workspace is just a few cm³ inside the patient's body, but every cm is dexterous. ISRO's ROBOT-3 manipulator has a workspace designed for the geometry of the future Bharatiya Antariksh Station modules.
+Before buying an arm, engineers draw its reach over the plan of the workplace. A part that is just outside the circle, or too close to the robot's own base, cannot be picked up, so the table or the robot has to move.
 
 ## Why It Matters for Robotics
 
-Choosing or designing a robot starts with workspace analysis: can the arm physically reach every required point? Mis-specified workspaces cause real production failures. Every robot mechanical-engineer interview includes workspace and reachability questions.
+Choosing or designing a robot starts with workspace analysis: can the arm physically reach every required point? Mis-specified workspaces cause real production failures.
 
-## Try It Yourself
-
-Open `/visualizer` and load the IK demo for a 2-link arm. Drag the goal point and watch the workspace boundary glow red as you exit it. Then change one link length and see how the workspace reshapes.
 
 ## Quick Quiz
 
@@ -122,7 +119,3 @@ Open `/visualizer` and load the IK demo for a 2-link arm. Drag the goal point an
 - [Inverse Kinematics](/atlas/concept/inverse-kinematics)
 - [Singularity](/atlas/concept/singularity)
 - [Degrees Of Freedom](/atlas/concept/degrees-of-freedom)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Workspace of a Robot for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

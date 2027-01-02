@@ -62,17 +62,14 @@ A thermal camera images the infrared heat radiated by every object instead of th
 
 A thermal sensor (a bolometer array) measures the temperature of each pixel by detecting long-wave infrared radiation. Pixels are tiny resistors whose resistance changes with the heat they absorb. A read-out circuit converts every pixel into a temperature reading, and a colour-mapped image is rendered (cool = blue, hot = red). Resolution is much lower than visible-light cameras — a $200 FLIR Lepton gives 160×120 pixels at 9 Hz — but for human or hotspot detection that is more than enough.
 
-## Real-World Example
+## A real example
 
-During COVID, Indian airports and offices used robots fitted with FLIR thermal cameras to screen passengers for fever in seconds. Power-grid inspection drones use thermal cameras to find overheating transformers. Search-and-rescue teams use thermal-equipped drones to find people in earthquake rubble at night.
+Inspection drones use thermal cameras to find hot spots on power lines and solar panels, and rescue teams use them to look for people in the dark. A thermal camera shows the temperature of surfaces. It cannot see through walls or glass.
 
 ## Why It Matters for Robotics
 
-Thermal cameras open up perception that visible cameras cannot match: night-vision, smoke-penetration, fire detection, electrical-fault detection. Industries in India (power, oil & gas, agriculture, defence) have growing demand for thermal-equipped robots.
+Thermal cameras open up perception that visible cameras cannot match: night-vision, smoke-penetration, fire detection, electrical-fault detection.
 
-## Try It Yourself
-
-A FLIR Lepton 3.5 breakout pairs with a Raspberry Pi over SPI. Read the official tutorial, capture a few frames of your laptop and your face, then overlay them onto a normal camera image to compare.
 
 ## Quick Quiz
 
@@ -120,7 +117,3 @@ A FLIR Lepton 3.5 breakout pairs with a Raspberry Pi over SPI. Read the official
 - [Depth Camera](/atlas/concept/depth-sensor)
 - [Object Detection](/atlas/concept/object-detection)
 - [Search And Rescue Robotics](/atlas/concept/search-and-rescue-robotics)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Thermal Camera in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

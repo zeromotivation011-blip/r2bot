@@ -62,17 +62,14 @@ rosbag2 is the ROS2 tool to record any set of topics into a single time-stamped 
 
 From the command line, `ros2 bag record /scan /cmd_vel /tf` writes all messages on the listed topics into a MCAP or SQLite-backed bag with nanosecond timestamps. `ros2 bag play` reads the bag and republishes the messages with the original timing — your subscribers cannot tell whether they are reading from a live robot or a replayed bag. Bags can be sliced, filtered, and converted with `ros2 bag` subcommands.
 
-## Real-World Example
+## A real example
 
-Every Nav2 release runs regression tests on stored bag files. Boston Dynamics customers record bag files when robots misbehave and ship them to support. Indian autonomous-vehicle teams (Swaayatt, Flux Auto) record terabytes of bag data daily for training and replay.
+A robot bumps into a chair once and never again. If a bag was being recorded, the team can play back exactly what the sensors saw and test a fix on the same moment as often as they like.
 
 ## Why It Matters for Robotics
 
 Without bag recordings, robotics debugging is nearly impossible. Capturing what the robot saw at the moment of failure — and replaying it offline — is the foundation of modern robotics engineering practice.
 
-## Try It Yourself
-
-Record a bag while you drive a TurtleBot3 in Gazebo. Stop the simulator. Run `ros2 bag play <bag>` while RViz2 is open. The robot appears to move in RViz exactly as it did before — pure replay magic.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ Record a bag while you drive a TurtleBot3 in Gazebo. Stop the simulator. Run `ro
 - [Ros2 Nodes](/atlas/concept/ros2-nodes)
 - [Ci Cd Robotics](/atlas/concept/ci-cd-robotics)
 - [Foxglove](/atlas/concept/foxglove)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain ROS2 Bags (rosbag2) for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

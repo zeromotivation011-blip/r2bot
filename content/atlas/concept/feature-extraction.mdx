@@ -54,9 +54,9 @@ Feature extraction transforms raw sensor data into compact descriptors that capt
 
 Classical feature extractors like SIFT, SURF, ORB, and FAST detect interest points in an image and produce a fixed-length descriptor for each — invariant to scale, rotation, and (somewhat) illumination. Modern deep-learning features are produced by convolutional networks (e.g., ResNet features) or self-supervised transformers (e.g., DINO).
 
-## Real-world example
+## A real example
 
-Visual SLAM systems like ORB-SLAM rely entirely on ORB features. Visual place recognition for autonomous vehicles uses learned features. Boston Dynamics Spot's localisation uses both classical and learned features.
+ORB-SLAM, a well-known mapping system, finds small corner-like points in each camera picture and matches them with points from earlier pictures. From how those points shift, it works out how the camera moved.
 
 ## Why it matters for robotics
 

@@ -62,17 +62,14 @@ The NVIDIA Jetson Orin family (Orin Nano, Orin NX, AGX Orin) delivers 40–275 T
 
 AGX Orin combines a 12-core ARM CPU, a 2048-core Ampere GPU with 64 tensor cores, two NVDLA AI accelerators, and 32–64 GB LPDDR5. It runs Ubuntu + JetPack with CUDA, cuDNN, TensorRT, and DeepStream. Power scales from 15 W to 60 W. Real-time perception pipelines — multi-camera object detection, depth estimation, transformer policies — run on it without GPU offload.
 
-## Real-World Example
+## A real example
 
-Figure 02 humanoid uses Orin modules for vision and language. Boston Dynamics Spot's enhanced sensing payload uses Orin NX. Indian autonomous-vehicle teams (Flux Auto, Swaayatt Robots) standardise on AGX Orin. The Bharatiya Antariksh Station's planned robotic arm uses Orin-class compute.
+Robot builders use Orin boards when a robot has to run several neural networks at once, such as detecting people while building a map. Having that computer on the robot avoids the delay of sending video to a server.
 
 ## Why It Matters for Robotics
 
-Modern robotic AI — multi-camera fusion, large language models, foundation policies — demands 100+ TOPS on the robot. Orin makes that practical. Senior robotics-AI engineers in India are increasingly expected to optimise inference on Orin.
+Modern robotic AI — multi-camera fusion, large language models, foundation policies — demands 100+ TOPS on the robot. Orin makes that practical.
 
-## Try It Yourself
-
-Get an Orin Nano Dev Kit. Install NVIDIA Isaac ROS. Run their visual-SLAM and multi-camera object-detection demos — watch them hit real-time FPS that the Nano cannot match.
 
 ## Quick Quiz
 
@@ -120,7 +117,3 @@ Get an Orin Nano Dev Kit. Install NVIDIA Isaac ROS. Run their visual-SLAM and mu
 - [Single Board Computer](/atlas/concept/single-board-computer)
 - [Edge Ai](/atlas/concept/edge-ai)
 - [Foundation Model Robotics](/atlas/concept/foundation-model-robotics)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain NVIDIA Jetson Orin in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

@@ -4,7 +4,7 @@ summary: >-
   An IMU (Inertial Measurement Unit) combines accelerometer, gyroscope, and
   often a magnetometer to estimate orientation and motion in 3D space.
 category: sensors
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Inertial measurement unit'
     url: 'https://en.wikipedia.org/wiki/Inertial_measurement_unit'
@@ -53,13 +53,13 @@ An IMU (Inertial Measurement Unit) is a compact sensor module that combines an a
 
 The accelerometer measures linear acceleration on three axes, the gyroscope measures angular velocity on three axes, and the magnetometer measures the Earth's magnetic field for heading. A sensor-fusion algorithm — typically an Extended Kalman Filter or Madgwick filter — combines these signals to reject noise and bias drift. The result is a clean quaternion or Euler-angle estimate of the robot's attitude.
 
-## Real-world example
+## A real example
 
-DJI drones, Tesla Autopilot, every modern smartphone, and ISRO's Vyommitra all carry IMUs. In a Webots simulation or a Raspberry Pi project, the MPU-6050 is the most common starter IMU for Indian students.
+Phones, drones and game controllers all contain an IMU. The MPU-6050 is a common choice for first projects because it is cheap and there are many examples for Arduino. It has an accelerometer and a gyroscope but no compass.
 
 ## Why it matters for robotics
 
-IMUs are the most cost-effective way to give a robot proprioception — a sense of its own motion. Mastery of IMU fusion is a recurring interview topic at Indian robotics companies including GreyOrange and Ideaforge.
+IMUs are the most cost-effective way to give a robot proprioception — a sense of its own motion.
 
 ## See also
 

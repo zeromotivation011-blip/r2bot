@@ -62,17 +62,14 @@ RViz2 is the official 3D visualisation tool for ROS2. It subscribes to ROS2 topi
 
 RViz2 is a Qt application that connects to ROS2 over DDS. You add `Display` plugins — Robot Model, TF, LaserScan, PointCloud2, Path, Marker, Map — and configure their topics and colours. Custom panels and plugins let you build interactive control GUIs. Saved RViz config files let teams share standard visualisation layouts. RViz2 also publishes goal poses and initial poses via interactive tools, integrating directly with Nav2.
 
-## Real-World Example
+## A real example
 
-Every ROS2 demo video you have ever seen — TurtleBot driving, robotic arm planning, Nav2 path overlay — is RViz2. Indian robotics labs use it for daily debugging. Every Nav2 and MoveIt2 tutorial relies on RViz2.
+When a robot stops for no clear reason, RViz often shows why. You might see a ghost obstacle in the map or a lidar that is mounted the wrong way round.
 
 ## Why It Matters for Robotics
 
 Debugging a robot without RViz2 is like flying blind. Mastering RViz2 — adding displays, tuning, building custom plugins — is a daily ROS2 skill. Many production deployments add custom RViz2 panels for operators.
 
-## Try It Yourself
-
-Launch any ROS2 demo with simulated sensors. Run `rviz2`. Add a LaserScan display pointing at `/scan` and a RobotModel display. Drive the robot via teleop and watch the lasers and robot move in real time.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ Launch any ROS2 demo with simulated sensors. Run `rviz2`. Add a LaserScan displa
 - [Ros2 Urdf](/atlas/concept/ros2-urdf)
 - [Nav2 Stack](/atlas/concept/nav2)
 - [Moveit2 Stack](/atlas/concept/moveit2-stack)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain RViz2 for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

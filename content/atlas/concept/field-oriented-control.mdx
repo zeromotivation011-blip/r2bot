@@ -62,17 +62,14 @@ Field-Oriented Control (FOC), also called vector control, is a technique that tr
 
 FOC uses the Clarke and Park transforms to convert measured phase currents (a, b, c) into rotor-frame components (d, q). The d-axis aligns with the rotor magnetic field; the q-axis is perpendicular. Torque is proportional to q-current, so torque control becomes a simple PI loop on q. Two PI controllers regulate d and q currents; their outputs go through inverse Park + space-vector PWM to generate the inverter switching pattern. Rotor angle for the transforms comes from Hall sensors, encoders, or sensorless back-EMF estimation.
 
-## Real-World Example
+## A real example
 
-Tesla's drive inverters use FOC. Every quadcopter ESC uses FOC. Universal Robots cobots use FOC at every joint. VESC, the open-source motor controller from Benjamin Vedder, is built around FOC. Indian EV startups (Ola Electric, Ather, Bounce) all hire FOC firmware engineers.
+FOC makes a brushless motor turn smoothly, even slowly, so it is common in electric vehicles, camera gimbals and robot joints. VESC, an open-source motor controller started by Benjamin Vedder, supports it, which makes it a popular way to learn.
 
 ## Why It Matters for Robotics
 
-Without FOC, BLDC motors deliver jerky torque and waste energy. With FOC, they become precision instruments. FOC is one of the most valuable specialised skills in modern robotics and EV engineering — Indian electric two-wheeler and drone companies are critically short of FOC engineers.
+Without FOC, BLDC motors deliver jerky torque and waste energy. With FOC, they become precision instruments.
 
-## Try It Yourself
-
-Clone the SimpleFOC library (Arduino-compatible). Wire a small gimbal motor, magnetic encoder, and BTS7960 driver. Run the FOC torque-control example and feel how a tiny commanded torque produces smooth rotation — your first FOC experience.
 
 ## Quick Quiz
 
@@ -120,7 +117,3 @@ Clone the SimpleFOC library (Arduino-compatible). Wire a small gimbal motor, mag
 - [Motor Driver](/atlas/concept/motor-driver)
 - [Pwm](/atlas/concept/pwm-signal)
 - [H Bridge](/atlas/concept/h-bridge)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Field-Oriented Control (FOC) in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

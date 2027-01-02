@@ -64,17 +64,14 @@ tf2 (transform library version 2) is the ROS2 system for managing coordinate fra
 
 Each rigid component publishes its pose relative to its parent on a tf topic. tf2 maintains a global tree where every node has exactly one parent, except the root (typically `map`). A query like 'point in base_link frame, expressed in map frame at time t' walks the tree and chains transformations using interpolation in time. Static transforms (like sensor mounting) are published once. Dynamic transforms (like joint rotations or robot pose) are published continuously.
 
-## Real-World Example
+## A real example
 
-On a Spot robot, tf tracks `map → odom → base_link → leg_<id>_hip → ...` for every leg link. Every camera publishes its frame so you can project pixels back into world coordinates. Nav2 path planners rely entirely on tf to know where the robot and goals are.
+A camera on a robot's head sees a cup one metre in front of the camera. To grab it, the arm needs that position measured from its own base. tf does the conversion, because it knows how the head, body and arm are connected at that moment.
 
 ## Why It Matters for Robotics
 
-Coordinate frames are where 90% of robotics bugs happen. Mastering tf2 — broadcasters, listeners, static vs dynamic, time-interpolation — is non-negotiable. Every ROS2 interview will probe your tf knowledge.
+Coordinate frames are where 90% of robotics bugs happen. Mastering tf2 — broadcasters, listeners, static vs dynamic, time-interpolation — is non-negotiable.
 
-## Try It Yourself
-
-In a TurtleSim setup, launch the 'tf2 turtle demo' that has turtle1 chase turtle2. Visualise the transforms in RViz2, change which turtle is the parent frame, and watch the tree update live.
 
 ## Quick Quiz
 
@@ -123,7 +120,3 @@ In a TurtleSim setup, launch the 'tf2 turtle demo' that has turtle1 chase turtle
 - [Kinematics](/atlas/concept/kinematics)
 - [Forward Kinematics](/atlas/concept/forward-kinematics)
 - [Localisation](/atlas/concept/localisation)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain ROS2 TF (tf2) for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

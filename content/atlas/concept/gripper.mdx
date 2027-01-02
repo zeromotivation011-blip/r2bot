@@ -13,7 +13,7 @@ sources:
     url: 'https://spectrum.ieee.org/the-hard-problem-of-grasping'
   - title: Robotiq — Gripper selection guide
     url: 'https://robotiq.com/learn/guide-to-robot-grippers'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - actuators
   - end-effectors
@@ -29,9 +29,7 @@ realRobotsThatUseThis:
   - Amazon picking robots
   - Robotiq grippers
   - Most cobots
-indianExample: >-
-  Indian quick-commerce companies (Zepto, Blinkit dark stores) are piloting
-  suction-cup grippers for grocery picking.
+indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
 unlocksTerms: []
@@ -46,9 +44,7 @@ quizQuestion:
   explanation: >-
     Suction grippers use a vacuum pump to create negative air pressure that
     holds the object.
-mindBlowingFact: >-
-  Researchers built a gripper inspired by gecko feet that can hold 1 kg using
-  only dry electrostatic adhesion — no glue.
+mindBlowingFact: ''
 industryApplications:
   - manufacturing
   - logistics
@@ -72,7 +68,7 @@ A **gripper** is an **end-effector** — the last [link](/atlas/concept/link-rob
 
 Grippers divide broadly by how they create and maintain contact with an object:
 
-- **Two-finger parallel jaw grippers** — two flat plates that close symmetrically. Simple, robust, and the most common type in industrial settings. Robotiq's 2F-85 is an industry standard, seen on tens of thousands of UR cobots globally. Works well for boxy, uniform objects.
+- **Two-finger parallel jaw grippers** — two flat plates that close symmetrically. Simple, robust, and the most common type in industrial settings. Robotiq's 2F-85 is a common example on small robot arms. Works well for boxy, uniform objects.
 - **Three-finger adaptive grippers** — three fingers arranged in a triangle, each with multiple joints that wrap around irregular shapes. Better for round or irregular objects.
 - **Vacuum/suction cup grippers** — a pump creates negative pressure through a silicone cup pressed against a smooth surface. Dominant in e-commerce fulfilment and electronics handling because flat-faced objects (cardboard boxes, phone screens) are ubiquitous. Cannot handle porous, perforated, or highly curved surfaces.
 - **Magnetic grippers** — electromagnets that grip ferrous metal parts. Common in metal fabrication and automotive stamping.
@@ -86,7 +82,7 @@ The difficulty is multidimensional: the gripper must approach the object without
 
 ## Real-world example
 
-Amazon's robotic fulfilment systems combine suction-cup grippers for flat, smooth items with two-finger grippers for boxier products. The company's Sparrow system, introduced in 2022, uses a combination of [computer vision](/atlas/concept/computer-vision) and a multi-modal gripper to identify, grasp, and sort individual items from tote bins — a task that previously required human workers because the variety of products defeated any single gripper design. It is widely cited as one of the most capable deployed grasping systems in commercial use.
+Amazon's robotic fulfilment systems combine suction-cup grippers for flat, smooth items with two-finger grippers for boxier products. The company's Sparrow system, shown in 2022, uses [computer vision](/atlas/concept/computer-vision) and suction to pick individual items out of bins, a job that is hard because the products are so different from each other.
 
 ## Why it matters
 

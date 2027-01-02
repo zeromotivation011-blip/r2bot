@@ -62,17 +62,14 @@ AMCL (Adaptive Monte Carlo Localisation) is a particle-filter algorithm that loc
 
 AMCL maintains a population of particle hypotheses about the robot's pose. At each control step it predicts each particle forward using odometry plus noise, then weights it by how well its predicted scan matches the actual LIDAR scan. Resampling concentrates particles on high-likelihood poses. The 'adaptive' part dynamically adjusts the number of particles based on convergence — fewer when localised, more when uncertain (e.g., after the robot is kidnapped).
 
-## Real-World Example
+## A real example
 
-Almost every Nav2-based robot uses AMCL out of the box. GreyOrange Butlers, Robotis TurtleBots, hospital delivery robots, and Indian academic mobile-robotics projects all rely on it. AMCL handles minor map changes (people walking by) gracefully.
+Nav2, the ROS 2 navigation system, ships with an AMCL node (`nav2_amcl`). You give it a map and a rough starting position, and it keeps correcting its estimate by comparing each lidar scan with the map. People walking past cover part of the scan, but the walls that stay visible are usually enough.
 
 ## Why It Matters for Robotics
 
 AMCL is the first localiser most ROS2 users touch. Knowing how to tune its parameters — number of particles, motion model noise, laser model — is essential for any real deployment. AMCL bugs (poor convergence, slow recovery) are a daily occurrence in production.
 
-## Try It Yourself
-
-Launch the Nav2 TurtleBot3 demo in Gazebo. Use RViz to publish an initial pose estimate and watch the particle cloud collapse. Then teleport the robot to a random spot and use the '2D Pose Estimate' tool to recover — feel AMCL converge.
 
 ## Quick Quiz
 
@@ -121,7 +118,3 @@ Launch the Nav2 TurtleBot3 demo in Gazebo. Use RViz to publish an initial pose e
 - [Lidar Slam](/atlas/concept/lidar-slam)
 - [Occupancy Grid](/atlas/concept/occupancy-grid)
 - [Nav2 Stack](/atlas/concept/nav2)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain AMCL (Adaptive Monte Carlo Localisation) for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

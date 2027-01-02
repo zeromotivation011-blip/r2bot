@@ -55,13 +55,13 @@ Feedforward control is a strategy where the controller adds an a-priori command 
 
 A feedforward term is calculated from a known model — for example, the gravity torque on each joint of a robotic arm. The controller adds this term to the feedback-driven correction. The combined command moves the actuator more accurately because most of the load is already cancelled before any error appears.
 
-## Real-world example
+## A real example
 
-When Boston Dynamics Atlas lifts a heavy box, a feedforward term anticipates the load and pre-energises the relevant joint motors. Cruise control adds feedforward when it detects an incline. Industrial paint robots compensate for spray-nozzle inertia with feedforward.
+When you lift a full bucket, you tense your arm before you feel its weight. A robot arm does the same with gravity compensation: it calculates how much force the arm's own weight needs and adds that first, so feedback only has to fix what is left.
 
 ## Why it matters for robotics
 
-Feedforward dramatically improves tracking accuracy and reduces lag. It's a recurring topic in robotics interviews — and the secret behind why high-end robots feel so much smoother than DIY ones.
+Feedforward dramatically improves tracking accuracy and reduces lag.
 
 ## See also
 

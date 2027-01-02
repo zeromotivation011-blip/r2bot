@@ -9,10 +9,10 @@ seeAlso:
   - a-star-algorithm
 sources:
   - title: LaValle — Planning Algorithms (free online)
-    url: 'http://planning.cs.uiuc.edu/'
+    url: 'https://lavalle.pl/planning/'
   - title: ROS Navigation Stack documentation
-    url: 'https://navigation.ros.org/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+    url: 'https://docs.nav2.org/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - navigation
   - algorithms
@@ -28,9 +28,7 @@ realRobotsThatUseThis:
   - Amazon Kiva
   - Self-driving cars
   - Mars rovers
-indianExample: >-
-  Bengaluru's Wakefit warehouses use AMRs that re-plan their paths every 200 ms
-  to avoid colliding with humans.
+indianExample: ''
 relatedTerms: []
 prerequisiteTerms: []
 unlocksTerms: []
@@ -47,9 +45,7 @@ quizQuestion:
   explanation: >-
     A* combines actual distance walked with an estimated distance to goal —
     fast, optimal, and the foundation of most path planners.
-mindBlowingFact: >-
-  A* — invented in 1968 for the SRI Shakey robot — is still the most-used
-  path-planning algorithm in robotics, games and even Uber routing.
+mindBlowingFact: ''
 industryApplications:
   - logistics
   - autonomous vehicles
@@ -79,13 +75,13 @@ The map of free versus occupied space is usually represented as an [occupancy gr
 
 Two algorithms appear in virtually every [robotics](/atlas/concept/robotics) course and deployed system:
 
-**A\*** (A-star) treats the map as a graph, searches from start to goal, and uses a heuristic (a smart guess about remaining distance) to avoid exploring irrelevant parts of the map. It guarantees finding the shortest path if one exists. Most ROS-based mobile robots use A* or a variant like Dijkstra's algorithm as their global planner.
+**A\*** (A-star) treats the map as a graph, searches from start to goal, and uses a heuristic (a smart guess about remaining distance) to avoid exploring irrelevant parts of the map. It finds the shortest path on that graph, as long as the guess never overestimates the distance left. Nav2, the ROS 2 navigation system, includes planners based on A* and on Dijkstra's algorithm.
 
 **RRT** (Rapidly-exploring Random Tree) is better suited for high-dimensional spaces and robot arms. It grows a tree by sampling random points in the configuration space and connecting them, until the tree reaches the goal region. It doesn't guarantee the shortest path, but it finds *a* path efficiently even in complex, cluttered environments.
 
 ## A real example: warehouse robots
 
-Amazon's Kiva robots (now Amazon Robotics) navigate warehouse floors by planning paths on a known grid map. A central server runs path planning for hundreds of robots simultaneously, assigning routes that avoid collisions between robots, not just between robot and shelf. The planner re-routes a robot within milliseconds if another robot's path creates a conflict.
+Amazon's Kiva robots (now Amazon Robotics) navigate warehouse floors by planning paths on a known grid map. With hundreds of robots on one floor, the hard part is the other robots: two of them must not plan to be in the same square at the same time. Routes are coordinated centrally so that they do not block each other.
 
 ## Path planning versus [motion planning](/atlas/concept/motion-planning)
 
@@ -93,4 +89,4 @@ Path planning answers "where do I go?" Motion planning — a broader concept —
 
 ---
 
-*The classic A\* algorithm was invented in 1968 to help a robot called Shakey navigate its room — making it one of the first algorithms ever written for a [mobile robot](/atlas/concept/mobile-robot).*
+*The classic A\* algorithm was invented in 1968 to help a robot called Shakey navigate its room — and it is still taught and used today for [mobile robots](/atlas/concept/mobile-robot), games and maps.*

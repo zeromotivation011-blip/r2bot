@@ -51,9 +51,9 @@ Functional safety is the assurance that a system's safety-related electronics, s
 
 Functional safety is engineered through redundancy (two channels of measurement and control), diagnostics (continuous self-test), and certified components. Designers assign a Performance Level (PL) per ISO 13849 or a Safety Integrity Level (SIL) per IEC 61508 based on the risk being mitigated. Certified safety PLCs (Siemens F-PLC, Rockwell GuardLogix) implement the safety logic.
 
-## Real-world example
+## A real example
 
-Every certified industrial robot cell has a Performance Level d (PL d) or higher safety circuit. Cobots use safety-rated soft-axis limits to enforce workspace boundaries.
+An emergency-stop button looks simple, but behind it the circuit is usually doubled. If one wire or relay fails, the other still stops the machine, and the fault is detected before the next start.
 
 ## Why it matters for robotics
 

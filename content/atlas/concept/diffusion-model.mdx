@@ -60,17 +60,14 @@ Diffusion models are a class of generative networks that learn to generate data 
 
 During training, real data (images or trajectories) is gradually corrupted with Gaussian noise across many steps. A neural network learns to denoise — predicting the original from a noisy version, conditioned on the timestep. At inference, you start from pure noise and run the denoiser repeatedly to produce a clean sample. In robotics, the model is conditioned on the current observation and outputs a chunk of future actions. Diffusion Policy famously handles multi-modal demonstrations (e.g., go around the obstacle left OR right) better than naive imitation learning.
 
-## Real-World Example
+## A real example
 
-Diffusion Policy by Cheng Chi (Columbia/Stanford) set new state-of-the-art on a range of manipulation benchmarks. Toyota Research Institute deploys diffusion-based controllers on dexterous arms. Indian academic groups at IIT Madras are exploring diffusion for crowd-aware navigation.
+In a method called Diffusion Policy, published in 2023, a robot starts from random motion and refines it step by step into a smooth action. The researchers showed it on real tasks such as pushing a T-shaped block into place.
 
 ## Why It Matters for Robotics
 
-Diffusion is the hottest generative-modelling technique of the 2020s. Diffusion Policy gives robots smoother, more stable behaviour cloning than classical methods. Cutting-edge robotics-AI labs in India and globally are hiring engineers fluent in diffusion training.
+Diffusion is the hottest generative-modelling technique of the 2020s. Diffusion Policy gives robots smoother, more stable behaviour cloning than classical methods.
 
-## Try It Yourself
-
-Clone the Diffusion Policy code on GitHub and train on the provided push-T benchmark. Watch the noise gradually shape into a precise robot trajectory — it is the same algorithm that powers Stable Diffusion image generation, applied to robot actions.
 
 ## Quick Quiz
 
@@ -118,7 +115,3 @@ Clone the Diffusion Policy code on GitHub and train on the provided push-T bench
 - [Reinforcement Learning](/atlas/concept/reinforcement-learning)
 - [Neural Network](/atlas/concept/neural-network)
 - [Foundation Model Robotics](/atlas/concept/foundation-model-robotics)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain Diffusion Models in Robotics for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

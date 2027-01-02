@@ -60,17 +60,14 @@ RRT (Rapidly-exploring Random Tree) is a sampling-based path-planning algorithm 
 
 Start with a tree containing only the start state. Randomly sample a point in the configuration space. Find the nearest node already in the tree. Extend a short distance from that node toward the sample. If the extension is collision-free, add it as a new node. Repeat until a node is close enough to the goal. RRT is probabilistically complete and easy to implement, but the resulting path is not optimal. RRT* and informed-RRT* variants converge to optimal paths in the limit.
 
-## Real-World Example
+## A real example
 
-MoveIt2 ships RRT-Connect as its default arm planner. NASA's Mars rovers use RRT-derived planners. Tesla's autonomous lane-change planner is RRT-based. Indian robotics groups use RRT for 6+ DOF arm planning.
+MoveIt, the ROS tool for robot arms, uses the OMPL library, which includes RRT-Connect. It grows one tree from the start and one from the goal until they meet, which works well for arms with six or seven joints.
 
 ## Why It Matters for Robotics
 
-RRT is the workhorse algorithm for motion planning in spaces too big for grid search. Knowing RRT, RRT*, and their variants is mandatory for manipulation and autonomous-driving engineers. Indian PhD interviews routinely test RRT theory.
+RRT is the workhorse algorithm for motion planning in spaces too big for grid search. Knowing RRT, RRT*, and their variants is mandatory for manipulation and autonomous-driving engineers.
 
-## Try It Yourself
-
-Open `/visualizer` and load the RRT demo. Draw obstacles in a 2D maze, place start and goal, and step through RRT one sample at a time. Watch the tree grow and the first feasible path emerge.
 
 ## Quick Quiz
 
@@ -118,7 +115,3 @@ Open `/visualizer` and load the RRT demo. Draw obstacles in a 2D maze, place sta
 - [Motion Planning](/atlas/concept/motion-planning)
 - [A Star Algorithm](/atlas/concept/a-star-algorithm)
 - [Inverse Kinematics](/atlas/concept/inverse-kinematics)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain RRT (Rapidly-exploring Random Tree) for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

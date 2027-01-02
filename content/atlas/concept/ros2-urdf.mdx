@@ -63,17 +63,14 @@ URDF (Unified Robot Description Format) is an XML format that describes a robot'
 
 A URDF file lists `<link>` elements (each with inertial, visual, and collision children) and `<joint>` elements (each with parent, child, type — fixed, revolute, prismatic, etc. — and limits). Robot State Publisher reads the URDF and `joint_states` topic, then publishes a tf tree describing exactly where every link is in space. The same URDF feeds Gazebo for physics, RViz2 for visualisation, MoveIt2 for motion planning, and Webots/Isaac Sim for advanced simulation. Modern projects use Xacro (XML macro) to compose URDFs from parametric building blocks.
 
-## Real-World Example
+## A real example
 
-Every ROS2-compatible robot ships a URDF: TurtleBot4, Spot, Universal Robots UR5, Franka Panda. Indian academic robots (the IIT Madras swimming robot, IISc humanoid leg) all have URDFs. Even tutorials on R2BOT's Academy include URDFs you can load in the Visualizer.
+Universal Robots' arms, the Franka arm and TurtleBot 4 all have public URDF files. Load one into RViz and you see the robot on screen, with every joint ready to move.
 
 ## Why It Matters for Robotics
 
 Without a URDF, your robot cannot be simulated, visualised, or motion-planned in ROS2. Reading and writing URDF is a daily skill. Knowing how to debug `<inertial>` blocks (zero mass, wrong CoG) is essential — most simulation problems trace back to bad URDF.
 
-## Try It Yourself
-
-Write a minimal URDF with one base link and one wheel joint. Load it with `ros2 launch urdf_tutorial display.launch.py model:=my_robot.urdf`, open RViz2, and move the wheel slider to see it spin live. Then expand to a full differential-drive robot.
 
 ## Quick Quiz
 
@@ -122,7 +119,3 @@ Write a minimal URDF with one base link and one wheel joint. Load it with `ros2 
 - [Gazebo Simulation](/atlas/concept/gazebo-simulation)
 - [Kinematics](/atlas/concept/kinematics)
 - [Forward Kinematics](/atlas/concept/forward-kinematics)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain ROS2 URDF for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.

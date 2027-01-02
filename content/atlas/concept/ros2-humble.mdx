@@ -2,11 +2,11 @@
 title: ROS2 Humble
 summary: >-
   ROS2 Humble Hawksbill is a long-term-support release running on Ubuntu 22.04.
-  The current default in nearly every production robotics deployment.
+  Widely used, but its support ends in May 2027, so new projects should look at Jazzy.
 category: control
 bucket: ros2-ecosystem
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'ROS 2 Humble Hawksbill release'
     url: 'https://docs.ros.org/en/humble/index.html'
@@ -30,7 +30,7 @@ youtubeSearchQuery: ROS2 Humble installation tutorial
 laymanExplanation: >-
   ROS2 Humble Hawksbill is the long-term-support (LTS) release of ROS2, first
   released in May 2022 and supported until May 2027. It runs on Ubuntu 22.04 and
-  is the most widely deployed ROS2 distribution in production today.
+  is still found on many robots.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -45,7 +45,7 @@ industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
   ROS2 Humble Hawksbill is a long-term-support release running on Ubuntu 22.04.
-  The current default in nearly every production robotics deployment.
+  Widely used, but its support ends in May 2027, so new projects should look at Jazzy.
 slug: ros2-humble
 ---
 
@@ -53,23 +53,20 @@ slug: ros2-humble
 
 ## What is ROS2 Humble?
 
-ROS2 Humble Hawksbill is the long-term-support (LTS) release of ROS2, first released in May 2022 and supported until May 2027. It runs on Ubuntu 22.04 and is the most widely deployed ROS2 distribution in production today.
+ROS2 Humble Hawksbill is the long-term-support (LTS) release of ROS2, first released in May 2022 and supported until May 2027. It runs on Ubuntu 22.04. Support ends in May 2027, so plan a move if you still use it.
 
 ## How It Works
 
 Each ROS2 distro is a versioned snapshot of the entire stack — rclcpp/rclpy, DDS bindings, common packages, and tooling — released alongside a specific Ubuntu version. Humble shipped major improvements to lifecycle nodes, security (SROS2), and the launch system. The LTS designation means bug fixes and binary releases continue for five years — perfect for fleet deployments where you cannot upgrade casually.
 
-## Real-World Example
+## A real example
 
-Most Nav2, MoveIt2, and Isaac ROS releases target Humble first. Boston Dynamics' ROS2 SDK is Humble-based. Indian academic robotics programmes (IIT Bombay, IIT Madras, IIIT Hyderabad) standardise on Humble for their courses.
+Many robots and course materials were built on Humble because it is a long-term release. For a new project, compare it with Jazzy, the next long-term release, which is supported until 2029.
 
 ## Why It Matters for Robotics
 
-Choosing the right ROS2 distro is one of the first decisions for any robotics project. Humble's LTS status makes it the safe choice for production. Knowing the differences between Humble, Iron, and Jazzy is standard ROS2 interview material.
+Choosing the right ROS2 distro is one of the first decisions for any robotics project. For a new robot, Jazzy is the safer choice: it is also a long-term release, runs on Ubuntu 24.04 and is supported until May 2029. Humble makes sense when a robot or a package you depend on still needs it.
 
-## Try It Yourself
-
-Install ROS2 Humble on Ubuntu 22.04 (or in Docker if you're on Mac/Windows): follow the official `apt install ros-humble-desktop` guide. Run the talker/listener demo — your first ROS2 nodes communicating live.
 
 ## Quick Quiz
 
@@ -117,7 +114,3 @@ Install ROS2 Humble on Ubuntu 22.04 (or in Docker if you're on Mac/Windows): fol
 - [Ros2 Nodes](/atlas/concept/ros2-nodes)
 - [Ros2 Launch](/atlas/concept/ros2-launch)
 - [Ros2 Jazzy](/atlas/concept/ros2-jazzy)
-
-## Ask R2 About This
-
-Open the R2 Co-pilot (press **⌘K** anywhere on R2BOT) and ask: *"Explain ROS2 Humble for a Class 9 student in India, with one real-world Indian example."* You'll get a tailored, sourced answer in seconds.
