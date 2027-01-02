@@ -43,5 +43,6 @@ export const COMPONENTS: Record<SimulatorId, React.ComponentType> = {
   'robot-battery': dynamic(() => import('@/components/sims/pages/Battery').then((m) => m.Battery)),
   'line-detection': dynamic(() => import('@/components/sims/pages/Vision').then((m) => m.Vision)),
   'robot-gripper': dynamic(() => import('@/components/sims/pages/Gripper').then((m) => m.Gripper)),
+  'build-a-robot': dynamic(() => import('@/components/play/RobotBuilder').then((m) => m.RobotBuilder)),
   'robot-swarm': dynamic(() => import('@/components/sims/pages/Swarm').then((m) => m.Swarm)),
 }

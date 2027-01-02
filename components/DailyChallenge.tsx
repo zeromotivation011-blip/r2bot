@@ -1,5 +1,6 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   type Challenge,
@@ -275,7 +276,7 @@ export function DailyChallenge({
                 marginBottom: 14,
               }}
             >
-              💡 {showHint ? 'Hide hint' : 'Show hint'}
+              <Flat t="💡" /> {showHint ? 'Hide hint' : 'Show hint'}
             </button>
             {showHint && (
               <p

@@ -1,3 +1,4 @@
+import { ClearVote } from '@/components/play/ClearVote'
 import { IconTile } from '@/components/icons/Icon'
 import { lessonIcon } from '@/lib/topic-icons'
 import { Flat } from '@/components/icons/Icon'
@@ -108,6 +109,7 @@ export default async function ShortPage({ params }: { params: Promise<{ slug: st
       </div>
 
       <LessonQuiz slug={s.slug} quiz={s.quiz} nextHref={`/shorts/${next.slug}`} nextTitle={next.title.split(':')[0]} />
+      <ClearVote lang="en" />
 
       {/* Was a bulleted list of five orange links, on 188 pages. */}
       <h2 className="r2-h2 r2-lesson__h2">Go deeper in the Atlas</h2>

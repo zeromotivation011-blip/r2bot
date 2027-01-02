@@ -3,6 +3,7 @@ import { LineFollowerVisual } from '@/components/visuals/LineFollowerVisual'
 import { HindiSimulatorText } from '@/components/visualizer/HindiSimulatorText'
 import { IconTile } from '@/components/icons/Icon'
 import { SurpriseMe } from '@/components/play/SurpriseMe'
+import { WeeklyChallenge } from '@/components/play/WeeklyChallenge'
 import { simIcon } from '@/lib/topic-icons'
 import { HashToSimulator } from '@/components/visualizer/HashToSimulator'
 import { SIMULATORS, getSimulator, type SimulatorId } from '@/lib/simulators'
@@ -10,7 +11,7 @@ import { SIMULATORS_HI } from '@/lib/simulators-hi'
 
 // Easiest first. Every simulator must be in exactly one group; the last group
 // picks up anything new, so nothing can go missing.
-const EASY: SimulatorId[] = ['line-follower', 'teach-a-robot', 'two-wheel-robot', 'robot-gripper', 'robot-vacuum', 'distance-sensor']
+const EASY: SimulatorId[] = ['build-a-robot', 'line-follower', 'teach-a-robot', 'two-wheel-robot', 'robot-gripper', 'robot-vacuum', 'distance-sensor']
 const NEXT: SimulatorId[] = ['gear-ratio', 'self-balancing-robot', 'robot-battery', 'line-detection', 'robot-swarm', 'sense-think-act', 'robot-types', 'robots']
 const HARD = SIMULATORS.map((s) => s.id).filter((id) => !EASY.includes(id) && !NEXT.includes(id))
 
@@ -29,6 +30,7 @@ export function SimulatorHub({ lang }: { lang: 'en' | 'hi' }) {
         <h1 className="r2-h1">{t.h1}</h1>
         <p className="r2-lede">{t.lede}</p>
         <div className="pt-4"><SurpriseMe label={lang === 'hi' ? 'कोई भी एक खोलिए' : 'Surprise me'} hrefs={SIMULATORS.map((s) => `${base}/${s.id}`)} /></div>
+        <div className="max-w-3xl pt-8"><WeeklyChallenge lang={lang} /></div>
         <h2 className="r2-h2 pb-4 pt-10">{t.try}</h2>
         <div className="max-w-3xl">{lang === 'hi' ? <HindiSimulatorText><LineFollowerVisual /></HindiSimulatorText> : <LineFollowerVisual />}</div>
         {[EASY, NEXT, HARD].map((ids, n) => (

@@ -1,5 +1,6 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
 import { useState } from 'react';
 
 export function CopyButtonClient({ code }: { code: string }) {
@@ -28,7 +29,7 @@ export function CopyButtonClient({ code }: { code: string }) {
         fontFamily: 'inherit',
       }}
     >
-      {copied ? '✓ Copied' : '📋 Copy code'}
+      <Flat t={copied ? '✓ Copied' : '📋 Copy code'} />
     </button>
   );
 }

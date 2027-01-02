@@ -1559,3 +1559,18 @@ a:hover > .r2-tile, .r2-card--interactive:hover .r2-tile { transform: translateY
 .r2-option--right { animation: r2-right 320ms var(--ease); }
 .r2-option--wrong { animation: r2-wrong 240ms var(--ease); }
 @media (prefers-reduced-motion: reduce) { .r2-part--on .r2-wheel, .r2-option--right, .r2-option--wrong { animation: none; } }
+
+/* Build your own robot. */
+.r2-b [class^='r2-b__'] { transform-box: fill-box; transform-origin: center; }
+.r2-b__spin { animation: i-spin 4s linear infinite; }
+.r2-b__prop { animation: r2-prop 0.35s linear infinite; }
+.r2-b__wave { animation: i-pulse 2s var(--ease) infinite; }
+.r2-b__brush { animation: r2-brush 0.9s var(--ease) infinite; }
+.r2-b--props { animation: r2-hover 2.600s ease-in-out infinite; }
+.r2-built--yes { animation: r2-hop 620ms var(--ease) 2; }
+.r2-built--no { animation: r2-wrong 260ms var(--ease) 2; }
+@keyframes r2-prop { 50% { transform: scaleX(0.25); } }
+@keyframes r2-brush { 50% { transform: skewX(14deg); } }
+@keyframes r2-hover { 50% { transform: translateY(-9px); } }
+@keyframes r2-hop { 40% { transform: translateY(-18px); } }
+@media (prefers-reduced-motion: reduce) { .r2-b [class^='r2-b__'], .r2-b--props, .r2-built--yes, .r2-built--no { animation: none; } }

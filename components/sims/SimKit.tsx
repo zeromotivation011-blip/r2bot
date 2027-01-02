@@ -1,9 +1,21 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { report } from '@/lib/weekly-challenge'
 import { H, W, firstValues, type SimDef, type Tone, type Values } from './types'
 
 const TONE: Record<Tone, string> = { plain: 'text-slate-300', good: 'font-semibold text-emerald-400', bad: 'font-semibold text-amber-300' }
+
+/** The run as plain numbers, for the weekly challenge. A list counts as its length. */
+export function numbers(s: unknown, v: Values, tone: Tone): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const [k, x] of Object.entries(s as Record<string, unknown>)) {
+    if (typeof x === 'number') out[k] = x
+    else if (typeof x === 'boolean') out[k] = x ? 1 : 0
+    else if (Array.isArray(x)) out[k] = x.length
+  }
+  return { ...out, ...v, won: tone === 'good' ? 1 : 0 }
+}
 
 export function SimKit<S>({ def }: { def: SimDef<S> }) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -47,7 +59,7 @@ export function SimKit<S>({ def }: { def: SimDef<S> }) {
         told = now
         const next = { say: def.say(s, live.current), stats: def.stats?.(s, live.current) ?? [] }
         const key = JSON.stringify(next)
-        if (key !== shown) { shown = key; setView(next) }
+        if (key !== shown) { shown = key; setView(next); report(numbers(s, live.current, next.say[1])) }
       }
     }
     raf = requestAnimationFrame(frame)

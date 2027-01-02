@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icons/Icon'
 import { useState } from 'react';
 
 export function ShareRow({ title, url }: { title: string; url: string }) {
@@ -47,7 +48,7 @@ export function ShareRow({ title, url }: { title: string; url: string }) {
         aria-label="Share on WhatsApp"
         style={btn}
       >
-        <span aria-hidden="true">✎</span> WhatsApp
+        <Icon name="chat" size={18} /> WhatsApp
       </a>
       <a
         href={tw}
@@ -59,7 +60,7 @@ export function ShareRow({ title, url }: { title: string; url: string }) {
         <span aria-hidden="true">𝕏</span> Share
       </a>
       <button onClick={onCopy} aria-label="Copy link" style={btn}>
-        <span aria-hidden="true">⎘</span> {copied ? 'Copied!' : 'Copy link'}
+        <Icon name="link" size={18} /> {copied ? 'Copied!' : 'Copy link'}
       </button>
     </div>
   );

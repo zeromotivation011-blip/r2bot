@@ -1,5 +1,6 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
 import { useEffect, useRef, useState, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';

@@ -1,5 +1,6 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
 import { useEffect, useRef, useState } from 'react';
 
 export function ROS2Playground() {
@@ -78,10 +79,10 @@ export function ROS2Playground() {
             {fullscreen ? '↙ Exit Fullscreen' : '↗ Fullscreen'}
           </button>
           <button onClick={reload} style={btn}>
-            🔄 Reload
+            <Flat t="🔄" /> Reload
           </button>
           <button onClick={() => setHelpOpen((h) => !h)} style={btn}>
-            ❓ {helpOpen ? 'Hide help' : 'Help'}
+            <Flat t="❓" /> {helpOpen ? 'Hide help' : 'Help'}
           </button>
         </div>
       </div>

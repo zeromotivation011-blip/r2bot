@@ -1,5 +1,6 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -389,8 +390,8 @@ export function WorkspaceIDE() {
             ⏸ Stop
           </ToolbarBtn>
           <ToolbarBtn onClick={saveFile}>💾 Save</ToolbarBtn>
-          <ToolbarBtn onClick={copyCode}>📋 Copy</ToolbarBtn>
-          <ToolbarBtn onClick={reset}>🔄 Reset</ToolbarBtn>
+          <ToolbarBtn onClick={copyCode}><Flat t="📋" /> Copy</ToolbarBtn>
+          <ToolbarBtn onClick={reset}><Flat t="🔄" /> Reset</ToolbarBtn>
           <span style={{ width: 1, background: 'var(--border-2)', margin: '0 4px' }} />
           <a
             href="/atlas"

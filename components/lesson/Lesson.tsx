@@ -3,6 +3,7 @@ import { DroneHover } from '@/components/journey/DroneHover'
 import { COMPONENTS } from '@/components/visualizer/simulator-components'
 import { HindiSimulatorText } from '@/components/visualizer/HindiSimulatorText'
 import { LESSONS, lessonPath, type LessonData } from '@/lib/lessons'
+import { ClearVote } from '@/components/play/ClearVote'
 import { IconTile } from '@/components/icons/Icon'
 import { PATH_ICON } from '@/lib/topic-icons'
 import { jsonldScript } from '@/lib/seo/jsonld'
@@ -59,6 +60,7 @@ export function Lesson({ lesson, lang }: { lesson: LessonData; lang: 'en' | 'hi'
         <p className="text-amber-300">{t.without}</p>
         <h2 className={h}>{l.check}</h2>
         <Quiz quiz={t.quiz} pathStep={lesson.slug} />
+        <ClearVote lang={lang} />
         <p><Link href={t.nextHref} className="r2-btn r2-btn--primary">{t.next}</Link></p>
         <h2 className={h}>{l.more}</h2>
         <ul className="pl-5">{t.more.map(([label, href]) => <li key={href}><Link href={href} className="r2-link">{label}</Link></li>)}</ul>

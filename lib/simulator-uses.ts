@@ -75,6 +75,10 @@ export const SIMULATOR_USES: Record<'en' | 'hi', Record<SimulatorId, SimulatorUs
       withIt: 'With varied examples the robot can sort fruit it has never seen before, without anyone writing a rule for each one.',
       withoutIt: 'If it has seen only red apples, it calls a green apple a banana, and it cannot tell you that it is unsure.',
     },
+    'build-a-robot': {
+      withIt: 'You choose parts by starting from the job. A warehouse gets wheels and a camera, a staircase gets legs or tracks.',
+      withoutIt: 'People buy impressive parts first and look for a job later. The robot ends up heavy, costly and stuck at the first step.',
+    },
     'robot-battery': {
       withIt: 'The robot finishes its round and comes home, because its speed, load and battery were chosen together.',
       withoutIt: 'It stops halfway with a parcel on board. Or it carries a battery so large that it has less room for the job.',
@@ -160,6 +164,10 @@ export const SIMULATOR_USES: Record<'en' | 'hi', Record<SimulatorId, SimulatorUs
     'teach-a-robot': {
       withIt: 'अलग-अलग उदाहरण मिलें, तो रोबोट ऐसे फल भी छाँट सकता है जो उसने पहले नहीं देखे, और हर फल के लिए नियम लिखना नहीं पड़ता।',
       withoutIt: 'अगर उसने सिर्फ़ लाल सेब देखे हैं, तो वह हरे सेब को केला कहेगा, और यह भी नहीं बताएगा कि उसे पक्का नहीं पता।',
+    },
+    'build-a-robot': {
+      withIt: 'आप काम से शुरू करके हिस्से चुनते हैं। गोदाम के लिए पहिए और कैमरा, सीढ़ी के लिए पैर या पट्टे।',
+      withoutIt: 'लोग पहले महँगे हिस्से खरीदते हैं और काम बाद में ढूँढते हैं। रोबोट भारी और महँगा बनता है, और पहली सीढ़ी पर ही अटक जाता है।',
     },
     'robot-battery': {
       withIt: 'रोबोट अपना चक्कर पूरा करके लौट आता है, क्योंकि उसकी रफ़्तार, वज़न और बैटरी साथ में सोचकर चुनी गई थीं।',

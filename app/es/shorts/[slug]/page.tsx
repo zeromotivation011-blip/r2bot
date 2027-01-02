@@ -1,3 +1,4 @@
+import { ClearVote } from '@/components/play/ClearVote'
 import { IconTile } from '@/components/icons/Icon'
 import { lessonIcon } from '@/lib/topic-icons'
 import type { Metadata } from 'next'
@@ -66,6 +67,7 @@ export default async function EsShort({ params }: { params: Promise<{ slug: stri
       </div>
       <div className="r2-card r2-note"><span className="r2-note__label">Dónde puede fallar</span><p className="r2-body">{z.limit}</p></div>
       <LessonQuiz slug={slug} lang="es" quiz={{ q: z.quiz.q, options: z.quiz.options, answer: s.quiz.answer, why: z.quiz.why }} nextHref={`/es/shorts/${next.slug}`} nextTitle={SHORTS_ES[next.slug].title.split(':')[0]} />
+      <ClearVote lang="es" />
       <MoreLessons lang="es" items={related} />
       <p><Link href={`/shorts/${slug}`} className="r2-link">Versión en inglés →</Link></p>
     </main>

@@ -68,8 +68,16 @@ export default async function AnalyticsPage() {
   for (const r of pvRows) if (r.day >= since30) { const s = '/' + (r.path.split('/')[1] ?? ''); sections[s] = (sections[s] ?? 0) + r.views }
   const sectionRows = Object.entries(sections).sort((a, b) => b[1] - a[1]).slice(0, 12)
 
-  const mq = await admin.from('site_metric_daily').select('day, kind, key, views').gte('day', since30).limit(20000)
+  const mq = await admin.from('site_metric_daily').select('day, kind, key, views').gte('day', since30).not('key', 'like', '%clear:%').limit(20000)
   const metricsReady = !mq.error
+  // "Was this clear?": rows are clear:/path and unclear:/path (app/api/track).
+  const votes = await admin.from('site_metric_daily').select('key, views').gte('day', since30).like('key', '%clear:%').limit(20000)
+  const lessonVotes: Record<string, { yes: number; no: number }> = {}
+  for (const r of (votes.data ?? []) as { key: string; views: number }[]) {
+    const no = r.key.startsWith('unclear:'), lesson = r.key.slice(no ? 8 : 6)
+    const v = (lessonVotes[lesson] ??= { yes: 0, no: 0 }); if (no) v.no += r.views; else v.yes += r.views
+  }
+  const unclearRows = Object.entries(lessonVotes).filter(([, v]) => v.no > 0).sort((a, b) => b[1].no - a[1].no).slice(0, 15)
   const metric = (kind: string): [string, number][] => {
     const m: Record<string, number> = {}
     for (const r of (mq.data ?? []) as { kind: string; key: string; views: number }[]) if (r.kind === kind) m[r.key] = (m[r.key] ?? 0) + r.views
@@ -242,6 +250,11 @@ export default async function AnalyticsPage() {
         {topTable('Video courses: learners who started', Object.entries(startedBy).map(([c, s]) => [c, s.size] as [string, number]).sort((a, b) => b[1] - a[1]))}
         {topTable('Newsletter sign-ups by source', Object.entries(srcCount).sort((a, b) => b[1] - a[1]).slice(0, 8))}
       </div>
+
+      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Lessons people did not find clear, last 30 days</h2>
+      {unclearRows.length === 0
+        ? <p style={{ color: 'var(--text-3)', fontSize: 13 }}>No &quot;Not yet&quot; answers so far.</p>
+        : topTable('"Not yet" answers', unclearRows.map(([l, v]) => [`${l} (${v.yes} said yes)`, v.no] as [string, number]))}
 
       <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Content ideas: questions the Atlas could not answer</h2>
       {(gaps.data ?? []).length === 0

@@ -32,6 +32,8 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/hi/learn/how-to-program-a-robot': '2027-01-02T00:00:00.000Z',
   '/learn/how-a-drone-hovers': '2027-01-02T00:00:00.000Z',
   '/hi/learn/how-a-drone-hovers': '2027-01-02T00:00:00.000Z',
+  '/visualizer/build-a-robot': '2027-01-02T00:00:00.000Z',
+  '/hi/visualizer/build-a-robot': '2027-01-02T00:00:00.000Z',
   '/visualizer/gear-ratio': '2027-01-02T00:00:00.000Z',
   '/hi/visualizer/gear-ratio': '2027-01-02T00:00:00.000Z',
   '/visualizer/distance-sensor': '2027-01-02T00:00:00.000Z',

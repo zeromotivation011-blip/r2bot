@@ -35,6 +35,7 @@ export type SimulatorId =
   | 'line-detection'
   | 'robot-gripper'
   | 'robot-swarm'
+  | 'build-a-robot'
 
 export type Simulator = {
   /** URL slug — also the anchor id on the /visualizer index page. */
@@ -485,6 +486,27 @@ export const SIMULATORS: Simulator[] = [
       { href: '/ai-robotics', label: 'AI and robotics guides' },
     ],
     accent: '#F43F5E',
+  },
+  {
+    id: 'build-a-robot',
+    title: 'Build a Robot',
+    heading: 'Build Your Own Robot and Test It',
+    blurb: 'Like packing for a trip: what you need depends on where you are going. Pick a job, choose the parts and see if your robot can do it.',
+    description:
+      'Free build-a-robot game: choose wheels or legs, a sensor, a tool and a battery, then send your robot to one of five real jobs and learn why it works or fails.',
+    keywords: ['build a robot game', 'build your own robot online', 'robot design game', 'design a robot online'],
+    whatYouCanDo: [
+      'Build a robot for the floor, the stairs, a field, a warehouse and a fallen building',
+      'Find out why one robot cannot do every job',
+      'Name your robot, save its picture or send a friend the link',
+    ],
+    lesson: { href: '/shorts/wheels-vs-legs', title: 'Wheels or legs, in one minute' },
+    related: [
+      { href: '/build', label: 'Build a real robot, step by step' },
+      { href: '/robots', label: 'Real robots and their jobs' },
+      { href: '/daily-life', label: 'Robot or not?' },
+    ],
+    accent: '#FC6818',
   },
   {
     id: 'robot-battery',

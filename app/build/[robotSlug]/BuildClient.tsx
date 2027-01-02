@@ -982,7 +982,7 @@ function NodeTypeBadge({ type, accent }: { type: TreeNode['type']; accent: strin
         letterSpacing: 0.7,
       }}
     >
-      <span>{icon}</span>
+      <span><Flat t={icon} /></span>
       <span>{label}</span>
     </div>
   )

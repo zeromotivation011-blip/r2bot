@@ -7,6 +7,7 @@ import { IconTile } from '@/components/icons/Icon'
 import { PathSteps } from '@/components/play/PathSteps'
 import { QuestionOfDay, type DayQuestion } from '@/components/play/QuestionOfDay'
 import { RobotParts } from '@/components/play/RobotParts'
+import { WeeklyChallenge } from '@/components/play/WeeklyChallenge'
 import { simIcon } from '@/lib/topic-icons'
 import { NewsletterForm } from './NewsletterForm'
 import { SIMULATORS } from '@/lib/simulators'
@@ -15,7 +16,7 @@ import { WEEKLY } from '@/lib/weekly'
 
 type DoorText = [ArtName, string, string, string]
 type Step = [name: string, example: string, href: string]
-const PLAY = ['line-follower', 'pid', 'astar', 'ik'] as const
+const PLAY = ['build-a-robot', 'line-follower', 'teach-a-robot', 'ik'] as const
 
 const T = {
   en: {
@@ -114,6 +115,7 @@ export function HomePage({ lang, liveLessons = [], questions = [] }: { lang: 'en
       <section className="r2-wrap r2-section">
         <h2 className="r2-h2 m-0">{t.play}</h2>
         <p className="r2-body mt-2">{t.playSub}</p>
+        <div className="mt-6"><WeeklyChallenge lang={lang} /></div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PLAY.map((id) => {
             const s = lang === 'hi' ? SIMULATORS_HI[id] : SIMULATORS.find((x) => x.id === id)!

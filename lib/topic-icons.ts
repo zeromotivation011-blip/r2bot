@@ -16,7 +16,7 @@ export const LESSON_ICON: Record<string, GlyphName> = {
 export const lessonIcon = (slug: string): GlyphName => LESSON_ICON[slug] ?? 'robot'
 
 export const SIM_ICON: Record<string, GlyphName> = {
-  'line-follower': 'follow', 'teach-a-robot': 'cap', 'two-wheel-robot': 'car', 'robot-gripper': 'gripper', 'robot-vacuum': 'vacuum', 'distance-sensor': 'echo', 'gear-ratio': 'gear', 'self-balancing-robot': 'balance', 'robot-battery': 'battery',
+  'build-a-robot': 'tools', 'line-follower': 'follow', 'teach-a-robot': 'cap', 'two-wheel-robot': 'car', 'robot-gripper': 'gripper', 'robot-vacuum': 'vacuum', 'distance-sensor': 'echo', 'gear-ratio': 'gear', 'self-balancing-robot': 'balance', 'robot-battery': 'battery',
   'line-detection': 'eye', 'robot-swarm': 'swarm', 'sense-think-act': 'loop', 'robot-types': 'robot', robots: 'dog', pid: 'sliders', astar: 'route', slam: 'map', ik: 'arm', fusion: 'puzzle', motor: 'bolt', playground: 'laptop',
 }
 export const simIcon = (id: string): GlyphName => SIM_ICON[id] ?? 'robot'

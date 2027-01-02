@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icons/Icon'
 import { useEffect, useState } from 'react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { useToast } from './Toast';
@@ -140,7 +141,7 @@ export function BookmarkButton({
         if (!saved) e.currentTarget.style.color = 'var(--muted)';
       }}
     >
-      <span aria-hidden="true">{saved ? '★' : '☆'}</span>
+      <span aria-hidden="true"><Icon name="bookmark" size={18} className={saved ? '' : 'opacity-60'} /></span>
       <span style={{ fontSize: 13 }}>{saved ? 'Saved' : 'Save'}</span>
     </button>
   );

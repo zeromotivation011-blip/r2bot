@@ -1,3 +1,4 @@
+import { ClearVote } from '@/components/play/ClearVote'
 import { IconTile } from '@/components/icons/Icon'
 import { lessonIcon } from '@/lib/topic-icons'
 import type { Metadata } from 'next'
@@ -66,6 +67,7 @@ export default async function ZhShort({ params }: { params: Promise<{ slug: stri
       </div>
       <div className="r2-card r2-note"><span className="r2-note__label">कहाँ गड़बड़ हो सकती है</span><p className="r2-body">{z.limit}</p></div>
       <LessonQuiz slug={slug} lang="hi" quiz={{ q: z.quiz.q, options: z.quiz.options, answer: s.quiz.answer, why: z.quiz.why }} nextHref={`/hi/shorts/${next.slug}`} nextTitle={SHORTS_HI[next.slug].title.split(':')[0]} />
+      <ClearVote lang="hi" />
       <MoreLessons lang="hi" items={related} />
       <p><Link href={`/shorts/${slug}`} className="r2-link">English version →</Link></p>
     </main>

@@ -1,3 +1,4 @@
+import { WeeklyChallenge } from '@/components/play/WeeklyChallenge'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -77,6 +78,7 @@ export default async function HindiSimulatorPage({ params }: { params: Promise<{
           </div>
           <SimulatorShare id={id} title={hi.heading} url={url} />
         </HindiSimulatorText>
+        <WeeklyChallenge lang="hi" sim={id} />
 
         <section style={{ marginTop: 46 }}>
           <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 14px' }}>यहाँ आप क्या कर सकते हैं</h2>

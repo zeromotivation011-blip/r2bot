@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { report } from '@/lib/weekly-challenge'
 import { H, LINE, TRACK, W, lapDone, sensor, start, step, type Settings } from '@/lib/line-follower-sim'
 
 const FIRST: Settings = { speed: 130, steer: 1.5, brake: 0 }
@@ -44,6 +45,7 @@ export function LineFollowerVisual() {
       if (b.status === 'run' && lapDone(b)) {
         const t = b.time
         setLap(t)
+        report({ lap: t })
         setBest((v) => (v === null || t < v ? t : v))
         setView('win')
         b.done = 0

@@ -15,6 +15,7 @@ import {
   resolveSimulatorId,
 } from '@/lib/simulators'
 import { jsonldScript } from '@/lib/seo/jsonld'
+import { WeeklyChallenge } from '@/components/play/WeeklyChallenge'
 import { UseCases } from '@/components/visualizer/UseCases'
 import { SIMULATOR_USES } from '@/lib/simulator-uses'
 import { COMPONENTS } from '@/components/visualizer/simulator-components'
@@ -158,6 +159,7 @@ export default async function SimulatorPage({
             <Component />
           </div>
 
+          <WeeklyChallenge lang="en" sim={sim.id} />
           <SimulatorShare id={sim.id} title={sim.heading} url={url} />
 
           <section style={{ marginTop: 46 }}>
