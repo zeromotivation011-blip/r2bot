@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { SeenTracker } from '@/components/play/SeenTracker'
 import { AppShell } from '@/components/app/AppShell';
 import { Analytics } from '@/components/Analytics';
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Anek_Devanagari, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SkipToContent } from '@/components/SkipToContent';
 import { LowDataMode } from '@/components/LowDataMode';
@@ -19,9 +19,10 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_S
 // Google Analytics 4 — set NEXT_PUBLIC_GA_ID (e.g. "G-XXXXXXX") in Vercel to turn on.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
+// One family for words, one that matches it for Hindi, and one for code.
+const inter = Instrument_Sans({ subsets: ['latin'], variable: '--font-latin', display: 'swap' });
+const display = Anek_Devanagari({ subsets: ['devanagari'], variable: '--font-hindi', display: 'swap', preload: false });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
