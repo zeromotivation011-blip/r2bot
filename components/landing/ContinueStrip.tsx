@@ -2,23 +2,20 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/icons/Icon'
+import { KEYS } from '@/lib/for-you'
 
-/** Shows returning visitors where they left off in Quick Lessons. Renders nothing for new visitors. */
-/** `lessons` is the ordered live list (slug + title) from the server — the full catalogue stays out of the client bundle. */
-export default function ContinueStrip({ lessons }: { lessons: { slug: string; title: string }[] }) {
-  const [done, setDone] = useState<string[] | null>(null)
-  useEffect(() => {
-    try { const v = JSON.parse(localStorage.getItem('r2bot_shorts_done') || '[]'); setDone(Array.isArray(v) ? v : []) } catch { setDone([]) }
-  }, [])
-  if (!done || done.length === 0 || done.length >= lessons.length) return null
-  const next = lessons.find((s) => !done.includes(s.slug))
-  if (!next) return null
+/** For someone who has been here before: one line that leads to their own page. */
+export default function ContinueStrip({ lang }: { lang: 'en' | 'hi' }) {
+  const [back, setBack] = useState(false)
+  useEffect(() => { try { const v: unknown = JSON.parse(localStorage.getItem(KEYS.seen) || '[]'); setBack(Array.isArray(v) && v.length > 0) } catch { /* private mode */ } }, [])
+  if (!back) return null
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 20px' }}>
-      <Link href={`/shorts/${next.slug}`} style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: '14px 18px', borderRadius: 14, textDecoration: 'none', background: 'rgba(252,104,24,0.12)', border: '1px solid rgba(252,104,24,0.5)' }}>
-        <span style={{ fontSize: 22 }} aria-hidden>🔥</span>
-        <span style={{ color: '#fff', fontWeight: 800 }}>Welcome back. You finished {done.length} of {lessons.length} Quick Lessons.</span>
-        <span style={{ color: '#FC6818', fontWeight: 800, marginLeft: 'auto' }}>Next: {next.title.split(':')[0]} →</span>
+    <div className="r2-wrap">
+      <Link href={lang === 'hi' ? '/hi/for-you' : '/for-you'} className="r2-card r2-card--interactive flex items-center gap-4 p-4">
+        <Icon name="spark" size={28} live />
+        <span className="flex-1 font-semibold">{lang === 'hi' ? 'फिर से स्वागत है। आपका अगला कदम तैयार है।' : 'Welcome back. Your next step is ready.'}</span>
+        <span className="text-cyan-300">{lang === 'hi' ? 'देखिए' : 'See it'} →</span>
       </Link>
     </div>
   )

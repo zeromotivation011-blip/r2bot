@@ -21,7 +21,7 @@ export default function SignupPage() {
       lede="An account saves your progress and your certificates. No card, no spam, no upsell — and everything here stays free to read whether you make one or not."
       maxWidth={480}
     >
-      <AuthPanel mode="signup" next="/dashboard" />
+      <AuthPanel mode="signup" next="/for-you" />
       <p style={{ marginTop: 28, fontSize: 14, color: 'var(--text-3)' }}>
         Already have an account? <a href="/login" className="r2-link">Sign in</a>
       </p>

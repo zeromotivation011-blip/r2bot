@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       <h2>Who we share data with</h2>
       <ul>
         <li><strong>Anthropic</strong> — for R2 Co-pilot responses. They process the conversation, do not train on it, and delete it per their API terms.</li>
-        <li><strong>Vercel</strong> — for hosting. They see request logs.</li>
+        <li><strong>Cloudflare</strong> — for hosting. They see request logs.</li>
         <li><strong>Supabase</strong> — for database and authentication. They store the data you give us.</li>
         <li><strong>Resend</strong> — for sending newsletter and account emails. They see your email address.</li>
         <li><strong>Google Analytics</strong> — for anonymous usage statistics (page views, country-level location, browser type).</li>
@@ -75,6 +75,15 @@ export default function PrivacyPage() {
         <li><strong>Lodge a complaint</strong> — with the Data Protection Board of India (under DPDP) or your local Data Protection Authority (under GDPR).</li>
       </ul>
       <p>To exercise any of these rights, email <strong>hello@r2bot.in</strong> with &quot;DPDP request&quot; in the subject line. We respond within 30 days.</p>
+
+      <h2>Your &quot;For you&quot; page</h2>
+      <p>
+        To suggest your next lesson, your browser keeps a list of the last 60 lessons, simulators and robots you
+        opened, and what you finished. The list stays on your device. If you sign in, it is also saved to your
+        account so it works on your other devices, and if you get our weekly email we use it to pick two
+        suggestions for you. You can delete the list at any time with &quot;Clear my history&quot; on that page.
+        Nothing is recorded in the kids area.
+      </p>
 
       <h2>Children</h2>
       <p>

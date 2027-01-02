@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 }
 
 const SMALL = [
+  ['For you', 'Your next step, picked from what you like', '/for-you', 'spark'],
   ['Glossary A to Z', 'Every term in one line', '/glossary', 'book'],
   ['Compare', 'Arduino, ESP32 or Raspberry Pi, and more', '/compare', 'versus'],
   ['History of robots', 'From a 1921 play to the Moon', '/history', 'clock'],

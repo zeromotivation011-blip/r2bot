@@ -8,6 +8,7 @@ import { PathSteps } from '@/components/play/PathSteps'
 import { QuestionOfDay, type DayQuestion } from '@/components/play/QuestionOfDay'
 import { RobotParts } from '@/components/play/RobotParts'
 import { WeeklyChallenge } from '@/components/play/WeeklyChallenge'
+import { MotionStory } from '@/components/motion/MotionStory'
 import { simIcon } from '@/lib/topic-icons'
 import { NewsletterForm } from './NewsletterForm'
 import { SIMULATORS } from '@/lib/simulators'
@@ -39,6 +40,7 @@ const T = {
       ['How does it decide?', 'Like picking the shortest way through a crowded market.', '/learn/how-a-robot-finds-its-way'],
       ['Write your own commands', 'Tell a robot what to do, line by line, and watch it follow.', '/learn/how-to-program-a-robot'],
     ] as Step[],
+    watch: 'What makes a machine a robot?', watchSub: 'Watch for 24 seconds.',
     parts: 'What is inside a robot?', partsSub: 'Tap a part to see what it does.',
     question: 'Question of the day', questionSub: 'A new one every day. Try as many times as you like.',
     play: 'Play now', playSub: 'Nothing to install. Works on your phone.', all: 'See all simulators', simBase: '/visualizer',
@@ -66,6 +68,7 @@ const T = {
       ['वह फ़ैसला कैसे करता है?', 'जैसे भीड़ भरे बाज़ार में सबसे छोटा रास्ता चुनना।', '/hi/learn/how-a-robot-finds-its-way'],
       ['अपनी कमांड लिखिए', 'रोबोट को एक-एक लाइन में काम बताइए और उसे चलते देखिए।', '/hi/learn/how-to-program-a-robot'],
     ] as Step[],
+    watch: 'मशीन रोबोट कब बनती है?', watchSub: '24 सेकंड देखिए।',
     parts: 'रोबोट के अंदर क्या होता है?', partsSub: 'किसी हिस्से को छूकर देखिए कि वह क्या करता है।',
     question: 'आज का सवाल', questionSub: 'हर दिन एक नया सवाल। जितनी बार चाहें कोशिश कीजिए।',
     play: 'अभी खेलिए', playSub: 'कुछ इंस्टॉल नहीं करना। फ़ोन पर भी चलता है।', all: 'सभी सिम्युलेटर देखिए', simBase: '/hi/visualizer',
@@ -74,7 +77,7 @@ const T = {
   },
 }
 
-export function HomePage({ lang, liveLessons = [], questions = [] }: { lang: 'en' | 'hi'; liveLessons?: { slug: string; title: string }[]; questions?: DayQuestion[] }) {
+export function HomePage({ lang, questions = [] }: { lang: 'en' | 'hi'; questions?: DayQuestion[] }) {
   const t = T[lang]
   const brief = WEEKLY[0]
   return (
@@ -91,13 +94,19 @@ export function HomePage({ lang, liveLessons = [], questions = [] }: { lang: 'en
         <DroneHover lang={lang} />
       </section>
 
-      {lang === 'en' && <div className="mt-8"><ContinueStrip lessons={liveLessons} /></div>}
+      <div className="mt-8"><ContinueStrip lang={lang} /></div>
 
       <section className="r2-wrap r2-section">
         <h2 className="r2-h2 m-0">{t.doorsTitle}</h2>
         <div className={`r2-doors ${t.doors.length === 5 ? 'r2-doors--5' : ''}`}>
           {t.doors.map(([art, name, sub, href]) => <Door key={href} art={art} name={name} sub={sub} href={href} />)}
         </div>
+      </section>
+
+      <section className="r2-wrap r2-wrap--narrow r2-section">
+        <h2 className="r2-h2 m-0">{t.watch}</h2>
+        <p className="r2-body mb-5 mt-2">{t.watchSub}</p>
+        <MotionStory id="what-makes-a-robot" lang={lang} />
       </section>
 
       <section id="path" className="r2-wrap r2-wrap--narrow r2-section scroll-mt-24">

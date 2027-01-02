@@ -1,5 +1,6 @@
 'use client'
 
+import { FOR_YOU_KEYS, KEYS } from '@/lib/for-you'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { loadSupabaseBrowser, hasSupabaseSessionCookie, AUTH_CHANGED_EVENT } from '@/lib/supabase/lazy'
 import type { User } from '@supabase/supabase-js'
@@ -34,13 +35,13 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null)
 
 // localStorage keys we sync to the cloud after sign-in.
-const SYNC_KEYS = [
+const SYNC_KEYS: readonly string[] = [
+  ...FOR_YOU_KEYS,
   'r2bot_atlas_mastered',
-  'r2bot_kids_v2',
   'r2bot_pulse_saved',
   'r2bot_pulse_watchlist',
-  'r2bot_history_birth_year',
-] as const
+]
+// Kids' stars are not on this list on purpose: /privacy promises they stay on the device.
 
 function readLocal<T = unknown>(key: string): T | null {
   if (typeof window === 'undefined') return null
@@ -68,6 +69,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const syncLocalToCloud = useCallback(async (userId: string) => {
     try {
       const supabase = await loadSupabaseBrowser()
+      // What the account already knows comes down first and is joined with this
+      // device, so signing in on a second phone never wipes the first one.
+      const { data: cloud } = await supabase.from('user_progress_sync').select('progress_key, progress_data').eq('user_id', userId).in('progress_key', FOR_YOU_KEYS)
+      for (const r of (cloud ?? []) as { progress_key: string; progress_data: unknown }[]) {
+        const here = readLocal(r.progress_key)
+        if (r.progress_key === KEYS.likes && here !== null) continue // the newest choice wins
+        if (Array.isArray(r.progress_data)) window.localStorage.setItem(r.progress_key, JSON.stringify([...new Set([...(Array.isArray(here) ? here : []), ...r.progress_data])].slice(0, 300)))
+        else if (here === null && typeof r.progress_data === 'string') window.localStorage.setItem(r.progress_key, r.progress_data)
+      }
+      window.dispatchEvent(new Event('r2bot-synced'))
       const rows: { user_id: string; progress_key: string; progress_data: unknown }[] = []
       for (const key of SYNC_KEYS) {
         const v = readLocal(key)
@@ -79,10 +90,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       // Update profile counters from the synced data
       const mastered = readLocal<string[]>('r2bot_atlas_mastered') ?? []
-      const kids    = readLocal<{ totalStars?: number; completedLevels?: string[] }>('r2bot_kids_v2')
       const updates: Partial<Profile> = {
         atlas_mastered_count: Array.isArray(mastered) ? mastered.length : 0,
-        kids_stars: kids?.totalStars ?? 0,
       }
       await supabase
         .from('profiles')
@@ -124,7 +133,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(nu)
         if (nu) {
           setProfile(await fetchProfile(nu.id))
-          if (event === 'SIGNED_IN') syncLocalToCloud(nu.id) // fire-and-forget
+          // INITIAL_SESSION is what fires after a sign-in link or Google, and on
+          // later visits. Once per browser session is enough.
+          if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && !sessionStorage.getItem('r2bot_synced')) {
+            sessionStorage.setItem('r2bot_synced', '1')
+            void syncLocalToCloud(nu.id)
+          }
         } else {
           setProfile(null)
         }

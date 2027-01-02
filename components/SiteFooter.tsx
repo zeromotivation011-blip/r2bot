@@ -26,6 +26,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       { label: '1-minute lessons', href: '/shorts' },
       { label: 'Written lessons', href: '/academy' },
       { label: 'Robot projects', href: '/build' },
+      { label: 'For you: your next step', href: '/for-you' },
       { label: 'Find my level', href: '/diagnostic' },
       { label: 'Kids', href: '/kids' },
     ],

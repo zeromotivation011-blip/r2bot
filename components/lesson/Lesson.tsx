@@ -4,6 +4,8 @@ import { COMPONENTS } from '@/components/visualizer/simulator-components'
 import { HindiSimulatorText } from '@/components/visualizer/HindiSimulatorText'
 import { LESSONS, lessonPath, type LessonData } from '@/lib/lessons'
 import { ClearVote } from '@/components/play/ClearVote'
+import { MotionStory } from '@/components/motion/MotionStory'
+import { STORIES, type StoryId } from '@/lib/motion-stories'
 import { IconTile } from '@/components/icons/Icon'
 import { PATH_ICON } from '@/lib/topic-icons'
 import { jsonldScript } from '@/lib/seo/jsonld'
@@ -46,6 +48,7 @@ export function Lesson({ lesson, lang }: { lesson: LessonData; lang: 'en' | 'hi'
         </div>
         <div className="flex items-center gap-5"><IconTile name={PATH_ICON[lesson.step - 1]} size={72} /><h1 className="r2-h1">{t.title}</h1></div>
         <p className="text-xl text-slate-100">{t.answer}</p>
+        {lesson.slug in STORIES && <MotionStory id={lesson.slug as StoryId} lang={lang} />}
         <h2 className={h}>{l.life}</h2>
         <p>{t.example}</p>
         <h2 className={h}>{t.tryTitle}</h2>

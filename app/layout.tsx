@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { SeenTracker } from '@/components/play/SeenTracker'
 import { AppShell } from '@/components/app/AppShell';
 import { Analytics } from '@/components/Analytics';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Bottom tabs and the service worker. The install button lives on /app;
             there is no pop-up asking people to install. */}
         <HideOnEmbed><AppShell /></HideOnEmbed>
+        <HideOnEmbed><SeenTracker /></HideOnEmbed>
         <Analytics id={GA_ID} />
       </body>
     </html>

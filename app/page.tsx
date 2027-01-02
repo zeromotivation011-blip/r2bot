@@ -5,7 +5,6 @@ import { CopilotProvider } from '@/components/CopilotProvider'
 import { CopilotBubble } from '@/components/CopilotBubble'
 import { CopilotDrawer } from '@/components/CopilotDrawer'
 import { HomePage as Home } from '@/components/home/HomePage'
-import { liveShorts } from '@/lib/shorts'
 import { jsonldScript } from '@/lib/seo/jsonld'
 import { HREFLANG_HOME } from '@/lib/hreflang'
 
@@ -83,12 +82,11 @@ const organizationJsonLd = {
 }
 
 export default function HomePage() {
-  const liveLessons = liveShorts().map((x) => ({ slug: x.slug, title: x.title }))
   return (
     <CopilotProvider>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript([websiteJsonLd, organizationJsonLd]) }} />
       <Nav />
-      <Home lang="en" liveLessons={liveLessons} questions={dayQuestions('en')} />
+      <Home lang="en" questions={dayQuestions('en')} />
       <CopilotBubble />
       <CopilotDrawer />
     </CopilotProvider>
