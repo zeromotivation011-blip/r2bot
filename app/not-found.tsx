@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Icon, IconTile, type GlyphName } from '@/components/icons/Icon';
 import { Nav } from '@/components/Nav';
 import { CopilotProvider } from '@/components/CopilotProvider';
 import { CopilotBubble } from '@/components/CopilotBubble';
@@ -15,11 +16,11 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-const DESTINATIONS: { emoji: string; label: string; href: string; description: string }[] = [
-  { emoji: '🎓', label: 'Academy', href: '/academy', description: 'Start learning robotics with hands-on lessons.' },
-  { emoji: '📚', label: 'Atlas', href: '/atlas', description: 'Robotics encyclopedia in plain English.' },
-  { emoji: '🤖', label: 'R2 Co-pilot', href: '/copilot', description: 'AI mentor — ask anything, grounded in the Atlas.' },
-  { emoji: '⚡', label: 'Quick Lessons', href: '/shorts', description: 'One-minute video lessons with a demo and a quiz.' },
+const DESTINATIONS: { icon: GlyphName; label: string; href: string; description: string }[] = [
+  { icon: 'cap', label: 'Learn', href: '/courses', description: 'Free video courses, from the first step.' },
+  { icon: 'robot', label: 'Simulators', href: '/visualizer', description: 'Move a robot and see what happens.' },
+  { icon: 'tools', label: 'Explore', href: '/explore', description: 'Robots, topics and daily life, in plain words.' },
+  { icon: 'eye', label: 'For you', href: '/for-you', description: 'Your next step, picked from what you opened.' },
 ];
 
 export default function NotFound() {
@@ -31,7 +32,7 @@ export default function NotFound() {
         className="relative flex min-h-[calc(100vh-90px)] items-center justify-center overflow-hidden bg-[var(--void)] px-4 pb-16 pt-32"
       >
         <div className="relative z-10 mx-auto max-w-2xl text-center">
-          <div className="text-7xl sm:text-8xl" aria-hidden>🤖</div>
+          <div className="flex justify-center"><IconTile name="robot" size={104} /></div>
 
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.35em] text-amber-300">
             404 · Page not found
@@ -42,15 +43,15 @@ export default function NotFound() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-lg text-base text-zinc-300 sm:text-lg">
-            The page you wanted doesn&apos;t exist anymore — or maybe never did. The rest of R2BOT is right here.
+            This page does not exist. Try one of these instead.
           </p>
 
           <div className="mt-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-7 py-3 text-base font-extrabold text-[#1a0f00] shadow-[0_10px_30px_rgba(252,104,24,0.35)] transition-transform hover:scale-[1.02]"
+              className="r2-btn r2-btn--primary"
             >
-              Go to Homepage →
+              Go to the home page
             </Link>
           </div>
 
@@ -62,7 +63,7 @@ export default function NotFound() {
                 className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition-colors hover:border-amber-400/40"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl" aria-hidden>{d.emoji}</span>
+                  <Icon name={d.icon} size={30} />
                   <span className="font-bold text-white group-hover:text-amber-200">{d.label}</span>
                 </div>
                 <p className="mt-2 text-sm text-zinc-400">{d.description}</p>
