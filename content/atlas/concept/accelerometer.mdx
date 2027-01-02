@@ -5,7 +5,7 @@ summary: >-
   accelerometers detect motion, tilt, vibration, and gravity — essential for
   IMU-based pose estimation.
 category: sensors
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Accelerometer'
     url: 'https://en.wikipedia.org/wiki/Accelerometer'
@@ -46,8 +46,8 @@ quizQuestion:
     - 10 m
   answer: 1
   explanation: >-
-    A stationary accelerometer always reads 1 g downward — that is gravity
-    itself.
+    The table pushes up on the sensor to stop it falling, so it reads about 1 g
+    pointing up. In free fall it would read close to zero.
 mindBlowingFact: >-
   The accelerometer in your phone is sensitive enough to detect your heartbeat
   if you hold it against your chest.
@@ -74,11 +74,11 @@ An accelerometer measures linear acceleration — the rate at which an object sp
 
 ## How it works
 
-Inside the chip, a small proof mass is suspended on flexible springs. When the device accelerates, inertia keeps the mass behind, deflecting the springs by a measurable amount. Capacitive plates around the mass convert that deflection into a voltage signal. At rest, the accelerometer reads gravity (≈9.8 m/s²) on whichever axis points down — which is why an accelerometer can also be used to detect tilt and orientation when the robot is stationary.
+Inside the chip, a small proof mass is suspended on flexible springs. When the device accelerates, inertia keeps the mass behind, deflecting the springs by a measurable amount. Capacitive plates around the mass convert that deflection into a voltage signal. At rest on a table it does not read zero. The table pushes up on the chip, so it reads about 9.8 m/s² (1 g) pointing up. In free fall it reads close to zero. When the robot is still, the direction of that 1 g shows which way is up, and that is how an accelerometer measures tilt.
 
 ## Real-world example
 
-When you flip your phone to landscape mode, the accelerometer detects the rotation in real time. A Roomba uses accelerometers to detect when it has been picked up. Cars trigger airbags using accelerometers that detect crash-level deceleration in under 5 ms.
+When you flip your phone to landscape mode, the accelerometer detects the rotation in real time. A drone uses one, together with a gyroscope, to know which way is up. Cars use accelerometers to notice a crash and fire the airbags within a few thousandths of a second.
 
 ## Why it matters for robotics
 

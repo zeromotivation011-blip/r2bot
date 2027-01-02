@@ -29,10 +29,10 @@ const SAMPLES = [
   { path: '/es/atlas/concept/bipedal-robot', expectTitle: 'Robot bípedo' },
 ]
 
-// A real entry renders well over this much prose. A husk renders the shared
-// nav and footer and nothing else, which measured ~4,100 characters, so the
-// floor sits comfortably above the chrome and far below a thin real entry.
-const MIN_BODY_CHARS = 6000
+// Words inside <main> only. Counting the whole page also counted the menu and the
+// footer, so a smaller menu (Jan 2027) set off a false alarm on two healthy pages.
+// The shortest sampled entry has about 590 words; an empty one has well under 200.
+const MIN_MAIN_WORDS = 350
 
 const strip = (html) =>
   html
@@ -63,7 +63,8 @@ for (const { path: p, expectTitle } of SAMPLES) {
 
   const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)
   const h1 = h1Match ? strip(h1Match[1]) : ''
-  const text = strip(html)
+  const main = html.match(/<main[\s\S]*<\/main>/i)
+  const words = main ? strip(main[0]).split(' ').length : 0
   const slug = p.split('/').pop()
 
   const problems = []
@@ -74,8 +75,8 @@ for (const { path: p, expectTitle } of SAMPLES) {
   if (expectTitle && h1 && !h1.toLowerCase().includes(expectTitle.toLowerCase())) {
     problems.push(`<h1> "${h1}" does not contain "${expectTitle}"`)
   }
-  if (text.length < MIN_BODY_CHARS) {
-    problems.push(`only ${text.length} chars of text (floor ${MIN_BODY_CHARS}) — page looks empty`)
+  if (words < MIN_MAIN_WORDS) {
+    problems.push(`only ${words} words of content (floor ${MIN_MAIN_WORDS}) — page looks empty`)
   }
 
   if (problems.length) {
@@ -83,7 +84,7 @@ for (const { path: p, expectTitle } of SAMPLES) {
     for (const problem of problems) console.error(`       ${problem}`)
     failed++
   } else {
-    console.log(`ok   ${p} — "${h1}", ${text.length} chars`)
+    console.log(`ok   ${p} — "${h1}", ${words} words`)
   }
 }
 
