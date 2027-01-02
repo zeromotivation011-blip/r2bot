@@ -14,7 +14,7 @@ const T = {
     rules: ['Ball on the left? Turn left.', 'Ball in the middle? Go straight.', 'Ball on the right? Turn right.'],
     move: { title: 'It moves.', line: 'Two wheels, two motors. Hold one button, then hold both.' }, wl: 'Left wheel', wr: 'Right wheel',
     did: ['Hold a button to drive', 'Left wheel only: it turns right', 'Right wheel only: it turns left', 'Both wheels: it goes straight'],
-    end: { title: 'See, think, move. Again and again.', line: 'That loop is what makes a machine a robot. You just learned it by playing.' }, next: 'Start lesson one', slide: 'Move the ball',
+    end: { title: 'See, think, move. Again and again.', line: 'That loop is what makes a machine a robot. You just learned it by playing.' }, next: 'Start lesson one', down: 'Next', step: (n: number) => `Part ${n} of 5`, slide: 'Move the ball',
   },
   hi: {
     meet: { title: 'रोबोट से मिलिए। फिर उसे खोलकर देखिए।', line: 'मुफ़्त पाठ, जो पढ़ने नहीं, खेलने के लिए हैं।' }, go: 'खोलकर देखिए', other: 'English',
@@ -24,7 +24,7 @@ const T = {
     rules: ['गेंद बाएँ है? बाएँ मुड़ो।', 'गेंद बीच में है? सीधे चलो।', 'गेंद दाएँ है? दाएँ मुड़ो।'],
     move: { title: 'यह चलता है।', line: 'दो पहिए, दो मोटर। पहले एक बटन दबाकर रखिए, फिर दोनों।' }, wl: 'बायाँ पहिया', wr: 'दायाँ पहिया',
     did: ['चलाने के लिए बटन दबाकर रखिए', 'सिर्फ़ बायाँ पहिया: यह दाएँ मुड़ता है', 'सिर्फ़ दायाँ पहिया: यह बाएँ मुड़ता है', 'दोनों पहिए: यह सीधा चलता है'],
-    end: { title: 'देखो, सोचो, चलो। बार-बार।', line: 'यही चक्र किसी मशीन को रोबोट बनाता है। आपने यह अभी खेलते-खेलते सीख लिया।' }, next: 'पहला पाठ शुरू कीजिए', slide: 'गेंद हिलाइए',
+    end: { title: 'देखो, सोचो, चलो। बार-बार।', line: 'यही चक्र किसी मशीन को रोबोट बनाता है। आपने यह अभी खेलते-खेलते सीख लिया।' }, next: 'पहला पाठ शुरू कीजिए', down: 'आगे', step: (n: number) => `5 में से भाग ${n}`, slide: 'गेंद हिलाइए',
   },
 }
 // The studio wall behind the robot. It goes dark once, when the robot opens.
@@ -39,6 +39,7 @@ export function RobotStory({ lang }: { lang: 'en' | 'hi' }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const robot = useRef<RobotStage | null>(null)
   const [ready, setReady] = useState(false)
+  const [part, setPart] = useState(0)
   const [ball, setBall] = useState(-0.4)
   const [drive, setDrive] = useState({ l: false, r: false })
   const touched = useRef(false)
@@ -57,7 +58,8 @@ export function RobotStory({ lang }: { lang: 'en' | 'hi' }) {
       const b = el.getBoundingClientRect(), view = window.innerHeight
       const c = Math.max(0, Math.min(4, (-b.top / Math.max(1, b.height - view)) * 4))
       // Rest on each chapter and change colour quickly in between.
-      const i = Math.min(3, Math.floor(c)), f = Math.max(0, Math.min(1, (c - i - 0.36) / 0.36)), e = f * f * (3 - 2 * f)
+      const i = Math.min(3, Math.floor(c)), f = Math.max(0, Math.min(1, (c - i - 0.32) / 0.36)), e = f * f * (3 - 2 * f)
+      setPart(Math.min(4, Math.round(c)))
       const wall = WALL[i].map((v, n) => Math.round(v + (WALL[i + 1][n] - v) * e)), night = wall[1] < 120
       el.style.setProperty('--rs-wall', `rgb(${wall.join(',')})`); el.style.setProperty('--rs-ink', night ? '#F6F8FA' : '#12171E'); el.style.setProperty('--rs-paper', night ? '#12171E' : '#F6F8FA'); el.style.setProperty('--rs-light', (0.1 + (wall[1] / 232) * 0.75).toFixed(2))
       robot.current?.chapter(still ? Math.round(c) : i + e)
@@ -82,7 +84,7 @@ export function RobotStory({ lang }: { lang: 'en' | 'hi' }) {
 
   // The robot watches the pointer. On a phone, a sideways swipe moves the ball and an up or down swipe still scrolls.
   const onMove = (e: React.PointerEvent) => {
-    if (drive.l || drive.r) return
+    if (drive.l || drive.r || e.target instanceof HTMLInputElement) return
     const w = window.innerWidth, mid = w >= 900 ? 0.7 : 0.5
     touched.current = true
     aim(Math.max(-1, Math.min(1, (e.clientX / w - mid) / (w >= 900 ? 0.28 : 0.42))), Math.max(-1, Math.min(1, 0.45 - (e.clientY / window.innerHeight) * 1.1)))
@@ -100,21 +102,36 @@ export function RobotStory({ lang }: { lang: 'en' | 'hi' }) {
   const slider = <input type="range" min={-100} max={100} value={Math.round(ball * 100)} aria-label={t.slide} onChange={(e) => aim(Number(e.target.value) / 100)} className="rs-slide" />
   const head = (w: Words) => <><h2 className="rs-title">{w.title}</h2><p className="rs-line">{w.line}</p></>
 
+  const go = (k: number) => {
+    const el = track.current
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + ((el.offsetHeight - window.innerHeight) * k) / 4, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  const first = lang === 'hi' ? '/hi/learn/what-makes-a-robot' : '/learn/what-makes-a-robot'
+  const parts = [
+    <><h1 className="rs-title rs-title--first">{t.meet.title}</h1><p className="rs-line">{t.meet.line}</p>
+      <div className="rs-do flex flex-wrap items-center gap-6"><button type="button" className="rs-btn" onClick={() => go(1)}>{t.go}</button><a href={lang === 'hi' ? '/' : '/hi'} lang={lang === 'hi' ? 'en' : 'hi'} className="rs-link">{t.other}</a></div></>,
+    <>{head(t.see)}<p className="rs-read" aria-live="off">{reading}</p>{slider}</>,
+    <>{head(t.think)}<ol className="rs-rules">{t.rules.map((r, i) => <li key={r} className={i === side ? 'is-on' : ''}>{r}</li>)}</ol>{slider}</>,
+    <>{head(t.move)}<div className="rs-do flex gap-3"><button type="button" className="rs-hold" {...hold('l')}>{t.wl}</button><button type="button" className="rs-hold" {...hold('r')}>{t.wr}</button></div><p className="rs-did" aria-live="polite">{t.did[(drive.l ? 1 : 0) + (drive.r ? 2 : 0)]}</p></>,
+    <>{head(t.end)}<div className="rs-do"><a href={first} className="rs-btn">{t.next}</a></div></>,
+  ]
+
+  // The words never scroll over the robot. They stay in their own place and
+  // change when the next part begins. On a phone that place is under the robot.
   return (
     <div ref={track} className="rs" onPointerMove={onMove}>
-      <div ref={stageBox} className="rs-stage" aria-hidden="true">
-        <Image src="/images/home/robot.webp" alt="" width={900} height={1100} priority className={`rs-still ${ready ? 'is-off' : ''}`} />
-        <canvas ref={canvas} className={`rs-canvas ${ready ? 'is-on' : ''}`} />
-      </div>
-      <div className="rs-copy">
-        <section className="rs-part"><div className="rs-pin"><div className="rs-box">
-          <h1 className="rs-title rs-title--first">{t.meet.title}</h1><p className="rs-line">{t.meet.line}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-6"><a href="#see" className="rs-btn">{t.go}</a><a href={lang === 'hi' ? '/' : '/hi'} lang={lang === 'hi' ? 'en' : 'hi'} className="rs-link">{t.other}</a></div>
-        </div></div></section>
-        <section className="rs-part" id="see"><div className="rs-pin"><div className="rs-box">{head(t.see)}<p className="rs-read" aria-live="off">{reading}</p>{slider}</div></div></section>
-        <section className="rs-part"><div className="rs-pin"><div className="rs-box">{head(t.think)}<ol className="rs-rules">{t.rules.map((r, i) => <li key={r} className={i === side ? 'is-on' : ''}>{r}</li>)}</ol>{slider}</div></div></section>
-        <section className="rs-part"><div className="rs-pin"><div className="rs-box">{head(t.move)}<div className="mt-6 flex gap-3"><button type="button" className="rs-hold" {...hold('l')}>{t.wl}</button><button type="button" className="rs-hold" {...hold('r')}>{t.wr}</button></div><p className="rs-did" aria-live="polite">{t.did[(drive.l ? 1 : 0) + (drive.r ? 2 : 0)]}</p></div></div></section>
-        <section className="rs-part"><div className="rs-pin"><div className="rs-box">{head(t.end)}<div className="mt-7"><a href={lang === 'hi' ? '/hi/learn/what-makes-a-robot' : '/learn/what-makes-a-robot'} className="rs-btn">{t.next}</a></div></div></div></section>
+      <div ref={stageBox} className="rs-stage">
+        <div className="rs-view" aria-hidden="true">
+          <Image src="/images/home/robot.webp" alt="" width={900} height={1100} priority className={`rs-still ${ready ? 'is-off' : ''}`} />
+          <canvas ref={canvas} className={`rs-canvas ${ready ? 'is-on' : ''}`} />
+        </div>
+        <div className="rs-panel">
+          <div className="rs-stack">{parts.map((p, i) => <section key={i} className={`rs-box ${i === part ? 'is-on' : ''}`} inert={i !== part}>{p}</section>)}</div>
+          <div className="rs-steps">
+            {parts.map((_, i) => <button key={i} type="button" onClick={() => go(i)} aria-label={t.step(i + 1)} aria-current={i === part ? 'step' : undefined}><span /></button>)}
+            {part < 4 && <button type="button" className="rs-down" onClick={() => go(part + 1)}>{t.down}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></button>}
+          </div>
+        </div>
       </div>
     </div>
   )

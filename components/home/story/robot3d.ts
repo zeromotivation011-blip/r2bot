@@ -153,8 +153,8 @@ export function createRobot(canvas: HTMLCanvasElement, still: boolean, onReady: 
     if (!b || !b.width) return
     w = b.width; h = b.height
     gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 1.75 : 2)); gl.setSize(w, h, false); cam.aspect = w / h
-    // Wide screens keep the robot on the right, phones keep it in the upper part.
-    if (w >= 900) { cam.fov = 30; cam.setViewOffset(w, h, -w * 0.2, 0, w, h) } else { cam.fov = w / h > 0.75 ? 40 : 46; cam.setViewOffset(w, h, w * 0.045, h * 0.165, w, h) }
+    // Wide screens keep the robot on the right, phones give it the whole box above the words.
+    if (w >= 900) { cam.fov = 31.5; cam.setViewOffset(w, h, -w * 0.2, -h * 0.05, w, h) } else { cam.fov = 33 / Math.min(1, (w / h) * 0.94); cam.setViewOffset(w, h, 0, -h * 0.045, w, h) }
     cam.updateProjectionMatrix()
   }
   const draw1 = (dt: number) => {
@@ -200,7 +200,7 @@ export function createRobot(canvas: HTMLCanvasElement, still: boolean, onReady: 
 
     ball.visible = beam.visible = see > 0.02
     if (ball.visible) {
-      ball.position.set(x * (w >= 900 ? 1.15 : 0.62) + 0.05, 1.98 + y * 0.6 + Math.sin(time * 2) * 0.03 * live, 1.75); ball.scale.setScalar(Math.max(0.01, ease(see))); ball.rotation.y = time
+      ball.position.set(x * (w >= 900 ? 1.15 : 0.9) + 0.05, 1.98 + y * 0.6 + Math.sin(time * 2) * 0.03 * live, 1.75); ball.scale.setScalar(Math.max(0.01, ease(see))); ball.rotation.y = time
       head.getWorldPosition(eye); eye.z += 0.55; dir.subVectors(ball.position, eye); const len = dir.length()
       beam.position.copy(eye).addScaledVector(dir, 0.5); beam.scale.set(1, len, 1); beam.quaternion.setFromUnitVectors(up, dir.normalize())
       ;(beam.material as THREE.MeshBasicMaterial).opacity = see * 0.26

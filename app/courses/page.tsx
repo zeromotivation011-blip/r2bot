@@ -20,19 +20,12 @@ export default function CoursesPage() {
   // though all fifty existed; a visitor only found out course by course.
   const videosReady = courses.reduce((n, c) => n + c.lessons.filter(hasVideo).length, 0)
   const lessonsTotal = courses.reduce((n, c) => n + c.lessons.length, 0)
-  const coursesReady = courses.filter((c) => c.lessons.every(hasVideo)).length
   return (
     <main className="max-w-5xl mx-auto px-5 pb-14 pt-28">
-      <p className="r2-eyebrow">R2BOT Academy</p>
       <h1 className="r2-display">{courses.length} free courses, from zero to your own robot design</h1>
-      <p className="r2-lede">Follow the path in order, or jump to the course you need. Each lesson is a short video of about four minutes with a quick quiz, and each course ends with a small final activity and a certificate you can verify and share. Everything is free.</p>
-      <p className="mt-3 max-w-2xl rounded-xl border border-white/10 bg-[var(--surface-1)] px-4 py-3 text-sm text-gray-300">
-        <strong className="text-white">{videosReady} of {lessonsTotal} videos are live right now</strong> ({coursesReady} course{coursesReady === 1 ? '' : 's'} complete). The rest are being recorded — every lesson page shows its own state, and you can get an email when a course opens.
-      </p>
-      <ul className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">
-        {[`${lessonsTotal} short lessons`, 'Quiz after every lesson', 'Final activity per course', 'Certificate for each course', 'English · plain language'].map((t) => <li key={t} className="rounded-full border border-white/10 px-3 py-1">{t}</li>)}
-      </ul>
-      <nav aria-label="Other ways to learn" className="mt-6 flex flex-wrap gap-3">
+      <p className="r2-lede">Four-minute videos, a quick quiz after each one, and a certificate at the end of every course.</p>
+      <p className="mt-4 text-base text-slate-300"><strong className="text-white">{videosReady} of {lessonsTotal} videos are ready.</strong> The rest are being recorded.</p>
+      <nav aria-label="Other ways to learn" className="m-row m-row--small mt-6 flex flex-wrap gap-3 max-sm:[&>a]:!basis-auto max-sm:[&>a]:whitespace-nowrap">
         <Link href="/learn/how-a-drone-hovers" className="r2-btn r2-btn--ghost">Try a 5-minute lesson first</Link>
         <Link href="/diagnostic" className="r2-btn r2-btn--ghost">Find my level</Link>
         <Link href="/shorts" className="r2-btn r2-btn--ghost">1-minute lessons</Link>

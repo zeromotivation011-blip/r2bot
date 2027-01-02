@@ -60,9 +60,6 @@ function RobotsIndexInner() {
 
       <section className="relative overflow-hidden bg-[var(--void)] px-4 pb-8 pt-24">
         <div className="mx-auto max-w-5xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-gray-300">
-            <Flat t="🏆" /> Hall of Fame · documentary deep dives
-          </span>
           <h1 className="mt-6 font-black leading-[1.05] tracking-tight text-white text-[clamp(36px,6vw,64px)]">
             Famous Robots{' '}
             <span className="text-amber-500">
@@ -70,20 +67,19 @@ function RobotsIndexInner() {
             </span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-zinc-300">
-            {ROBOTS.length} robots that shaped our world — ranked by how famous they are right now.
-            Tap any card, or compare two side-by-side.
+            {ROBOTS.length} robots that shaped our world. Tap one to see what it does and how it works.
           </p>
           <div className="mt-5 flex justify-center gap-2 flex-wrap">
-            <Link href="/robots/compare" className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-paper hover:bg-amber-400"><Flat t="⚖️" /> Compare two robots →</Link>
+            <Link href="/robots/compare" className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-paper hover:bg-amber-400"><Flat t="⚖️" /> Compare two robots</Link>
           </div>
         </div>
-        <div className="mx-auto mt-8 max-w-5xl">
+        <div className="m-hide mx-auto mt-8 max-w-5xl">
           <RobotVsRobotFeatured />
         </div>
       </section>
 
       <section className="bg-[var(--void)] px-4 pb-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-2">
+        <div className="m-chips mx-auto flex max-w-6xl flex-wrap justify-center gap-2 max-sm:!justify-start">
           {FILTERS.map((f) => {
             const active = filter === f.key;
             return (
@@ -123,7 +119,7 @@ function RobotsIndexInner() {
           <p className="mb-5 text-sm text-zinc-500">
             Showing <strong className="text-white">{filtered.length}</strong> of {ROBOTS.length} robots
           </p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="m-tiles grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
               <RobotCard key={r.slug} robot={r} />
             ))}
@@ -150,34 +146,34 @@ function RobotsIndexInner() {
 function RobotCard({ robot }: { robot: Robot }) {
   const extra = getRobotExtra(robot);
   return (
-    <div className="relative">
-      <CompareButton slug={robot.slug} />
+    <div className="relative h-full">
+      <span className="m-hide"><CompareButton slug={robot.slug} /></span>
       <Link
         href={`/robots/${robot.slug}`}
-        className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[var(--surface-1)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_18px_60px_rgba(252,104,24,0.18)]"
+        className="group flex h-full flex-col overflow-hidden rounded-3xl max-sm:rounded-2xl border border-white/10 bg-[var(--surface-1)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_18px_60px_rgba(252,104,24,0.18)]"
       >
-        <div className="relative flex h-32 items-center justify-center bg-gradient-to-br from-amber-500/[0.08] via-white/[0.02] to-purple-500/[0.06]">
-          <span className="text-6xl" aria-hidden>
+        <div className="relative flex h-24 sm:h-32 items-center justify-center bg-gradient-to-br from-amber-500/[0.08] via-white/[0.02] to-purple-500/[0.06]">
+          <span className="text-5xl sm:text-6xl" aria-hidden>
             <Flat t={robot.emoji} />
           </span>
-          <span className="absolute right-3 bottom-3 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur">
+          <span className="m-hide absolute right-3 bottom-3 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur">
             {ROBOT_TYPE_LABELS[robot.type]}
           </span>
-          <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10px] font-bold text-gray-200 backdrop-blur">
+          <span className="m-hide absolute left-3 top-3 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10px] font-bold text-gray-200 backdrop-blur">
             #{robot.displayRank ?? robot.fameRank}
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
-          <h2 className="text-xl font-extrabold leading-tight text-white">
+        <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+          <h2 className="text-lg font-semibold leading-tight sm:text-xl text-white">
             {robot.name}
             <span className="ml-2 text-sm font-normal text-zinc-500">{robot.countryFlag}</span>
           </h2>
-          <p className="mt-3 text-base font-bold leading-snug text-gray-300 transition-all duration-300 group-hover:text-gray-200 group-hover:[font-size:17px]">
+          <p className="mt-1.5 text-[15px] leading-snug text-gray-300 max-sm:line-clamp-3 sm:mt-3 sm:text-base">
             {robot.hookLine}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="m-hide mt-4 flex flex-wrap gap-1.5">
             {robot.statChips.map((c) => (
               <span
                 key={c.text}
@@ -190,7 +186,7 @@ function RobotCard({ robot }: { robot: Robot }) {
           </div>
 
           {extra.tags.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-1">
+            <div className="m-hide mt-3 flex flex-wrap gap-1">
               {extra.tags.slice(0, 4).map((t) => (
                 <span key={t} className="rounded-full bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
                   #{t}
@@ -199,7 +195,7 @@ function RobotCard({ robot }: { robot: Robot }) {
             </div>
           ) : null}
 
-          <div className="mt-auto pt-5">
+          <div className="m-hide mt-auto pt-5">
             <span className="inline-flex items-center gap-1 text-sm font-bold text-gray-300 group-hover:text-gray-200">
               Discover →
             </span>

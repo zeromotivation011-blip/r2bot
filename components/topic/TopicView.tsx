@@ -53,7 +53,7 @@ export function TopicView({ entry, md, related, lesson, translations }: Props) {
       </header>
 
       {sim && Sim && (
-        <section id="try" className="scroll-mt-24 pt-14">
+        <section id="try" className="scroll-mt-24 pt-9 sm:pt-14">
           <h2 className="h-head">Try it: {sim.title}</h2>
           <p className="r2-lede !mb-6 mt-2">{sim.blurb}</p>
           <div className="dark-zone rounded-3xl bg-[#0E151E] p-3 sm:p-6"><WhenVisible height={420} placeholder={<p className="m-0 text-slate-400">Getting it ready</p>}><Sim /></WhenVisible></div>
@@ -61,7 +61,7 @@ export function TopicView({ entry, md, related, lesson, translations }: Props) {
       )}
 
       {parts.length > 0 && (
-        <section id="atlas-body" className="scroll-mt-24 pt-14">
+        <section id="atlas-body" className="scroll-mt-24 pt-9 sm:pt-14">
           <TopicSteps>
             {parts.map((s, i) => (
               <details key={s.title + i} className="tp-step" open={i === 0 || undefined}>
@@ -76,12 +76,12 @@ export function TopicView({ entry, md, related, lesson, translations }: Props) {
         </section>
       )}
 
-      {quick.length > 0 && <section className="pt-14"><h2 className="h-head !mb-6">Did it click?</h2><QuickCheck items={quick} /></section>}
+      {quick.length > 0 && <section className="pt-9 sm:pt-14"><h2 className="h-head !mb-6">Did it click?</h2><QuickCheck items={quick} /></section>}
 
       {related.length > 0 && (
-        <section className="pt-14">
+        <section className="pt-9 sm:pt-14">
           <h2 className="h-head !mb-6">Keep going</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="m-row grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <a key={r.href} href={r.href} className="r2-card r2-card--interactive block p-5">
                 <IconTile name={topicIcon(r.type, r.slug)} className="mb-4" />
@@ -93,7 +93,7 @@ export function TopicView({ entry, md, related, lesson, translations }: Props) {
         </section>
       )}
 
-      <div className="pt-14"><InlineSignup /></div>
+      <div className="pt-6 sm:pt-14"><InlineSignup /></div>
 
       <footer className="pt-10 text-sm text-slate-400">
         {(entry.sources?.length ?? 0) > 0 && (

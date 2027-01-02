@@ -13,12 +13,12 @@ export function PathSteps({ steps, lang }: { steps: readonly (readonly [string, 
   const next = slugs.findIndex((s) => !done.includes(s))
   return (
     <>
-      <ol className="m-0 mt-6 list-none space-y-3 p-0">
+      <ol className="m-row m-0 mt-6 list-none space-y-3 p-0">
         {steps.map(([name, example, href], i) => {
           const ok = done.includes(slugs[i])
           return (
             <li key={href}>
-              <Link href={href} className={`r2-card r2-card--interactive flex items-center gap-4 p-4 ${n > 0 && i === next ? 'r2-card--next' : ''}`}>
+              <Link href={href} className={`r2-card r2-card--interactive path-card flex items-center gap-4 p-4 ${n > 0 && i === next ? 'r2-card--next' : ''}`}>
                 <IconTile name={PATH_ICON[i]} />
                 <span className="flex-1">
                   <span className="block text-lg font-semibold">{i + 1}. {name}</span>

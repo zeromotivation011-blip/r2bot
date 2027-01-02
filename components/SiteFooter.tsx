@@ -84,9 +84,9 @@ const LANGUAGES = [
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer mt-20 border-t border-white/10 bg-[var(--void)]">
-      <div className="mx-auto max-w-6xl px-5 py-12">
-        <div className="mb-10 max-w-sm">
+    <footer className="site-footer mt-10 sm:mt-20 border-t border-white/10 bg-[var(--void)]">
+      <div className="mx-auto max-w-6xl px-5 py-9 sm:py-12">
+        <div className="mb-4 max-w-sm sm:mb-10">
           <p className="text-2xl font-black text-white">
             R<span className="text-[#B3470E]">2</span>BOT
           </p>
@@ -95,7 +95,16 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="sm:hidden">
+          {COLUMNS.map((col) => (
+            <details key={col.heading} className="group border-b border-white/10">
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between text-lg font-semibold text-white [&::-webkit-details-marker]:hidden">{col.heading}<span aria-hidden="true" className="text-2xl font-normal text-gray-500 transition-transform group-open:rotate-45">+</span></summary>
+              <ul className="grid grid-cols-2 gap-x-4 pb-4">{col.links.map((l) => <li key={l.href + l.label}><Link href={l.href} className="inline-flex min-h-[44px] items-center text-gray-400">{l.label}</Link></li>)}</ul>
+            </details>
+          ))}
+        </div>
+
+        <div className="hidden gap-8 sm:grid sm:grid-cols-3 lg:grid-cols-5">
           {COLUMNS.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
               <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500">

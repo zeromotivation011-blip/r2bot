@@ -22,6 +22,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
       }
       aria-label="Back to top"
+      className="m-hide"
       style={{
         position: 'fixed',
         right: 24,

@@ -156,8 +156,8 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
                 a worldwide news page leads with what matters worldwide. */}
 
             {/* Source filter */}
-            <div className="mb-3 flex gap-2 flex-wrap items-center">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-zinc-500">Source</span>
+            <div className="m-chips mb-3 flex gap-2 flex-wrap items-center">
+              <span className="m-hide text-sm text-zinc-500">Source</span>
               {(['all', 'IEEE Spectrum', 'MIT News', 'TechCrunch', 'The Robot Report', 'Wired', 'Hacker News'] as const).map((s) => (
                 <button
                   key={s}
@@ -170,7 +170,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
             </div>
 
             {/* Filter tabs */}
-            <div className="mb-4 flex gap-2 flex-wrap">
+            <div className="m-chips mb-4 flex gap-2 flex-wrap">
               <button onClick={() => setFilter('all')} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === 'all' ? 'bg-amber-500 text-paper border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}>All</button>
               {Object.entries(TOPIC_LABELS).map(([k, label]) => (
                 <button key={k} onClick={() => setFilter(k)} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === k ? 'bg-amber-500 text-paper border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}><Flat t={label} /></button>

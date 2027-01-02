@@ -109,7 +109,7 @@ export function HomePage({ lang, questions = [] }: { lang: 'en' | 'hi'; question
       <section className="r2-wrap r2-section">
         <h2 className="h-head">{t.brief}</h2>
         {t.briefNote && <p className="r2-meta mt-2">{t.briefNote}</p>}
-        <div className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-3" lang="en">
+        <div className="m-row mt-6 grid gap-x-8 gap-y-6 md:grid-cols-3" lang="en">
           {brief.stories.slice(0, 3).map((s) => (
             <Link key={s.id} href={`/news/weekly/${brief.slug}#${s.id}`} className="h-story">
               <span className="block text-xl font-bold leading-snug text-white">{s.title}</span>

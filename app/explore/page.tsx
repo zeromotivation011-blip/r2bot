@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const SMALL = [
   ['For you', 'Your next step, picked from what you like', '/for-you', 'spark'],
-  ['Glossary A to Z', 'Every term in one line', '/glossary', 'book'],
+  ['Robot words', 'Learn them with pictures', '/glossary', 'book'],
   ['Compare', 'Arduino, ESP32 or Raspberry Pi, and more', '/compare', 'versus'],
   ['History of robots', 'From a 1921 play to the Moon', '/history', 'clock'],
   ['Explainers', 'Longer reads and comparisons', '/blog', 'doc'],
@@ -52,7 +52,7 @@ export default function ExplorePage() {
         <div className="pb-8 pt-16"><h2 className="r2-h2">What is inside a robot?</h2><p className="r2-body mt-2">Tap a part to see what it does.</p></div>
         <RobotParts lang="en" />
         <div className="pt-16"><h2 className="r2-h2">Also useful</h2></div>
-        <ul className="m-0 mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
+        <ul className="m-0 m-tiles mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
           {SMALL.map(([name, sub, href, icon]) => (
             <li key={href}>
               <Link href={href} className="r2-card r2-card--interactive flex items-center gap-4 p-4">

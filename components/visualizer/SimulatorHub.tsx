@@ -34,10 +34,10 @@ export function SimulatorHub({ lang }: { lang: 'en' | 'hi' }) {
         <h2 className="r2-h2 pb-4 pt-10">{t.try}</h2>
         <div className="dark-zone max-w-3xl rounded-2xl bg-[#0E151E] p-3 sm:p-5">{lang === 'hi' ? <HindiSimulatorText><LineFollowerVisual /></HindiSimulatorText> : <LineFollowerVisual />}</div>
         {[EASY, NEXT, HARD].map((ids, n) => (
-          <div key={t.groups[n][0]} className="pt-14">
+          <div key={t.groups[n][0]} className="pt-9 sm:pt-14">
             <h2 className="r2-h2">{t.groups[n][0]}</h2>
             <p className="r2-body pb-4 pt-1">{t.groups[n][1]}</p>
-            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="m-tiles m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {ids.map((id) => {
                 const s = lang === 'hi' ? SIMULATORS_HI[id] : getSimulator(id)
                 return s ? (
@@ -46,7 +46,7 @@ export function SimulatorHub({ lang }: { lang: 'en' | 'hi' }) {
                       <IconTile name={simIcon(id)} />
                       <span>
                       <span className="block text-lg font-semibold text-slate-100">{s.title}</span>
-                      <span className="mt-1 block text-base text-slate-400">{s.blurb}</span>
+                      <span className="m-hide mt-1 block text-base text-slate-400">{s.blurb}</span>
                       </span>
                     </Link>
                   </li>

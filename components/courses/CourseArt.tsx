@@ -21,7 +21,7 @@ export function CourseArt({ slug, order, title, className, style }: { slug: stri
   const [pose, wall] = COVER[slug] ?? ['kids', 'linear-gradient(120deg, #E9EEF1, #C5D5DD)']
   return (
     <div className={`relative overflow-hidden ${className ?? ''}`} style={{ background: wall, ...style }} role="img" aria-label={`Course ${order}: ${title}`}>
-      <Image src={`/images/home/${pose}.webp`} alt="" width={900} height={900} sizes="(min-width: 900px) 420px, 60vw" className="absolute bottom-0 right-[6%] h-[118%] w-auto max-w-none object-contain object-bottom" />
+      <Image src={`/images/home/${pose}.webp`} alt="" width={900} height={900} sizes="(min-width: 900px) 420px, 60vw" className="absolute bottom-[-4%] left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom sm:bottom-0 sm:left-auto sm:right-[6%] sm:h-[118%] sm:translate-x-0" />
     </div>
   )
 }

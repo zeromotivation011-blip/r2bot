@@ -76,14 +76,6 @@ export default function ShortsHub() {
         in five short courses — free, no account, nothing to install.
       </p>
 
-      <ul className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">
-        {[`${liveShorts().length} lessons`, '1 minute each', 'A demo in every lesson', 'Free · no sign-up'].map((t) => (
-          <li key={t} className="rounded-full border border-white/10 px-3 py-1">
-            {t}
-          </li>
-        ))}
-      </ul>
-
       <ProgressBar slugs={liveShorts().map((s) => s.slug)} />
 
       {/* One obvious action, which becomes "continue" once there is progress. */}
@@ -94,7 +86,7 @@ export default function ShortsHub() {
       <h2 className="mt-14 text-2xl font-bold text-white">Five short courses</h2>
       <p className="mt-1 text-gray-400">Take them in any order. Each one stands on its own.</p>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="m-row mt-6 grid gap-5 sm:grid-cols-2">
         {SHORT_COURSES.map((c, i) => {
           const lessons = shortsInCourse(c.slug)
           return (
@@ -135,12 +127,12 @@ export default function ShortsHub() {
 
       {SHORT_COURSES.map((c) => (
         <section key={c.slug} className="mt-8">
-          <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-gray-400">
+          <h3 className="text-lg font-semibold text-white">
             <Link href={`/shorts/course/${c.slug}`} className="hover:text-amber-400">
               <Flat t={c.icon} /> {c.title}
             </Link>
           </h3>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="m-row m-row--mid mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {shortsInCourse(c.slug).map((s) => (
               <Link
                 key={s.slug}
