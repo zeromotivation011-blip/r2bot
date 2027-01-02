@@ -5,23 +5,15 @@
 import { createSupabaseAdminClient } from '@/lib/supabase/server'
 import { listPublishedCourses } from '@/lib/courses'
 import { BASE_URL, button, esc, renderEmail } from '@/lib/email-layout'
-import { getNewsData } from '@/lib/news'
-import { getAllAtlasEntries } from '@/lib/atlas'
-import { SHORTS, liveShorts } from '@/lib/shorts'
 
 const DAY = 86_400_000
 
-// Resend's free plan allows ~100 emails a day. One shared budget used to mean
-// that on a Friday the weekly digest competed with welcomes and nudges, and
-// anyone past the cap simply never received that week's issue — the run was not
-// resumed the next day. Each stream now has its own allowance, and the weekly
-// digest is resumable: it keeps the same `kind` for the whole week, so the next
-// daily run picks up exactly the subscribers who have not had it yet.
+// The weekly email is separate: lib/weekly-email.ts.
 const DAILY_BUDGET = 90
-const BUDGET = { welcome: 20, nudge: 20, cert: 10, weekly: 40 } as const
+const BUDGET = { welcome: 20, nudge: 20, cert: 10 } as const
 type Stream = keyof typeof BUDGET
 
-type Result = { welcome: number; nudges: number; certs: number; weekly: number; errors: string[] }
+type Result = { welcome: number; nudges: number; certs: number; errors: string[] }
 
 type SubscriberRow = { email: string; subscribed_at: string; unsubscribe_token: string | null }
 
@@ -52,7 +44,10 @@ async function confirmedSubscribers(
 }
 
 export async function runEmailAutomation(): Promise<Result> {
-  const out: Result = { welcome: 0, nudges: 0, certs: 0, weekly: 0, errors: [] }
+  const out: Result = { welcome: 0, nudges: 0, certs: 0, errors: [] }
+  // Ravi approved the weekly email only (2 Jan 2027). These stay off until he
+  // approves them, because the first run would write to everyone who went quiet.
+  if (process.env.EMAIL_SERIES !== 'on') return out
   const apiKey = process.env.RESEND_API_KEY
   const fromEnv = process.env.RESEND_FROM_EMAIL
   if (!apiKey || !fromEnv) { out.errors.push('RESEND_API_KEY / RESEND_FROM_EMAIL missing'); return out }
@@ -61,8 +56,8 @@ export async function runEmailAutomation(): Promise<Result> {
   const { Resend } = await import('resend')
   const resend = new Resend(apiKey)
   const sb = createSupabaseAdminClient()
-  const spent: Record<Stream, number> = { welcome: 0, nudge: 0, cert: 0, weekly: 0 }
-  const totalSpent = () => spent.welcome + spent.nudge + spent.cert + spent.weekly
+  const spent: Record<Stream, number> = { welcome: 0, nudge: 0, cert: 0 }
+  const totalSpent = () => spent.welcome + spent.nudge + spent.cert
 
   async function sendOnce(
     email: string, kind: string, subject: string, html: string, stream: Stream,
@@ -180,44 +175,6 @@ export async function runEmailAutomation(): Promise<Result> {
       }
     }
   } catch (e) { out.errors.push(`nudges: ${(e as Error).message}`) }
-
-  // ── 3. R2BOT Weekly for every newsletter subscriber (Fridays, UTC) ─────
-  try {
-    const now = new Date()
-    // Send on Friday, then keep going on the following days until every
-    // subscriber has had this week's issue. The `kind` is the week number, so
-    // email_log guarantees nobody receives it twice however many runs it takes.
-    const day = now.getUTCDay()
-    if (day === 5 || day === 6 || day === 0 || day === 1) {
-      const yearStart = Date.UTC(now.getUTCFullYear(), 0, 1)
-      const week = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - yearStart) / (7 * DAY))
-      const kind = `weekly-${now.getUTCFullYear()}-${week}`
-      let stories: { title: string; summary: string; href: string }[] = []
-      try {
-        const news = await getNewsData()
-        stories = news.articles.slice(0, 3).map((a) => ({ title: a.title, summary: a.aiSummary || a.description || '', href: a.url }))
-      } catch { stories = [] }
-      const atlas = [...getAllAtlasEntries()].sort((a, b) => a.slug.localeCompare(b.slug))
-      const term = atlas.length ? atlas[week % atlas.length] : null
-      const storiesHtml = stories.length
-        ? `<h3 style="margin:18px 0 6px">In the news</h3>` + stories.map((st) => `<p style="margin:0 0 12px"><a href="${esc(st.href)}" style="color:#0B2540;font-weight:700">${esc(st.title)}</a><br>${esc(st.summary.slice(0, 180))}</p>`).join('')
-        : ''
-      const termHtml = term ? `<h3 style="margin:18px 0 6px">Term of the week</h3><p style="margin:0 0 6px"><a href="${BASE_URL}/atlas/${esc(term.type)}/${esc(term.slug)}" style="color:#0B2540;font-weight:700">${esc(term.title)}</a> explained in plain English.</p>` : ''
-      const lesson = SHORTS[week % liveShorts().length]
-      const lessonHtml = `<h3 style="margin:18px 0 6px">One-minute lesson</h3><p style="margin:0 0 6px"><a href="${BASE_URL}/shorts/${esc(lesson.slug)}" style="color:#0B2540;font-weight:700">${esc(lesson.title)}</a><br>${esc(lesson.summary)} Watch it, play with the demo, answer one question.</p>`
-      const subs = await confirmedSubscribers(sb)
-      for (const sub of subs) {
-        const unsub = `${BASE_URL}/api/unsubscribe?token=${encodeURIComponent(String(sub.unsubscribe_token ?? ''))}`
-        const html = renderEmail({
-          preheader: 'Robotics this week, in plain English.',
-          heading: 'R2BOT Weekly',
-          bodyHtml: `<p>Three things worth knowing this week.</p>${storiesHtml}${lessonHtml}${termHtml}<h3 style="margin:18px 0 6px">Keep learning</h3><p style="margin:0 0 6px">Ten free courses with quizzes and certificates.</p>${button('Open the courses', `${BASE_URL}/courses`)}`,
-          unsubscribeUrl: unsub,
-        })
-        if (await sendOnce(String(sub.email), kind, 'R2BOT Weekly: robotics in plain English', html, 'weekly')) out.weekly++
-      }
-    }
-  } catch (e) { out.errors.push(`weekly: ${e instanceof Error ? e.message : String(e)}`) }
 
   return out
 }

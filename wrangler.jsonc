@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "r2bot",
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
@@ -9,6 +9,8 @@
   "build": { "command": "node scripts/static-html.mjs" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "r2bot" }],
   "images": { "binding": "IMAGES" },
+  // Weekly email: Friday to Monday at 12:30 UTC (18:00 in India). Later days only reach people the day limit left out.
+  "triggers": { "crons": ["30 12 * * 5,6,7,1"] },
   "workers_dev": true,
   "keep_vars": true,
   // Workers Paid (since 2 Jan 2027). Well above normal use, low enough to stop runaway cost.
