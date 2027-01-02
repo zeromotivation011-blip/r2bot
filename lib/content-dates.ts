@@ -141,6 +141,7 @@ export const GROUP_UPDATED = {
   shorts: new Date('2027-01-02T00:00:00.000Z'),
   shortsTranslations: new Date('2027-01-02T00:00:00.000Z'),
   aiRobotics: new Date('2026-11-06T00:00:00.000Z'),
+  aiRoboticsEs: new Date('2027-01-02T00:00:00.000Z'),
   simulators: new Date('2026-10-20T00:00:00.000Z'),
   builds: new Date('2026-10-20T00:00:00.000Z'),
   academy: new Date('2026-10-12T00:00:00.000Z'),

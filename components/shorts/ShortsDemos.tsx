@@ -238,7 +238,7 @@ function Loop({ steps }: { steps: [string, string, string] }) {
   const names = [t('Sense', 'Sentir', 'महसूस करो'), t('Think', 'Pensar', 'सोचो'), t('Act', 'Actuar', 'काम करो')]
   return (
     <div style={card}>
-      <div style={label}>{t('The loop, step by step', 'El ciclo, paso a paso', 'पूरा चक्र, एक-एक कदम')}</div>
+      <div style={label}>{t('Step by step', 'Paso a paso', 'एक-एक कदम')}</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10, marginTop: 10 }}>
         {steps.map((s, k) => (
           <button key={k} onClick={() => { setPaused(!(paused && i === k)); setI(k) }} aria-pressed={paused && i === k} style={{ textAlign: 'left', padding: 12, borderRadius: 12, cursor: 'pointer', color: '#fff', background: i === k ? 'rgba(252,104,24,0.2)' : 'rgba(255,255,255,0.03)', border: '1px solid ' + (i === k ? '#FC6818' : 'rgba(255,255,255,0.12)'), transition: 'all .3s', transform: i === k ? 'translateY(-3px)' : 'none' }}>
@@ -247,7 +247,7 @@ function Loop({ steps }: { steps: [string, string, string] }) {
           </button>
         ))}
       </div>
-      <p style={{ color: 'var(--text-2)', fontSize: 14, margin: '10px 0 0' }}>{t('The robot repeats this loop again and again. Tap a step to pause on it.', 'El robot repite este ciclo una y otra vez. Toca un paso para pararlo.', 'रोबोट यह चक्र बार-बार दोहराता है। रोकने के लिए किसी कदम पर टैप कीजिए।')}</p>
+      <p style={{ color: 'var(--text-2)', fontSize: 14, margin: '10px 0 0' }}>{t('Tap a step to pause on it.', 'Toca un paso para pararlo.', 'रोकने के लिए किसी कदम पर टैप कीजिए।')}</p>
     </div>
   )
 }

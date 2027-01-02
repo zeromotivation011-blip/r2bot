@@ -34,7 +34,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
       <h1 style={{ fontSize: 'clamp(28px,5vw,40px)', fontWeight: 900, color: '#fff', margin: '8px 0 6px' }}>{t.title}</h1>
       <p style={{ color: '#FC6818', fontSize: 13, fontWeight: 800, margin: '0 0 16px' }}>{t.level.toUpperCase()} · {t.minutes} MIN READ</p>
       <p style={{ color: '#e2e8f0', fontSize: 19, lineHeight: 1.6, margin: '0 0 18px' }}>{t.short}</p>
-      {t.what.map((p, i) => <p key={i} style={{ color: 'var(--text-2)', fontSize: 17, lineHeight: 1.7 }}>{p}</p>)}
+      {t.what.map((p, i) => <p key={i} className="r2-body r2-lesson__p mt-4">{p}</p>)}
 
       {Demo && <Demo />}
       <div style={{ ...box, margin: '20px 0' }}>

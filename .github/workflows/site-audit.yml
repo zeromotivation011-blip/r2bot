@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-live # the branch that is live; main is behind it
       - uses: actions/setup-node@v4
         with:
           node-version: 22

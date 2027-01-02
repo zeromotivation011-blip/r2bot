@@ -47,8 +47,9 @@ const REQUIRED_SUBSTRINGS = [
 // no `lastReviewed` and the missing value defaulted forward to the current
 // date. A day when a large batch legitimately ships — 25 new Quick Lessons
 // plus their hubs and translations — reaches about 60, so the ceiling sits
-// above that and well below the broken case.
-const MAX_TODAY_LASTMOD = 120
+// above that and well below the broken case. Raised from 120 on 2 Jan 2027, when
+// 72 lessons in three languages and their English set (about 270 URLs) really did change.
+const MAX_TODAY_LASTMOD = 400
 
 function fail(msg) {
   console.error(`FAIL  ${msg}`)

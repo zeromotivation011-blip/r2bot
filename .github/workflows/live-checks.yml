@@ -27,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-live # the branch that is live; main is behind it
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -37,6 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-live # the branch that is live; main is behind it
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -49,6 +53,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-live # the branch that is live; main is behind it
       # lychee has no --sitemap flag: it extracts links from the inputs it is
       # given. So pull the <loc> list out of the sitemap into a plain text
       # file and hand it that.
@@ -76,6 +82,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-live # the branch that is live; main is behind it
       - name: Core pages against a performance budget
         uses: treosh/lighthouse-ci-action@v12
         with:

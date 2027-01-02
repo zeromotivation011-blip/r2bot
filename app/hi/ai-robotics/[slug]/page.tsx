@@ -32,7 +32,7 @@ export default async function HiTopic({ params }: { params: Promise<{ slug: stri
       <h1 style={{ fontSize: 'clamp(28px,5vw,38px)', fontWeight: 900, color: '#fff', margin: '8px 0 6px', lineHeight: 1.4 }}>{t.title}</h1>
       <p style={{ color: '#FC6818', fontSize: 13, fontWeight: 800, margin: '0 0 16px' }}>{t.level} · पढ़ने में लगभग {t.minutes} मिनट</p>
       <p style={{ color: '#e2e8f0', fontSize: 19, lineHeight: 1.9 }}>{t.short}</p>
-      {t.what.map((p, i) => <p key={i} style={{ color: 'var(--text-2)', fontSize: 17, lineHeight: 2 }}>{p}</p>)}
+      {t.what.map((p, i) => <p key={i} className="r2-body r2-lesson__p mt-4">{p}</p>)}
       <div style={{ ...box, margin: '20px 0' }}><div style={{ color: '#FC6818', fontWeight: 800, fontSize: 13 }}>असली उदाहरण</div><p style={{ color: '#e2e8f0', margin: '6px 0 0', lineHeight: 1.9 }}>{t.example}</p></div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 12, marginBottom: 20 }}>
         <div style={box}><div style={{ color: '#4ade80', fontWeight: 800, fontSize: 13 }}>इसके साथ आप क्या कर सकते हैं</div><p style={{ color: '#e2e8f0', margin: '6px 0 0', lineHeight: 1.9 }}>{t.withIt}</p></div>
