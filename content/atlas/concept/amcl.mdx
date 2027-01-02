@@ -1,14 +1,16 @@
 ---
 title: AMCL (Adaptive Monte Carlo Localisation)
 summary: >-
-  AMCL is ROS2's standard particle-filter localiser. Given a known map, it
-  tracks where the robot is using laser scans.
+  AMCL is the part of ROS 2 navigation that works out where a robot is on a
+  map it already has, by comparing what its laser sees with the map.
 category: ai-and-perception
 bucket: navigation-localization
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Monte Carlo localization'
+  - title: 'Nav2 source code: AMCL'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_amcl'
+  - title: 'Wikipedia: Monte Carlo localization'
     url: 'https://en.wikipedia.org/wiki/Monte_Carlo_localization'
 tags:
   - amcl
@@ -32,8 +34,7 @@ youtubeSearchQuery: AMCL ROS2 navigation tutorial
 laymanExplanation: >-
   AMCL (Adaptive Monte Carlo Localisation) is a particle-filter algorithm that
   localises a robot in a previously built map using LIDAR (or sonar) data. It is
-  the default localiser in ROS2 Nav2 and runs on thousands of mobile robots
-  worldwide.
+  the default localiser in ROS2 Nav2 and is used on many indoor robots.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -47,8 +48,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  AMCL is ROS2's standard particle-filter localiser. Given a known map, it
-  tracks where the robot is using laser scans.
+  AMCL is the part of ROS 2 navigation that works out where a robot is on a
+  map it already has, by comparing what its laser sees with the map.
 slug: amcl
 ---
 
@@ -56,7 +57,7 @@ slug: amcl
 
 ## What is AMCL (Adaptive Monte Carlo Localisation)?
 
-AMCL (Adaptive Monte Carlo Localisation) is a particle-filter algorithm that localises a robot in a previously built map using LIDAR (or sonar) data. It is the default localiser in ROS2 Nav2 and runs on thousands of mobile robots worldwide.
+AMCL (Adaptive Monte Carlo Localisation) is a particle-filter algorithm that localises a robot in a previously built map using LIDAR (or sonar) data. It is the default localiser in ROS2 Nav2 and is used on many indoor robots.
 
 ## How It Works
 
@@ -68,7 +69,9 @@ Nav2, the ROS 2 navigation system, ships with an AMCL node (`nav2_amcl`). You gi
 
 ## Why It Matters for Robotics
 
-AMCL is the first localiser most ROS2 users touch. Knowing how to tune its parameters — number of particles, motion model noise, laser model — is essential for any real deployment. AMCL bugs (poor convergence, slow recovery) are a daily occurrence in production.
+**With AMCL**, a robot stays on its map all day, even though its wheels slip. **Without it**, small errors add up until the robot thinks it is on the other side of a wall.
+
+If it gets lost, check three things first: did you give it the right starting position, does the map still match the room, and are the wheel readings sensible? A room where the furniture has moved, or a long bare corridor, is hard for it.
 
 
 ## Quick Quiz

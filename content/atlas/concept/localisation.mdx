@@ -7,11 +7,11 @@ summary: >-
   using sensors and probability to maintain a confident best guess.
 seeAlso: []
 sources:
-  - title: 'Thrun, Burgard, Fox — Probabilistic Robotics (MIT Press)'
+  - title: 'Thrun, Burgard, Fox: Probabilistic Robotics'
     url: 'https://mitpress.mit.edu/9780262201629/probabilistic-robotics/'
-  - title: ROS 2 Nav2 — AMCL localisation
-    url: 'https://navigation.ros.org/configuration/packages/configuring-amcl.html'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'Nav2 source code: AMCL'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_amcl'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - navigation
   - autonomy
@@ -59,11 +59,11 @@ Roboticists distinguish three versions of the problem:
 
 ## How robots localise: particle filters
 
-The dominant approach for mobile robots is the **particle filter** (also called Monte Carlo localisation, or MCL). The idea is elegant: represent the robot's uncertainty about its position as a cloud of thousands of "particles," each one a hypothesis about where the robot might be.
+A common approach for indoor robots is the **particle filter** (also called Monte Carlo localisation, or MCL). The idea is elegant: represent the robot's uncertainty about its position as a cloud of thousands of "particles," each one a hypothesis about where the robot might be.
 
 At each step, every particle predicts where it would be after the robot's latest movement. Then each particle is weighted by how well its hypothetical sensor reading matches the actual sensor reading. Particles that match well survive and multiply; particles in wrong locations die out. Over a few seconds of movement, the cloud converges on the correct location.
 
-Nav2 — the navigation stack for [ROS](/atlas/concept/ros) 2 — ships AMCL (Adaptive Monte Carlo Localisation) as its standard localiser, and it runs on everything from warehouse robots to research rovers.
+Nav2 — the navigation stack for [ROS](/atlas/concept/ros) 2 — ships AMCL (Adaptive Monte Carlo Localisation) as its standard localiser, and it is used on many indoor robots.
 
 ## Why localisation is hard
 
@@ -71,4 +71,4 @@ Sensor readings are noisy. Wheels slip. Environments look similar in different p
 
 ---
 
-*The mathematics behind particle filters for robot localisation was formalised in the late 1990s and is now used in everything from self-driving cars to spacecraft landing systems.*
+**With localisation**, a robot can go back to its charger from anywhere. **Without it**, it knows how far it has rolled, but not where it is.

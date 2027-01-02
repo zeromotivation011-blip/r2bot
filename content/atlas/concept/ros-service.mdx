@@ -18,12 +18,12 @@ seeAlso:
   - ros-action
   - ros2
   - robot-state-publisher
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ROS 2 concepts — Services'
-    url: 'https://docs.ros.org/'
-  - title: 'Understanding ROS 2 services'
-    url: 'https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services.html'
+  - title: 'ROS 2: understanding services'
+    url: 'https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html'
+  - title: 'ROS 2: synchronous and asynchronous service calls'
+    url: 'https://docs.ros.org/en/jazzy/How-To-Guides/Sync-Vs-Async.html'
 laymanExplanation: >-
   A ROS service is like a phone call between programs: one asks a question and waits for the answer,
   then hangs up. It's for quick, occasional requests — "reset the map" — not for continuous data.
@@ -47,7 +47,7 @@ Not everything a robot's programs need to say is a continuous stream. Sometimes 
 
 ## What it is
 
-A service is a **request–response** interaction. A **client** node sends a request and waits; a **server** node receives it, does the work, and sends back a response. It's synchronous and one-to-one — like a phone call, versus a [topic](/atlas/concept/ros2-topics)'s radio broadcast. The service has a name (like `/reset_map`) and a defined request/response type.
+A service is a **request–response** interaction. A **client** node sends a request and waits; a **server** node receives it, does the work, and sends back a response. It is one-to-one, like a phone call, where a [topic](/atlas/concept/ros2-topics) is like a radio broadcast. The service has a name (like `/reset_map`) and a defined request/response type.
 
 ```diagram
 { "type": "flow", "title": "Ask, wait, answer", "nodes": ["Client sends request", "Server processes", "Server returns response", "Client resumes"], "caption": "One question, one answer. The client blocks until the reply arrives — ideal for occasional queries and commands, not continuous data." }
@@ -65,7 +65,7 @@ The rule of thumb: if it's fast and you need an answer, use a service; if it's s
 
 ## The caution
 
-Because a service call **blocks** the client until it returns, calling a slow service from inside a callback can stall a node — a classic source of freezes. Services should do *quick* work; anything lengthy belongs in an action. This is also why calling a service from within another callback needs care with ROS 2's executor model.
+In ROS 2 a service call does not have to stop the client: you send the request, carry on, and deal with the answer when it comes. But if your code stands still and waits for the answer inside a callback, the node can freeze for ever, because it is too busy waiting to receive it. Services should do *quick* work; anything lengthy belongs in an action. This is also why calling a service from within another callback needs care with ROS 2's executor model.
 
 ## Everyday tools
 

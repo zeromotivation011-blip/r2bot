@@ -17,12 +17,12 @@ seeAlso:
   - microcontroller
   - imu
   - fpga
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'I²C (Wikipedia)'
+  - title: 'NXP: the I2C-bus specification'
+    url: 'https://www.nxp.com/docs/en/user-guide/UM10204.pdf'
+  - title: 'Wikipedia: I²C'
     url: 'https://en.wikipedia.org/wiki/I%C2%B2C'
-  - title: 'I2C bus specification'
-    url: 'https://www.nxp.com/'
 laymanExplanation: >-
   I2C is a way for a robot's main chip to chat with lots of little sensor chips over just two wires. Each
   chip has an address, so the controller can call any one of them on the shared line.
@@ -52,6 +52,8 @@ I2C (**Inter-Integrated Circuit**) is a **two-wire** bus:
 - **SCL** — the clock line.
 
 A **controller** (usually the [microcontroller](/atlas/concept/microcontroller)) drives the clock and addresses **peripheral** devices, each of which has a unique **address**. Many devices share the same two wires; the controller calls whichever one it wants by its address. Just two pins connect a whole cluster of chips.
+
+Two things beginners miss. Each line needs a **pull-up resistor**, because the chips can only pull the line down. Many sensor boards already have them. And check the voltage: a 5 V board can damage a 3.3 V sensor.
 
 ```diagram
 { "type": "flow", "title": "Two wires, many addressed chips", "nodes": ["Controller (SDA + SCL)", "Sensor @ address 0x68", "Display @ address 0x3C", "…more devices"], "caption": "Every device taps the same two lines; the controller selects one by its address. Adding a chip usually just means picking a free address." }

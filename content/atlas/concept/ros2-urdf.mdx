@@ -6,7 +6,7 @@ summary: >-
 category: control
 bucket: programming-software
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'ROS 2 documentation: URDF'
     url: 'https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html'
@@ -69,7 +69,7 @@ Universal Robots' arms, the Franka arm and TurtleBot 4 all have public URDF file
 
 ## Why It Matters for Robotics
 
-Without a URDF, your robot cannot be simulated, visualised, or motion-planned in ROS2. Reading and writing URDF is a daily skill. Knowing how to debug `<inertial>` blocks (zero mass, wrong CoG) is essential — most simulation problems trace back to bad URDF.
+Without a URDF, your robot cannot be simulated, visualised, or motion-planned in ROS2. If a robot shakes, sinks or flies away in the simulator, check the `<inertial>` blocks first: a missing mass or a wrong centre of mass is a common cause.
 
 
 ## Quick Quiz

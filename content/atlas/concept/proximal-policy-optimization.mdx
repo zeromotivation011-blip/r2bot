@@ -17,12 +17,12 @@ seeAlso:
   - actor-critic
   - reinforcement-learning
   - sim-to-real
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Schulman et al. — Proximal Policy Optimization Algorithms'
+  - title: 'Schulman et al.: Proximal Policy Optimization (2017)'
     url: 'https://arxiv.org/abs/1707.06347'
-  - title: 'OpenAI — PPO'
-    url: 'https://openai.com/research/openai-baselines-ppo'
+  - title: 'OpenAI: Solving Rubik''s Cube with a robot hand, trained with PPO (2019)'
+    url: 'https://arxiv.org/abs/1910.07113'
 laymanExplanation: >-
   PPO improves a robot's behavior in small, safe steps — never changing the policy too much
   at once. That restraint is what makes it stable and dependable, so it became the default
@@ -43,7 +43,7 @@ quizQuestion:
     preventing destabilizing jumps.
 ---
 
-If you read a modern robot-learning paper — a quadruped learning to run, a hand learning to reorient a cube — odds are the algorithm is **PPO**. It became the default for a simple reason: it's stable and it just works.
+If you read a modern robot-learning paper — a quadruped learning to run, a hand learning to reorient a cube — there is a good chance the algorithm is **PPO**. It became popular for a simple reason: it is stable and fairly easy to get working.
 
 ## The problem it solves
 
@@ -65,7 +65,7 @@ PPO is an [actor-critic](/atlas/concept/actor-critic) method that hits a sweet s
 
 ## The workflow it enables
 
-PPO's stability is what makes the **[sim-to-real](/atlas/concept/sim-to-real)** pipeline practical: train thousands of simulated robots in parallel (Isaac Gym), each collecting experience, and PPO steadily distills a robust policy — then deploy it on hardware with domain randomization. Its main cost is sample-hunger; off-policy actor-critics like SAC squeeze more from each sample when real-world data is scarce.
+PPO's stability is what makes the **[sim-to-real](/atlas/concept/sim-to-real)** pipeline practical: train thousands of simulated robots in parallel (in a simulator such as Isaac Lab), each collecting experience, and PPO steadily distills a robust policy — then deploy it on hardware with domain randomization. Its main cost is sample-hunger; off-policy actor-critics like SAC squeeze more from each sample when real-world data is scarce.
 
 ## Why it matters
 

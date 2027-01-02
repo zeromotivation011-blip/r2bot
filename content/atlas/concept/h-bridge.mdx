@@ -4,9 +4,11 @@ summary: >-
   An H-bridge is a circuit of four transistors that lets a DC motor spin in
   either direction. It is the heart of nearly every DC motor driver.
 category: hardware
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'H-bridge'
+  - title: 'Texas Instruments: DRV8833 dual H-bridge'
+    url: 'https://www.ti.com/product/DRV8833'
+  - title: 'Wikipedia: H-bridge'
     url: 'https://en.wikipedia.org/wiki/H-bridge'
 tags:
   - h-bridge
@@ -64,7 +66,7 @@ An H-bridge is an electronic circuit with four switching elements arranged in th
 
 ## How it works
 
-The four switches are usually MOSFETs or BJTs. To spin the motor forward, the controller turns on the top-left and bottom-right switches. To reverse, it turns on the top-right and bottom-left. PWM applied to the switches controls speed. Care must be taken not to turn on both switches on the same side simultaneously — that creates a short circuit known as 'shoot-through'.
+The four switches are usually MOSFETs or BJTs. To spin the motor forward, the controller turns on the top-left and bottom-right switches. To reverse, it turns on the top-right and bottom-left. PWM applied to the switches controls speed. Care must be taken not to turn on both switches on the same side simultaneously — that is a short circuit, called 'shoot-through', and it can burn the chip in an instant. Ready-made driver chips protect against it.
 
 ## A real example
 
@@ -72,7 +74,9 @@ The L298N, TB6612 and DRV8833 chips used in many small robots each contain two H
 
 ## Why it matters for robotics
 
-Understanding H-bridges demystifies how a microcontroller can reverse a motor's direction without changing the wiring. It is a foundational electronics concept for any hardware-focused roboticist.
+**With an H-bridge**, a tiny signal from a microcontroller can turn a big motor either way. **Without one**, you would have to swap the motor's wires by hand to go backwards.
+
+Choose a driver that can handle more current than your motor takes when it is stuck. The old L298N also wastes about 2 volts as heat, so newer chips like the TB6612 suit small batteries better.
 
 ## See also
 

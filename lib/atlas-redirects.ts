@@ -35,8 +35,6 @@ export const REDIRECTED_ATLAS_CONCEPTS: ReadonlySet<string> = new Set([
   // 2 Jan 2027: on hold. These pages made claims about institutes, markets and
   // money that nobody could trace to a source. Temporary redirects in
   // next.config.mjs; bring one back only after rewriting it from sources.
-  'agri-robot-india',
-  'automation-economics',
   'drdo-robots',
   'iit-bombay-robotics',
   'iit-madras-robotics',
@@ -44,7 +42,6 @@ export const REDIRECTED_ATLAS_CONCEPTS: ReadonlySet<string> = new Set([
   'make-in-india-robotics',
   'niti-aayog-robotics',
   'robot-as-a-service',
-  'robot-roi',
   'system-integrator',
   'systemantics',
 ])

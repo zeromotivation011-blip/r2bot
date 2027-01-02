@@ -17,12 +17,14 @@ seeAlso:
   - q-learning
   - proximal-policy-optimization
   - reinforcement-learning
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Sutton & Barto — Reinforcement Learning'
-    url: 'http://incompleteideas.net/book/the-book.html'
-  - title: 'Actor-critic methods'
-    url: 'https://en.wikipedia.org/wiki/Reinforcement_learning'
+  - title: 'Sutton and Barto: Reinforcement Learning, 2nd edition'
+    url: 'http://incompleteideas.net/book/the-book-2nd.html'
+  - title: 'Schulman et al.: Proximal Policy Optimization (2017)'
+    url: 'https://arxiv.org/abs/1707.06347'
+  - title: 'Haarnoja et al.: Soft Actor-Critic (2018)'
+    url: 'https://arxiv.org/abs/1801.01290'
 laymanExplanation: >-
   Actor-critic uses two learners: an "actor" that decides what to do and a "critic" that
   judges how good that was. The critic's feedback steadies the actor's learning, which is why
@@ -58,7 +60,7 @@ The critic's estimate gives the actor a **low-variance advantage signal**: inste
 
 ## Why it dominates robot RL
 
-Nearly every RL algorithm that controls real robots is an actor-critic:
+Many of the RL algorithms used on real robots are actor-critics:
 
 - **PPO** ([Proximal Policy Optimization](/atlas/concept/proximal-policy-optimization)) — the reliable default for locomotion and manipulation in sim.
 - **SAC** (Soft Actor-Critic) — sample-efficient, great for continuous control, adds an exploration bonus.
@@ -72,7 +74,7 @@ Two learners means two things that can go wrong: if the critic is inaccurate, it
 
 ## Why it matters
 
-Actor-critic is the architectural template behind essentially all modern deep RL for control. Understanding the actor/critic split is the key to reading how PPO, SAC, and their kin actually teach robots to move.
+Actor-critic is the pattern behind most modern deep RL for control. Understanding the actor/critic split is the key to reading how PPO, SAC, and their kin actually teach robots to move.
 
 ## Related
 

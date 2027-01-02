@@ -1,15 +1,17 @@
 ---
 title: Field-Oriented Control (FOC) in Robotics
 summary: >-
-  FOC is the dominant control technique for BLDC motors — turning a 3-phase
-  motor into a smooth, torque-controllable actuator. Used in every EV, drone
-  ESC, and modern robot joint.
+  Field-oriented control is a way to drive a brushless motor very smoothly, by
+  always pushing at the best angle. Robot joints, camera gimbals and electric
+  cars use it.
 category: control
 bucket: power-electronics
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Field-oriented control'
+  - title: 'Microchip: FOC and six-step control compared'
+    url: 'https://microchiptech.github.io/mcaf-doc/7.0.2/algorithms/foc/comparison-6step.html'
+  - title: 'Wikipedia: Field-oriented control'
     url: 'https://en.wikipedia.org/wiki/Field-oriented_control'
 tags:
   - foc
@@ -32,7 +34,7 @@ laymanExplanation: >-
   Field-Oriented Control (FOC), also called vector control, is a technique that
   transforms 3-phase motor currents into two perpendicular axes — direct (d) and
   quadrature (q). By controlling these axes independently, FOC delivers smooth
-  torque, high efficiency, and instant response from BLDC and PMSM motors.
+  torque, high efficiency, and a quick response from brushless motors.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -46,9 +48,9 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  FOC is the dominant control technique for BLDC motors — turning a 3-phase
-  motor into a smooth, torque-controllable actuator. Used in every EV, drone
-  ESC, and modern robot joint.
+  Field-oriented control is a way to drive a brushless motor very smoothly, by
+  always pushing at the best angle. Robot joints, camera gimbals and electric
+  cars use it.
 slug: field-oriented-control
 ---
 
@@ -56,7 +58,7 @@ slug: field-oriented-control
 
 ## What is Field-Oriented Control (FOC) in Robotics?
 
-Field-Oriented Control (FOC), also called vector control, is a technique that transforms 3-phase motor currents into two perpendicular axes — direct (d) and quadrature (q). By controlling these axes independently, FOC delivers smooth torque, high efficiency, and instant response from BLDC and PMSM motors.
+Field-Oriented Control (FOC), also called vector control, is a technique that transforms 3-phase motor currents into two perpendicular axes — direct (d) and quadrature (q). By controlling these axes independently, FOC delivers smooth torque, high efficiency, and a quick response from brushless motors.
 
 ## How It Works
 
@@ -68,7 +70,9 @@ FOC makes a brushless motor turn smoothly, even slowly, so it is common in elect
 
 ## Why It Matters for Robotics
 
-Without FOC, BLDC motors deliver jerky torque and waste energy. With FOC, they become precision instruments.
+**With FOC**, a brushless motor can turn very slowly and smoothly, and hold a position with a steady push. **Without it**, simpler controllers switch the coils in six steps. That is cheap and works well at high speed, but the motor shakes a little when it turns slowly.
+
+That is why many ordinary drone propellers still use six-step controllers, while robot joints and camera gimbals use FOC. FOC also needs a faster chip, good current sensors and some tuning.
 
 
 ## Quick Quiz

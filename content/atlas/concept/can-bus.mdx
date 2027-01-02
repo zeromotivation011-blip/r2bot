@@ -17,11 +17,11 @@ seeAlso:
   - microcontroller
   - electromagnetic-interference
   - real-time-operating-system
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'CAN bus (Wikipedia)'
-    url: 'https://en.wikipedia.org/wiki/CAN_bus'
-  - title: 'Bosch CAN specification'
+  - title: 'DigiKey: the basics of CAN'
+    url: 'https://www.digikey.com/en/blog/the-basics-of-the-controller-area-network'
+  - title: 'Wikipedia: CAN bus'
     url: 'https://en.wikipedia.org/wiki/CAN_bus'
 laymanExplanation: >-
   CAN bus is a tough little network that connects all the electronic parts of a robot or car over just
@@ -51,7 +51,7 @@ CAN (**Controller Area Network**) is a **two-wire serial bus** where many device
 
 - **Differential signaling** on a twisted pair makes it highly resistant to [electrical noise](/atlas/concept/electromagnetic-interference).
 - **Multi-master, message-based.** Any node can transmit; messages carry an identifier, not a destination address, and every node hears every message and picks out what it cares about.
-- **Priority arbitration.** If two nodes transmit at once, the message with the higher-priority identifier wins automatically, without collisions being lost — so urgent messages (a fault, an e-stop) get through first.
+- **Priority arbitration.** If two nodes transmit at once, the message with the higher-priority identifier wins automatically, without collisions being lost — so urgent messages, such as a fault, get through first. A real emergency stop should still have its own wires, and not depend on messages alone.
 
 ```diagram
 { "type": "flow", "title": "Many nodes, one shared line", "nodes": ["Motor node", "Sensor node", "Main computer", "Shared CAN bus"], "caption": "All devices hang off one twisted pair. Any node broadcasts; priority arbitration decides who transmits when two try at once — no central hub." }
@@ -59,7 +59,7 @@ CAN (**Controller Area Network**) is a **two-wire serial bus** where many device
 
 ## Why robots use it
 
-- **Reliability in noise.** Robots are full of motors and switching power — electrically hostile. CAN's differential, error-checked design shrugs it off, with built-in error detection and automatic retransmission.
+- **Reliability in noise.** Robots are full of motors and switching power — electrically hostile. CAN copes well, because it checks every message for errors and sends it again if something went wrong. It needs a 120 ohm resistor at each end of the line; forgetting them is a common reason a new bus does not work.
 - **Simple wiring.** One bus instead of a wire per connection — lighter and easier, especially on a moving arm or vehicle.
 - **Deterministic-ish priority.** Important messages win the bus, useful for control and safety.
 - **Ubiquity.** Cheap [microcontrollers](/atlas/concept/microcontroller) have CAN built in; the ecosystem is mature.

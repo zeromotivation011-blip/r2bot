@@ -8,13 +8,11 @@ summary: >-
 seeAlso:
   - hydraulic-actuator
 sources:
-  - title: Wikipedia — Linear actuator
+  - title: 'Wikipedia: Linear actuator'
     url: 'https://en.wikipedia.org/wiki/Linear_actuator'
-  - title: Thomson Industries — Linear motion fundamentals
+  - title: 'Thomson: linear actuators'
     url: 'https://www.thomsonlinear.com/en/solutions/linear-actuators'
-  - title: IEEE Spectrum — Electric linear actuators in robotics
-    url: 'https://spectrum.ieee.org/the-basics-of-linear-actuators'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - actuators
   - linear-motion
@@ -61,12 +59,14 @@ There are several distinct technologies under this umbrella:
 
 ## Real-world example
 
-The [surgical robot](/atlas/concept/surgical-robot) Da Vinci, made by Intuitive Surgical, uses electric lead-screw linear actuators extensively throughout its instrument arms. Each millimetre of extension or retraction is controlled to sub-millimetre precision, translating a surgeon's hand gestures at a console into fine movements inside a patient's body. The robustness and precision of electric linear actuators — no hydraulic fluid, no air lines — make them the preferred choice in [medical robotics](/atlas/concept/medical-robotics) where contamination is unacceptable.
+Look at a desktop 3D printer. To start each new layer, the print head or the table has to move by a fraction of a millimetre. On most printers a stepper motor turns a long threaded rod, and a nut on the rod moves up by exactly that much. Turn off the power and it stays where it is, because the weight cannot easily turn the screw backwards.
+
+**With a lead screw**, a small motor can move something slowly, precisely and with force. **With a belt instead**, it moves much faster but holds less well. That is why many printers use belts for side to side and a screw for up and down.
 
 ## Why it matters
 
-Without reliable linear actuators, many robotic tasks become awkward or mechanically complicated. Converting rotary motion to linear through linkages introduces backlash, compliance, and complexity. A linear actuator solves this directly. From the telescoping masts of inspection drones to the Z-axis of a desktop 3D printer, linear actuators are what let robots interact with a world built around straight lines — shelves, buttons, doors, and flat surfaces.
+Without reliable linear actuators, many robotic tasks become awkward or mechanically complicated. Making a straight line out of turning joints takes extra parts, and every extra part adds a little looseness. Linear actuators help robots work in a world full of straight lines: shelves, buttons, drawers and doors.
 
 ---
 
-*The quest for linear actuators that are as light and powerful as biological muscle — which is itself a linear actuator at the molecular level — is one of the oldest unsolved problems in robotics engineering.*
+*The quest for linear actuators that are as light and powerful as biological muscle — which is itself a linear actuator at the molecular level — is still going on.*

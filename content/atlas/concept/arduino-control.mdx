@@ -1,13 +1,14 @@
 ---
 title: Arduino-Based Robot Control
 summary: >-
-  Arduino boards are the most common microcontroller platform for beginner
-  robotics. They handle sensors, motor control, and PID with just a few lines of
-  code.
+  Arduino is a small, easy board for learning to control things. Many first
+  robots use one to read sensors and run motors.
 category: control
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Arduino'
+  - title: 'Arduino: official documentation'
+    url: 'https://docs.arduino.cc/'
+  - title: 'Wikipedia: Arduino'
     url: 'https://en.wikipedia.org/wiki/Arduino'
 tags:
   - arduino
@@ -21,8 +22,7 @@ seeAlso:
   - robot-programming-basics
 difficulty: 3
 laymanExplanation: >-
-  Arduino is an open-source electronics platform built around easy-to-use ATmega
-  and ESP-based microcontrollers. In robotics, an Arduino board acts as the
+  Arduino is an open-source electronics platform built around small, easy-to-use microcontrollers. In robotics, an Arduino board acts as the
   brain — reading sensors, running control logic, and driving actuators.
 realRobotsThatUseThis: []
 indianExample: ''
@@ -38,9 +38,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Arduino boards are the most common microcontroller platform for beginner
-  robotics. They handle sensors, motor control, and PID with just a few lines of
-  code.
+  Arduino is a small, easy board for learning to control things. Many first
+  robots use one to read sensors and run motors.
 slug: arduino-control
 bucket: concept
 ---
@@ -49,11 +48,11 @@ bucket: concept
 
 ## What is it?
 
-Arduino is an open-source electronics platform built around easy-to-use ATmega and ESP-based microcontrollers. In robotics, an Arduino board acts as the brain — reading sensors, running control logic, and driving actuators.
+Arduino is an open-source electronics platform built around small, easy-to-use microcontrollers. In robotics, an Arduino board acts as the brain — reading sensors, running control logic, and driving actuators.
 
 ## How it works
 
-An Arduino executes a `setup()` function once at boot and then loops the `loop()` function continuously. Within `loop()`, the program reads analog and digital pins (sensors), computes control commands (e.g., PID error correction), and writes outputs to PWM and digital pins (motors, LEDs, relays). The Arduino IDE compiles C++ code and uploads it over USB to the board.
+An Arduino executes a `setup()` function once at boot and then loops the `loop()` function continuously. Within `loop()`, the program reads analog and digital pins (sensors), computes control commands (e.g., PID error correction), and writes outputs to PWM and digital pins (a [motor driver](/atlas/concept/motor-driver), LEDs, relays). Never connect a motor straight to a pin: it needs far more current than the board can give. The Arduino IDE compiles C++ code and uploads it over USB to the board.
 
 ## A real example
 
@@ -61,7 +60,9 @@ Line followers, obstacle avoiders and small balancing robots are the classic Ard
 
 ## Why it matters for robotics
 
-Arduino is the universal entry point to embedded robotics. Mastering Arduino unlocks the path to ESP32, STM32, and finally ROS2-grade microcontrollers like the Teensy 4.1.
+**With an Arduino**, you can have a sensor moving a motor in an afternoon. **Without one**, you would have to set up a bare chip first.
+
+It is a first step, not the last. When you need wireless, more speed or more memory, boards such as the ESP32, STM32 or Teensy work in much the same way. An Arduino cannot run a camera and [ROS 2](/atlas/concept/ros2). For that you add a [single-board computer](/atlas/concept/single-board-computer).
 
 ## See also
 

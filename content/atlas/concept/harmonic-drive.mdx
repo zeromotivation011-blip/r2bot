@@ -1,14 +1,16 @@
 ---
 title: Harmonic Drive in Robotics
 summary: >-
-  Harmonic drive gears deliver huge reduction with near-zero backlash in a
-  compact package. Standard in robotic arms, surgical robots, and humanoids.
+  A harmonic drive is a special gear that slows a motor down a lot in a small
+  space, with almost no looseness. Many robot arms have one in each joint.
 category: actuators
 bucket: actuators
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Strain wave gearing'
+  - title: 'Motion System Handbook: strain-wave gearing'
+    url: 'https://issuu.com/wtwhmedia/docs/hb_issuu/96'
+  - title: 'Wikipedia: Strain wave gearing'
     url: 'https://en.wikipedia.org/wiki/Strain_wave_gearing'
 tags:
   - harmonic-drive
@@ -29,9 +31,7 @@ seeAlso:
 youtubeSearchQuery: harmonic drive gear robot arm explained
 laymanExplanation: >-
   A harmonic drive (strain-wave gear) is a special gearing that achieves 30:1 to
-  320:1 reduction in a single stage with almost zero backlash. It is the gold
-  standard inside every joint of a precision robotic arm, humanoid, or surgical
-  robot.
+  320:1 reduction in a single stage with almost zero backlash. It is very common in the joints of light, precise robot arms.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -45,8 +45,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Harmonic drive gears deliver huge reduction with near-zero backlash in a
-  compact package. Standard in robotic arms, surgical robots, and humanoids.
+  A harmonic drive is a special gear that slows a motor down a lot in a small
+  space, with almost no looseness. Many robot arms have one in each joint.
 slug: harmonic-drive
 ---
 
@@ -54,11 +54,11 @@ slug: harmonic-drive
 
 ## What is Harmonic Drive in Robotics?
 
-A harmonic drive (strain-wave gear) is a special gearing that achieves 30:1 to 320:1 reduction in a single stage with almost zero backlash. It is the gold standard inside every joint of a precision robotic arm, humanoid, or surgical robot.
+A harmonic drive (strain-wave gear) is a special gearing that achieves 30:1 to 320:1 reduction in a single stage with almost zero backlash. It is very common in the joints of light, precise robot arms.
 
 ## How It Works
 
-The drive has three parts: a rigid outer ring gear, a flexible toothed cup (flexspline), and an elliptical wave-generator inside. As the wave-generator rotates, it deforms the flexspline into an oval, meshing only two teeth at a time with the outer ring. Because the flexspline has two fewer teeth than the outer ring, one full rotation of the wave-generator advances the flexspline by just two teeth — giving the massive reduction. No backlash and high stiffness make it ideal for precise robot motion.
+The drive has three parts: a rigid outer ring gear, a flexible toothed cup (flexspline), and an elliptical wave-generator inside. As the wave-generator rotates, it bends the flexspline into an oval, so its teeth meet the outer ring in two areas, on opposite sides. Up to about 30% of the teeth can be touching at once, which is why it is strong and steady for its size. Because the flexspline has two fewer teeth than the outer ring, one full rotation of the wave-generator turns the flexspline by just two teeth, in the opposite direction — giving the massive reduction. Having almost no looseness makes it good for precise movement.
 
 ## A real example
 
@@ -66,7 +66,9 @@ Universal Robots' arms and many other light robot arms use this kind of gear in 
 
 ## Why It Matters for Robotics
 
-Harmonic drives are the difference between a wobbly DIY arm and a research-grade manipulator. They are pricey but unmatched for precision. Mid-senior robotics roles often ask candidates to compare harmonic vs planetary vs cycloidal gearboxes.
+**With one**, a small motor can hold a robot arm still and place its hand in the same spot each time. **With a simple gearbox**, the arm is cheaper, but it has a little play, so the hand wobbles.
+
+There are drawbacks. They cost more, the thin cup can be damaged by a hard knock or overload, and some power is lost to friction. Big, strong robots often use cycloidal gearboxes instead.
 
 
 ## Quick Quiz
@@ -82,7 +84,7 @@ Harmonic drives are the difference between a wobbly DIY arm and a research-grade
       "Friction wheels"
     ],
     "answer": 1,
-    "explain": "A rotating elliptical wave-generator deforms the flexspline so only a few teeth engage, giving huge reduction in one stage."
+    "explain": "A rotating elliptical wave-generator deforms the flexspline so its teeth meet the outer ring in two areas and it moves on by only two teeth per turn."
   },
   {
     "q": "The main advantage of harmonic drives over planetary gearboxes is:",

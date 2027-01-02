@@ -4,9 +4,9 @@ slug: power-and-force-limiting
 bucket: concept
 category: control
 summary: >-
-  Power and force limiting makes a robot inherently gentle — capped in speed and force so that even if it
-  touches a person, it can't hurt them — the collaborative-safety method behind fenceless cobots that share a
-  workbench with people.
+  Power and force limiting keeps a robot arm gentle. Its speed and force are
+  limited, and it stops when it touches something, so many jobs near people
+  need no fence.
 difficulty: 3
 tags:
   - safety
@@ -17,19 +17,19 @@ seeAlso:
   - speed-and-separation-monitoring
   - iso-ts-15066
   - series-elastic-actuator
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ISO/TS 15066 — biomechanical limits'
-    url: 'https://en.wikipedia.org/wiki/Cobot'
-  - title: 'Power and force limiting cobots'
-    url: 'https://en.wikipedia.org/wiki/Cobot'
+  - title: 'A3: what changed in ISO 10218 in 2025'
+    url: 'https://www.automate.org/robotics/news/updated-iso-10218-major-advancements-in-industrial-robot-safety-standards-now-available/anc'
+  - title: 'Universal Robots: UR5e datasheet'
+    url: 'https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/'
 laymanExplanation: >-
-  Power and force limiting means a robot is built and controlled to be gentle enough that bumping into a
-  person can't injure them. It moves slowly and softly, and stops or gives way at the first sign of contact —
-  so no fence is needed.
+  Power and force limiting means a robot is built and controlled to be gentle enough that bumping into a person should not injure them. It moves slowly and softly, and stops or gives way at the first sign of contact —
+  so many jobs need no fence.
 technicalDefinition: >-
-  Power and force limiting is a collaborative-safety method that keeps a robot's speed, force, and pressure
-  below biomechanical injury thresholds, so incidental contact with a human is inherently safe.
+  Power and force limiting keeps a robot arm gentle. Its speed and force are
+  limited, and it stops when it touches something, so many jobs near people
+  need no fence.
 quizQuestion:
   q: Power and force limiting makes contact safe by…
   options:
@@ -43,11 +43,11 @@ quizQuestion:
     contact to stop or yield, so touching a person doesn't harm them.
 ---
 
-Most collaborative-safety methods keep a robot *away* from people. **Power and force limiting (PFL)** takes the opposite approach: make the robot so **inherently gentle** that touching a person is safe — so it can share a workbench with no fence at all.
+Most collaborative-safety methods keep a robot *away* from people. **Power and force limiting (PFL)** takes the opposite approach: make the robot so **gentle** that a bump should not injure anyone. For many jobs it can then share a workbench with no fence.
 
 ## The idea
 
-A PFL robot is designed and controlled so its **speed, force, and contact pressure stay below the levels that would injure a human**. If it does bump into someone, the contact is limited to a harmless push, and the robot **detects the collision and stops or backs off** immediately. Safety comes from the robot's *own* limits, not from keeping distance — which is why these are the true "collaborative" robots you see working elbow-to-elbow with people.
+A PFL robot is designed and controlled so its **speed, force, and contact pressure stay below the levels that would injure a human**. If it does bump into someone, the contact is limited to a small push, and the robot **detects the collision and stops or backs off** immediately. Safety comes from the robot's *own* limits, not from keeping distance — which is why these are the true "collaborative" robots you see working elbow-to-elbow with people.
 
 ```diagram
 { "type": "flow", "title": "Gentle by design", "nodes": ["Cap speed + force", "Sense contact", "Stop / yield on touch", "Contact stays harmless"], "caption": "Because force and speed are kept below injury thresholds and contact is detected instantly, incidental touch causes no harm — no barrier required." }
@@ -58,7 +58,7 @@ A PFL robot is designed and controlled so its **speed, force, and contact pressu
 - **Limited speed and force** in software, monitored by safety-rated systems.
 - **Collision detection** — the robot senses unexpected resistance ([force-torque](/atlas/concept/force-torque-sensor) or motor-current sensing) and reacts in milliseconds.
 - **Physical gentleness** — rounded edges, no pinch points, low inertia, and sometimes compliant actuation ([series-elastic actuators](/atlas/concept/series-elastic-actuator)) that cushion contact.
-- **Validated against biomechanical limits.** [ISO/TS 15066](/atlas/concept/iso-ts-15066) specifies pain/injury thresholds for each body region; a PFL robot's contact forces must stay under them (verified by testing).
+- **Validated against biomechanical limits.** Safety rules give a limit for each part of the body. They were in a separate document, ISO/TS 15066, and since 2025 they are part of [ISO 10218](/atlas/concept/iso-10218). The real forces have to be measured and stay below them.
 
 ## The trade-off
 
@@ -70,7 +70,9 @@ The classic collaborative "cobots" (Universal Robots, Franka, and kin) on assemb
 
 ## Why it matters
 
-Power and force limiting is the method that most fully realizes the collaborative-robot vision: a robot safe enough to *touch*, sharing a person's workspace with no barrier. It reframes safety from "separate the human" to "make the machine harmless," and it's central to flexible, human-centered automation.
+Power and force limiting is the method that most fully realizes the collaborative-robot vision: a robot that can share a person's workspace without a barrier.
+
+**The tool counts too.** A gentle arm holding a knife, a needle or a hot part is not gentle any more. The limits protect a shoulder far better than an eye, so the whole job has to be checked first. It reframes safety from "separate the human" to "make the machine harmless," and it's central to flexible, human-centered automation.
 
 ## Related
 

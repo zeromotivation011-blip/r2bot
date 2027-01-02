@@ -1,14 +1,17 @@
 ---
 title: Extended Kalman Filter in Robotics
 summary: >-
-  The Extended Kalman Filter (EKF) handles nonlinear motion and sensor models by
-  local linearisation. The default state estimator in drones and robots.
+  An extended Kalman filter mixes several imperfect sensors into one good
+  estimate, even when the robot turns and curves. Many drones use one to know
+  where they are.
 category: control
 bucket: control-systems
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Extended Kalman filter'
+  - title: 'PX4: using the EKF2 estimator'
+    url: 'https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html'
+  - title: 'Wikipedia: Extended Kalman filter'
     url: 'https://en.wikipedia.org/wiki/Extended_Kalman_filter'
 tags:
   - ekf
@@ -30,10 +33,8 @@ seeAlso:
   - visual-slam
 youtubeSearchQuery: extended kalman filter robotics tutorial
 laymanExplanation: >-
-  The Extended Kalman Filter (EKF) is the most-used variant of the Kalman filter
-  in real robotics. It handles nonlinear motion models and sensor models by
-  computing Jacobians (linear approximations) at the current estimate. Almost
-  every drone and mobile robot in production uses an EKF.
+  The Extended Kalman Filter (EKF) is a version of the Kalman filter that is used a lot in real robots. It handles nonlinear motion models and sensor models by
+  computing Jacobians (linear approximations) at the current estimate. Many drones and mobile robots use one.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -47,8 +48,9 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  The Extended Kalman Filter (EKF) handles nonlinear motion and sensor models by
-  local linearisation. The default state estimator in drones and robots.
+  An extended Kalman filter mixes several imperfect sensors into one good
+  estimate, even when the robot turns and curves. Many drones use one to know
+  where they are.
 slug: extended-kalman-filter
 ---
 
@@ -56,7 +58,7 @@ slug: extended-kalman-filter
 
 ## What is Extended Kalman Filter in Robotics?
 
-The Extended Kalman Filter (EKF) is the most-used variant of the Kalman filter in real robotics. It handles nonlinear motion models and sensor models by computing Jacobians (linear approximations) at the current estimate. Almost every drone and mobile robot in production uses an EKF.
+The Extended Kalman Filter (EKF) is a version of the Kalman filter that is used a lot in real robots. It handles nonlinear motion models and sensor models by computing Jacobians (linear approximations) at the current estimate. Many drones and mobile robots use one.
 
 ## How It Works
 
@@ -68,7 +70,9 @@ The open-source drone autopilots PX4 and ArduPilot both use an extended Kalman f
 
 ## Why It Matters for Robotics
 
-If you ever work on a real drone or mobile robot, you will encounter EKF tuning. It is the single most common state-estimation tool deployed today.
+**With it**, a drone that loses GPS for a moment keeps a good idea of where it is. **Without it**, every noisy reading would make it jump.
+
+It needs care. You have to tell it how much to trust each sensor, and wrong settings make it slow or jumpy. If the real motion is very different from the simple straight-line guess it makes, it can go wrong. Then an unscented Kalman filter or a [particle filter](/atlas/concept/particle-filter) may work better.
 
 
 ## Quick Quiz

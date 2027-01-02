@@ -4,8 +4,8 @@ slug: emergency-stop
 bucket: concept
 category: control
 summary: >-
-  An emergency stop is the big red button that halts a robot instantly and reliably — the last line of
-  safety defense, engineered to work even when the rest of the robot's software and hardware fail.
+  An emergency stop is the big red button that stops a machine quickly, even
+  if its computer has crashed. It is the last protection, not the only one.
 difficulty: 2
 tags:
   - safety
@@ -16,18 +16,17 @@ seeAlso:
   - safety-rated-monitored-stop
   - collaborative-robot-safety
   - risk-assessment-robotics
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Kill switch / emergency stop (Wikipedia)'
+  - title: 'Wikipedia: Kill switch and emergency stop'
     url: 'https://en.wikipedia.org/wiki/Kill_switch'
-  - title: 'ISO 13850 — Emergency stop function'
-    url: 'https://en.wikipedia.org/wiki/Emergency_stop'
+  - title: 'A3: what changed in ISO 10218 in 2025'
+    url: 'https://www.automate.org/robotics/news/updated-iso-10218-major-advancements-in-industrial-robot-safety-standards-now-available/anc'
 laymanExplanation: >-
-  An emergency stop is the big red button that shuts a robot down immediately. It's built so simply and
-  reliably that it works even if the robot's computer has crashed — the ultimate 'stop now' safeguard.
+  An emergency stop is the big red button that shuts a robot down immediately. It is built to work even if the robot's computer has crashed.
 technicalDefinition: >-
-  An emergency stop is a fail-safe, hardwired function that overrides all controls to bring a machine to a
-  safe halt, designed to remain functional independent of the control system.
+  An emergency stop is the big red button that stops a machine quickly, even
+  if its computer has crashed. It is the last protection, not the only one.
 quizQuestion:
   q: Why is an emergency stop typically hardwired rather than software-controlled?
   options:
@@ -41,11 +40,11 @@ quizQuestion:
     always halt the machine.
 ---
 
-Every robot that can hurt someone has one non-negotiable feature: a way to **stop it instantly and reliably**, no matter what's gone wrong. That's the **emergency stop (e-stop)** — the big red button, and the last line of safety defense.
+Every robot that can hurt someone has one non-negotiable feature: a way to **stop it quickly and reliably**, whatever has gone wrong. That's the **emergency stop (e-stop)** — the big red button, and the last line of safety defense.
 
 ## What makes it different
 
-An e-stop isn't just a "stop" command sent to the software. Its defining property is that it works **even when the robot's software or normal hardware has failed**. It's typically **hardwired** — a physical circuit that, when the button is pressed (or a wire is cut), directly cuts power or triggers a fail-safe brake, independent of the control computer. That way a crashed program, a frozen controller, or a runaway command can't prevent the stop.
+An e-stop isn't just a "stop" command sent to the software. Its defining property is that it works **even when the robot's software or normal hardware has failed**. It's typically **hardwired** — a physical circuit that, when the button is pressed (or a wire is cut), cuts the power, or brakes first and then cuts it, without needing the main computer. That way a crashed program, a frozen controller, or a runaway command can't prevent the stop.
 
 ```diagram
 { "type": "flow", "title": "A stop that can't be overridden", "nodes": ["Button pressed", "Hardwired safety circuit", "Cut power / apply brakes", "Robot halts safely"], "caption": "The e-stop bypasses normal control entirely — a direct physical path from button to safe halt that works regardless of software state." }
@@ -64,9 +63,17 @@ E-stops follow strict safety-engineering rules (standardized in ISO 13850):
 
 An e-stop is a *hard* stop — often removing power. It's distinct from a [safety-rated monitored stop](/atlas/concept/safety-rated-monitored-stop), where a [collaborative robot](/atlas/concept/collaborative-robot-safety) holds position with power on and resumes automatically when the person leaves. E-stops are the emergency backstop; monitored stops are for routine human-robot sharing. Both come out of a proper [risk assessment](/atlas/concept/risk-assessment-robotics).
 
+## Stopped does not always mean safe
+
+- A heavy machine needs a moment to stop. It can still move a little after you press.
+- An arm can sag if it has no brakes. A suction gripper can drop what it holds.
+- A flying drone cannot use one in the air: cut the motors and it falls.
+
+So an e-stop is the last protection, not the only one. Fences and sensors should stop the danger before anyone needs the button. If you build your own robot, fit a big switch that cuts the motor power, and test it before every run.
+
 ## Why it matters
 
-The emergency stop is the most fundamental, universally-required safety device in robotics — the guarantee that a human can always halt a machine that's misbehaving, no matter how badly its brains have failed. Its fail-safe design philosophy (failure defaults to safe) is a cornerstone of all robot safety engineering.
+The emergency stop is the most fundamental, universally-required safety device in robotics — a way for a person to halt a machine even when its computer has failed. Its fail-safe design philosophy (failure defaults to safe) is a cornerstone of all robot safety engineering.
 
 ## Related
 

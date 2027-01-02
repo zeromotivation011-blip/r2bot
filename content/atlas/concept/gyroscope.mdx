@@ -5,7 +5,7 @@ summary: >-
   enable balance, orientation, and motion estimation — central to drones,
   humanoids, and self-driving cars.
 category: sensors
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Gyroscope'
     url: 'https://en.wikipedia.org/wiki/Gyroscope'
@@ -79,7 +79,9 @@ Hold your phone and turn it while a 360-degree photo is open: the picture turns 
 
 ## Why it matters for robotics
 
-Without gyros, robots cannot know which way is up. Every walking robot, every drone, every autonomous car relies on gyros for moment-to-moment orientation.
+**With a gyroscope**, a drone feels that it is starting to tip and corrects itself before you can see it. **Without one**, it would flip over within a moment of taking off.
+
+A gyroscope alone does not know which way is up. It only knows how fast it is turning. An [accelerometer](/atlas/concept/accelerometer) feels gravity, so it knows which way is down. That is why the two are almost always used together, in one chip called an [IMU](/atlas/concept/imu).
 
 ## See also
 

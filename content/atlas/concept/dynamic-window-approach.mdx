@@ -17,12 +17,12 @@ seeAlso:
   - potential-field
   - nav2
   - costmap-layers
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Fox et al. — The Dynamic Window Approach (1997)'
-    url: 'https://en.wikipedia.org/wiki/Dynamic_window_approach'
-  - title: 'DWA local planner (Nav2)'
-    url: 'https://docs.nav2.org/'
+  - title: 'Fox, Burgard, Thrun: The dynamic window approach (1997)'
+    url: 'https://doi.org/10.1109/100.580977'
+  - title: 'Nav2 source code: the DWB controller'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_dwb_controller'
 laymanExplanation: >-
   The dynamic window approach decides how a robot should move in the next moment. It imagines several
   possible speeds and turns, predicts where each would take it, and picks the one that heads toward the goal
@@ -73,7 +73,7 @@ Successors like the **[Timed Elastic Band](/atlas/concept/timed-elastic-band)** 
 
 ## Why it matters
 
-DWA is a foundational local navigation method — the reactive velocity planner that lets a robot follow its route while safely handling the obstacles it encounters, all within its physical limits. It's a default building block of mobile-robot navigation stacks.
+DWA is a foundational local navigation method — the reactive velocity planner that lets a robot follow its route while safely handling the obstacles it encounters, all within its physical limits. Nav2 includes a version of it, called DWB, next to newer methods.
 
 ## Related
 
