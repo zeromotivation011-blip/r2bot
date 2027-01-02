@@ -18,12 +18,10 @@ seeAlso:
   - feedforward-control
   - torque
   - bang-bang-control
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Modern Robotics — Lynch & Park'
-    url: 'https://hades.mech.northwestern.edu/index.php/Modern_Robotics'
-  - title: 'Robot Dynamics and Control — Spong'
-    url: 'https://en.wikipedia.org/wiki/Computed_torque_control'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 laymanExplanation: >-
   Computed torque control uses the robot's known physics to predict exactly how much
   torque each joint needs to fight gravity and inertia, then adds a small correction on
@@ -71,7 +69,7 @@ Once the nonlinear terms are cancelled, every joint behaves like a simple, **dec
 
 ## The catch
 
-The method is only as good as the model. Unknown payloads, friction, and flexible links all leave residual error — which is why the feedback term stays, and why adaptive versions estimate uncertain parameters online. It also needs joint accelerations and a fast torque-controlled actuator, so it's most at home on research arms and torque-controlled robots rather than cheap position-only servos.
+The method is only as good as the model. Unknown payloads, friction, and flexible links all leave residual error — which is why the feedback term stays, and why adaptive versions estimate uncertain parameters online. It also needs good measurements of joint position and speed, and motors that can be told how hard to push, so it's most at home on research arms and torque-controlled robots rather than cheap position-only servos.
 
 ## Why it matters
 

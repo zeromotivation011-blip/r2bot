@@ -18,11 +18,11 @@ seeAlso:
   - servo-motor
   - feedback-loop
   - piezoelectric-actuator
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Backlash (gears) — engineering overview'
-    url: 'https://www.engineeringtoolbox.com/'
-  - title: 'Harmonic Drive — zero-backlash principles'
+  - title: 'Wikipedia: Backlash (engineering)'
+    url: 'https://en.wikipedia.org/wiki/Backlash_(engineering)'
+  - title: 'Harmonic Drive: how strain-wave gears work'
     url: 'https://www.harmonicdrive.net/'
 laymanExplanation: >-
   Backlash is the little bit of free play between gear teeth. When a joint changes
@@ -60,14 +60,14 @@ For a robot that always pushes one direction, backlash barely shows. But most re
 
 ## How engineers beat it
 
-- **Harmonic drives** (strain-wave gears) and **cycloidal gearboxes** achieve near-**zero backlash**, which is why they're standard in precision robot joints despite the cost.
+- **Harmonic drives** (strain-wave gears) have almost **no backlash**, and good **cycloidal gearboxes** have very little, which is why they're standard in precision robot joints despite the cost.
 - **Preloaded / anti-backlash gears** spring two gear halves apart to keep teeth in constant contact.
-- **Dual drives** or **direct-drive** motors skip reduction gearing entirely.
+- **Direct-drive** motors have no gears at all. **Dual drives** use two motors that push against each other, so the gap never opens.
 - On the control side, [closed-loop](/atlas/concept/feedback-loop) systems with an output-side encoder can measure and partly compensate for it.
 
 ## The trade-off
 
-Zero-backlash gearboxes cost more, weigh more, and can be less efficient. Cheap robots tolerate some backlash; precision robots pay to eliminate it. Knowing where your task sits on that spectrum is a real design decision.
+Low-backlash gearboxes cost more, and some lose more power to friction. Cheap robots tolerate some backlash; precision robots pay to eliminate it. Knowing where your task sits on that spectrum is a real design decision.
 
 ## Related
 

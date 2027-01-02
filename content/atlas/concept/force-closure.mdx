@@ -18,12 +18,12 @@ seeAlso:
   - grasp-quality
   - antipodal-grasp
   - screw-theory
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Force closure (grasping)'
-    url: 'https://en.wikipedia.org/wiki/Robotic_grasping'
-  - title: 'Murray, Li & Sastry — A Mathematical Introduction to Robotic Manipulation'
+  - title: 'Murray, Li and Sastry: A Mathematical Introduction to Robotic Manipulation'
     url: 'https://www.cds.caltech.edu/~murray/mlswiki/'
+  - title: 'Bohg et al.: Data-driven grasp synthesis, a survey'
+    url: 'https://arxiv.org/abs/1309.2660'
 laymanExplanation: >-
   Force closure means a grip is secure from every direction — no matter which way you try to push or
   twist the object, the fingers can hold on. It's the mathematical definition of a grasp that won't
@@ -56,7 +56,7 @@ A grasp has **force closure** if its contacts can resist an **external wrench (f
 
 ## The role of friction
 
-Force closure usually **relies on friction**. Each contact can only push within its **friction cone** — the range of directions friction allows before the finger slips. A grasp achieves force closure when the combined friction cones of all contacts "span" every possible direction of disturbance. More friction (grippier surfaces) makes force closure easier; slippery objects need more or better-placed contacts. A simple, classic example is an **[antipodal grasp](/atlas/concept/antipodal-grasp)** — two fingers pressing directly opposite each other on a suitably shaped object.
+Force closure usually **relies on friction**. Each contact can only push within its **friction cone** — the range of directions friction allows before the finger slips. A grasp achieves force closure when the combined friction cones of all contacts "span" every possible direction of disturbance. More friction (grippier surfaces) makes force closure easier; slippery objects need more or better-placed contacts. A simple, classic example is an **[antipodal grasp](/atlas/concept/antipodal-grasp)** — two fingers pressing directly opposite each other. The fingertips have to be soft or flat for this. Two hard, pointed fingertips cannot stop the object from turning around the line between them.
 
 ## Force closure vs form closure
 

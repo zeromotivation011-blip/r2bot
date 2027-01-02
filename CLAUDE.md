@@ -195,7 +195,7 @@ Replaces the four-link menu of 30 Dec 2026. Do not add menu items without his ap
 - Robot words: `components/words/` (a picture game and a wall of pictures) on `/glossary` and both `/ai-robotics/glossary` pages. Never bring back a long A to Z list of definitions.
 - Write for someone who will not read: show it, let them move it, then name it in a few words.
 - Motion explainers: `components/motion/` with words in `lib/motion-stories.ts`.
-- Topic fact-check: 162 of 500 topic pages checked by 2 Jan 2027, most-linked first (visit counts were not readable); about 338 older ones remain. Only bump `lastReviewed` on a page you really checked. `/atlas/robot/{atlas,spot,optimus}` redirect to `/robots/*`, so correct `lib/robots-data.ts` too.
+- Topic fact-check: 212 of 500 topic pages checked by 2 Jan 2027, most-linked first (visit counts were not readable); about 288 older ones remain. Only bump `lastReviewed` on a page you really checked. `/atlas/robot/{atlas,spot,optimus}` redirect to `/robots/*`, so correct `lib/robots-data.ts` too.
 - Topic pages: never add `mindBlowingFact`, `indianExample` or an example without a source you opened. 46 such lines and 75 untested "Try it yourself" sections were removed on 2 Jan 2027; one told readers to short a lithium battery.
 Path lessons: text in `lib/lessons.ts`, one component `components/lesson/Lesson.tsx`. Small simulators: `components/sims/` (run `npx tsx scripts/check-sims.ts` after any change; it also fails on missing Hindi). Kept out of search: /zh, /lab, /showcase, /challenge,
 /workspace, /copilot. Hosting is Cloudflare (branch `cloudflare-live` deploys); the Vercel lines in this file are history.

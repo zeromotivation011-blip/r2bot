@@ -17,12 +17,12 @@ seeAlso:
   - parallel-jaw-gripper
   - grasp-planning
   - visual-grasp-detection
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Antipodal grasps (robotic grasping)'
-    url: 'https://en.wikipedia.org/wiki/Robotic_grasping'
-  - title: 'Grasp detection literature'
+  - title: 'Bohg et al.: Data-driven grasp synthesis, a survey'
     url: 'https://arxiv.org/abs/1309.2660'
+  - title: 'Dex-Net: learning to grasp from simulated examples'
+    url: 'https://berkeleyautomation.github.io/dex-net/'
 laymanExplanation: >-
   An antipodal grasp is a pinch where two fingers squeeze an object from exactly opposite sides — like
   picking up a coin between thumb and finger. It's simple and, on the right spot, very secure.
@@ -54,7 +54,7 @@ An antipodal grasp has **two contacts whose pressing directions are collinear an
 
 ## Why it's important
 
-- **Achieves [force closure](/atlas/concept/force-closure) with two fingers.** When the two contacts each fall within the other's friction cone, the pinch can resist disturbances from any direction — the minimum-hardware secure grasp.
+- **Achieves [force closure](/atlas/concept/force-closure) with two fingers.** When the two contacts each fall within the other's friction cone, and the fingertips are soft or flat, the pinch can resist pushes and twists from any direction. Hard, pointed tips would let the object spin around the line between them.
 - **It's what grippers actually do.** Most industrial [grippers](/atlas/concept/gripper) are two-finger; antipodal is their natural grasp, so planning for these robots largely means finding good antipodal grips.
 - **It's what detectors predict.** Modern learned [grasp detectors](/atlas/concept/visual-grasp-detection) typically output an antipodal grasp — a position, angle, and width for the two jaws — because it maps cleanly onto real hardware and is easy to represent.
 

@@ -7,14 +7,9 @@ summary: >-
   lets a robot know where its hand is, even without looking at it.
 seeAlso: []
 sources:
-  - title: >-
-      Modern Robotics: Mechanics, Planning, and Control — Lynch & Park
-      (Northwestern)
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
     url: 'https://modernrobotics.northwestern.edu/'
-  - title: Introduction to Robotics — John J. Craig (Pearson)
-    url: >-
-      https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003227
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - fundamentals
   - mechanics
@@ -53,18 +48,18 @@ Kinematics is the study of motion purely in terms of geometry: positions, veloci
 
 ## Forward and [inverse kinematics](/atlas/concept/inverse-kinematics)
 
-There are two directions to solve the problem. **[Forward kinematics](/atlas/concept/forward-kinematics)** starts from the [joint](/atlas/concept/joint) angles and calculates the end-effector position. If joint one is at 30°, joint two at 45°, joint three at -20°, where does the hand end up? This direction is always solvable — there is exactly one answer, and it requires only substitution into the geometric equations.
+There are two directions to solve the problem. **[Forward kinematics](/atlas/concept/forward-kinematics)** starts from the [joint](/atlas/concept/joint) angles and calculates the end-effector position. If joint one is at 30°, joint two at 45°, joint three at -20°, where does the hand end up? For an ordinary robot arm this always works — there is exactly one answer, and it requires only substitution into the geometric equations.
 
 **Inverse kinematics** is the reverse: given a target position for the hand, work out what joint angles are needed to get there. This is the direction robots actually need in practice — the task says "reach this point," and the controller must figure out how to set the joints. Inverse kinematics is much harder. For a six-joint arm, the same target position may have multiple valid solutions, and for some target positions no solution exists at all. Robust inverse kinematics solvers are one of the workhorses of real-time robot control.
 
 ## Jacobians and velocity kinematics
 
-Once a robot is moving, kinematics extends to velocities. A mathematical object called the **Jacobian matrix** maps joint velocities to end-effector velocities. If you want the hand to move at exactly 0.5 m/s in a straight horizontal line, the Jacobian tells you how fast each joint needs to rotate to achieve that. The Jacobian also reveals **singularities** — configurations where the robot loses the ability to move in certain directions no matter how fast its joints spin. Walking a robot arm into a singularity is a classic way to cause alarming, jerky motion or a complete control failure.
+Once a robot is moving, kinematics extends to velocities. A mathematical object called the **Jacobian matrix** maps joint velocities to end-effector velocities. If you want the hand to move at exactly 0.5 m/s in a straight horizontal line, the Jacobian tells you how fast each joint needs to rotate to achieve that. The Jacobian also reveals **singularities** — configurations where the robot loses the ability to move in certain directions no matter how fast its joints spin. Walking a robot arm into a singularity is a classic way to cause alarming, jerky motion or make it stop with an error.
 
 ## Where kinematics lives in real systems
 
-Every [industrial robot](/atlas/concept/industrial-robot) arm ships with a kinematics solver embedded in its controller. The [ROS](/atlas/concept/ros) (Robot Operating System) ecosystem provides an open-source library called KDL (Kinematics and [Dynamics](/atlas/concept/dynamics) Library) that robotics researchers use across dozens of platforms. When you see a robot arm smoothly tracing a curved path in the air, it is re-solving its inverse kinematics hundreds of times per second to stay on that path.
+Every [industrial robot](/atlas/concept/industrial-robot) arm ships with a kinematics solver embedded in its controller. The [ROS](/atlas/concept/ros) (Robot Operating System) ecosystem provides an open-source library called KDL (Kinematics and [Dynamics](/atlas/concept/dynamics) Library) that robotics researchers use across dozens of platforms. When you see a robot arm smoothly tracing a curved path in the air, it is working out its joint angles again and again, many times a second, to stay on that path.
 
 ---
 
-*If forward kinematics always has one answer but inverse kinematics can have many — or none — how does a robot choose which of the valid joint configurations to actually use?*
+*If forward kinematics always has one answer but inverse kinematics can have many — or none — how does a robot choose? Usually it takes the one nearest to where its joints are now, and avoids any that would hit something.*

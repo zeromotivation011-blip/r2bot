@@ -18,12 +18,12 @@ seeAlso:
   - synthetic-data
   - physics-engine
   - sim-to-real-transfer
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Domain randomization (research)'
-    url: 'https://en.wikipedia.org/wiki/Sim-to-real'
-  - title: 'Tobin et al. — Domain Randomization'
+  - title: 'Tobin et al.: Domain Randomization (2017)'
     url: 'https://arxiv.org/abs/1703.06907'
+  - title: 'OpenAI: Solving Rubik''s Cube with a robot hand (2019)'
+    url: 'https://arxiv.org/abs/1910.07113'
 laymanExplanation: >-
   Domain randomization means training a robot in simulation while constantly changing everything —
   colors, lighting, friction, weights — so it never learns to depend on any exact detail. Then the real
@@ -66,7 +66,7 @@ Faced with such wild variation in training, the policy can't latch onto any exac
 - **No perfect model needed.** You sidestep the impossible task of measuring reality exactly — you just make sure reality is *inside* your randomized range.
 - **Scales with compute.** Modern GPU-parallel simulators run thousands of randomized robots at once, generating vast, varied training data cheaply.
 
-It powered landmark results — OpenAI's dexterous cube-manipulation hand and robust legged-locomotion policies were trained in sim with heavy randomization and transferred to hardware.
+It powered landmark results — OpenAI's robot hand that turned a Rubik's Cube was trained this way, only in simulation, and then run on a real hand.
 
 ## The limits and refinements
 
@@ -76,7 +76,7 @@ It powered landmark results — OpenAI's dexterous cube-manipulation hand and ro
 
 ## Why it matters
 
-Domain randomization is arguably the single most important idea for making simulation-trained robots work in reality. It reframes the sim-to-real problem from "match reality perfectly" to "be robust to everything," and it underpins much of modern robot learning — from dexterous manipulation to locomotion.
+**With it**, a robot trained in simulation is ready for a floor that is a little more slippery than expected. **Without it**, that small surprise can be enough to make it fall. It reframes the sim-to-real problem from "match reality perfectly" to "be robust to everything," and it underpins much of modern robot learning — from dexterous manipulation to locomotion.
 
 ## Related
 

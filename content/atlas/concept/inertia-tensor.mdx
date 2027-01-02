@@ -17,12 +17,12 @@ seeAlso:
   - equations-of-motion
   - torque
   - angular-velocity
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Moment of inertia (Wikipedia)'
-    url: 'https://en.wikipedia.org/wiki/Moment_of_inertia'
-  - title: 'Modern Robotics — Lynch & Park'
-    url: 'https://hades.mech.northwestern.edu/index.php/Modern_Robotics'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
+  - title: 'Wikipedia: Intermediate axis theorem'
+    url: 'https://en.wikipedia.org/wiki/Tennis_racket_theorem'
 laymanExplanation: >-
   The inertia tensor captures how a robot's weight is spread out, which decides how hard it is
   to start or stop spinning around each direction. A figure skater pulling their arms in spins
@@ -59,7 +59,7 @@ The inertia tensor appears directly in the robot's [equations of motion](/atlas/
 
 ## Handy facts
 
-- **Principal axes.** Every body has three special axes about which the tensor is diagonal (no coupling) — spin about them and rotation is clean and stable.
+- **Principal axes.** Every body has three special axes about which the tensor is diagonal (no coupling) — spin about one of them and the body does not wobble by itself. Only two of the three are stable, though. Throw a phone or a book in the air, spinning about its middle axis, and it always flips over.
 - **Parallel axis theorem.** Shift the reference point away from the CoM and the inertia grows in a predictable way — how you combine link inertias into a whole robot.
 - **Spinning-skater effect.** Pull mass inward and inertia drops, so for fixed angular momentum the spin speeds up — the tensor changing in real time.
 

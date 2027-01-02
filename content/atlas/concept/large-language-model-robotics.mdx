@@ -1,15 +1,18 @@
 ---
 title: Large Language Models for Robotics
 summary: >-
-  LLMs let robots understand natural-language instructions and reason about
-  tasks. Foundation of Figure 02, RT-2, and the new humanoid wave.
+  Large language models help robots understand ordinary sentences and split a
+  request into steps. Other software still has to do the moving and keep it
+  safe.
 category: ai-and-perception
 bucket: ai-machine-learning
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Large language model'
-    url: 'https://en.wikipedia.org/wiki/Large_language_model'
+  - title: 'Google: SayCan, language models and robot skills (2022)'
+    url: 'https://arxiv.org/abs/2204.01691'
+  - title: 'Google DeepMind: RT-2'
+    url: 'https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/'
 tags:
   - llm
   - foundation-model
@@ -30,9 +33,7 @@ seeAlso:
   - vision-language-action-model
 youtubeSearchQuery: LLM robotics natural language tutorial
 laymanExplanation: >-
-  Large Language Models (LLMs) like GPT-4, Claude, and Gemini are
-  billion-to-trillion-parameter transformer networks trained on internet-scale
-  text. In robotics, LLMs let robots understand natural-language commands,
+  Large Language Models (LLMs) like GPT-4, Claude, and Gemini are very large neural networks trained on huge amounts of text. In robotics, LLMs let robots understand natural-language commands,
   generate task plans, and even produce code that the robot can run.
 realRobotsThatUseThis: []
 indianExample: ''
@@ -47,8 +48,9 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  LLMs let robots understand natural-language instructions and reason about
-  tasks. Foundation of Figure 02, RT-2, and the new humanoid wave.
+  Large language models help robots understand ordinary sentences and split a
+  request into steps. Other software still has to do the moving and keep it
+  safe.
 slug: large-language-model-robotics
 ---
 
@@ -68,7 +70,9 @@ In 2022 Google's SayCan project let a robot respond to "I spilled my drink, can 
 
 ## Why It Matters for Robotics
 
-LLMs have made conversation-driven robotics a reality. Every modern humanoid programme now integrates an LLM.
+**With a language model**, you can ask a robot for something in your own words. **Without one**, you have to use the exact commands it was given.
+
+There are limits. A language model can sound sure and be wrong, and it does not know what the robot can really do. So the robot's own software still has to check every step, and safety must never depend on the language model.
 
 
 ## Quick Quiz

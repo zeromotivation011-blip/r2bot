@@ -1,15 +1,18 @@
 ---
 title: Particle Filter in Robotics
 summary: >-
-  Particle filters represent uncertainty with thousands of weighted samples —
-  perfect for nonlinear, multi-modal robot localisation problems like AMCL.
+  A particle filter handles doubt by keeping thousands of guesses at once.
+  Guesses that do not match what the sensors see are dropped, until the good
+  ones are left.
 category: control
 bucket: control-systems
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Particle filter'
-    url: 'https://en.wikipedia.org/wiki/Particle_filter'
+  - title: 'Thrun, Burgard, Fox: Probabilistic Robotics'
+    url: 'https://mitpress.mit.edu/9780262201629/probabilistic-robotics/'
+  - title: 'Wikipedia: Monte Carlo localization'
+    url: 'https://en.wikipedia.org/wiki/Monte_Carlo_localization'
 tags:
   - particle-filter
   - monte-carlo
@@ -30,7 +33,7 @@ seeAlso:
   - sensor-fusion
 youtubeSearchQuery: particle filter monte carlo localization robotics
 laymanExplanation: >-
-  A particle filter (Monte Carlo localisation) represents a robot's belief about
+  A particle filter represents a robot's belief about
   its pose as a cloud of thousands of weighted samples (particles). Each
   particle is a hypothesis about where the robot might be; their weights encode
   how likely each one is given recent measurements.
@@ -47,8 +50,9 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Particle filters represent uncertainty with thousands of weighted samples —
-  perfect for nonlinear, multi-modal robot localisation problems like AMCL.
+  A particle filter handles doubt by keeping thousands of guesses at once.
+  Guesses that do not match what the sensors see are dropped, until the good
+  ones are left.
 slug: particle-filter
 ---
 
@@ -56,11 +60,11 @@ slug: particle-filter
 
 ## What is Particle Filter in Robotics?
 
-A particle filter (Monte Carlo localisation) represents a robot's belief about its pose as a cloud of thousands of weighted samples (particles). Each particle is a hypothesis about where the robot might be; their weights encode how likely each one is given recent measurements.
+A particle filter represents a robot's belief about its pose as a cloud of thousands of weighted samples (particles). Each particle is a hypothesis about where the robot might be; their weights encode how likely each one is given recent measurements.
 
 ## How It Works
 
-At each step the filter does three things. **Predict**: every particle is moved according to the motion command plus random noise — making the cloud spread. **Weigh**: every particle's weight is updated by how well its predicted sensor readings match the actual readings. **Resample**: particles with low weight are discarded and high-weight ones are duplicated, focusing the cloud on the most likely locations. Over time, the cloud collapses to the true robot pose.
+At each step the filter does three things. **Predict**: every particle is moved according to the motion command plus random noise — making the cloud spread. **Weigh**: every particle's weight is updated by how well its predicted sensor readings match the actual readings. **Resample**: particles with low weight are discarded and high-weight ones are duplicated, focusing the cloud on the most likely locations. Over time the cloud usually gathers around the robot's real position. Using a particle filter this way is called Monte Carlo localisation.
 
 ## A real example
 
@@ -68,7 +72,9 @@ Carry a robot with a map to another spot in the building and it does not know wh
 
 ## Why It Matters for Robotics
 
-Particle filters handle situations where Kalman and EKF fail: highly nonlinear maps, kidnapped-robot recovery, and ambiguous corridors. They are computationally heavier but rock-solid in the messy real world. Every senior robotics engineer should be able to explain and tune one.
+Particle filters handle situations where Kalman and EKF fail: highly nonlinear maps, kidnapped-robot recovery, and ambiguous corridors. They need more computing, and enough particles: with too few, all the guesses can die out in the wrong place.
+
+**With one**, a robot that has been picked up and moved can work out where it is again. **Without one**, a simple filter may go on believing it is still in the old place.
 
 
 ## Quick Quiz

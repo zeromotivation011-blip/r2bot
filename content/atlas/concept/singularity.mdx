@@ -1,15 +1,16 @@
 ---
 title: Robot Singularity
 summary: >-
-  A singularity is a robot pose where the arm loses a degree of freedom — joints
-  can't produce certain end-effector motions. Causes crashes if ignored.
+  A singularity is a position where a robot arm loses one direction of
+  movement, for example when it is stretched out straight. Near it, a small
+  move of the hand can need very fast joints.
 category: fundamentals
 bucket: mechanical-design
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Robot'
-    url: 'https://en.wikipedia.org/wiki/Robot'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 tags:
   - singularity
   - kinematics
@@ -33,7 +34,7 @@ laymanExplanation: >-
   A singularity is a configuration where a robot's arm loses one or more degrees
   of freedom — a direction in which the end-effector cannot be moved no matter
   how the joints rotate. Near singularities, small end-effector motions demand
-  huge joint speeds, often causing dangerous behaviour.
+  huge joint speeds, which can be dangerous.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -47,8 +48,9 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  A singularity is a robot pose where the arm loses a degree of freedom — joints
-  can't produce certain end-effector motions. Causes crashes if ignored.
+  A singularity is a position where a robot arm loses one direction of
+  movement, for example when it is stretched out straight. Near it, a small
+  move of the hand can need very fast joints.
 slug: singularity
 ---
 
@@ -56,11 +58,11 @@ slug: singularity
 
 ## What is Robot Singularity?
 
-A singularity is a configuration where a robot's arm loses one or more degrees of freedom — a direction in which the end-effector cannot be moved no matter how the joints rotate. Near singularities, small end-effector motions demand huge joint speeds, often causing dangerous behaviour.
+A singularity is a configuration where a robot's arm loses one or more degrees of freedom — a direction in which the end-effector cannot be moved no matter how the joints rotate. Near singularities, small end-effector motions demand huge joint speeds, which can be dangerous.
 
 ## How It Works
 
-The robot Jacobian matrix maps joint velocities to end-effector velocities. At a singular configuration the Jacobian loses rank — its determinant goes to zero. This means certain end-effector velocity directions become unreachable; equivalently, the inverse Jacobian blows up. Examples: a fully extended elbow (boundary singularity), shoulder over the spine (interior singularity), wrist axes aligned (wrist singularity). Motion planners must detect and avoid singularities or use redundancy-resolution to work through them.
+The robot Jacobian matrix maps joint velocities to end-effector velocities. At a singular configuration the Jacobian loses rank — its determinant goes to zero. This means certain end-effector velocity directions become unreachable; equivalently, the inverse Jacobian blows up. Examples: a fully extended elbow (boundary singularity), the wrist directly above the base (shoulder singularity), wrist axes aligned (wrist singularity). Motion planners must detect and avoid singularities or use redundancy-resolution to work through them.
 
 ## A real example
 
@@ -68,7 +70,9 @@ Stretch your arm out completely and try to move your hand further away: you cann
 
 ## Why It Matters for Robotics
 
-Misjudging singularities causes broken arms, crashed payloads, and injured humans. Senior robotics engineers must understand the Jacobian, singular values, and how to design around or out of singularities. This is core PhD-level robotics material.
+**If you plan for it**, you place the work where the arm never has to stretch fully or line up its wrist, and the motion stays smooth. **If you do not**, the arm may suddenly slow down, stop with an error, or swing a joint very fast in the middle of a job.
+
+You can feel the idea without any maths: [move the joints of a robot arm](/visualizer/robots) until it is straight, and see how little it can do from there.
 
 
 ## Quick Quiz

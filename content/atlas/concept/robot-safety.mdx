@@ -5,10 +5,12 @@ summary: >-
   injury during robot operation. Includes E-stops, safety scanners, risk
   assessments, and operator training.
 category: applications
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Industrial robot'
-    url: 'https://en.wikipedia.org/wiki/Industrial_robot'
+  - title: 'A3: what changed in ISO 10218 in 2025'
+    url: 'https://www.automate.org/robotics/news/updated-iso-10218-major-advancements-in-industrial-robot-safety-standards-now-available/anc'
+  - title: 'Banner Engineering: what a three-position enabling switch does'
+    url: 'https://bannerengineering.com/us/en/products/machine-safety/emergency-stop-and-stop-controls/enabling-device-ed1g-series.html'
 tags:
   - safety
   - industrial
@@ -53,7 +55,9 @@ Robot safety is the discipline of designing, integrating, and operating robots i
 
 ## How it works
 
-A typical industrial robot cell includes: a perimeter fence with interlocked gates, light curtains or laser scanners that stop the robot if a human enters, hard-wired emergency stops, two-handed control switches for manual mode, and a safety PLC that handles all critical inputs and outputs.
+A typical industrial robot cell includes: a perimeter fence with interlocked gates, light curtains or laser scanners that stop the robot if a human enters, emergency stop buttons, and a safety controller that watches all of these.
+
+When a person has to work near the robot to teach it, the robot is switched to a slow mode, at most 25 centimetres a second. The person holds a three-position switch. The robot moves only while the switch is held half way. Let go, or squeeze hard in a fright, and it stops.
 
 ## A real example
 
@@ -61,7 +65,9 @@ In a car body shop, welding robots work inside fences. Opening the gate stops th
 
 ## Why it matters for robotics
 
-Robot safety is not optional — it is the foundation of every commercial robotics deployment.
+**With these layers**, one mistake or one broken part does not hurt anyone. **Without them**, safety depends on nobody ever being tired or careless.
+
+The main rule book for factory robots is [ISO 10218](/atlas/concept/iso-10218). The first step is always a [risk assessment](/atlas/concept/risk-assessment-robotics).
 
 ## See also
 

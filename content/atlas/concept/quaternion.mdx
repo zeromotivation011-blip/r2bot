@@ -4,9 +4,9 @@ slug: quaternion
 bucket: concept
 category: fundamentals
 summary: >-
-  A quaternion is a four-number way to represent 3D rotation that robots and drones
-  prefer over Euler angles because it never suffers gimbal lock and interpolates
-  smoothly — the standard for orientation in every modern robotics stack.
+  A quaternion is a way to write a 3D rotation with four numbers. Robots and
+  drones use it because it never gets stuck the way roll, pitch and yaw can,
+  and it blends smoothly.
 difficulty: 4
 tags:
   - math
@@ -17,19 +17,20 @@ seeAlso:
   - sensor-fusion
   - kalman-filter
   - degrees-of-freedom
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: '3Blue1Brown — Visualizing quaternions'
+  - title: '3Blue1Brown and Ben Eater: visualising quaternions'
     url: 'https://eater.net/quaternions'
-  - title: 'ROS 2 — tf2 and quaternions'
-    url: 'https://docs.ros.org/'
+  - title: 'NASA: gimbal lock on Apollo'
+    url: 'https://www.nasa.gov/history/alsj/sd.html'
 laymanExplanation: >-
   A quaternion is a set of four numbers that describes which way an object is facing
   in 3D. Robots use it instead of the familiar roll/pitch/yaw angles because it
   never "locks up" and blends between orientations smoothly.
 technicalDefinition: >-
-  A quaternion q = w + xi + yj + zk is a four-component number that encodes a 3D
-  rotation as an axis and angle, avoiding the gimbal lock of Euler angles.
+  A quaternion is a way to write a 3D rotation with four numbers. Robots and
+  drones use it because it never gets stuck the way roll, pitch and yaw can,
+  and it blends smoothly.
 quizQuestion:
   q: Why do robots prefer quaternions over Euler angles for orientation?
   options:
@@ -51,7 +52,7 @@ A quaternion packs a rotation into four values `(w, x, y, z)`. Geometrically, it
 
 ## Why not just use roll, pitch, yaw?
 
-Euler angles (roll/pitch/yaw) are intuitive but have a fatal flaw called **gimbal lock**: at certain orientations two of the three axes line up, you lose a degree of freedom, and the math blows up. It's the same failure that stranded Apollo's inertial platform. Quaternions have no such singularity — every orientation is represented smoothly and uniquely (up to sign).
+Euler angles (roll/pitch/yaw) are intuitive but have a fatal flaw called **gimbal lock**: at certain orientations two of the three axes line up, you lose a degree of freedom, and the maths breaks down. Apollo astronauts knew it well: their guidance unit sat in three rings, and the crew had to keep the spacecraft away from angles where two of the rings lined up. Quaternions have no such singularity — every orientation is represented smoothly and uniquely (up to sign).
 
 ```diagram
 { "type": "flow", "title": "Two ways to store orientation", "nodes": ["Euler angles", "gimbal lock ⚠", "Quaternion", "no singularities ✓"], "caption": "Euler angles are readable but break at certain poses; quaternions stay stable everywhere, which is why robots store orientation as quaternions and only convert to angles for display." }

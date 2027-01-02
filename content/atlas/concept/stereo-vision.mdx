@@ -17,12 +17,12 @@ seeAlso:
   - depth-sensor
   - point-cloud
   - lidar
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'OpenCV — Depth from stereo'
-    url: 'https://docs.opencv.org/'
-  - title: 'Szeliski — Computer Vision: Algorithms and Applications'
+  - title: 'Szeliski: Computer Vision, Algorithms and Applications (free online)'
     url: 'https://szeliski.org/Book/'
+  - title: 'NASA: how Perseverance drives itself'
+    url: 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/'
 laymanExplanation: >-
   Stereo vision uses two cameras a fixed distance apart. Nearby objects shift more
   between the two images than far ones — measure that shift and you get distance,
@@ -59,7 +59,7 @@ depth = (focal_length × baseline) / disparity
 
 ## The hard part: matching
 
-The whole method rests on **stereo matching** — finding, for each pixel in the left image, its partner in the right. This is easy on richly textured surfaces and hard-to-impossible on blank ones: a plain white wall gives no features to match, so depth there is unreliable. Reflective and transparent surfaces fool it too. Modern systems use either classic block-matching / semi-global matching or learned networks, and many add a projected texture pattern (**active stereo**, as in the Intel RealSense) to give featureless surfaces something to match.
+The whole method rests on **stereo matching** — finding, for each pixel in the left image, its partner in the right. This is easy on richly textured surfaces and hard-to-impossible on blank ones: a plain white wall gives no features to match, so depth there is unreliable. Reflective and transparent surfaces fool it too. Modern systems use either classic block-matching / semi-global matching or learned networks, and many add a projected texture pattern (**active stereo**, as in many RealSense cameras) to give featureless surfaces something to match.
 
 ## Stereo vs the alternatives
 
@@ -67,7 +67,7 @@ Compared with [LiDAR](/atlas/concept/lidar), stereo is cheap, passive (no emitte
 
 ## Where you'll see it
 
-Stereo rigs sit on drones (obstacle avoidance), the Mars rovers (they navigate almost entirely by stereo), AR headsets, and warehouse robots. The output — a per-pixel depth map — usually becomes a [point cloud](/atlas/concept/point-cloud) for downstream planning.
+Stereo rigs sit on drones (obstacle avoidance), the Mars rovers (they build a 3D map of the ground from pairs of camera pictures), AR headsets, and warehouse robots. The output — a per-pixel depth map — usually becomes a [point cloud](/atlas/concept/point-cloud) for downstream planning.
 
 ## Why it matters
 

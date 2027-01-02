@@ -18,12 +18,12 @@ seeAlso:
   - micro-ros
   - ethercat
   - stm32
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Real-time operating system (Wikipedia)'
-    url: 'https://en.wikipedia.org/wiki/Real-time_operating_system'
-  - title: 'FreeRTOS'
+  - title: 'FreeRTOS: what is an RTOS?'
     url: 'https://www.freertos.org/'
+  - title: 'Wikipedia: Real-time operating system'
+    url: 'https://en.wikipedia.org/wiki/Real-time_operating_system'
 laymanExplanation: >-
   A real-time operating system makes sure a robot's most important tasks — like updating a motor 1000
   times a second — happen exactly on schedule, never late. Ordinary operating systems can't promise
@@ -44,7 +44,7 @@ quizQuestion:
     deadlines — which matters more than raw average speed for control.
 ---
 
-A robot balancing on two legs runs a control loop that *must* update, say, a thousand times a second — and if one update is late, it falls. Ordinary operating systems can't promise that timing. A **real-time operating system** can.
+A robot balancing on two legs runs a control loop that *must* update, say, a thousand times a second — and if updates come late, it can fall. Ordinary operating systems can't promise that timing. A **real-time operating system** can.
 
 ## Real-time means *on time*, not *fast*
 

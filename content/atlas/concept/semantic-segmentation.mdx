@@ -13,7 +13,7 @@ sources:
     url: 'https://arxiv.org/abs/1411.4038'
   - title: Cityscapes Dataset — Benchmark for semantic urban scene understanding
     url: 'https://www.cityscapes-dataset.com/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - perception
   - computer-vision
@@ -60,11 +60,11 @@ Semantic segmentation is pixel-precise. It does not draw a box around a pedestri
 
 Autonomous vehicles use semantic segmentation on their [camera](/atlas/concept/camera-vision) feeds to understand the road surface in fine detail. The model must know, pixel by pixel, where the driveable lane ends and the kerb begins, where a pothole interrupts the surface, and where a white line marks a crossing. A bounding box around "road" would be useless for this level of navigation precision.
 
-The Cityscapes dataset, captured from a camera-equipped car driving through European cities, has been the standard training benchmark for urban segmentation since 2016.
+The Cityscapes dataset, captured from a camera-equipped car driving through European cities, has been a common test for this kind of software since 2016.
 
 ## Why it matters for [robotics](/atlas/concept/robotics)
 
-A [surgical robot](/atlas/concept/surgical-robot) using semantic segmentation can distinguish a tumour from healthy tissue in a live endoscope feed, pixel by pixel. A farm [robot](/atlas/concept/robot) can identify which leaves are diseased and which are healthy without cutting an entire plant. A warehouse robot can find the exact boundary of a product surface to plan a precise grasp.
+Researchers are testing it on pictures from inside the body, to help surgeons see where one kind of tissue ends and another begins. A farm [robot](/atlas/concept/robot) can identify which leaves are diseased and which are healthy without cutting an entire plant. A warehouse robot can find the exact boundary of a product surface to plan a precise grasp.
 
 The richer the pixel-level understanding of a scene, the more precisely a robot can act within it.
 

@@ -11,7 +11,7 @@ sources:
     url: 'https://batteryuniversity.com/article/bu-204-how-do-lithium-batteries-work'
   - title: SparkFun — How to power your project
     url: 'https://learn.sparkfun.com/tutorials/how-to-power-a-project/all'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - hardware
   - electronics
@@ -49,13 +49,13 @@ The **power system** of a robot is everything between stored energy and the comp
 
 ## The battery
 
-Most modern robots use **lithium polymer** (LiPo) or **lithium-ion** (Li-ion) cells. Both store roughly 150–250 Wh per kilogram — far more energy density than older nickel-metal hydride or lead-acid batteries. LiPo cells are flat and flexible, preferred in drones and legged robots where weight and shape matter. Li-ion cylindrical cells (like the 18650 format used in laptops and [Tesla](/atlas/company/tesla) cars) are cheaper and more robust for ground robots.
+Most modern robots use **lithium polymer** (LiPo) or **lithium-ion** (Li-ion) cells. Both store roughly 150–250 Wh per kilogram — far more energy density than older nickel-metal hydride or lead-acid batteries. LiPo cells are flat and flexible, preferred in drones and legged robots where weight and shape matter. Round Li-ion cells, such as the 18650 size, have a metal case. They are tougher and a good choice for ground robots.
 
 Key battery specifications:
 
 - **Voltage:** LiPo cells are 3.7 V nominal per cell; packs are assembled in series (2S = 7.4 V, 4S = 14.8 V) to match motor requirements.
 - **Capacity (mAh or Wh):** How much total energy is stored.
-- **C-rating:** How fast the battery can deliver current safely. A 5,000 mAh, 30C pack can deliver 150 A — enough to spin a large brushless motor at full throttle.
+- **C-rating:** How fast the battery can deliver current safely. A 5,000 mAh, 30C pack is rated for 150 A on paper. Labels are often optimistic, so leave a good margin.
 
 ## Voltage regulation
 
@@ -63,12 +63,14 @@ A robot's battery voltage drops as it discharges. A motor controller can handle 
 
 ## Protection and distribution
 
-Lithium cells can be permanently damaged — or ignite — if over-discharged, overcharged, or short-circuited. A **BMS** (Battery Management System) monitors cell voltages and temperatures and disconnects the battery if anything goes out of range. On larger robots, a power distribution board routes the battery to multiple subsystems, often with individual fuses or polyfuses for protection.
+Lithium cells can be permanently damaged — or ignite — if over-discharged, overcharged, or short-circuited. A **BMS** (Battery Management System) monitors cell voltages and temperatures and disconnects the battery if anything goes out of range. Many hobby LiPo packs have **no** protection inside, so use a proper balance charger, never charge them unattended, and stop using a pack that is swollen or damaged.
+
+On larger robots, a power distribution board routes the battery to multiple subsystems, often with individual fuses or polyfuses for protection.
 
 ## Why it matters
 
-Underspecify the power system and every other engineering decision becomes unreliable. A motor that stalls can draw ten times its rated current; if the battery or wiring cannot supply that, the whole robot resets. Power engineering is often the last thing a [robotics](/atlas/concept/robotics) student thinks about and the first thing that causes a demo to fail.
+Underspecify the power system and every other engineering decision becomes unreliable. A motor that is stuck can draw many times its normal current; if the battery or wiring cannot supply that, the whole robot resets. Power engineering is often the last thing a [robotics](/atlas/concept/robotics) student thinks about and the first thing that causes a demo to fail.
 
 ---
 
-*The energy stored in a fully charged 5,000 mAh LiPo pack — enough to fly a racing [drone](/atlas/concept/drone) for 8 minutes — is equivalent to lifting a 70 kg person roughly 14 metres off the ground.*
+*How much energy is in there? A 4-cell, 5,000 mAh pack holds about 74 watt-hours. In theory that could lift a 70 kg person almost 390 metres. It is why a battery that fails can start a fire, and why it deserves respect.*

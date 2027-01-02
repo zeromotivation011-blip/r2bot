@@ -16,12 +16,12 @@ seeAlso:
   - series-elastic-actuator
   - power-and-force-limiting
   - impedance-control
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Backdrivability (robotics)'
-    url: 'https://en.wikipedia.org/wiki/Backdrive'
-  - title: 'Transmission and backdrivability'
-    url: 'https://en.wikipedia.org/wiki/Mechanical_advantage'
+  - title: 'Wensing et al.: actuators for the MIT Cheetah robot (2017)'
+    url: 'https://doi.org/10.1109/TRO.2016.2640183'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 laymanExplanation: >-
   Backdrivability is whether you can move a robot's joint by hand. A backdrivable joint gives way when you
   push it; a non-backdrivable one (lots of gearing) stays locked. Backdrivable joints let a robot feel and
@@ -54,7 +54,7 @@ Backdrivability is how easily an external force can **move an actuator's output*
 
 ## Why gearing kills it
 
-A [gearbox](/atlas/concept/gear-ratio) trades speed for torque — great for lifting loads. But it works *both ways* the wrong way: pushing on the output has to spin the motor *fast* through the reduction, and the gearing **multiplies the reflected friction and inertia** you feel. A 100:1 gearbox makes the joint feel ~100²× harder to backdrive and adds a lot of friction. So high-torque geared joints tend to be **stiff and non-backdrivable** — strong, but blind to contact.
+A [gearbox](/atlas/concept/gear-ratio) trades speed for torque — great for lifting loads. But it works *both ways* the wrong way: pushing on the output has to spin the motor *fast* through the reduction, and the gearing **multiplies the reflected friction and inertia** you feel. With a 100:1 gearbox, the motor's own inertia feels 100 × 100, or 10,000, times bigger from the outside, and friction in the motor feels 100 times bigger. So high-torque geared joints tend to be **stiff and non-backdrivable** — strong, but blind to contact.
 
 ## Why robots care
 

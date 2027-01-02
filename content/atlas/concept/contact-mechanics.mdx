@@ -16,12 +16,12 @@ seeAlso:
   - coulomb-friction
   - grasp-planning
   - physics-engine
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Contact mechanics (Wikipedia)'
+  - title: 'Wikipedia: Contact mechanics'
     url: 'https://en.wikipedia.org/wiki/Contact_mechanics'
-  - title: 'Contact dynamics in robotics'
-    url: 'https://en.wikipedia.org/wiki/Contact_dynamics'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 laymanExplanation: >-
   Contact mechanics is the study of what happens when two things touch — how they push on each other, deform,
   grip, and slip. It's central to grasping and walking, and famously hard to predict, which is why robots
@@ -61,7 +61,7 @@ Contact makes a robot's dynamics **stiff and discontinuous** — the properties 
 - **Rigid-body idealization breaks down.** Real bodies deform; treating them as perfectly rigid creates ambiguous or unstable contact forces.
 - **Impacts.** Collisions involve huge forces over tiny times, hard to resolve numerically.
 
-This is exactly why [physics engines](/atlas/concept/physics-engine) are judged mostly on their **contact handling**, and why contact is the primary source of the **sim-to-real gap**: idealized contact models don't match messy reality.
+This is exactly why [physics engines](/atlas/concept/physics-engine) are judged mostly on their **contact handling**, and why contact is a big part of the **sim-to-real gap**: idealized contact models don't match messy reality.
 
 ## Where it decides success
 

@@ -4,9 +4,8 @@ slug: time-of-flight-sensor
 bucket: concept
 category: sensors
 summary: >-
-  A time-of-flight sensor measures distance by timing how long light takes to bounce back —
-  the compact ranging tech behind depth cameras, phone face-unlock, and short-range robot
-  obstacle detection.
+  A time-of-flight sensor measures distance by timing how long light takes to
+  bounce back. Small robots, drones and some phones use it.
 difficulty: 2
 tags:
   - sensors
@@ -18,7 +17,7 @@ seeAlso:
   - ultrasonic-sensor
   - structured-light
   - event-camera
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Time-of-flight camera (Wikipedia)'
     url: 'https://en.wikipedia.org/wiki/Time-of-flight_camera'
@@ -28,8 +27,8 @@ laymanExplanation: >-
   A time-of-flight sensor sends out a pulse of light and measures how long it takes to come back.
   Since light travels at a known speed, that time tells it the distance to whatever it hit.
 technicalDefinition: >-
-  A time-of-flight sensor computes distance from the round-trip travel time (or phase shift) of
-  emitted light reflecting off a target, distance = c × time / 2.
+  A time-of-flight sensor measures distance by timing how long light takes to
+  bounce back. Small robots, drones and some phones use it.
 quizQuestion:
   q: A time-of-flight sensor computes distance from…
   options:
@@ -42,7 +41,7 @@ quizQuestion:
     It times the round trip of emitted light; since light speed is known, distance = c × time / 2.
 ---
 
-The most direct way to measure distance is to bounce something off a target and time the echo. Do it with **light** and you have a **time-of-flight (ToF) sensor** — the compact ranging technology now inside phones, depth cameras, and small robots.
+The most direct way to measure distance is to bounce something off a target and time the echo. Do it with **light** and you have a **time-of-flight (ToF) sensor** — a small, cheap way to measure distance, used in some phones, depth cameras and small robots.
 
 ## How it works
 
@@ -66,7 +65,7 @@ Cheaper single-point ToF sensors time a pulse; ToF *cameras* measure the **phase
 
 ## Where you'll see it
 
-Phone face-unlock and portrait-mode depth, [depth cameras](/atlas/concept/depth-sensor) (Microsoft's Azure Kinect DK is ToF; Intel's RealSense D400 cameras use active stereo instead), drone altitude and obstacle sensing, robot vacuum cliff/obstacle detection, and gesture interfaces. Its appeal is being **tiny, solid-state, and fast** — a whole depth camera on a chip.
+Camera focus and depth on some phones (Apple's Face ID works differently, by projecting dots), [depth cameras](/atlas/concept/depth-sensor) (Microsoft's Azure Kinect DK is ToF; Intel's RealSense D400 cameras use active stereo instead), drone altitude and obstacle sensing, robot vacuum cliff/obstacle detection, and gesture interfaces. Its appeal is being **tiny, solid-state, and fast** — a whole depth camera on a chip.
 
 ## The limits
 

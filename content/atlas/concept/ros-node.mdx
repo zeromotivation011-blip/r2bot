@@ -4,9 +4,9 @@ slug: ros-node
 bucket: concept
 category: control
 summary: >-
-  A ROS node is a single program that does one job in a robot's software — a camera driver, a
-  planner, a controller — and talks to the others over topics and services. Nodes are the
-  building blocks of every ROS robot.
+  A ROS node is one part of a robot's software that does one job, such as
+  reading a camera or planning a path. Nodes talk to each other, and together
+  they run the robot.
 difficulty: 2
 tags:
   - software
@@ -17,19 +17,18 @@ seeAlso:
   - ros2-topics
   - publish-subscribe
   - ros-service
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ROS 2 concepts — Nodes'
-    url: 'https://docs.ros.org/'
-  - title: 'Understanding ROS 2 nodes'
-    url: 'https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes.html'
+  - title: 'ROS 2: understanding nodes'
+    url: 'https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html'
 laymanExplanation: >-
   A ROS node is one small program with one job. A robot's software is built from many nodes — one
   reads the camera, one plans the path, one drives the motors — each talking to the others through
   shared channels.
 technicalDefinition: >-
-  A ROS node is a process that performs computation and communicates with other nodes via topics,
-  services, actions, and parameters within a ROS graph.
+  A ROS node is one part of a robot's software that does one job, such as
+  reading a camera or planning a path. Nodes talk to each other, and together
+  they run the robot.
 quizQuestion:
   q: A ROS node is best described as…
   options:
@@ -47,7 +46,7 @@ Open up the software of any [ROS](/atlas/concept/ros2) robot and you'll find it 
 
 ## What it is
 
-A ROS node is a **single program that does one job**: one node reads the camera, another runs [SLAM](/atlas/concept/slam), another plans a path, another drives the wheels, another watches for e-stops. Each runs as its own process, and together they form the robot's software. This "many small programs" design is deliberate — it's what makes robot software modular, debuggable, and reusable.
+A ROS node is a **part of the software that does one job**: one node reads the camera, another runs [SLAM](/atlas/concept/slam), another plans a path, another drives the wheels, another watches for e-stops. Often each runs as its own program (several can also share one), and together they form the robot's software. This "many small programs" design is deliberate — it's what makes robot software modular, debuggable, and reusable.
 
 ```diagram
 { "type": "flow", "title": "Nodes cooperate through the ROS graph", "nodes": ["Camera node", "Perception node", "Planner node", "Motor node"], "caption": "Each node does one thing and passes results to the next over topics and services. Swap or restart any single node without rebuilding the whole robot." }

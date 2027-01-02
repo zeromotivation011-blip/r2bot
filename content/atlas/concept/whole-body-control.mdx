@@ -18,12 +18,12 @@ seeAlso:
   - quadruped-locomotion
   - equations-of-motion
   - formation-control
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Whole-body control (survey)'
-    url: 'https://en.wikipedia.org/wiki/Humanoid_robot'
-  - title: 'Sentis & Khatib — Whole-body control framework'
-    url: 'https://en.wikipedia.org/wiki/Humanoid_robot'
+  - title: 'Kuindersma et al.: planning and control for the Atlas humanoid (2016)'
+    url: 'https://www.cs.cmu.edu/~cga/z/Kuindersma_AURO_2016.pdf'
+  - title: 'Kuindersma et al.: a fast controller for walking robots'
+    url: 'https://arxiv.org/pdf/1311.1839'
 laymanExplanation: >-
   Whole-body control moves all of a robot's joints together to do several things at once — stay
   balanced, reach for something, keep its feet planted — instead of controlling one limb at a time.
@@ -65,7 +65,7 @@ Whole-body controllers typically pose each control cycle as a **prioritized opti
 
 ## Where you'll see it
 
-The balance and manipulation controllers on humanoids (Atlas, Digit, Optimus) and on advanced [quadrupeds](/atlas/concept/quadruped-locomotion) that must locomote *and* manipulate. It's what lets these robots do multiple things fluidly — walk while carrying, catch themselves ([push recovery](/atlas/concept/push-recovery)) while reaching, step onto uneven ground while staying upright.
+The balance and arm controllers on humanoids such as Atlas, and on advanced [quadrupeds](/atlas/concept/quadruped-locomotion) that must locomote *and* manipulate. It's what lets these robots do multiple things fluidly — walk while carrying, catch themselves ([push recovery](/atlas/concept/push-recovery)) while reaching, step onto uneven ground while staying upright.
 
 ## Why it matters
 
