@@ -51,12 +51,12 @@ export function CommandGame({ lang }: { lang: 'en' | 'hi' }) {
           const here = c === `${bot.x},${bot.y}`
           const goal = c === `${GOAL.x},${GOAL.y}`
           return (
-            <div key={c} className={`flex aspect-square items-center justify-center rounded-lg ${WALLS.includes(c) ? 'bg-slate-500' : 'bg-[#0b1426]'} ${goal ? 'ring-2 ring-amber-500' : ''}`}>
+            <div key={c} className={`flex aspect-square items-center justify-center rounded-lg ${WALLS.includes(c) ? 'bg-slate-500' : 'bg-[#FFFFFF]'} ${goal ? 'ring-2 ring-amber-500' : ''}`}>
               {here ? (
                 <svg viewBox="0 0 40 40" className="h-3/4 w-3/4 transition-transform" style={{ transform: `rotate(${bot.dir * 90}deg)` }} aria-hidden="true">
-                  <rect x="7" y="9" width="26" height="24" rx="7" fill={bot.hit ? '#ef4444' : '#22c7de'} /><circle cx="15" cy="17" r="3" fill="#fff" /><circle cx="25" cy="17" r="3" fill="#fff" /><path d="M20 1l6 7H14z" fill="#FC6818" />
+                  <rect x="7" y="9" width="26" height="24" rx="7" fill={bot.hit ? '#D01212' : '#137482'} /><circle cx="15" cy="17" r="3" fill="#fff" /><circle cx="25" cy="17" r="3" fill="#fff" /><path d="M20 1l6 7H14z" fill="var(--amber)" />
                 </svg>
-              ) : goal ? <svg viewBox="0 0 40 40" className="h-3/4 w-3/4" aria-hidden="true"><path d="M12 36V5l18 8-18 8" fill="#FC6818" stroke="#e8edf5" strokeWidth="2.500" /></svg> : null}
+              ) : goal ? <svg viewBox="0 0 40 40" className="h-3/4 w-3/4" aria-hidden="true"><path d="M12 36V5l18 8-18 8" fill="var(--amber)" stroke="#e8edf5" strokeWidth="2.500" /></svg> : null}
             </div>
           )
         })}

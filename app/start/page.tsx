@@ -94,7 +94,7 @@ export default function StartPage() {
             className={
               p.primary
                 ? 'rounded-2xl border border-amber-500/50 bg-amber-500/[0.07] p-6 md:col-span-2'
-                : 'rounded-2xl border border-white/10 bg-white/[0.02] p-6'
+                : 'rounded-2xl border border-white/10 bg-[var(--surface-1)] p-6'
             }
           >
             <div className="text-3xl"><Flat t={p.emoji} /></div>

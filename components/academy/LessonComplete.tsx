@@ -137,7 +137,7 @@ export function LessonComplete({
         .lc-overlay {
           position: fixed; inset: 0; z-index: 200;
           display: grid; place-items: center;
-          background: radial-gradient(circle at 50% 30%, rgba(16,185,129,0.15), rgba(15,10,30,0.95));
+          background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.15), #FFFFFF);
           backdrop-filter: blur(8px);
           padding: 18px;
           animation: lc-fade 0.3s ease-out;
@@ -146,22 +146,22 @@ export function LessonComplete({
         .lc-close {
           position: absolute; top: 18px; right: 22px;
           width: 40px; height: 40px;
-          background: rgba(255,255,255,0.08);
-          color: #fff;
-          border: 1px solid rgba(255,255,255,0.15);
+          background: rgba(18, 23, 30, 0.048);
+          color: #12171E;
+          border: 1px solid rgba(18, 23, 30, 0.135);
           border-radius: 50%;
           font-size: 22px; font-weight: 900;
           cursor: pointer;
         }
         .lc-card {
-          background: linear-gradient(135deg, rgba(26,16,64,0.95), rgba(15,10,30,0.95));
-          border: 1px solid rgba(124,58,237,0.4);
+          background: linear-gradient(135deg, #FFFFFF, #FFFFFF);
+          border: 1px solid rgba(124, 58, 237, 0.4);
           border-radius: 24px;
           padding: clamp(26px, 4vw, 48px);
           max-width: 520px;
           width: 100%;
           text-align: center;
-          color: #f4f4f5;
+          color: #12171E;
           animation: lc-pop 0.45s cubic-bezier(.22,.61,.36,1);
         }
         @keyframes lc-pop {
@@ -171,11 +171,11 @@ export function LessonComplete({
         .lc-h1 {
           font-size: clamp(28px, 5vw, 42px);
           font-weight: 900;
-          color: #fde047;
-          text-shadow: 0 0 30px rgba(253,224,71,0.5);
+          color: #78670A;
+          text-shadow: none;
           margin: 0 0 6px;
         }
-        .lc-subtitle { color: #c4b5fd; margin: 0 0 20px; font-size: 15px; }
+        .lc-subtitle { color: #6B47F0; margin: 0 0 20px; font-size: 15px; }
         .lc-xp {
           display: flex; align-items: baseline; justify-content: center;
           gap: 6px; margin-bottom: 4px;
@@ -188,12 +188,12 @@ export function LessonComplete({
           background-clip: text;
         }
         .lc-xp-label {
-          font-size: 18px; font-weight: 800; color: #FF8A4C;
+          font-size: 18px; font-weight: 800; color: #B3470E;
         }
         .lc-xp-total { color: var(--text-2); font-size: 13px; margin: 0 0 18px; }
         .lc-skills {
-          background: rgba(16,185,129,0.08);
-          border: 1px solid rgba(16,185,129,0.25);
+          background: rgba(16, 185, 129, 0.08);
+          border: 1px solid rgba(16, 185, 129, 0.25);
           border-radius: 14px;
           padding: 14px 18px;
           margin-bottom: 18px;
@@ -201,33 +201,33 @@ export function LessonComplete({
         }
         .lc-skills-label {
           font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-          color: #10b981; font-weight: 900; margin: 0 0 8px;
+          color: #0A7753; font-weight: 900; margin: 0 0 8px;
         }
         .lc-skills ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
         .lc-skills li {
           display: flex; gap: 10px; align-items: flex-start;
-          color: #d1fae5; font-size: 14px;
+          color: #12171E; font-size: 14px;
         }
-        .lc-skills li span { color: #10b981; font-weight: 900; }
+        .lc-skills li span { color: #0A7753; font-weight: 900; }
         .lc-reward, .lc-cert {
-          background: rgba(255,138,76,0.1);
-          border: 1px solid rgba(255,138,76,0.3);
+          background: rgba(255, 138, 76, 0.1);
+          border: 1px solid rgba(255, 138, 76, 0.3);
           border-radius: 14px;
           padding: 14px 18px;
           margin-bottom: 18px;
         }
         .lc-reward-label, .lc-cert-label {
           font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-          color: #FF8A4C; font-weight: 900; margin: 0 0 10px;
+          color: #B3470E; font-weight: 900; margin: 0 0 10px;
         }
         .lc-reward-card {
           display: flex; gap: 14px; align-items: center; justify-content: center;
         }
         .lc-reward-emoji { font-size: 40px; }
-        .lc-reward-name { font-size: 18px; font-weight: 900; color: #fde047; }
+        .lc-reward-name { font-size: 18px; font-weight: 900; color: #78670A; }
         .lc-cert-code {
           font-family: monospace; font-weight: 900; font-size: 16px;
-          color: #fde047; margin: 0 0 8px;
+          color: #78670A; margin: 0 0 8px;
         }
         .lc-cert-link {
           display: inline-block;
@@ -253,9 +253,9 @@ export function LessonComplete({
           color: var(--void);
         }
         .lc-secondary {
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.15);
-          color: #c4b5fd;
+          background: rgba(18, 23, 30, 0.036);
+          border: 1px solid rgba(18, 23, 30, 0.135);
+          color: #6B47F0;
         }
       `}</style>
     </div>
@@ -263,7 +263,7 @@ export function LessonComplete({
 }
 
 function ConfettiBurst() {
-  const colours = ['#FF8A4C', '#10B981', '#00E5FF', '#A56BFF', '#F97316', '#EF4444']
+  const colours = ['#B3470E', '#0A7753', '#0A737F', '#833DEF', '#AA4E0E', '#D01212']
   return (
     <div className="cf" aria-hidden>
       {Array.from({ length: 50 }).map((_, i) => (

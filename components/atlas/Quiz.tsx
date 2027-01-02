@@ -34,7 +34,7 @@ function QuestionItem({ q, index }: { q: QuizQuestion; index: number }) {
   const [picked, setPicked] = useState<number | null>(null);
   const correct = picked !== null && picked === q.answer;
   return (
-    <li className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+    <li className="rounded-xl border border-white/10 bg-[var(--surface-1)] p-4">
       <p className="m-0 mb-3 text-sm font-semibold text-white">
         <span className="mr-2 font-mono text-amber-300">{index}.</span>
         {q.q}

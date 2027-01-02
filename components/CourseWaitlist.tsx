@@ -73,11 +73,11 @@ export default function CourseWaitlist({ courseSlug, courseTitle }: { courseSlug
           <input
             type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
             placeholder="you@email.com" aria-label="Your email"
-            className="min-h-[44px] flex-1 basis-[220px] rounded-xl border border-white/20 bg-black/30 px-4 text-white placeholder:text-gray-500"
+            className="min-h-[44px] flex-1 basis-[220px] rounded-xl border border-white/20 bg-white/5 px-4 text-white placeholder:text-gray-500"
           />
           <button
             type="submit" disabled={state === 'sending'}
-            className="min-h-[44px] rounded-xl bg-amber-500 px-5 font-bold text-black disabled:opacity-60"
+            className="min-h-[44px] rounded-xl bg-amber-500 px-5 font-bold text-paper disabled:opacity-60"
           >
             {state === 'sending' ? '…' : 'Tell me when it opens'}
           </button>

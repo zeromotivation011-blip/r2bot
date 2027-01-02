@@ -83,11 +83,11 @@ export function TextBlock({ block, isCompleted, onComplete }: Props) {
         }
         .tb-lang {
           padding: 6px 12px; border-radius: 999px;
-          background: rgba(0,184,212,0.1); color: #00E5FF;
-          border: 1px solid rgba(0,184,212,0.3);
+          background: rgba(0, 184, 212, 0.1); color: #0A737F;
+          border: 1px solid rgba(0, 184, 212, 0.3);
           font-weight: 800; cursor: pointer; font-size: 12px;
         }
-        .tb-content { color: #c8d0dc; line-height: 1.65; font-size: 16px; }
+        .tb-content { color: #45505C; line-height: 1.65; font-size: 16px; }
         .tb-done {
           min-height: 48px; padding: 0 22px;
           background: linear-gradient(135deg, #10b981, #059669);
@@ -99,13 +99,13 @@ export function TextBlock({ block, isCompleted, onComplete }: Props) {
         }
         .tb-done:disabled {
           opacity: 0.5; cursor: not-allowed;
-          background: rgba(255,255,255,0.06);
+          background: rgba(18, 23, 30, 0.036);
           color: var(--text-2);
         }
       `}</style>
       <style jsx global>{`
         .prose-acad h1, .prose-acad h2, .prose-acad h3 {
-          color: #fde047; font-weight: 900;
+          color: #78670A; font-weight: 900;
           margin-top: 1.4em; margin-bottom: 0.5em;
         }
         .prose-acad h1 { font-size: 24px; }
@@ -115,23 +115,23 @@ export function TextBlock({ block, isCompleted, onComplete }: Props) {
         .prose-acad ul, .prose-acad ol { padding-left: 22px; margin: 0 0 14px; }
         .prose-acad li { margin-bottom: 4px; }
         .prose-acad code {
-          background: rgba(255,255,255,0.06);
+          background: rgba(18, 23, 30, 0.036);
           padding: 2px 6px; border-radius: 4px;
-          font-size: 13px; color: #FF8A4C;
+          font-size: 13px; color: #B3470E;
         }
         .prose-acad pre {
-          background: #0b1220;
-          border: 1px solid rgba(255,255,255,0.08);
+          background: #FFFFFF;
+          border: 1px solid rgba(18, 23, 30, 0.072);
           border-radius: 10px;
           padding: 14px; overflow-x: auto;
           font-size: 13px; line-height: 1.5;
         }
         .prose-acad blockquote {
           border-left: 3px solid #FF8A4C;
-          padding-left: 14px; color: #FFC9A8;
+          padding-left: 14px; color: #AE4B0E;
           margin: 14px 0;
         }
-        .prose-acad a { color: #00E5FF; text-decoration: underline; }
+        .prose-acad a { color: #0A737F; text-decoration: underline; }
       `}</style>
     </div>
   )

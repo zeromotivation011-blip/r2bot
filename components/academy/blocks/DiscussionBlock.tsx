@@ -161,20 +161,20 @@ export function DiscussionBlock({ block, isCompleted, onComplete }: Props) {
       <style jsx>{`
         .db { display: flex; flex-direction: column; gap: 10px; }
         .db-prompt-row { display: flex; gap: 10px; align-items: flex-start; }
-        .db-prompt { flex: 1; margin: 0; color: #fde047; font-weight: 800; font-size: 15px; line-height: 1.5; }
+        .db-prompt { flex: 1; margin: 0; color: #78670A; font-weight: 800; font-size: 15px; line-height: 1.5; }
         .db-lang {
           padding: 4px 12px; border-radius: 999px;
-          background: rgba(255,138,76,0.14);
-          color: #FF8A4C;
-          border: 1px solid rgba(255,138,76,0.3);
+          background: rgba(255, 138, 76, 0.14);
+          color: #B3470E;
+          border: 1px solid rgba(255, 138, 76, 0.3);
           font-weight: 800; font-size: 12px; cursor: pointer;
         }
         .db-textarea {
           width: 100%;
           padding: 12px 14px;
-          background: rgba(11, 18, 32, 0.6);
-          border: 2px solid rgba(255,255,255,0.1);
-          color: #f4f4f5;
+          background: #FFFFFF;
+          border: 2px solid rgba(18, 23, 30, 0.09);
+          color: #12171E;
           font-size: 15px; line-height: 1.5;
           border-radius: 10px;
           resize: vertical;
@@ -183,7 +183,7 @@ export function DiscussionBlock({ block, isCompleted, onComplete }: Props) {
         .db-textarea:focus { outline: none; border-color: #00E5FF; }
         .db-footer { display: flex; justify-content: space-between; align-items: center; }
         .db-count { font-size: 12px; color: var(--text-2); font-weight: 700; }
-        .db-count.is-ok { color: #10b981; }
+        .db-count.is-ok { color: #0A7753; }
         .db-submit {
           min-height: 44px; padding: 0 18px;
           background: linear-gradient(135deg, #00E5FF, #A56BFF);
@@ -197,13 +197,13 @@ export function DiscussionBlock({ block, isCompleted, onComplete }: Props) {
         }
         .db-your-response {
           padding: 12px 14px;
-          background: rgba(16,185,129,0.08);
-          border: 1px solid rgba(16,185,129,0.25);
+          background: rgba(16, 185, 129, 0.08);
+          border: 1px solid rgba(16, 185, 129, 0.25);
           border-radius: 10px;
-          color: #c4b5fd;
+          color: #6B47F0;
           margin: 0; line-height: 1.5;
         }
-        .db-your-response strong { color: #fde047; }
+        .db-your-response strong { color: #78670A; }
         .db-peers h4 {
           font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
           color: var(--text-2); font-weight: 800; margin: 0 0 8px;
@@ -211,8 +211,8 @@ export function DiscussionBlock({ block, isCompleted, onComplete }: Props) {
         .db-peers ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
         .db-peers li {
           padding: 12px 14px;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(18, 23, 30, 0.018);
+          border: 1px solid rgba(18, 23, 30, 0.072);
           border-radius: 10px;
         }
         .db-peer-head {
@@ -220,9 +220,9 @@ export function DiscussionBlock({ block, isCompleted, onComplete }: Props) {
           font-size: 12px; font-weight: 800;
           margin-bottom: 4px;
         }
-        .db-peer-name { color: #fde047; }
+        .db-peer-name { color: #78670A; }
         .db-peer-up { color: var(--text-2); margin-left: auto; }
-        .db-peers p { margin: 0; color: #c8d0dc; font-size: 14px; line-height: 1.5; }
+        .db-peers p { margin: 0; color: #45505C; font-size: 14px; line-height: 1.5; }
       `}</style>
     </div>
   )

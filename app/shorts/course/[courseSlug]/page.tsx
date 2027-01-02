@@ -141,7 +141,7 @@ export default async function ShortCoursePage({
       </div>
 
       {course.outcome && (
-        <section className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <section className="mt-8 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
           <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
             After this course you can
           </h2>
@@ -159,7 +159,7 @@ export default async function ShortCoursePage({
           <li key={l.slug}>
             <Link
               href={`/shorts/${l.slug}`}
-              className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-amber-500/60"
+              className="flex items-start gap-4 rounded-xl border border-white/10 bg-[var(--surface-1)] p-4 hover:border-amber-500/60"
             >
               <IconTile name={lessonIcon(l.slug)} size={48} />
               <span className="min-w-0 flex-1">

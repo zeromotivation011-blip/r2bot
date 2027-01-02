@@ -48,7 +48,7 @@ export function ResumeChatButton({ sessionId }: { sessionId: string }) {
         fontFamily: 'inherit',
         textDecoration: 'underline',
         textUnderlineOffset: 3,
-        textDecorationColor: 'rgba(0,229,255,.4)',
+        textDecorationColor: '#0A737F',
       }}
     >
       {busy ? 'Loading…' : 'Resume →'}

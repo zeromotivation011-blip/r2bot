@@ -53,15 +53,15 @@ function renderMarkdownLite(text: string): React.ReactNode {
         <pre
           key={`code-${key}`}
           style={{
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: 'rgba(18, 23, 30, 0.024)',
+            border: '1px solid rgba(18, 23, 30, 0.072)',
             borderRadius: 10,
             padding: 14,
             margin: '12px 0',
             overflowX: 'auto',
             fontSize: 13.5,
             lineHeight: 1.6,
-            color: '#a7f3d0',
+            color: '#107647',
             fontFamily:
               'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
           }}
@@ -78,7 +78,7 @@ function renderMarkdownLite(text: string): React.ReactNode {
       out.push(
         <ul
           key={`list-${key}`}
-          style={{ margin: '8px 0 8px 22px', padding: 0, color: '#d1d5db' }}
+          style={{ margin: '8px 0 8px 22px', padding: 0, color: '#45505C' }}
         >
           {listItems.map((li, i) => (
             <li key={i} style={{ marginBottom: 4, lineHeight: 1.6 }}>
@@ -121,7 +121,7 @@ function renderMarkdownLite(text: string): React.ReactNode {
           key={`p-${idx}`}
           style={{
             margin: '6px 0',
-            color: '#d1d5db',
+            color: '#45505C',
             lineHeight: 1.65,
             fontSize: 15,
           }}
@@ -149,7 +149,7 @@ function renderInline(text: string): React.ReactNode {
     const token = match[0]
     if (token.startsWith('**')) {
       parts.push(
-        <strong key={`b-${key++}`} style={{ color: '#ffffff', fontWeight: 700 }}>
+        <strong key={`b-${key++}`} style={{ color: '#12171E', fontWeight: 700 }}>
           {token.slice(2, -2)}
         </strong>,
       )
@@ -158,11 +158,11 @@ function renderInline(text: string): React.ReactNode {
         <code
           key={`c-${key++}`}
           style={{
-            background: 'rgba(255,255,255,0.06)',
+            background: 'rgba(18, 23, 30, 0.036)',
             padding: '1px 6px',
             borderRadius: 4,
             fontSize: '0.92em',
-            color: '#a7f3d0',
+            color: '#107647',
             fontFamily:
               'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
           }}
@@ -180,9 +180,9 @@ function renderInline(text: string): React.ReactNode {
 }
 
 function levelTone(level: ProjectMeta['level']): string {
-  if (level === 'beginner') return '#22d3ee'
-  if (level === 'intermediate') return '#a78bfa'
-  return '#f472b6'
+  if (level === 'beginner') return '#0A7181'
+  if (level === 'intermediate') return '#6F44F0'
+  return '#CC1172'
 }
 
 export function BuildClient({ meta, tree }: BuildClientProps) {
@@ -395,9 +395,9 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
     return (
       <main
         style={{
-          background: '#07070f',
+          background: '#F4F6F8',
           minHeight: '100vh',
-          color: '#e5e7eb',
+          color: '#12171E',
           padding: 24,
           paddingTop: 96,
           textAlign: 'center',
@@ -415,15 +415,15 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
   return (
     <main
       style={{
-        background: '#07070f',
+        background: '#F4F6F8',
         minHeight: '100vh',
-        color: '#e5e7eb',
+        color: '#12171E',
         paddingTop: 72,
       }}
     >
       <style>{`
         @keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
-        @keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.45); } 70% { box-shadow: 0 0 0 18px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+        @keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.225); } 70% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
         .build-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
         .build-pulse { animation: pulseGreen 1.4s ease-out 1; }
@@ -437,8 +437,8 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
           top: 64,
           zIndex: 30,
           backdropFilter: 'blur(8px)',
-          background: 'rgba(7,7,15,0.85)',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          background: '#F4F6F8',
+          borderBottom: '1px solid rgba(18, 23, 30, 0.054)',
         }}
       >
         <div
@@ -455,7 +455,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
           <Link
             href="/build"
             style={{
-              color: '#9ca3af',
+              color: '#5F6B78',
               textDecoration: 'none',
               fontSize: 13,
               fontWeight: 500,
@@ -469,7 +469,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               style={{
                 fontSize: 14,
                 fontWeight: 700,
-                color: '#ffffff',
+                color: '#12171E',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -483,7 +483,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               style={{
                 height: 6,
                 borderRadius: 999,
-                background: 'rgba(255,255,255,0.08)',
+                background: 'rgba(18, 23, 30, 0.048)',
                 overflow: 'hidden',
               }}
             >
@@ -499,7 +499,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             <div
               style={{
                 fontSize: 11,
-                color: '#9ca3af',
+                color: '#5F6B78',
                 marginTop: 4,
                 textAlign: 'right',
               }}
@@ -511,9 +511,9 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             style={{
               padding: '6px 12px',
               borderRadius: 999,
-              background: 'rgba(255,138,76,0.12)',
-              border: '1px solid rgba(255,138,76,0.3)',
-              color: '#FF8A4C',
+              background: 'rgba(255, 138, 76, 0.12)',
+              border: '1px solid rgba(255, 138, 76, 0.3)',
+              color: '#B3470E',
               fontSize: 13,
               fontWeight: 700,
               display: 'flex',
@@ -534,9 +534,9 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             margin: '16px auto 0',
             padding: '10px 16px',
             borderRadius: 10,
-            background: 'rgba(96,165,250,0.1)',
-            border: '1px solid rgba(96,165,250,0.3)',
-            color: '#93c5fd',
+            background: 'rgba(96, 165, 250, 0.1)',
+            border: '1px solid rgba(96, 165, 250, 0.3)',
+            color: '#1067C8',
             fontSize: 13,
             display: 'flex',
             alignItems: 'center',
@@ -551,8 +551,8 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             onClick={() => setHistoryIndex(history.length - 1)}
             style={{
               background: 'transparent',
-              border: '1px solid rgba(96,165,250,0.5)',
-              color: '#93c5fd',
+              border: '1px solid rgba(96, 165, 250, 0.5)',
+              color: '#1067C8',
               padding: '4px 10px',
               borderRadius: 8,
               fontSize: 12,
@@ -605,8 +605,8 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               disabled={historyIndex <= 0}
               style={{
                 background: 'transparent',
-                border: '1px solid rgba(255,255,255,0.12)',
-                color: historyIndex <= 0 ? '#4b5563' : '#d1d5db',
+                border: '1px solid rgba(18, 23, 30, 0.108)',
+                color: historyIndex <= 0 ? '#4b5563' : '#45505C',
                 padding: '8px 14px',
                 borderRadius: 10,
                 fontSize: 13,
@@ -621,9 +621,9 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               disabled={historyIndex >= history.length - 1}
               style={{
                 background: 'transparent',
-                border: '1px solid rgba(255,255,255,0.12)',
+                border: '1px solid rgba(18, 23, 30, 0.108)',
                 color:
-                  historyIndex >= history.length - 1 ? '#4b5563' : '#d1d5db',
+                  historyIndex >= history.length - 1 ? '#4b5563' : '#45505C',
                 padding: '8px 14px',
                 borderRadius: 10,
                 fontSize: 13,
@@ -639,8 +639,8 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             onClick={handleReset}
             style={{
               background: 'transparent',
-              border: '1px solid rgba(248,113,113,0.3)',
-              color: '#f87171',
+              border: '1px solid rgba(248, 113, 113, 0.3)',
+              color: '#D31111',
               padding: '8px 14px',
               borderRadius: 10,
               fontSize: 12,
@@ -658,22 +658,22 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             marginTop: 28,
             padding: '14px 18px',
             borderRadius: 12,
-            background: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(255,255,255,0.06)',
+            background: 'var(--surface-1)',
+            border: '1px solid rgba(18, 23, 30, 0.054)',
           }}
         >
           <summary
             style={{
               fontSize: 13,
               fontWeight: 700,
-              color: '#d1d5db',
+              color: '#45505C',
               cursor: 'pointer',
               userSelect: 'none',
             }}
           >
             <Flat t="📦" /> Parts you'll need ({meta.components.length})
           </summary>
-          <ul style={{ margin: '12px 0 0', padding: '0 0 0 18px', color: '#9ca3af', fontSize: 13 }}>
+          <ul style={{ margin: '12px 0 0', padding: '0 0 0 18px', color: '#5F6B78', fontSize: 13 }}>
             {meta.components.map((c) => (
               <li key={c.name} style={{ marginBottom: 4, lineHeight: 1.6 }}>
                 {c.name}
@@ -684,8 +684,8 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
                       fontSize: 10,
                       padding: '1px 6px',
                       borderRadius: 4,
-                      background: 'rgba(255,255,255,0.06)',
-                      color: '#9ca3af',
+                      background: 'rgba(18, 23, 30, 0.036)',
+                      color: '#5F6B78',
                       textTransform: 'uppercase',
                       letterSpacing: 0.5,
                     }}
@@ -701,7 +701,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               style={{
                 margin: '12px 0 0',
                 fontSize: 12,
-                color: '#FF8A4C',
+                color: '#B3470E',
                 lineHeight: 1.55,
               }}
             >
@@ -720,7 +720,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
           display: 'inline-flex', alignItems: 'center', gap: 8,
           padding: '12px 20px', background: '#FF8A4C', color: '#1a0f00',
           border: 'none', borderRadius: 999, fontSize: 14, fontWeight: 900,
-          cursor: 'pointer', boxShadow: '0 12px 28px rgba(255,138,76,0.4)',
+          cursor: 'pointer', boxShadow: '0 12px 28px rgba(255, 138, 76, 0.2)',
         }}
       >
         <Flat t="📸" /> Share your build →
@@ -815,7 +815,7 @@ function NodeCard({
           margin: '12px 0 6px',
           fontSize: 26,
           fontWeight: 800,
-          color: '#ffffff',
+          color: '#12171E',
           letterSpacing: -0.4,
           lineHeight: 1.2,
         }}
@@ -832,8 +832,8 @@ function NodeCard({
             marginTop: 20,
             borderRadius: 12,
             overflow: 'hidden',
-            border: '1px solid rgba(255,255,255,0.08)',
-            background: '#000',
+            border: '1px solid rgba(18, 23, 30, 0.072)',
+            background: '#F4F6F8',
           }}
         >
           <iframe
@@ -871,20 +871,20 @@ function NodeCard({
             marginTop: 18,
             padding: 16,
             borderRadius: 12,
-            background: 'rgba(96,165,250,0.08)',
-            border: '1px solid rgba(96,165,250,0.25)',
+            background: 'rgba(96, 165, 250, 0.08)',
+            border: '1px solid rgba(96, 165, 250, 0.25)',
           }}
         >
-          <p style={{ margin: 0, fontSize: 13, color: '#93c5fd', fontWeight: 600 }}>
+          <p style={{ margin: 0, fontSize: 13, color: '#1067C8', fontWeight: 600 }}>
             Question (reviewed)
           </p>
-          <p style={{ margin: '8px 0 0', color: '#d1d5db', fontSize: 14 }}>
+          <p style={{ margin: '8px 0 0', color: '#45505C', fontSize: 14 }}>
             {node.question.prompt}
           </p>
           <p
             style={{
               margin: '10px 0 0',
-              color: '#a7f3d0',
+              color: '#107647',
               fontSize: 13.5,
               lineHeight: 1.6,
             }}
@@ -1018,7 +1018,7 @@ function QuestionBlock({
           margin: '0 0 14px',
           fontSize: 16,
           fontWeight: 600,
-          color: '#ffffff',
+          color: '#12171E',
           lineHeight: 1.5,
         }}
       >
@@ -1062,7 +1062,7 @@ function QuestionBlock({
           <button
             onClick={() => onAnswer('yes')}
             disabled={disabled}
-            style={booleanCardStyle('#10b981', disabled)}
+            style={booleanCardStyle('#0A7753', disabled)}
           >
             <span style={{ fontSize: 28 }}><Flat t="👍" /></span>
             <span style={{ fontSize: 16, fontWeight: 700 }}>YES / TRUE</span>
@@ -1070,7 +1070,7 @@ function QuestionBlock({
           <button
             onClick={() => onAnswer('no')}
             disabled={disabled}
-            style={booleanCardStyle('#f87171', disabled)}
+            style={booleanCardStyle('#D31111', disabled)}
           >
             <span style={{ fontSize: 28 }}><Flat t="👎" /></span>
             <span style={{ fontSize: 16, fontWeight: 700 }}>NO / FALSE</span>
@@ -1083,7 +1083,7 @@ function QuestionBlock({
           style={{
             marginTop: 8,
             fontSize: 11,
-            color: '#6b7280',
+            color: '#5F6B78',
             textAlign: 'center',
           }}
         >
@@ -1145,7 +1145,7 @@ function QuestionBlock({
               borderRadius: 10,
               background: 'rgba(255,255,255,0.04)',
               border: `1px solid ${accent}40`,
-              color: '#a7f3d0',
+              color: '#107647',
               fontSize: 14,
               fontFamily:
                 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
@@ -1183,7 +1183,7 @@ function HintCard({
   body: string
   tone: 'amber' | 'orange'
 }) {
-  const c = tone === 'amber' ? '#FF8A4C' : '#fb923c'
+  const c = tone === 'amber' ? '#B3470E' : '#A5520D'
   return (
     <div
       className="build-fade"
@@ -1206,7 +1206,7 @@ function HintCard({
       >
         <Flat t="💡" /> {label}
       </p>
-      <p style={{ margin: '6px 0 0', color: '#e5e7eb', fontSize: 14, lineHeight: 1.55 }}>
+      <p style={{ margin: '6px 0 0', color: '#12171E', fontSize: 14, lineHeight: 1.55 }}>
         {body}
       </p>
     </div>
@@ -1224,7 +1224,7 @@ function FeedbackPanel({
   body: string
   xpEarned: number
 }) {
-  const c = tone === 'success' ? '#10b981' : '#fb923c'
+  const c = tone === 'success' ? '#0A7753' : '#A5520D'
   return (
     <div
       className="build-fade"
@@ -1254,18 +1254,18 @@ function FeedbackPanel({
             style={{
               fontSize: 12,
               fontWeight: 700,
-              color: '#FF8A4C',
+              color: '#B3470E',
               padding: '2px 8px',
               borderRadius: 999,
-              background: 'rgba(255,138,76,0.12)',
-              border: '1px solid rgba(255,138,76,0.3)',
+              background: 'rgba(255, 138, 76, 0.12)',
+              border: '1px solid rgba(255, 138, 76, 0.3)',
             }}
           >
             +{xpEarned} XP
           </span>
         )}
       </div>
-      <p style={{ margin: 0, color: '#e5e7eb', fontSize: 14.5, lineHeight: 1.6 }}>
+      <p style={{ margin: 0, color: '#12171E', fontSize: 14.5, lineHeight: 1.6 }}>
         {body}
       </p>
     </div>
@@ -1291,7 +1291,7 @@ function CompleteCelebration({ node, accent }: { node: TreeNode; accent: string 
       >
         <Flat t="🏆" />
       </div>
-      <p style={{ margin: '0 0 22px', color: '#9ca3af', fontSize: 14 }}>
+      <p style={{ margin: '0 0 22px', color: '#5F6B78', fontSize: 14 }}>
         Project complete. +{node.xp} XP awarded.
       </p>
       <div
@@ -1319,8 +1319,8 @@ function CompleteCelebration({ node, accent }: { node: TreeNode; accent: string 
             padding: '12px 22px',
             borderRadius: 10,
             background: 'transparent',
-            border: '1px solid rgba(255,255,255,0.18)',
-            color: '#d1d5db',
+            border: '1px solid rgba(18, 23, 30, 0.162)',
+            color: '#45505C',
             fontSize: 14,
             fontWeight: 700,
             cursor: 'pointer',

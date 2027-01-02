@@ -45,8 +45,8 @@ export function NewsAdminClient({ rows }: { rows: NewsRow[] }) {
       <input
         value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title or source…"
         style={{
-          width: '100%', maxWidth: 420, marginBottom: 16, background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.12)', color: '#f4f4f5', padding: '10px 14px',
+          width: '100%', maxWidth: 420, marginBottom: 16, background: 'rgba(18, 23, 30, 0.03)',
+          border: '1px solid rgba(18, 23, 30, 0.108)', color: '#12171E', padding: '10px 14px',
           borderRadius: 10, fontSize: 14, outline: 'none',
         }}
       />
@@ -65,7 +65,7 @@ export function NewsAdminClient({ rows }: { rows: NewsRow[] }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
               <div style={{ minWidth: 240, flex: 1 }}>
-                <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ color: '#f4f4f5', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
+                <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ color: '#12171E', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
                   {r.title || r.url}
                 </a>
                 <div style={{ color: 'var(--text-3)', fontSize: 11, marginTop: 2 }}>
@@ -76,7 +76,7 @@ export function NewsAdminClient({ rows }: { rows: NewsRow[] }) {
                     <textarea
                       value={draft} onChange={(e) => setDraft(e.target.value)} rows={2}
                       placeholder="Custom summary…"
-                      style={{ width: '100%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', color: '#f4f4f5', padding: 8, borderRadius: 8, fontSize: 13 }}
+                      style={{ width: '100%', background: 'rgba(18, 23, 30, 0.036)', border: '1px solid rgba(18, 23, 30, 0.135)', color: '#12171E', padding: 8, borderRadius: 8, fontSize: 13 }}
                     />
                     <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
                       <button onClick={() => { patch(r.url, { curated_summary: draft, title: r.title }); setEditing(null) }} style={btn}>Save summary</button>
@@ -105,10 +105,10 @@ export function NewsAdminClient({ rows }: { rows: NewsRow[] }) {
 }
 
 const btn: React.CSSProperties = {
-  padding: '6px 12px', background: 'rgba(255,255,255,0.08)', color: '#f4f4f5',
-  border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer',
+  padding: '6px 12px', background: 'rgba(18, 23, 30, 0.048)', color: '#12171E',
+  border: '1px solid rgba(18, 23, 30, 0.135)', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer',
 }
 const btnGhost: React.CSSProperties = {
   padding: '6px 12px', background: 'transparent', color: 'var(--text-2)',
-  border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 12, cursor: 'pointer',
+  border: '1px solid rgba(18, 23, 30, 0.09)', borderRadius: 8, fontSize: 12, cursor: 'pointer',
 }

@@ -27,7 +27,7 @@ export function AtlasLinkTooltips({
       max-width: 320px;
       padding: 12px 14px;
       border-radius: 10px;
-      background: rgba(11,37,64,.96);
+      background: rgba(18, 23, 30, 0.04);
       border: 1px solid var(--border-2);
       color: var(--mist);
       font-size: 13px;

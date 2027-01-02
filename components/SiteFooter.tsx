@@ -88,7 +88,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="mb-10 max-w-sm">
           <p className="text-2xl font-black text-white">
-            R<span className="text-[#FF8A4C]">2</span>BOT
+            R<span className="text-[#B3470E]">2</span>BOT
           </p>
           <p className="mt-2 text-sm leading-relaxed text-gray-500">
             ROBOT, decoded — for the world. From your first concept to job-ready.

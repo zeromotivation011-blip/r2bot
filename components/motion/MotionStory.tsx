@@ -66,7 +66,7 @@ export function MotionStory({ id, lang }: { id: StoryId; lang: 'en' | 'hi' }) {
   const button = ended ? t.again : on ? t.pause : t.play
   const press = () => { touched.current = true; if (ended) go(0, true); else if (still.current) go((n + 1) % 4, false); else setOn(!on) }
   return (
-    <figure ref={box} className="r2-story" aria-label={words.title}>
+    <figure ref={box} className="r2-story dark-zone" aria-label={words.title}>
       <div className="relative">
         <svg key={`${n}-${run}`} ref={svg} viewBox="0 0 640 360" className="block w-full" aria-hidden="true">{Scene()}</svg>
         <button type="button" onClick={press} className={`r2-story__play ${on ? 'is-on' : ''}`} aria-label={button}>

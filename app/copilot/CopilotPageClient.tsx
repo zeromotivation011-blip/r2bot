@@ -271,7 +271,7 @@ export function CopilotPageClient() {
         </span>
         <h1 className="mt-3 text-4xl font-black text-white sm:text-5xl">
           Your AI Robotics{' '}
-          <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
+          <span className="text-amber-500">
             Mentor
           </span>
         </h1>
@@ -311,7 +311,7 @@ export function CopilotPageClient() {
       {/* Messages */}
       <div
         ref={messagesRef}
-        className="mb-4 max-h-[58vh] min-h-[200px] overflow-y-auto rounded-2xl border border-white/10 bg-white/[0.02] p-4"
+        className="mb-4 max-h-[58vh] min-h-[200px] overflow-y-auto rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4"
       >
         {messages.length === 0 ? (
           <div className="py-10 text-center text-zinc-500">
@@ -360,7 +360,7 @@ export function CopilotPageClient() {
         <button
           type="submit"
           disabled={loading || input.trim().length === 0}
-          className="flex-1 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-3 sm:flex-none font-bold text-[#1a0f00] transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-3 sm:flex-none font-bold text-paper transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? '…' : 'Send'}
         </button>
@@ -368,7 +368,7 @@ export function CopilotPageClient() {
           type="button"
           onClick={onSaveChat}
           disabled={messages.length === 0}
-          className="rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-2xl border border-white/15 bg-[var(--surface-1)] px-4 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
           title="Save chat to .txt"
         >
           <Flat t="💾" /> Save
@@ -414,7 +414,7 @@ function AssistantBubble({ msg, onRate }: { msg: Message; onRate: (m: Message, r
   return (
     <div className="flex justify-start">
       <div className="max-w-[88%] flex-1">
-        <div className="rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-zinc-100">
+        <div className="rounded-2xl rounded-tl-md border border-white/10 bg-[var(--surface-1)] px-4 py-3 text-sm text-zinc-100">
           <div className="prose prose-invert max-w-none prose-pre:m-0 prose-pre:rounded-xl prose-code:before:hidden prose-code:after:hidden">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -503,11 +503,11 @@ function CodeBlockWithCopy({ children }: { children?: React.ReactNode }) {
   };
 
   return (
-    <div className="not-prose relative my-3 overflow-hidden rounded-xl border border-white/10 bg-[#0c0f17]">
+    <div className="not-prose relative my-3 overflow-hidden rounded-xl border border-white/10 bg-[#FFFFFF]">
       <button
         type="button"
         onClick={onCopy}
-        className="absolute right-2 top-2 z-10 rounded-md border border-white/15 bg-black/40 px-2 py-0.5 text-[10px] font-semibold text-zinc-300 hover:bg-black/60"
+        className="absolute right-2 top-2 z-10 rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-zinc-300 hover:bg-white/5"
       >
         {copied ? '✓ Copied' : 'Copy'}
       </button>
@@ -521,7 +521,7 @@ function CodeBlockWithCopy({ children }: { children?: React.ReactNode }) {
 function TypingIndicator() {
   return (
     <li className="flex justify-start">
-      <div className="rounded-2xl rounded-tl-md border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-zinc-300">
+      <div className="rounded-2xl rounded-tl-md border border-white/10 bg-[var(--surface-1)] px-4 py-2.5 text-sm text-zinc-300">
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-amber-300" />
           <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-amber-300 [animation-delay:.15s]" />

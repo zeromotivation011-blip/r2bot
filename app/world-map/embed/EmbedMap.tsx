@@ -30,7 +30,7 @@ export default function EmbedMap() {
               key={l}
               onClick={() => setLayer(l)}
               className={`text-[10px] px-2 py-1 rounded whitespace-nowrap ${
-                layer === l ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'
+                layer === l ? 'bg-amber-500 text-paper' : 'bg-gray-800 text-gray-300'
               }`}
             >{LAYER_META[l].label}</button>
           ))}
@@ -53,7 +53,7 @@ export default function EmbedMap() {
                       onMouseLeave={() => setHover(null)}
                       style={{
                         default: { fill: getLayerColor(data, layer), stroke: 'var(--text-3)', strokeWidth: 0.4, outline: 'none' },
-                        hover: { fill: '#FC6818', stroke: '#FFA878', outline: 'none' },
+                        hover: { fill: 'var(--amber)', stroke: '#B1480E', outline: 'none' },
                         pressed: { outline: 'none' },
                       }}
                     />

@@ -83,15 +83,15 @@ export function ConceptHero({
         .ch {
           margin: 14px 0 28px;
           padding: 18px;
-          background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,229,255,0.05));
-          border: 1px solid rgba(124,58,237,0.3);
+          background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(0, 229, 255, 0.05));
+          border: 1px solid rgba(124, 58, 237, 0.3);
           border-radius: 18px;
-          color: #f4f4f5;
+          color: #12171E;
         }
         .ch-hook {
           font-size: clamp(18px, 2.4vw, 22px);
           line-height: 1.45;
-          color: #fde047;
+          color: #78670A;
           font-weight: 800;
           margin: 0 0 12px;
         }
@@ -102,17 +102,17 @@ export function ConceptHero({
         .ch-badge {
           font-size: 11px; letter-spacing: 1px;
           padding: 4px 10px; border-radius: 999px;
-          background: rgba(255,255,255,0.06);
-          color: #c4b5fd;
+          background: rgba(18, 23, 30, 0.036);
+          color: #6B47F0;
           font-weight: 800;
         }
         .ch-badge-bucket {
-          background: rgba(0,229,255,0.14);
-          color: #00E5FF;
+          background: rgba(0, 229, 255, 0.14);
+          color: #0A737F;
         }
         .ch-badge-xp {
-          background: rgba(255,138,76,0.18);
-          color: #FF8A4C;
+          background: rgba(255, 138, 76, 0.18);
+          color: #B3470E;
         }
         .ch-media {
           display: grid;
@@ -127,14 +127,14 @@ export function ConceptHero({
         .ch-image {
           width: 100%; max-height: 280px; object-fit: contain;
           border-radius: 12px;
-          background: rgba(0,0,0,0.2);
+          background: rgba(18, 23, 30, 0.024);
         }
         .ch-video {
           position: relative;
           aspect-ratio: 16/9;
           border-radius: 12px;
           overflow: hidden;
-          background: #000;
+          background: #F4F6F8;
         }
         .ch-video iframe {
           width: 100%; height: 100%; border: 0;
@@ -158,12 +158,12 @@ export function ConceptHero({
           font-size: 28px;
           border-radius: 50%;
           display: grid; place-items: center;
-          box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+          box-shadow: 0 8px 30px rgba(18, 23, 30, 0.1);
         }
         .ch-video-label {
           position: absolute; left: 12px; bottom: 12px;
-          background: rgba(0,0,0,0.7);
-          color: #fff;
+          background: rgba(18, 23, 30, 0.084);
+          color: #12171E;
           font-size: 11px; font-weight: 800;
           padding: 4px 10px; border-radius: 6px;
         }

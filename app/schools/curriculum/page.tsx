@@ -105,7 +105,7 @@ export default function CurriculumPage() {
               </p>
               <a
                 href="/curriculum.pdf"
-                className="mt-3 inline-flex items-center gap-1 rounded-xl bg-amber-400 px-4 py-2 text-sm font-extrabold text-[#1a0f00] hover:scale-[1.02]"
+                className="mt-3 inline-flex items-center gap-1 rounded-xl bg-amber-400 px-4 py-2 text-sm font-extrabold text-paper hover:scale-[1.02]"
               >
                 Download PDF →
               </a>

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { DIRECTORY, DIR_TYPES } from '@/lib/robots-directory'
 
 const names = [...DIRECTORY].sort((a, b) => a.name.localeCompare(b.name))
-const sel = { padding: '10px 12px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.05)', color: '#fff', fontSize: 15, width: '100%' } as const
+const sel = { padding: '10px 12px', borderRadius: 8, border: '1px solid rgba(18, 23, 30, 0.18)', background: 'rgba(18, 23, 30, 0.03)', color: '#12171E', fontSize: 15, width: '100%' } as const
 
 export default function CompareClient() {
   const [a, setA] = useState('Unitree Go2')
@@ -22,15 +22,15 @@ export default function CompareClient() {
         <select value={b} onChange={(e) => setB(e.target.value)} aria-label="Second robot" style={sel}>{names.map((r) => <option key={r.name} value={r.name}>{r.name}</option>)}</select>
       </div>
       {ra && rb && (
-        <div style={{ borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr 1fr', background: 'rgba(255,255,255,0.06)', fontWeight: 800, color: '#fff' }}>
+        <div style={{ borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(18, 23, 30, 0.108)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr 1fr', background: 'rgba(18, 23, 30, 0.036)', fontWeight: 800, color: '#12171E' }}>
             <div style={{ padding: 12 }} /><div style={{ padding: 12 }}>{ra.name}</div><div style={{ padding: 12 }}>{rb.name}</div>
           </div>
           {rows.map(([label, f]) => (
-            <div key={label} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 1fr', borderTop: '1px solid rgba(255,255,255,0.08)', fontSize: 14 }}>
-              <div style={{ padding: 12, color: '#FC6818', fontWeight: 700 }}>{label}</div>
-              <div style={{ padding: 12, color: '#e2e8f0', lineHeight: 1.5 }}>{f(ra)}</div>
-              <div style={{ padding: 12, color: '#e2e8f0', lineHeight: 1.5 }}>{f(rb)}</div>
+            <div key={label} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 1fr', borderTop: '1px solid rgba(18, 23, 30, 0.072)', fontSize: 14 }}>
+              <div style={{ padding: 12, color: 'var(--amber)', fontWeight: 700 }}>{label}</div>
+              <div style={{ padding: 12, color: '#12171E', lineHeight: 1.5 }}>{f(ra)}</div>
+              <div style={{ padding: 12, color: '#12171E', lineHeight: 1.5 }}>{f(rb)}</div>
             </div>
           ))}
         </div>

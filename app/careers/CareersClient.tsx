@@ -5,10 +5,10 @@ import { useState } from 'react';
 type Track = 'spark' | 'wire' | 'forge' | 'edge';
 
 const ACCENT: Record<Track, string> = {
-  spark: '#00B8D4',
-  wire: '#A56BFF',
-  forge: '#00E5FF',
-  edge: '#FFB800',
+  spark: '#0B7282',
+  wire: '#833DEF',
+  forge: '#0A737F',
+  edge: '#84620B',
 };
 
 type Roadmap = {
@@ -148,7 +148,7 @@ function SalaryBar({ from, to, accent }: { from: number; to: number; accent: str
           position: 'relative',
           height: 6,
           borderRadius: 999,
-          background: 'rgba(255,255,255,.06)',
+          background: 'rgba(18, 23, 30, 0.036)',
           overflow: 'hidden',
         }}
       >
@@ -274,8 +274,8 @@ export function CareersClient() {
                 padding: '10px 18px',
                 borderRadius: 999,
                 border: `1px solid ${isActive ? ACCENT[r.key] : 'var(--border)'}`,
-                background: isActive ? `${ACCENT[r.key]}1c` : 'rgba(11,37,64,.4)',
-                color: isActive ? ACCENT[r.key] : '#C8D0DC',
+                background: isActive ? `${ACCENT[r.key]}1c` : 'rgba(18, 23, 30, 0.04)',
+                color: isActive ? ACCENT[r.key] : '#45505C',
                 fontFamily: 'inherit',
                 fontSize: 14,
                 fontWeight: isActive ? 700 : 500,
@@ -296,7 +296,7 @@ export function CareersClient() {
           padding: 'clamp(24px, 3vw, 36px)',
           borderRadius: 18,
           border: '1px solid var(--border-2)',
-          background: `linear-gradient(135deg, ${accent}10, rgba(11,37,64,.4))`,
+          background: `linear-gradient(135deg, ${accent}10, rgba(18, 23, 30, 0.04))`,
         }}
       >
         <div
@@ -314,7 +314,7 @@ export function CareersClient() {
         <h2 className="display" style={{ fontSize: 32, margin: '0 0 8px', color: 'var(--mist)' }}>
           {current.role}
         </h2>
-        <p style={{ fontSize: 16, color: '#B0B8C5', margin: '0 0 28px' }}>{current.goal}</p>
+        <p style={{ fontSize: 16, color: '#45505C', margin: '0 0 28px' }}>{current.goal}</p>
 
         <StepBlock n={1} title="Master these Atlas terms" accent={accent}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -344,7 +344,7 @@ export function CareersClient() {
                 style={{
                   padding: '8px 14px',
                   borderRadius: 12,
-                  background: 'rgba(11,37,64,.55)',
+                  background: '#FFFFFF',
                   border: '1px solid var(--border)',
                   color: 'var(--mist)',
                   fontSize: 13.5,
@@ -396,7 +396,7 @@ export function CareersClient() {
               padding: '12px 22px',
               borderRadius: 12,
               background: accent,
-              color: '#001318',
+              color: '#FFFFFF',
               fontWeight: 600,
               fontSize: 14.5,
               textDecoration: 'none',
@@ -412,7 +412,7 @@ export function CareersClient() {
               padding: '12px 22px',
               borderRadius: 12,
               border: '1px solid var(--border)',
-              color: '#C8D0DC',
+              color: '#45505C',
               fontSize: 14,
               textDecoration: 'none',
             }}

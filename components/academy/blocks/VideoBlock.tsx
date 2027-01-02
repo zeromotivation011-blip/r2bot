@@ -127,32 +127,32 @@ export function VideoBlock({ block, isCompleted, onComplete }: Props) {
 
       <style jsx>{`
         .vb { display: flex; flex-direction: column; gap: 12px; }
-        .vb-title { margin: 0; font-size: 18px; font-weight: 800; color: #fde047; }
+        .vb-title { margin: 0; font-size: 18px; font-weight: 800; color: #78670A; }
         .vb-frame {
           position: relative;
           aspect-ratio: 16 / 9;
           border-radius: 14px;
           overflow: hidden;
-          background: #000;
-          border: 1px solid rgba(255,255,255,0.1);
+          background: #F4F6F8;
+          border: 1px solid rgba(18, 23, 30, 0.09);
         }
         .vb-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
         .vb-chapters {
           list-style: none; padding: 0; margin: 0;
           display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
-          font-size: 13px; color: #c4b5fd;
+          font-size: 13px; color: #6B47F0;
         }
         .vb-chapters li {
           display: flex; gap: 8px;
           padding: 6px 10px;
-          background: rgba(255,255,255,0.04);
+          background: rgba(18, 23, 30, 0.024);
           border-radius: 6px;
         }
-        .vb-chap-time { color: #fde047; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 42px; }
+        .vb-chap-time { color: #78670A; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 42px; }
         .vb-progress {
           position: relative;
           height: 8px;
-          background: rgba(255,255,255,0.08);
+          background: rgba(18, 23, 30, 0.048);
           border-radius: 999px;
           overflow: hidden;
         }
@@ -171,9 +171,9 @@ export function VideoBlock({ block, isCompleted, onComplete }: Props) {
           min-height: 40px; padding: 0 14px;
           font-weight: 800; font-size: 13px;
           border-radius: 10px; cursor: pointer;
-          border: 1px solid rgba(255,255,255,0.15);
-          background: rgba(255,255,255,0.04);
-          color: #c4b5fd;
+          border: 1px solid rgba(18, 23, 30, 0.135);
+          background: rgba(18, 23, 30, 0.024);
+          color: #6B47F0;
         }
         .vb-skip-btn {
           background: linear-gradient(135deg, #10b981, #059669);
@@ -182,11 +182,11 @@ export function VideoBlock({ block, isCompleted, onComplete }: Props) {
         .vb-transcript {
           max-height: 280px; overflow-y: auto;
           padding: 14px;
-          background: rgba(15,18,32,0.6);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: #FFFFFF;
+          border: 1px solid rgba(18, 23, 30, 0.072);
           border-radius: 10px;
           font-size: 14px;
-          color: #c8d0dc;
+          color: #45505C;
           line-height: 1.5;
         }
         .vb-transcript p { margin: 0 0 8px; }

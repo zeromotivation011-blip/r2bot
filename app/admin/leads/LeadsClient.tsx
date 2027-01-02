@@ -83,8 +83,8 @@ export function LeadsClient({ leads }: { leads: Lead[] }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search email, name, source, course, school…"
           style={{
-            flex: 1, minWidth: 220, background: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.12)', color: '#f4f4f5',
+            flex: 1, minWidth: 220, background: 'rgba(18, 23, 30, 0.03)',
+            border: '1px solid rgba(18, 23, 30, 0.108)', color: '#12171E',
             padding: '10px 14px', borderRadius: 10, fontSize: 14, outline: 'none',
           }}
         />
@@ -99,10 +99,10 @@ export function LeadsClient({ leads }: { leads: Lead[] }) {
         </button>
       </div>
 
-      <div style={{ overflowX: 'auto', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12 }}>
+      <div style={{ overflowX: 'auto', border: '1px solid rgba(18, 23, 30, 0.09)', borderRadius: 12 }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
           <thead>
-            <tr style={{ background: 'rgba(255,255,255,0.04)', textAlign: 'left', color: 'var(--text-2)' }}>
+            <tr style={{ background: 'rgba(18, 23, 30, 0.024)', textAlign: 'left', color: 'var(--text-2)' }}>
               <th style={th}>Email</th>
               <th style={th}>Name</th>
               <th style={th}>Source</th>
@@ -119,8 +119,8 @@ export function LeadsClient({ leads }: { leads: Lead[] }) {
                 const context = describeMeta(l.meta)
                 const color = SOURCE_COLOR[l.source ?? ''] ?? 'var(--text-2)'
                 return (
-                  <tr key={l.id} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={{ ...td, color: '#f4f4f5' }}>{l.email}</td>
+                  <tr key={l.id} style={{ borderTop: '1px solid rgba(18, 23, 30, 0.054)' }}>
+                    <td style={{ ...td, color: '#12171E' }}>{l.email}</td>
                     <td style={td}>{l.name || '—'}</td>
                     <td style={td}>
                       <span style={{

@@ -144,7 +144,7 @@ export default async function NewsArticlePage({
             {a.source && dateStr && <span>·</span>}
             {dateStr && <span>{dateStr}</span>}
             <span>·</span>
-            <span style={{ color: '#FFB020', fontWeight: 600 }}>{TOPIC_LABEL[a.topic] || 'Robotics'}</span>
+            <span style={{ color: '#8F600C', fontWeight: 600 }}>{TOPIC_LABEL[a.topic] || 'Robotics'}</span>
           </div>
 
           <h1 className="display" style={{ fontSize: 'clamp(28px, 4vw, 42px)', lineHeight: 1.15, margin: '0 0 20px', color: 'var(--mist)' }}>
@@ -156,7 +156,7 @@ export default async function NewsArticlePage({
             <img
               src={a.imageUrl}
               alt=""
-              style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)', marginBottom: 26 }}
+              style={{ width: '100%', borderRadius: 16, border: '1px solid rgba(18, 23, 30, 0.072)', marginBottom: 26 }}
             />
           )}
 
@@ -171,8 +171,8 @@ export default async function NewsArticlePage({
           <section
             style={{
               borderRadius: 16,
-              border: '1px solid rgba(0,229,255,0.25)',
-              background: 'rgba(0,229,255,0.06)',
+              border: '1px solid rgba(0, 229, 255, 0.25)',
+              background: 'rgba(0, 229, 255, 0.06)',
               padding: '20px 22px',
               margin: '0 0 26px',
             }}
@@ -188,7 +188,7 @@ export default async function NewsArticlePage({
             style={{
               display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12,
               padding: '16px 18px', borderRadius: 14,
-              border: '1px solid rgba(255,255,255,0.10)', background: 'rgba(255,255,255,0.03)',
+              border: '1px solid rgba(18, 23, 30, 0.09)', background: 'var(--surface-1)',
               margin: '0 0 34px',
             }}
           >
@@ -222,7 +222,7 @@ export default async function NewsArticlePage({
                     href={`/atlas/concept/${t}`}
                     style={{
                       padding: '8px 14px', borderRadius: 999, fontSize: 14,
-                      border: '1px solid rgba(0,229,255,0.3)', background: 'rgba(0,229,255,0.08)', color: '#7Fe9f7',
+                      border: '1px solid rgba(0, 229, 255, 0.3)', background: 'rgba(0, 229, 255, 0.08)', color: '#0A7381',
                     }}
                   >
                     <Flat t="📚" /> {t.replace(/-/g, ' ')}
@@ -234,7 +234,7 @@ export default async function NewsArticlePage({
                     href="/academy"
                     style={{
                       padding: '8px 14px', borderRadius: 999, fontSize: 14,
-                      border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.08)', color: '#6ee7b7',
+                      border: '1px solid rgba(16, 185, 129, 0.3)', background: 'rgba(16, 185, 129, 0.08)', color: '#13764F',
                     }}
                   >
                     <Flat t="🎓" /> {l.replace(/-/g, ' ')}
@@ -245,7 +245,7 @@ export default async function NewsArticlePage({
           )}
 
           {others.length > 0 && (
-            <section style={{ marginTop: 44, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 26 }}>
+            <section style={{ marginTop: 44, borderTop: '1px solid rgba(18, 23, 30, 0.072)', paddingTop: 26 }}>
               <h2 className="display" style={{ fontSize: 20, color: 'var(--mist)', margin: '0 0 14px' }}>
                 More robotics news
               </h2>
@@ -257,7 +257,7 @@ export default async function NewsArticlePage({
                     className="r2-lift"
                     style={{
                       display: 'block', padding: 16, borderRadius: 14,
-                      border: '1px solid rgba(255,255,255,0.10)', background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(18, 23, 30, 0.09)', background: 'var(--surface-1)',
                     }}
                   >
                     <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>

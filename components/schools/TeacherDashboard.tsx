@@ -109,7 +109,7 @@ export function TeacherDashboard({ classCode, schoolName }: { classCode: string;
           type="button"
           onClick={downloadCsv}
           disabled={!students || students.length === 0}
-          className="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-zinc-200 hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl border border-white/15 bg-[var(--surface-1)] px-4 py-2 text-sm font-semibold text-zinc-200 hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-50"
         >
           ⬇ Download class CSV
         </button>
@@ -166,7 +166,7 @@ export function TeacherDashboard({ classCode, schoolName }: { classCode: string;
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center">
+    <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 text-center">
       <p className="m-0 font-mono text-[10px] uppercase tracking-wider text-zinc-500">{label}</p>
       <p className="mt-2 text-2xl font-black text-white">{value}</p>
     </div>

@@ -6,10 +6,10 @@ import { loadSupabaseBrowser, hasSupabaseSessionCookie } from '@/lib/supabase/la
 type Track = 'spark' | 'wire' | 'forge' | 'edge';
 
 const TRACK_COLOR: Record<Track, string> = {
-  spark: '#FFB800',
-  wire: '#3B82F6',
-  forge: '#A56BFF',
-  edge: '#EF4444',
+  spark: '#84620B',
+  wire: '#1261E2',
+  forge: '#833DEF',
+  edge: '#D01212',
 };
 
 const TRACK_TOTAL: Record<Track, number> = { spark: 6, wire: 6, forge: 4, edge: 3 };
@@ -127,7 +127,7 @@ export function ProgressBanner() {
     >
       <div
         className="container"
-        style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#E1E7EE' }}
+        style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#12171E' }}
       >
         <span aria-hidden style={{ fontSize: 17 }}>👋</span>
         <span style={{ flex: 1, minWidth: 0 }}>
@@ -154,8 +154,8 @@ export function ProgressBanner() {
             padding: '4px 10px',
             borderRadius: 999,
             border: '1px solid var(--border-2)',
-            background: 'rgba(11,37,64,.5)',
-            color: '#94A3B8',
+            background: '#FFFFFF',
+            color: '#5F6B78',
             fontSize: 12,
             cursor: 'pointer',
             fontFamily: 'inherit',

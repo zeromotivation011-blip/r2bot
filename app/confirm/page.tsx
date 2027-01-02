@@ -56,7 +56,7 @@ export default async function ConfirmPage({ searchParams }: { searchParams: Prom
           <h1 className="mt-3 text-[clamp(30px,5vw,44px)] font-black leading-tight text-white">{c.title}</h1>
           <p className="mx-auto mt-4 max-w-lg text-base text-zinc-300 sm:text-lg">{c.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/shorts" className="inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-6 font-bold text-black">
+            <Link href="/shorts" className="inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-6 font-bold text-paper">
               Start a one-minute lesson
             </Link>
             <Link href="/courses" className="inline-flex min-h-[48px] items-center rounded-xl border border-white/20 px-6 font-semibold text-white">

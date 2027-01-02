@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HI_GLOSSARY } from '@/lib/ai-robotics-hi'
+import { RobotWords } from '@/components/words/RobotWords'
+import { words } from '@/lib/words'
 import { jsonldScript } from '@/lib/seo/jsonld'
 import { HREFLANG_AI_GLOSSARY } from '@/lib/hreflang'
 
@@ -14,18 +16,12 @@ export default function HiGlossary() {
   const ld = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', inLanguage: 'hi', name: 'AI और रोबोटिक्स शब्दावली',
     hasDefinedTerm: HI_GLOSSARY.map((t) => ({ '@type': 'DefinedTerm', name: `${t.term} (${t.en})`, description: t.plain })) }
   return (
-    <main style={{ maxWidth: 760, margin: '0 auto', padding: '110px 20px 80px' }}>
+    <main id="main-content" className="r2-wrap pb-20 pt-28" lang="hi">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(ld) }} />
-      <Link href="/hi/ai-robotics" style={{ color: 'var(--text-2)', fontSize: 13 }}>← AI और रोबोटिक्स</Link>
-      <h1 style={{ fontSize: 'clamp(28px,5vw,38px)', fontWeight: 900, color: '#fff', margin: '8px 0 18px' }}>AI और रोबोटिक्स शब्दावली</h1>
-      <dl style={{ margin: 0 }}>
-        {HI_GLOSSARY.map((t) => (
-          <div key={t.en} style={{ padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-            <dt style={{ color: '#fff', fontWeight: 800 }}>{t.term} <span style={{ color: 'var(--text-2)', fontWeight: 400, fontSize: 14 }}>{t.en}</span></dt>
-            <dd style={{ color: 'var(--text-2)', margin: '4px 0 0', lineHeight: 1.9 }}>{t.plain}</dd>
-          </div>
-        ))}
-      </dl>
+      <Link href="/hi/ai-robotics" className="text-slate-400 underline underline-offset-4">AI और रोबोटिक्स</Link>
+      <h1 className="r2-display m-0 mt-3">AI और रोबोट के शब्द, तस्वीरों में</h1>
+      <p className="r2-lede !mb-8">तस्वीर देखकर शब्द पहचानिए। फिर किसी भी कार्ड को छूकर उसका मतलब देखिए।</p>
+      <RobotWords words={words('hi')} lang="hi" />
     </main>
   )
 }

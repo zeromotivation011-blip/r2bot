@@ -69,7 +69,7 @@ export function SchoolRegisterForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mt-10 grid gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+    <form onSubmit={submit} className="mt-10 grid gap-4 rounded-3xl border border-white/10 bg-[var(--surface-1)] p-6">
       {/* Honeypot: hidden from people, filled by bots; the server rejects a filled one. */}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
       <Field name="school_name" label="School Name" required />
@@ -99,7 +99,7 @@ export function SchoolRegisterForm() {
       <button
         type="submit"
         disabled={state === 'submitting'}
-        className="mt-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-7 py-3 text-base font-extrabold text-[#1a0f00] hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-7 py-3 text-base font-extrabold text-paper hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {state === 'submitting' ? 'Submitting…' : 'Register School — Free →'}
       </button>
@@ -137,7 +137,7 @@ function Select({ name, label, options, required }: { name: string; label: strin
         name={name}
         required={required}
         defaultValue=""
-        className="mt-1 w-full rounded-xl border border-white/10 bg-[#0a0f1e] px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400/60"
+        className="mt-1 w-full rounded-xl border border-white/10 bg-[#FFFFFF] px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400/60"
       >
         <option value="" disabled>
           Select…

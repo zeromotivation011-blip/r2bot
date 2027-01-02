@@ -206,21 +206,21 @@ export function CodeBlock({ block, isCompleted, onComplete }: Props) {
         .cb-header { display: flex; gap: 8px; align-items: center; }
         .cb-lang {
           font-family: monospace; font-size: 11px;
-          background: rgba(0,229,255,0.14);
-          color: #00E5FF;
+          background: rgba(0, 229, 255, 0.14);
+          color: #0A737F;
           padding: 4px 10px; border-radius: 999px;
           font-weight: 800;
         }
         .cb-lang-toggle {
           padding: 4px 10px; border-radius: 999px;
-          background: rgba(255,138,76,0.14);
-          color: #FF8A4C;
-          border: 1px solid rgba(255,138,76,0.3);
+          background: rgba(255, 138, 76, 0.14);
+          color: #B3470E;
+          border: 1px solid rgba(255, 138, 76, 0.3);
           font-weight: 800; font-size: 11px; cursor: pointer;
         }
-        .cb-instructions { color: #c8d0dc; font-size: 14px; margin: 0; }
+        .cb-instructions { color: #45505C; font-size: 14px; margin: 0; }
         .cb-editor-wrap {
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(18, 23, 30, 0.09);
           border-radius: 10px;
           overflow: hidden;
         }
@@ -235,34 +235,34 @@ export function CodeBlock({ block, isCompleted, onComplete }: Props) {
         .cb-run:disabled { opacity: 0.5; cursor: not-allowed; }
         .cb-hint-btn, .cb-solution-btn {
           min-height: 44px; padding: 0 14px;
-          background: rgba(255,138,76,0.14);
-          color: #FF8A4C;
-          border: 1px solid rgba(255,138,76,0.3);
+          background: rgba(255, 138, 76, 0.14);
+          color: #B3470E;
+          border: 1px solid rgba(255, 138, 76, 0.3);
           border-radius: 10px;
           font-weight: 800; font-size: 13px; cursor: pointer;
         }
         .cb-hints { display: flex; flex-direction: column; gap: 6px; }
         .cb-hint {
           padding: 8px 12px;
-          background: rgba(255,138,76,0.08);
-          color: #FFC9A8;
+          background: rgba(255, 138, 76, 0.08);
+          color: #AE4B0E;
           border-left: 3px solid #FF8A4C;
           border-radius: 6px;
           font-size: 13px; margin: 0;
         }
         .cb-solution {
-          background: #0b1220;
-          border: 1px solid rgba(0,229,255,0.3);
+          background: #FFFFFF;
+          border: 1px solid rgba(0, 229, 255, 0.3);
           border-radius: 10px;
           padding: 14px; overflow-x: auto;
-          font-size: 13px; color: #00E5FF;
+          font-size: 13px; color: #0A737F;
         }
         .cb-output {
-          background: #000;
-          border: 1px solid rgba(255,255,255,0.1);
+          background: #F4F6F8;
+          border: 1px solid rgba(18, 23, 30, 0.09);
           border-radius: 10px;
           padding: 12px; overflow-x: auto;
-          font-size: 12px; color: #6ee7b7;
+          font-size: 12px; color: #13764F;
           font-family: 'Menlo', 'Consolas', monospace;
           max-height: 200px; overflow-y: auto;
         }
@@ -271,8 +271,8 @@ export function CodeBlock({ block, isCompleted, onComplete }: Props) {
           padding: 8px 12px; border-radius: 8px;
           font-family: monospace; font-size: 12px;
         }
-        .cb-tests li.is-pass { background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
-        .cb-tests li.is-fail { background: rgba(249,115,22,0.12); color: #fb923c; border: 1px solid rgba(249,115,22,0.3); }
+        .cb-tests li.is-pass { background: rgba(16, 185, 129, 0.12); color: #13764F; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .cb-tests li.is-fail { background: rgba(249, 115, 22, 0.12); color: #A5520D; border: 1px solid rgba(249, 115, 22, 0.3); }
       `}</style>
     </div>
   )

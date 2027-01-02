@@ -112,7 +112,7 @@ export function PIDChallengeClient() {
         <NumInput label="Kd (derivative)" value={kd} onChange={setKd} min={0} max={5} step={0.05} />
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+      <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
         <PlotSVG samples={samples} />
       </div>
 
@@ -120,7 +120,7 @@ export function PIDChallengeClient() {
         <button
           type="button"
           onClick={onTry}
-          className="rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-2.5 text-sm font-extrabold text-[#1a0f00] hover:scale-[1.03]"
+          className="rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-2.5 text-sm font-extrabold text-paper hover:scale-[1.03]"
         >
           <Flat t="🎯" /> Try
         </button>
@@ -179,7 +179,7 @@ function NumInput({
   step: number;
 }) {
   return (
-    <label className="block rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-zinc-200">
+    <label className="block rounded-xl border border-white/10 bg-[var(--surface-1)] p-3 text-sm text-zinc-200">
       <span className="block text-[11px] uppercase tracking-wider text-zinc-400">{label}</span>
       <input
         type="range"

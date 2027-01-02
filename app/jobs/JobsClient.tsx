@@ -150,7 +150,7 @@ function FilterBar({
   setExp: (e: ExperienceBucket) => void;
 }) {
   const selectStyle: React.CSSProperties = {
-    background: 'rgba(11,37,64,.5)',
+    background: '#FFFFFF',
     border: '1px solid var(--border)',
     color: 'var(--mist)',
     padding: '10px 14px',
@@ -180,14 +180,14 @@ function FilterBar({
           display: 'inline-flex',
           padding: 3,
           borderRadius: 999,
-          background: 'rgba(11,37,64,.55)',
+          background: '#FFFFFF',
           border: '1px solid var(--border)',
         }}
       >
         {TRACK_TABS.map((t) => {
           const isActive = track === t.key;
           const accent =
-            t.key === 'any' ? '#00E5FF' : TRACK_ACCENT[t.key as JobTrack];
+            t.key === 'any' ? '#0A737F' : TRACK_ACCENT[t.key as JobTrack];
           return (
             <button
               key={t.key}
@@ -199,7 +199,7 @@ function FilterBar({
                 borderRadius: 999,
                 border: 'none',
                 background: isActive ? accent : 'transparent',
-                color: isActive ? '#001318' : '#C8D0DC',
+                color: isActive ? '#FFFFFF' : '#45505C',
                 fontSize: 12.5,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -280,7 +280,7 @@ function JobCard({ job }: { job: Job }) {
         padding: 22,
         borderRadius: 16,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.4)',
+        background: '#FFFFFF',
         display: 'flex',
         flexDirection: 'column',
         gap: 14,
@@ -306,7 +306,7 @@ function JobCard({ job }: { job: Job }) {
           >
             {job.title}
           </h3>
-          <div style={{ marginTop: 4, fontSize: 14, color: '#C8D0DC' }}>{job.company}</div>
+          <div style={{ marginTop: 4, fontSize: 14, color: '#45505C' }}>{job.company}</div>
         </div>
         <span
           style={{
@@ -348,9 +348,9 @@ function JobCard({ job }: { job: Job }) {
               style={{
                 padding: '3px 10px',
                 borderRadius: 999,
-                background: 'rgba(0,229,255,.06)',
-                border: '1px solid rgba(0,229,255,.25)',
-                color: '#C8D0DC',
+                background: 'rgba(0, 229, 255, 0.06)',
+                border: '1px solid rgba(0, 229, 255, 0.25)',
+                color: '#45505C',
                 fontSize: 11.5,
               }}
             >
@@ -402,7 +402,7 @@ function JobCard({ job }: { job: Job }) {
             padding: '8px 14px',
             borderRadius: 10,
             background: 'var(--cyan)',
-            color: '#001318',
+            color: '#FFFFFF',
             fontSize: 13,
             fontWeight: 600,
             textDecoration: 'none',
@@ -423,7 +423,7 @@ function EmptyState() {
         padding: '40px 24px',
         borderRadius: 16,
         border: '1px dashed var(--border-2)',
-        background: 'rgba(11,37,64,.2)',
+        background: 'rgba(255, 255, 255, 0.2)',
         textAlign: 'center',
         color: 'var(--muted)',
       }}

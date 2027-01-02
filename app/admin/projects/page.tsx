@@ -57,7 +57,7 @@ export default async function AdminProjectsPage() {
           >
             Pending project submissions
           </h1>
-          <p style={{ color: '#B0B8C5', fontSize: 15, lineHeight: 1.55, margin: '0 0 6px' }}>
+          <p style={{ color: '#45505C', fontSize: 15, lineHeight: 1.55, margin: '0 0 6px' }}>
             {pending.length} project{pending.length === 1 ? '' : 's'} awaiting review.
           </p>
 

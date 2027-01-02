@@ -32,7 +32,7 @@ export function SimulatorHub({ lang }: { lang: 'en' | 'hi' }) {
         <div className="pt-4"><SurpriseMe label={lang === 'hi' ? 'कोई भी एक खोलिए' : 'Surprise me'} hrefs={SIMULATORS.map((s) => `${base}/${s.id}`)} /></div>
         <div className="max-w-3xl pt-8"><WeeklyChallenge lang={lang} /></div>
         <h2 className="r2-h2 pb-4 pt-10">{t.try}</h2>
-        <div className="max-w-3xl">{lang === 'hi' ? <HindiSimulatorText><LineFollowerVisual /></HindiSimulatorText> : <LineFollowerVisual />}</div>
+        <div className="dark-zone max-w-3xl rounded-2xl bg-[#0E151E] p-3 sm:p-5">{lang === 'hi' ? <HindiSimulatorText><LineFollowerVisual /></HindiSimulatorText> : <LineFollowerVisual />}</div>
         {[EASY, NEXT, HARD].map((ids, n) => (
           <div key={t.groups[n][0]} className="pt-14">
             <h2 className="r2-h2">{t.groups[n][0]}</h2>

@@ -46,7 +46,7 @@ export default function ChallengePage() {
           <p
             style={{
               fontSize: 18,
-              color: '#B0B8C5',
+              color: '#45505C',
               maxWidth: 620,
               margin: '0 0 36px',
               lineHeight: 1.55,
@@ -83,7 +83,7 @@ export default function ChallengePage() {
               padding: '24px 26px',
               borderRadius: 16,
               border: '1px dashed var(--border-2)',
-              background: 'rgba(11,37,64,.25)',
+              background: 'rgba(255, 255, 255, 0.25)',
             }}
           >
             <div
@@ -98,7 +98,7 @@ export default function ChallengePage() {
             >
               <Flat t="🏆" /> Streak leaderboard
             </div>
-            <p style={{ margin: 0, color: '#B0B8C5', fontSize: 14, lineHeight: 1.55 }}>
+            <p style={{ margin: 0, color: '#45505C', fontSize: 14, lineHeight: 1.55 }}>
               Coming soon — climb the global streak board, compete with R2BOT learners across
               India and the world.
             </p>

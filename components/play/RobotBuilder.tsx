@@ -114,7 +114,7 @@ export function RobotBuilder() {
         ))}
       </div>
       <div className="mt-5 grid items-start gap-6 md:grid-cols-2">
-        <div className="sticky top-[72px] z-[5] -mx-2 rounded-xl bg-[#111C32] pb-2 md:top-24">
+        <div className="sticky top-[72px] z-[5] -mx-2 rounded-xl bg-[var(--surface-1)] pb-2 md:top-24">
           <div className="mx-auto w-44 md:w-full"><div key={marks ? (ok ? 'yes' : 'no') : 'idle'} className={marks ? (ok ? 'r2-built--yes' : 'r2-built--no') : ''}><RobotDrawing ref={svg} robot={robot} label={`${t.label}: ${[robot.move, robot.sense, robot.tool, robot.battery].map((x) => NAMES[x][k]).join(', ')}`} /></div></div>
           <p className="m-0 mt-2 text-center text-lg font-semibold">{title}</p>
         </div>

@@ -42,7 +42,7 @@ export function RecentlyViewedStrip() {
               flex: '0 0 240px',
               padding: '14px 16px',
               borderRadius: 12,
-              background: 'rgba(11,37,64,.35)',
+              background: '#FFFFFF',
               border: '1px solid var(--border)',
               color: 'var(--mist)',
               fontSize: 14.5,

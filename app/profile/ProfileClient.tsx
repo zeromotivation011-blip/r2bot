@@ -107,7 +107,7 @@ export default function ProfileClient() {
                 className="w-full bg-[var(--void)] border border-white/15 rounded-lg px-3 py-1.5 text-center text-white"
               />
               <div className="flex gap-1 mt-2 justify-center">
-                <button onClick={saveName} className="text-xs px-3 py-1 rounded-full bg-blue-500 text-white">Save</button>
+                <button onClick={saveName} className="text-xs px-3 py-1 rounded-full bg-blue-500 text-paper">Save</button>
                 <button onClick={() => setEditingName(false)} className="text-xs px-3 py-1 rounded-full bg-[var(--border-2)] text-zinc-300">Cancel</button>
               </div>
             </div>
@@ -221,7 +221,7 @@ function OverviewTab({ progress, mastered, kids }: {
           placeholder="e.g. By December, master 50 Atlas terms and build my first robot arm."
           className="mt-2 w-full bg-[var(--void)] border border-white/15 text-white rounded-lg p-3 focus:outline-none focus:border-blue-500"
         />
-        <button onClick={saveGoal} className="mt-2 rounded-lg bg-blue-500 text-white px-4 py-2 text-sm font-bold">Save</button>
+        <button onClick={saveGoal} className="mt-2 rounded-lg bg-blue-500 text-paper px-4 py-2 text-sm font-bold">Save</button>
       </div>
     </>
   )
@@ -243,7 +243,7 @@ function AtlasTab({ mastered }: { mastered: string[] }) {
     <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
       <p className="text-xs uppercase tracking-widest text-amber-300 font-bold">Atlas Mastered</p>
       <p className="mt-1 text-2xl font-black text-white">{mastered.length} <span className="text-zinc-500 text-base font-normal">/ 426 terms</span></p>
-      <div className="mt-3 h-2 bg-black/40 rounded-full overflow-hidden">
+      <div className="mt-3 h-2 bg-white/5 rounded-full overflow-hidden">
         <div className="h-full bg-gradient-to-r from-amber-400 to-orange-500" style={{ width: `${Math.min(100, (mastered.length / 426) * 100)}%` }} />
       </div>
       <div className="mt-5 flex flex-wrap gap-1.5">
@@ -253,7 +253,7 @@ function AtlasTab({ mastered }: { mastered: string[] }) {
           <Link key={slug} href={`/atlas/concept/${slug}`} className="text-xs bg-[var(--void)] border border-white/10 text-zinc-200 px-2.5 py-1 rounded-full hover:border-amber-400/40"><Flat t="📚" /> {slug}</Link>
         ))}
       </div>
-      <Link href="/atlas" className="mt-5 inline-block rounded-xl bg-blue-500 text-white px-4 py-2 text-sm font-bold">Keep learning →</Link>
+      <Link href="/atlas" className="mt-5 inline-block rounded-xl bg-blue-500 text-paper px-4 py-2 text-sm font-bold">Keep learning →</Link>
     </div>
   )
 }

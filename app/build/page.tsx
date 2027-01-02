@@ -74,15 +74,15 @@ const LEVEL_SUB: Record<RobotLevel, string> = {
   advanced: 'Vision, ROS2, AI — production-grade stacks.',
 }
 const LEVEL_TONE: Record<RobotLevel, string> = {
-  beginner: '#22d3ee',
-  intermediate: '#a78bfa',
-  advanced: '#f472b6',
+  beginner: '#0A7181',
+  intermediate: '#6F44F0',
+  advanced: '#CC1172',
 }
 
 function levelBadge(level: RobotLevel): { bg: string; fg: string } {
-  if (level === 'beginner') return { bg: 'rgba(34,211,238,0.15)', fg: '#22d3ee' }
-  if (level === 'intermediate') return { bg: 'rgba(167,139,250,0.15)', fg: '#a78bfa' }
-  return { bg: 'rgba(244,114,182,0.15)', fg: '#f472b6' }
+  if (level === 'beginner') return { bg: 'rgba(34,211,238,0.15)', fg: '#0A7181' }
+  if (level === 'intermediate') return { bg: 'rgba(167,139,250,0.15)', fg: '#6F44F0' }
+  return { bg: 'rgba(244,114,182,0.15)', fg: '#CC1172' }
 }
 
 function RobotCard({ p }: { p: ProjectMeta }) {
@@ -135,7 +135,7 @@ function RobotCard({ p }: { p: ProjectMeta }) {
               margin: 0,
               fontSize: 18,
               fontWeight: 700,
-              color: '#ffffff',
+              color: '#12171E',
               lineHeight: 1.25,
             }}
           >
@@ -162,8 +162,8 @@ function RobotCard({ p }: { p: ProjectMeta }) {
                   fontSize: 11,
                   padding: '3px 9px',
                   borderRadius: 999,
-                  background: 'rgba(255,255,255,0.06)',
-                  color: '#9ca3af',
+                  background: 'rgba(18, 23, 30, 0.036)',
+                  color: '#5F6B78',
                   fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.5,
@@ -175,23 +175,23 @@ function RobotCard({ p }: { p: ProjectMeta }) {
           </div>
         </div>
       </div>
-      <p style={{ margin: 0, fontSize: 13.5, color: '#9ca3af', lineHeight: 1.55 }}>
+      <p style={{ margin: 0, fontSize: 13.5, color: '#5F6B78', lineHeight: 1.55 }}>
         {p.tagline}
       </p>
       <div
         style={{
           marginTop: 18,
           paddingTop: 14,
-          borderTop: '1px solid rgba(255,255,255,0.06)',
+          borderTop: '1px solid rgba(18, 23, 30, 0.054)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           fontSize: 12,
-          color: '#9ca3af',
+          color: '#5F6B78',
         }}
       >
         <span><Flat t="⏱️" /> {p.duration_hours}h · <Flat t="⚡" /> {p.total_xp.toLocaleString()} XP</span>
-        <span style={{ color: p.color, fontWeight: 600 }}>Start building →</span>
+        <span style={{ color: "var(--text-1)", fontWeight: 600 }}>Start building</span>
       </div>
     </Link>
   )
@@ -208,7 +208,7 @@ function LevelSection({ level, projects }: { level: RobotLevel; projects: Projec
             margin: 0,
             fontSize: 22,
             fontWeight: 800,
-            color: '#ffffff',
+            color: '#12171E',
             letterSpacing: -0.3,
           }}
         >
@@ -224,7 +224,7 @@ function LevelSection({ level, projects }: { level: RobotLevel; projects: Projec
           }}
         />
       </div>
-      <p style={{ margin: '0 0 22px', color: '#9ca3af', fontSize: 14 }}>{LEVEL_SUB[level]}</p>
+      <p style={{ margin: '0 0 22px', color: '#5F6B78', fontSize: 14 }}>{LEVEL_SUB[level]}</p>
       <div
         style={{
           display: 'grid',
@@ -259,9 +259,9 @@ export default function BuildHubPage() {
       <CopilotDrawer />
       <main
         style={{
-          background: '#07070f',
+          background: '#F4F6F8',
           minHeight: '100vh',
-          color: '#e5e7eb',
+          color: '#12171E',
           paddingTop: 72,
         }}
       >
@@ -280,9 +280,9 @@ export default function BuildHubPage() {
               gap: 8,
               padding: '6px 14px',
               borderRadius: 999,
-              background: 'rgba(34,211,238,0.1)',
-              border: '1px solid rgba(34,211,238,0.3)',
-              color: '#22d3ee',
+              background: 'rgba(34, 211, 238, 0.1)',
+              border: '1px solid rgba(34, 211, 238, 0.3)',
+              color: '#0A7181',
               fontSize: 12,
               fontWeight: 600,
               letterSpacing: 0.5,
@@ -298,30 +298,21 @@ export default function BuildHubPage() {
               margin: 0,
               fontSize: 'clamp(36px, 6vw, 56px)',
               fontWeight: 900,
-              color: '#ffffff',
+              color: '#12171E',
               letterSpacing: -1.2,
               lineHeight: 1.05,
             }}
           >
             Build Real Robots.
             <br />
-            <span
-              style={{
-                background: 'linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              Step by Step.
-            </span>
+            Step by step.
           </h1>
           <p
             style={{
               maxWidth: 720,
               margin: '22px auto 0',
               fontSize: 17,
-              color: '#9ca3af',
+              color: '#5F6B78',
               lineHeight: 1.65,
             }}
           >
@@ -345,8 +336,8 @@ export default function BuildHubPage() {
               gap: 14,
               padding: '20px',
               borderRadius: 18,
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.06)',
+              background: 'var(--surface-1)',
+              border: '1px solid rgba(18, 23, 30, 0.054)',
             }}
           >
             {PILLARS.map((p) => (
@@ -357,7 +348,7 @@ export default function BuildHubPage() {
                     width: 38,
                     height: 38,
                     borderRadius: 10,
-                    background: 'rgba(255,255,255,0.06)',
+                    background: 'rgba(18, 23, 30, 0.036)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -367,10 +358,10 @@ export default function BuildHubPage() {
                   <Flat t={p.icon} />
                 </div>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#ffffff' }}>
+                  <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#12171E' }}>
                     {p.title}
                   </h4>
-                  <p style={{ margin: '4px 0 0', fontSize: 12.5, color: '#9ca3af', lineHeight: 1.55 }}>
+                  <p style={{ margin: '4px 0 0', fontSize: 12.5, color: '#5F6B78', lineHeight: 1.55 }}>
                     {p.body}
                   </p>
                 </div>

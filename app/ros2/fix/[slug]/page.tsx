@@ -63,7 +63,7 @@ function CodeBlock({ block, tone = 'default' }: { block: FixCode; tone?: 'defaul
         {block.label && <p className={`text-[11px] font-bold uppercase tracking-widest ${label}`}>{block.label}</p>}
         <CopyButtonClient code={block.code} />
       </div>
-      <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 p-4 font-mono text-[13px] leading-relaxed text-gray-100">
+      <pre className="overflow-x-auto rounded-xl border border-white/10 bg-[var(--surface-1)] p-4 font-mono text-[13px] leading-relaxed text-gray-100">
         <code>{block.code}</code>
       </pre>
     </div>

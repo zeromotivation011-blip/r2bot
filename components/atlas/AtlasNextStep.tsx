@@ -65,7 +65,7 @@ export function AtlasNextStep({ topic, lesson, academy }: AtlasNextStepProps) {
           <p className="mt-1 text-sm text-gray-300">{step.body}</p>
           <Link
             href={step.href}
-            className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-5 font-bold text-black"
+            className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-5 font-bold text-paper"
           >
             {step.cta}
           </Link>

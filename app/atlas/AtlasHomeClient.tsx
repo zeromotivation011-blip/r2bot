@@ -111,10 +111,10 @@ type Mode = 'explore' | 'galaxy'
 
 // Stable bucket → color map
 const BUCKET_COLORS = [
-  '#FC6818', '#3b82f6', '#10b981', '#a855f7', '#ec4899', '#06b6d4',
-  '#ef4444', '#eab308', '#14b8a6', '#6366f1', '#84cc16', '#f97316',
-  '#0ea5e9', '#d946ef', '#22c55e', '#fb7185', '#facc15', '#0284c7',
-  '#a78bfa', '#34d399',
+  'var(--amber)', '#1261E2', '#0A7753', '#9130EE', '#C8156E', '#0B7183',
+  '#D01212', '#81650A', '#0D7368', '#5054EF', '#4B750D', '#AA4E0E',
+  '#0D719E', '#B011C8', '#147739', '#D1112D', '#7B650A', '#0D70A2',
+  '#6F44F0', '#1A7856',
 ]
 function colorFor(bucket: string, buckets: BucketSummary[]): string {
   const idx = buckets.findIndex(b => b.slug === bucket)
@@ -299,10 +299,10 @@ export default function AtlasHomeClient({
 
       <style jsx>{`
         :global(body) { background: var(--void); }
-        .container { color: #e5e7eb; }
-        .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #FF8A4C; font-weight: 800; }
-        h1 { font-size: clamp(34px, 5.5vw, 56px); font-weight: 900; color: #fff; margin: 6px 0 8px; line-height: 1.05; }
-        .sub { font-size: 17px; color: #b0b8c5; max-width: 720px; line-height: 1.5; }
+        .container { color: #12171E; }
+        .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #B3470E; font-weight: 800; }
+        h1 { font-size: clamp(34px, 5.5vw, 56px); font-weight: 900; color: #12171E; margin: 6px 0 8px; line-height: 1.05; }
+        .sub { font-size: 17px; color: #45505C; max-width: 720px; line-height: 1.5; }
         .atlas-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
         .atlas-meta { display: flex; gap: 10px; flex-wrap: wrap; max-width: 100%; }
         .atlas-searchrow { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin: 12px 0 18px; align-items: stretch; }
@@ -311,12 +311,12 @@ export default function AtlasHomeClient({
         @media (max-width: 480px) { .mode-tab { padding: 10px 12px; font-size: 13px; } }
         .mode-tab {
           padding: 10px 18px; min-height: 44px;
-          background: #181830; color: #9ca3af;
-          border: 2px solid #2a2a45; border-radius: 12px;
+          background: #FFFFFF; color: #5F6B78;
+          border: 2px solid #DDE2E8; border-radius: 12px;
           font-weight: 800; font-size: 14px; cursor: pointer;
         }
-        .mode-tab:hover { color: #FFC9A8; }
-        .mode-tab.on { background: #FC6818; color: var(--amber-ink); border-color: #FC6818; }
+        .mode-tab:hover { color: #AE4B0E; }
+        .mode-tab.on { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
       `}</style>
     </main>
   )
@@ -369,7 +369,7 @@ function ExploreMode({
           <label>Max difficulty: <strong>{difficultyMax}</strong></label>
           <input type="range" min="1" max="5" value={difficultyMax}
             onChange={e => setDifficultyMax(parseInt(e.target.value))}
-            style={{ width: '100%', accentColor: '#FC6818' }} />
+            style={{ width: '100%', accentColor: 'var(--amber)' }} />
           <div className="diff-labels">
             <span>Layman</span><span>PhD</span>
           </div>
@@ -412,36 +412,36 @@ function ExploreMode({
         @media (max-width: 920px) { .explore-grid { grid-template-columns: 1fr; } }
         .explore-side { display: flex; flex-direction: column; gap: 14px; }
         .tod-card {
-          background: linear-gradient(135deg, rgba(252,104,24,.15), rgba(124,58,237,.1));
-          border: 2px solid rgba(252,104,24,.3); border-radius: 16px;
+          background: linear-gradient(135deg, rgba(252, 104, 24, 0.15), rgba(124, 58, 237, 0.1));
+          border: 2px solid rgba(252, 104, 24, 0.3); border-radius: 16px;
           padding: 14px; cursor: pointer; transition: transform .15s;
         }
         .tod-card:hover { transform: translateY(-2px); border-color: #FF8A4C; }
-        .tod-eyebrow { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #FF8A4C; font-weight: 900; }
-        .tod-title { font-size: 18px; font-weight: 900; color: #fde047; margin-top: 4px; }
-        .tod-sub { font-size: 13px; color: #d1d5db; margin-top: 4px; line-height: 1.4; }
+        .tod-eyebrow { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #B3470E; font-weight: 900; }
+        .tod-title { font-size: 18px; font-weight: 900; color: #78670A; margin-top: 4px; }
+        .tod-sub { font-size: 13px; color: #45505C; margin-top: 4px; line-height: 1.4; }
         .random-btn {
-          min-height: 48px; background: #181830; color: #FFC9A8;
-          border: 2px solid #2a2a45; border-radius: 12px;
+          min-height: 48px; background: #FFFFFF; color: #AE4B0E;
+          border: 2px solid #DDE2E8; border-radius: 12px;
           font-weight: 800; cursor: pointer; padding: 0 16px;
         }
-        .random-btn:hover { border-color: #FC6818; color: #fff; }
-        .diff-control { background: #11112a; border: 1px solid #2a2a45; border-radius: 12px; padding: 12px; }
-        .diff-control label { font-size: 13px; color: #c4b5fd; }
-        .diff-labels { display: flex; justify-content: space-between; font-size: 10px; color: #6b7280; margin-top: 2px; }
-        .side-h { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #9ca3af; text-transform: uppercase; margin: 6px 0 8px; }
+        .random-btn:hover { border-color: var(--amber); color: #12171E; }
+        .diff-control { background: #FFFFFF; border: 1px solid #DDE2E8; border-radius: 12px; padding: 12px; }
+        .diff-control label { font-size: 13px; color: #6B47F0; }
+        .diff-labels { display: flex; justify-content: space-between; font-size: 10px; color: #5F6B78; margin-top: 2px; }
+        .side-h { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; color: #5F6B78; text-transform: uppercase; margin: 6px 0 8px; }
         .bucket-list { display: flex; flex-direction: column; gap: 4px; max-height: 420px; overflow-y: auto; padding-right: 4px; }
         .bucket-pill {
           min-height: 38px; display: flex; align-items: center; gap: 6px;
-          padding: 8px 10px; background: #11112a;
-          border: 1.5px solid #2a2a45; border-radius: 10px;
-          color: #d1d5db; font-size: 13px; font-weight: 700;
+          padding: 8px 10px; background: #FFFFFF;
+          border: 1.5px solid #DDE2E8; border-radius: 10px;
+          color: #45505C; font-size: 13px; font-weight: 700;
           cursor: pointer; text-align: left;
         }
         .bucket-pill:hover { border-color: #FF8A4C; }
-        .bucket-pill.on { color: #fff; font-weight: 800; }
-        .ct { margin-left: auto; background: #2a2a45; padding: 2px 6px; border-radius: 999px; font-size: 11px; }
-        .explore-main { min-height: 620px; background: #060611; border: 1px solid #1f1f3a; border-radius: 18px; overflow: hidden; }
+        .bucket-pill.on { color: #12171E; font-weight: 800; }
+        .ct { margin-left: auto; background: #FFFFFF; padding: 2px 6px; border-radius: 999px; font-size: 11px; }
+        .explore-main { min-height: 620px; background: #F4F6F8; border: 1px solid #DDE2E8; border-radius: 18px; overflow: hidden; }
       `}</style>
     </div>
   )
@@ -637,15 +637,15 @@ function ConceptCanvas({ nodes, buckets, onSelect, bucketFilter }: {
       {hover && (
         <div style={{
           position: 'absolute', left: pos.x + 14, top: pos.y - 30,
-          background: '#11112a', border: '1px solid #2a2a45', borderRadius: 8,
-          padding: '6px 10px', fontSize: 12, color: '#FFC9A8',
+          background: '#FFFFFF', border: '1px solid #DDE2E8', borderRadius: 8,
+          padding: '6px 10px', fontSize: 12, color: '#AE4B0E',
           pointerEvents: 'none', whiteSpace: 'nowrap', zIndex: 5,
         }}>
           <strong>{bucketEmojiFor(hover.bucket, buckets)} {hover.title}</strong>
-          <div style={{ color: '#9ca3af', fontSize: 11, marginTop: 2 }}>{hover.oneLiner || bucketLabelFor(hover.bucket, buckets)}</div>
+          <div style={{ color: '#5F6B78', fontSize: 11, marginTop: 2 }}>{hover.oneLiner || bucketLabelFor(hover.bucket, buckets)}</div>
         </div>
       )}
-      <div style={{ position: 'absolute', bottom: 12, left: 12, fontSize: 11, color: '#6b7280' }}>
+      <div style={{ position: 'absolute', bottom: 12, left: 12, fontSize: 11, color: '#5F6B78' }}>
         Scroll = zoom · Drag = pan · Click a dot
       </div>
     </div>
@@ -674,8 +674,8 @@ function MobileBucketGrid({ nodes, buckets, onSelect }: {
           <button
             onClick={() => setOpenBucket(null)}
             style={{
-              padding: '8px 12px', minHeight: 44, background: '#181830',
-              color: '#FFC9A8', border: '1px solid #2a2a45',
+              padding: '8px 12px', minHeight: 44, background: '#FFFFFF',
+              color: '#AE4B0E', border: '1px solid #DDE2E8',
               borderRadius: 10, fontWeight: 700, marginBottom: 12,
             }}
           >← All buckets</button>
@@ -686,13 +686,13 @@ function MobileBucketGrid({ nodes, buckets, onSelect }: {
                   onClick={() => onSelect(n.slug)}
                   style={{
                     width: '100%', minHeight: 56, padding: '10px 14px', textAlign: 'left',
-                    background: '#11112a', border: '1px solid #2a2a45', borderRadius: 12,
-                    color: '#FFC9A8',
+                    background: '#FFFFFF', border: '1px solid #DDE2E8', borderRadius: 12,
+                    color: '#AE4B0E',
                   }}
                 >
-                  <strong style={{ color: '#fff', fontSize: 15 }}>{n.title}</strong>
+                  <strong style={{ color: '#12171E', fontSize: 15 }}>{n.title}</strong>
                   {(n.oneLiner || summaryOf(n.slug)) && (
-                    <div style={{ fontSize: 12, color: '#9ca3af', marginTop: 2 }}>{n.oneLiner || summaryOf(n.slug).slice(0, 80)}…</div>
+                    <div style={{ fontSize: 12, color: '#5F6B78', marginTop: 2 }}>{n.oneLiner || summaryOf(n.slug).slice(0, 80)}…</div>
                   )}
                 </button>
               </li>
@@ -709,12 +709,12 @@ function MobileBucketGrid({ nodes, buckets, onSelect }: {
                 padding: 14, minHeight: 110, textAlign: 'left',
                 background: colorFor(b.slug, buckets) + '20',
                 border: '2px solid ' + colorFor(b.slug, buckets),
-                borderRadius: 16, color: '#fff', cursor: 'pointer',
+                borderRadius: 16, color: '#12171E', cursor: 'pointer',
               }}
             >
               <div style={{ fontSize: 28 }}><Flat t={b.emoji} /></div>
               <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4 }}>{b.label}</div>
-              <div style={{ fontSize: 11, color: '#d1d5db' }}>{b.count} concepts</div>
+              <div style={{ fontSize: 11, color: '#45505C' }}>{b.count} concepts</div>
             </button>
           ))}
         </div>
@@ -849,13 +849,13 @@ function TermDrawer({
                 ))}
               </div>
               {picked !== null && (
-                <p style={{ marginTop: 12, color: picked === quizQuestion.answer ? '#6ee7b7' : '#fda4af', fontWeight: 700 }}>
+                <p style={{ marginTop: 12, color: picked === quizQuestion.answer ? '#13764F' : '#D31129', fontWeight: 700 }}>
                   <Flat t={picked === quizQuestion.answer ? '✅ ' : '❌ '} />{quizQuestion.explanation}
                 </p>
               )}
             </>
           ) : detail && tab === 'quiz' ? (
-            <p style={{ color: '#6b7280', textAlign: 'center', padding: 20 }}>No quiz yet for this term.</p>
+            <p style={{ color: '#5F6B78', textAlign: 'center', padding: 20 }}>No quiz yet for this term.</p>
           ) : null}
         </div>
 
@@ -883,92 +883,92 @@ function TermDrawer({
         <style jsx>{`
           .drawer-back {
             position: fixed; inset: 0; z-index: 60;
-            background: rgba(10,10,22,.85);
+            background: #FFFFFF;
             display: flex; justify-content: flex-end;
             animation: fade .2s;
           }
           @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
           .drawer {
             width: 100%; max-width: 460px; height: 100%; overflow-y: auto;
-            background: #11112a;
-            border-left: 1px solid #2a2a45;
+            background: #FFFFFF;
+            border-left: 1px solid #DDE2E8;
             animation: slide .2s ease-out;
-            color: #e5e7eb;
+            color: #12171E;
           }
           @keyframes slide { from { transform: translateX(60px); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
           .close {
             position: absolute; top: 12px; right: 12px;
-            background: rgba(0,0,0,.5); color: #fff;
+            background: rgba(18, 23, 30, 0.06); color: #12171E;
             border: none; width: 36px; height: 36px;
             border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 2;
           }
           .dr-head { padding: 24px; padding-right: 60px; }
-          .dr-head h2 { font-size: 28px; font-weight: 900; color: #fff; margin: 6px 0 4px; }
-          .one-liner { color: #fde047; font-size: 16px; font-weight: 700; }
+          .dr-head h2 { font-size: 28px; font-weight: 900; color: #12171E; margin: 6px 0 4px; }
+          .one-liner { color: #78670A; font-size: 16px; font-weight: 700; }
           .head-meta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
           .badge {
-            font-size: 11px; color: #fde047; background: rgba(0,0,0,.4);
+            font-size: 11px; color: #78670A; background: rgba(18, 23, 30, 0.048);
             padding: 4px 10px; border-radius: 999px; font-weight: 800;
           }
           .master {
             font-size: 11px; padding: 4px 10px; border-radius: 999px;
-            background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.2);
-            color: #d1d5db; cursor: pointer; font-weight: 700;
+            background: rgba(18, 23, 30, 0.048); border: 1px solid rgba(18, 23, 30, 0.18);
+            color: #45505C; cursor: pointer; font-weight: 700;
           }
           .master.on { background: #10b981; color: white; border-color: #10b981; }
-          .tabs { display: flex; border-bottom: 1px solid #2a2a45; }
+          .tabs { display: flex; border-bottom: 1px solid #DDE2E8; }
           .tab {
             flex: 1; min-height: 48px; background: transparent;
-            border: none; color: #9ca3af; font-weight: 800; cursor: pointer;
+            border: none; color: #5F6B78; font-weight: 800; cursor: pointer;
             border-bottom: 2px solid transparent;
           }
-          .tab.on { color: #fde047; border-bottom-color: #FC6818; }
+          .tab.on { color: #78670A; border-bottom-color: var(--amber); }
           .tab-body { padding: 18px 22px; }
-          .prose { font-size: 16px; color: #FFC9A8; line-height: 1.55; }
+          .prose { font-size: 16px; color: #AE4B0E; line-height: 1.55; }
           .amber-box {
-            background: rgba(252,104,24,.1); border: 1px solid rgba(252,104,24,.3);
+            background: rgba(252, 104, 24, 0.1); border: 1px solid rgba(252, 104, 24, 0.3);
             border-radius: 12px; padding: 12px 14px; margin-top: 14px;
           }
-          .amber-h { font-size: 11px; color: #FF8A4C; font-weight: 900; letter-spacing: 1; text-transform: uppercase; margin-bottom: 4px; }
-          .amber-box p:not(.amber-h) { font-size: 14px; color: #FFC9A8; line-height: 1.5; }
+          .amber-h { font-size: 11px; color: #B3470E; font-weight: 900; letter-spacing: 1; text-transform: uppercase; margin-bottom: 4px; }
+          .amber-box p:not(.amber-h) { font-size: 14px; color: #AE4B0E; line-height: 1.5; }
           .india-box {
-            background: linear-gradient(135deg, rgba(252,104,24,.1), rgba(16,185,129,.06));
-            border: 1px solid rgba(252,104,24,.3);
+            background: linear-gradient(135deg, rgba(252, 104, 24, 0.1), rgba(16, 185, 129, 0.06));
+            border: 1px solid rgba(252, 104, 24, 0.3);
             border-radius: 12px; padding: 12px 14px; margin-top: 12px;
           }
-          .india-box p:not(.amber-h) { font-size: 14px; color: #FFC9A8; line-height: 1.5; }
+          .india-box p:not(.amber-h) { font-size: 14px; color: #AE4B0E; line-height: 1.5; }
           .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
-          .row-h { font-size: 12px; color: #9ca3af; font-weight: 700; }
+          .row-h { font-size: 12px; color: #5F6B78; font-weight: 700; }
           .chip {
             font-size: 11px; padding: 4px 10px;
-            background: #181830; color: #FFC9A8;
-            border: 1px solid #2a2a45; border-radius: 999px;
+            background: #FFFFFF; color: #AE4B0E;
+            border: 1px solid #DDE2E8; border-radius: 999px;
             text-decoration: none;
           }
-          .chip:hover { border-color: #FC6818; color: #fff; }
-          .aspect { aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; margin-top: 14px; border: 1px solid #2a2a45; }
+          .chip:hover { border-color: var(--amber); color: #12171E; }
+          .aspect { aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; margin-top: 14px; border: 1px solid #DDE2E8; }
           .aspect :global(iframe) { width: 100%; height: 100%; border: 0; }
-          .quiz-q { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+          .quiz-q { font-size: 17px; font-weight: 800; color: #12171E; margin-bottom: 12px; }
           .quiz-opt {
             min-height: 48px; padding: 10px 14px; text-align: left;
-            background: #181830; color: #FFC9A8; border: 2px solid #2a2a45;
+            background: #FFFFFF; color: #AE4B0E; border: 2px solid #DDE2E8;
             border-radius: 12px; cursor: pointer; font-weight: 700;
           }
           .quiz-opt:hover:not(:disabled) { border-color: #FF8A4C; }
-          .quiz-opt.ok  { background: rgba(16,185,129,.2); border-color: #10b981; color: #6ee7b7; }
-          .quiz-opt.bad { background: rgba(239,68,68,.2);  border-color: #ef4444; color: #fda4af; }
+          .quiz-opt.ok  { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #13764F; }
+          .quiz-opt.bad { background: rgba(239, 68, 68, 0.2);  border-color: #ef4444; color: #D31129; }
           .connections { padding: 0 22px; display: flex; flex-direction: column; gap: 10px; }
           .fact-box {
             margin: 16px 22px;
-            background: linear-gradient(135deg, rgba(252,104,24,.12), rgba(124,58,237,.08));
-            border: 1px solid rgba(252,104,24,.3);
+            background: linear-gradient(135deg, rgba(252, 104, 24, 0.12), rgba(124, 58, 237, 0.08));
+            border: 1px solid rgba(252, 104, 24, 0.3);
             border-radius: 14px; padding: 14px;
           }
-          .fact-box p { font-style: italic; color: #fde047; font-weight: 700; line-height: 1.45; }
+          .fact-box p { font-style: italic; color: #78670A; font-weight: 700; line-height: 1.45; }
           .open-full {
             display: block; text-align: center; margin: 16px 22px 24px;
             min-height: 52px; line-height: 52px;
-            background: #FC6818; color: var(--amber-ink);
+            background: var(--amber); color: var(--amber-ink);
             font-weight: 900; border-radius: 12px;
             text-decoration: none;
           }
@@ -986,15 +986,15 @@ function ConnRow({ label, nodes, buckets, onSelect }: {
 }) {
   return (
     <div>
-      <p style={{ fontSize: 11, color: '#9ca3af', fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>{label}</p>
+      <p style={{ fontSize: 11, color: '#5F6B78', fontWeight: 900, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 6 }}>{label}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
         {nodes.slice(0, 8).map(n => (
           <button
             key={n.slug}
             onClick={() => onSelect(n.slug)}
             style={{
-              fontSize: 12, background: '#181830', color: '#FFC9A8',
-              border: '1px solid #2a2a45', borderRadius: 999, padding: '4px 10px',
+              fontSize: 12, background: '#FFFFFF', color: '#AE4B0E',
+              border: '1px solid #DDE2E8', borderRadius: 999, padding: '4px 10px',
               cursor: 'pointer', fontWeight: 700,
             }}
           >{bucketEmojiFor(n.bucket, buckets)} {n.title}</button>

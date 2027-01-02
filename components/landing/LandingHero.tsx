@@ -8,7 +8,7 @@ export function LandingHero() {
     <section
       style={{
         position: 'relative',
-        background: 'radial-gradient(circle at 30% 20%, rgba(143,216,255,.06) 0%, transparent 60%), var(--void)',
+        background: 'radial-gradient(circle at 30% 20%, rgba(143, 216, 255, 0.06) 0%, transparent 60%), var(--void)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -40,9 +40,9 @@ export function LandingHero() {
             gap: 6,
             padding: '5px 12px',
             borderRadius: 999,
-            border: '1px solid rgba(252,104,24,.45)',
-            background: 'rgba(252,104,24,.08)',
-            color: '#FF8A4C',
+            border: '1px solid rgba(252, 104, 24, 0.45)',
+            background: 'rgba(252, 104, 24, 0.08)',
+            color: '#B3470E',
             fontSize: 12,
             fontWeight: 600,
             letterSpacing: '.04em',
@@ -57,7 +57,7 @@ export function LandingHero() {
           className="display"
           style={{
             margin: 0,
-            color: '#FFFFFF',
+            color: '#12171E',
             fontWeight: 900,
             lineHeight: 1.04,
             letterSpacing: '-0.02em',
@@ -92,7 +92,7 @@ export function LandingHero() {
           style={{
             margin: 0,
             maxWidth: 640,
-            color: '#A1A1AA',
+            color: '#5F6B78',
             fontSize: 'clamp(15px, 1.8vw, 18px)',
             lineHeight: 1.5,
             animation: 'r2-fade-in 600ms 160ms ease-out both',
@@ -125,7 +125,7 @@ export function LandingHero() {
               fontSize: 16,
               fontWeight: 700,
               textDecoration: 'none',
-              boxShadow: '0 10px 30px rgba(252,104,24,.35)',
+              boxShadow: '0 10px 30px rgba(252, 104, 24, 0.175)',
               transition: 'transform .15s',
             }}
           >
@@ -141,7 +141,7 @@ export function LandingHero() {
               borderRadius: 12,
               border: '1px solid var(--border-2)',
               background: 'transparent',
-              color: '#C8D0DC',
+              color: '#45505C',
               fontSize: 15,
               fontFamily: 'inherit',
               textDecoration: 'none',
@@ -156,7 +156,7 @@ export function LandingHero() {
           style={{
             margin: '14px 0 0',
             fontSize: 12.5,
-            color: '#71717A',
+            color: '#5F6B78',
             letterSpacing: '.02em',
             maxWidth: 560,
             animation: 'r2-fade-in 600ms 320ms ease-out both',
@@ -210,7 +210,7 @@ function CircuitBackdrop() {
         position: 'absolute',
         inset: 0,
         backgroundImage:
-          'linear-gradient(rgba(0,184,212,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,184,212,.06) 1px, transparent 1px)',
+          'linear-gradient(rgba(0, 184, 212, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 184, 212, 0.06) 1px, transparent 1px)',
         backgroundSize: '64px 64px',
         maskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,1) 0%, rgba(0,0,0,0.15) 70%, transparent 100%)',
         WebkitMaskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,1) 0%, rgba(0,0,0,0.15) 70%, transparent 100%)',

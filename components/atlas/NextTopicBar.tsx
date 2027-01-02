@@ -195,7 +195,7 @@ export function NextTopicBar({
         .ntb {
           position: fixed; left: 0; right: 0; bottom: 0;
           z-index: 40;
-          background: linear-gradient(180deg, rgba(11,18,32,0), rgba(11,18,32,0.95) 30%);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0), #FFFFFF 30%);
           padding: 22px 16px calc(18px + env(safe-area-inset-bottom, 0px));
           transition: transform .3s cubic-bezier(.22,.61,.36,1), opacity .25s;
           opacity: 1;
@@ -203,8 +203,8 @@ export function NextTopicBar({
         .ntb.is-hidden { transform: translateY(110%); opacity: 0; }
         .ntb-inner {
           max-width: 880px; margin: 0 auto;
-          background: rgba(11, 18, 32, 0.95);
-          border: 1px solid rgba(124,58,237,0.4);
+          background: #FFFFFF;
+          border: 1px solid rgba(124, 58, 237, 0.4);
           border-radius: 16px;
           padding: 14px 16px;
           backdrop-filter: blur(8px);
@@ -217,13 +217,13 @@ export function NextTopicBar({
           width: 44px; height: 44px; margin: -12px -12px -12px 0;
           display: inline-flex; align-items: center; justify-content: center;
           background: none; border: 0; border-radius: 10px;
-          color: #a1a1aa; font-size: 22px; line-height: 1; cursor: pointer;
+          color: #5F6B78; font-size: 22px; line-height: 1; cursor: pointer;
         }
-        .ntb-close:hover { color: #fff; background: rgba(255,255,255,0.06); }
+        .ntb-close:hover { color: #12171E; background: rgba(18, 23, 30, 0.036); }
         .ntb-eyebrow {
           margin: 0;
           font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-          color: #fde047; font-weight: 900;
+          color: #78670A; font-weight: 900;
         }
         .ntb-cards {
           display: grid;
@@ -233,23 +233,23 @@ export function NextTopicBar({
         .ntb-card {
           display: flex; gap: 10px; align-items: center;
           padding: 10px 14px;
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.1);
+          background: rgba(18, 23, 30, 0.024);
+          border: 1px solid rgba(18, 23, 30, 0.09);
           border-radius: 10px;
-          color: #f4f4f5;
+          color: #12171E;
           text-decoration: none;
           cursor: pointer;
           text-align: left;
           font: inherit;
         }
         .ntb-card:hover {
-          background: rgba(0,229,255,0.08);
-          border-color: rgba(0,229,255,0.35);
+          background: rgba(0, 229, 255, 0.08);
+          border-color: rgba(0, 229, 255, 0.35);
         }
-        .ntb-card-arrow { font-size: 16px; color: #00E5FF; }
+        .ntb-card-arrow { font-size: 16px; color: #0A737F; }
         .ntb-card-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
         .ntb-card-title {
-          font-size: 13px; font-weight: 900; color: #fff;
+          font-size: 13px; font-weight: 900; color: #12171E;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .ntb-card-sub {
@@ -257,10 +257,10 @@ export function NextTopicBar({
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .ntb-surprise {
-          background: linear-gradient(135deg, rgba(252,104,24,0.18), rgba(124,58,237,0.18));
-          border-color: rgba(252,104,24,0.4);
+          background: linear-gradient(135deg, rgba(252, 104, 24, 0.18), rgba(124, 58, 237, 0.18));
+          border-color: rgba(252, 104, 24, 0.4);
         }
-        .ntb-surprise .ntb-card-arrow { color: #FF8A4C; }
+        .ntb-surprise .ntb-card-arrow { color: #B3470E; }
 
         /* Phones: one suggestion and "Surprise me" side by side, no subtitles,
            so the bar is about a sixth of the screen instead of almost half. */

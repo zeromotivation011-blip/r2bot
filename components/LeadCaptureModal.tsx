@@ -86,7 +86,7 @@ export function LeadCaptureModal() {
       onClick={dismiss}
       style={{
         position: 'fixed', inset: 0, zIndex: 9999,
-        background: 'rgba(3,4,10,0.72)', backdropFilter: 'blur(4px)',
+        background: '#F4F6F8', backdropFilter: 'blur(4px)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
       }}
     >
@@ -94,9 +94,9 @@ export function LeadCaptureModal() {
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%', maxWidth: 440, background: 'var(--surface-1)',
-          border: '1px solid rgba(255,255,255,0.12)', borderRadius: 20,
+          border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 20,
           padding: '30px 26px', position: 'relative',
-          boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
+          boxShadow: '0 30px 80px rgba(18, 23, 30, 0.12)',
         }}
       >
         <button
@@ -113,7 +113,7 @@ export function LeadCaptureModal() {
         {status === 'ok' ? (
           <div style={{ textAlign: 'center', padding: '18px 0' }}>
             <div style={{ fontSize: 40, marginBottom: 10 }}>🎉</div>
-            <h3 style={{ color: '#fff', fontSize: 20, fontWeight: 900, margin: '0 0 6px' }}>{pending ? 'One more step' : 'You\u2019re in!'}</h3>
+            <h3 style={{ color: '#12171E', fontSize: 20, fontWeight: 900, margin: '0 0 6px' }}>{pending ? 'One more step' : 'You\u2019re in!'}</h3>
             <p style={{ color: 'var(--text-2)', fontSize: 14, margin: 0 }}>
               {pending
                 ? 'Check your inbox and click the confirmation link to finish.'
@@ -122,10 +122,10 @@ export function LeadCaptureModal() {
           </div>
         ) : (
           <>
-            <p style={{ fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: '#FF8A4C', fontWeight: 900, margin: '0 0 10px' }}>
+            <p style={{ fontSize: 11, letterSpacing: '2px', textTransform: 'uppercase', color: '#B3470E', fontWeight: 900, margin: '0 0 10px' }}>
               R2BOT · Free updates
             </p>
-            <h3 style={{ color: '#fff', fontSize: 'clamp(20px,4vw,26px)', fontWeight: 900, margin: '0 0 8px', lineHeight: 1.2 }}>
+            <h3 style={{ color: '#12171E', fontSize: 'clamp(20px,4vw,26px)', fontWeight: 900, margin: '0 0 8px', lineHeight: 1.2 }}>
               Get robotics news, projects &amp; job alerts.
             </h3>
             <p style={{ color: 'var(--text-2)', fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
@@ -154,7 +154,7 @@ export function LeadCaptureModal() {
                 {status === 'loading' ? 'Joining…' : 'Get free updates →'}
               </button>
               <p style={{ color: 'var(--text-3)', fontSize: 12, margin: 0, lineHeight: 1.5 }}>One email a week. Free. Unsubscribe any time. We never ask for your phone number and never share your email.</p>
-              {status === 'err' && <p style={{ color: '#ef4444', fontSize: 13, margin: 0 }}>{err}</p>}
+              {status === 'err' && <p style={{ color: '#D01212', fontSize: 13, margin: 0 }}>{err}</p>}
               <button
                 type="button" onClick={dismiss}
                 style={{ background: 'transparent', border: 'none', color: '#475569', fontSize: 12, cursor: 'pointer', marginTop: 2 }}
@@ -173,7 +173,7 @@ export function LeadCaptureModal() {
 }
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', background: 'rgba(255,255,255,0.06)',
-  border: '1px solid rgba(255,255,255,0.15)', color: '#f4f4f5',
+  width: '100%', background: 'rgba(18, 23, 30, 0.036)',
+  border: '1px solid rgba(18, 23, 30, 0.135)', color: '#12171E',
   padding: '12px 14px', borderRadius: 12, fontSize: 14, outline: 'none',
 }

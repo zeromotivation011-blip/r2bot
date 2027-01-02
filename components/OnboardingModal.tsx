@@ -85,7 +85,7 @@ export function OnboardingModal() {
         position: 'fixed',
         inset: 0,
         zIndex: 10001,
-        background: 'rgba(0,0,0,0.7)',
+        background: 'rgba(18, 23, 30, 0.084)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -98,11 +98,11 @@ export function OnboardingModal() {
         style={{
           width: '100%',
           maxWidth: 560,
-          background: '#0a0f1e',
+          background: '#FFFFFF',
           border: '1px solid var(--cyan)',
           borderRadius: 16,
           padding: 'clamp(20px, 3vw, 32px)',
-          boxShadow: '0 30px 80px rgba(0,184,212,.25)',
+          boxShadow: '0 30px 80px rgba(0, 184, 212, 0.125)',
           position: 'relative',
         }}
       >
@@ -116,9 +116,9 @@ export function OnboardingModal() {
             width: 32,
             height: 32,
             borderRadius: '50%',
-            background: 'rgba(255,255,255,.06)',
+            background: 'rgba(18, 23, 30, 0.036)',
             border: '1px solid var(--border-2)',
-            color: '#C8D0DC',
+            color: '#45505C',
             cursor: 'pointer',
             fontSize: 14,
             fontFamily: 'inherit',
@@ -136,7 +136,7 @@ export function OnboardingModal() {
                 flex: 1,
                 height: 4,
                 borderRadius: 999,
-                background: n <= step ? 'var(--cyan)' : 'rgba(255,255,255,.08)',
+                background: n <= step ? 'var(--cyan)' : 'rgba(18, 23, 30, 0.048)',
                 transition: 'background .2s',
               }}
             />
@@ -151,7 +151,7 @@ export function OnboardingModal() {
             <p style={{ fontSize: 17, color: 'var(--cyan-bright)', margin: '0 0 16px' }}>
               Robotics, made simple
             </p>
-            <p style={{ fontSize: 15, color: '#C8D0DC', lineHeight: 1.55, margin: '0 0 24px' }}>
+            <p style={{ fontSize: 15, color: '#45505C', lineHeight: 1.55, margin: '0 0 24px' }}>
               We'll help you find your level and give you a personalised learning path. Takes 2 minutes.
             </p>
             <button
@@ -160,7 +160,7 @@ export function OnboardingModal() {
                 padding: '12px 22px',
                 borderRadius: 10,
                 border: '1px solid var(--cyan)',
-                background: 'rgba(0,184,212,.22)',
+                background: 'rgba(0, 184, 212, 0.22)',
                 color: 'var(--cyan-bright)',
                 fontSize: 15,
                 fontWeight: 600,
@@ -188,7 +188,7 @@ export function OnboardingModal() {
                     padding: '14px 16px',
                     borderRadius: 12,
                     border: `1px solid ${bg === o.key ? 'var(--cyan)' : 'var(--border-2)'}`,
-                    background: bg === o.key ? 'rgba(0,184,212,.15)' : 'rgba(11,37,64,.4)',
+                    background: bg === o.key ? 'rgba(0,184,212,.15)' : 'rgba(18, 23, 30, 0.04)',
                     color: 'var(--mist)',
                     cursor: 'pointer',
                     fontFamily: 'inherit',
@@ -196,7 +196,7 @@ export function OnboardingModal() {
                   }}
                 >
                   <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 4 }}>{o.title}</div>
-                  <div style={{ fontSize: 13, color: '#94A3B8' }}>{o.desc}</div>
+                  <div style={{ fontSize: 13, color: '#5F6B78' }}>{o.desc}</div>
                 </button>
               ))}
             </div>
@@ -207,7 +207,7 @@ export function OnboardingModal() {
                 padding: '12px 22px',
                 borderRadius: 10,
                 border: '1px solid var(--cyan)',
-                background: bg ? 'rgba(0,184,212,.22)' : 'rgba(0,184,212,.05)',
+                background: bg ? 'rgba(0, 184, 212, 0.22)' : 'rgba(0, 184, 212, 0.05)',
                 color: 'var(--cyan-bright)',
                 fontSize: 15,
                 fontWeight: 600,
@@ -229,7 +229,7 @@ export function OnboardingModal() {
             <h2 style={{ fontFamily: 'var(--font-display), sans-serif', fontSize: 28, color: 'var(--mist)', margin: '0 0 12px', lineHeight: 1.2 }}>
               {rec.label}
             </h2>
-            <p style={{ fontSize: 15, color: '#C8D0DC', lineHeight: 1.55, margin: '0 0 22px' }}>
+            <p style={{ fontSize: 15, color: '#45505C', lineHeight: 1.55, margin: '0 0 22px' }}>
               {rec.reason}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -240,7 +240,7 @@ export function OnboardingModal() {
                   padding: '12px 22px',
                   borderRadius: 10,
                   border: '1px solid var(--cyan)',
-                  background: 'rgba(0,184,212,.22)',
+                  background: 'rgba(0, 184, 212, 0.22)',
                   color: 'var(--cyan-bright)',
                   fontSize: 15,
                   fontWeight: 600,
@@ -256,8 +256,8 @@ export function OnboardingModal() {
                   padding: '12px 18px',
                   borderRadius: 10,
                   border: '1px solid var(--border-2)',
-                  background: 'rgba(11,37,64,.5)',
-                  color: '#C8D0DC',
+                  background: '#FFFFFF',
+                  color: '#45505C',
                   fontSize: 14,
                   textDecoration: 'none',
                 }}

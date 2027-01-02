@@ -129,7 +129,7 @@ export function GalaxyMap({
       .append('circle')
       .attr('r', d => radius(d) + 8)
       .attr('fill', 'none')
-      .attr('stroke', '#FF8A4C')
+      .attr('stroke', '#B3470E')
       .attr('stroke-width', 2)
       .attr('opacity', 0.55)
       .append('animate')
@@ -145,8 +145,8 @@ export function GalaxyMap({
     nodeGroup
       .append('circle')
       .attr('r', d => radius(d))
-      .attr('fill', d => masteredSet.has(d.slug) ? '#FF8A4C' : colorFor(d.bucket))
-      .attr('stroke', d => masteredSet.has(d.slug) ? '#fde047' : 'rgba(255,255,255,0.25)')
+      .attr('fill', d => masteredSet.has(d.slug) ? '#B3470E' : colorFor(d.bucket))
+      .attr('stroke', d => masteredSet.has(d.slug) ? '#78670A' : 'rgba(255,255,255,0.25)')
       .attr('stroke-width', 1.5)
       .attr('opacity', d => {
         const hasUnmet = d.prerequisiteTerms.some(p => slugSet.has(p) && !masteredSet.has(p))
@@ -247,41 +247,41 @@ export function GalaxyMap({
         .gm-title {
           font-size: 12px; font-weight: 900;
           letter-spacing: 2px; text-transform: uppercase;
-          color: #fde047;
-          background: rgba(11,18,32,0.6);
+          color: #78670A;
+          background: #FFFFFF;
           padding: 4px 12px; border-radius: 999px;
           pointer-events: auto;
         }
         .gm-btn {
-          background: rgba(11,18,32,0.85);
-          border: 1px solid rgba(0,229,255,0.3);
-          color: #00E5FF;
+          background: #FFFFFF;
+          border: 1px solid rgba(0, 229, 255, 0.3);
+          color: #0A737F;
           padding: 6px 14px; border-radius: 999px;
           font-weight: 800; font-size: 12px;
           cursor: pointer;
           pointer-events: auto;
         }
-        .gm-btn:hover { background: rgba(0,229,255,0.12); }
+        .gm-btn:hover { background: rgba(0, 229, 255, 0.12); }
         .gm-tooltip {
           position: absolute; z-index: 3;
           max-width: 240px;
           padding: 10px 12px;
-          background: rgba(11,18,32,0.96);
-          border: 1px solid rgba(124,58,237,0.5);
+          background: #FFFFFF;
+          border: 1px solid rgba(124, 58, 237, 0.5);
           border-radius: 10px;
-          color: #f4f4f5;
+          color: #12171E;
           pointer-events: none;
           font-size: 13px;
-          box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+          box-shadow: 0 12px 30px rgba(18, 23, 30, 0.09);
         }
-        .gm-tooltip strong { color: #fde047; }
-        .gm-tooltip p { margin: 4px 0 0; color: #c4b5fd; line-height: 1.4; }
+        .gm-tooltip strong { color: #78670A; }
+        .gm-tooltip p { margin: 4px 0 0; color: #6B47F0; line-height: 1.4; }
         .gm-legend {
           position: absolute; left: 12px; right: 12px; bottom: 10px;
           margin: 0;
           display: flex; gap: 14px; flex-wrap: wrap;
-          font-size: 11px; color: #94a3b8;
-          background: rgba(11,18,32,0.7);
+          font-size: 11px; color: #5F6B78;
+          background: #FFFFFF;
           padding: 6px 10px; border-radius: 8px;
           pointer-events: none;
         }

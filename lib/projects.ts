@@ -29,10 +29,10 @@ export const TRACK_LABEL: Record<ProjectTrack, string> = {
 };
 
 export const TRACK_ACCENT: Record<ProjectTrack, string> = {
-  spark: '#00B8D4',
-  wire: '#A56BFF',
-  forge: '#00E5FF',
-  edge: '#FFB800',
+  spark: '#0A6C82',
+  wire: '#6244C9',
+  forge: '#0B7C8E',
+  edge: '#966200',
 };
 
 /** Pull the YouTube video id from any of the common URL shapes; return null if not a YouTube URL. */

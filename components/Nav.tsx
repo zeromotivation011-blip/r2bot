@@ -267,12 +267,12 @@ function AuthMenu() {
             minWidth: 220,
             background: 'var(--surface-1)', border: '1px solid var(--border)',
             borderRadius: 12, padding: 6,
-            boxShadow: '0 16px 40px rgba(0,0,0,.5)',
+            boxShadow: '0 16px 40px rgba(18, 23, 30, 0.1)',
           }}
         >
           <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--border)' }}>
-            <p style={{ color: '#fff', fontSize: 14, fontWeight: 700, margin: 0 }}>{name}</p>
-            {user.email && <p style={{ color: '#9ca3af', fontSize: 11, margin: 0 }}>{user.email}</p>}
+            <p style={{ color: '#12171E', fontSize: 14, fontWeight: 700, margin: 0 }}>{name}</p>
+            {user.email && <p style={{ color: '#5F6B78', fontSize: 11, margin: 0 }}>{user.email}</p>}
           </div>
           <a href="/profile" className="auth-menu-item" onClick={() => setOpen(false)}>👤 My Profile</a>
           <a href="/profile/settings" className="auth-menu-item" onClick={() => setOpen(false)}>⚙️ Settings</a>
@@ -287,10 +287,10 @@ function AuthMenu() {
           <style jsx>{`
             .auth-menu-item {
               display: block; padding: 9px 12px;
-              color: #e5e7eb; font-size: 13px; font-weight: 600;
+              color: #12171E; font-size: 13px; font-weight: 600;
               text-decoration: none; border-radius: 8px;
             }
-            .auth-menu-item:hover { background: var(--border-2); color: #fff; }
+            .auth-menu-item:hover { background: var(--border-2); color: #12171E; }
           `}</style>
         </div>
       )}

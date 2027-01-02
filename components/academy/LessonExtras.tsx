@@ -303,7 +303,7 @@ export function LessonDiscussion({ track, slug }: { track: string; slug: string 
       </p>
 
       {userId ? (
-        <form onSubmit={submit} className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <form onSubmit={submit} className="mt-5 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
           {replyingTo ? (
             <p className="mb-2 text-xs text-gray-400">
               Replying to a comment.{' '}
@@ -330,7 +330,7 @@ export function LessonDiscussion({ track, slug }: { track: string; slug: string 
           </div>
         </form>
       ) : (
-        <p className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-300">
+        <p className="mt-5 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 text-sm text-zinc-300">
           <Link href="/login" className="font-bold text-white hover:underline">
             Log in
           </Link>{' '}
@@ -340,7 +340,7 @@ export function LessonDiscussion({ track, slug }: { track: string; slug: string 
 
       <ul className="mt-6 space-y-4">
         {top.length === 0 ? (
-          <li className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-sm text-zinc-400">
+          <li className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 text-sm text-zinc-400">
             Be the first to comment.
           </li>
         ) : (
@@ -371,7 +371,7 @@ function CommentItem({
   const levelEmoji = xp >= 2500 ? '👑' : xp >= 1000 ? '🤖' : xp >= 500 ? '🦾' : xp >= 200 ? '🔧' : '🌱';
   const name = comment.display_name ?? `learner-${comment.user_id.slice(0, 6)}`;
   return (
-    <li className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <li className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
       <div className="flex items-center gap-2">
         <span aria-hidden>{levelEmoji}</span>
         <span className="text-sm font-bold text-white">{name}</span>
@@ -395,7 +395,7 @@ function CommentItem({
             const rEmoji = rxp >= 2500 ? '👑' : rxp >= 1000 ? '🤖' : rxp >= 500 ? '🦾' : rxp >= 200 ? '🔧' : '🌱';
             const rName = r.display_name ?? `learner-${r.user_id.slice(0, 6)}`;
             return (
-              <li key={r.id} className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
+              <li key={r.id} className="rounded-xl border border-white/5 bg-[var(--surface-1)] p-3">
                 <div className="flex items-center gap-2">
                   <span aria-hidden>{rEmoji}</span>
                   <span className="text-sm font-bold text-white">{rName}</span>

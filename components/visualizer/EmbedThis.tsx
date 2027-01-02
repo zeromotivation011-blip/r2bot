@@ -33,13 +33,13 @@ export function EmbedThis({ id, title, url }: { id: string; title: string; url: 
   }
 
   return (
-    <section className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <section className="mt-10 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
       <h2 className="text-lg font-bold text-white">Put this on your site</h2>
       <p className="mt-1 text-sm text-gray-400">
         Free to embed in a lesson page, a blog post or a school site. No account, no API key, no
         tracking of your readers. Paste this where you want it:
       </p>
-      <pre className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-3 text-[12px] leading-relaxed text-gray-300">
+      <pre className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-[var(--surface-1)] p-3 text-[12px] leading-relaxed text-gray-300">
         <code>{snippet}</code>
       </pre>
       <div className="mt-3 flex flex-wrap items-center gap-3">

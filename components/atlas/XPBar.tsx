@@ -38,21 +38,21 @@ export function XPBar({ refreshKey = 0 }: { refreshKey?: number }) {
       <style jsx>{`
         .xpbar {
           padding: 10px 14px;
-          background: linear-gradient(135deg, rgba(252,104,24,0.10), rgba(0,229,255,0.08));
-          border: 1px solid rgba(252,104,24,0.32);
+          background: linear-gradient(135deg, rgba(252, 104, 24, 0.1), rgba(0, 229, 255, 0.08));
+          border: 1px solid rgba(252, 104, 24, 0.32);
           border-radius: 14px;
           min-width: 200px;
-          color: #FFC9A8;
+          color: #AE4B0E;
         }
         .xpbar-row { display: flex; align-items: center; gap: 10px; }
         .xpbar-emoji { font-size: 26px; }
         .xpbar-text { display: flex; flex-direction: column; gap: 0; }
-        .xpbar-level { margin: 0; font-weight: 900; color: #fde047; font-size: 14px; }
-        .xpbar-xp { margin: 0; font-size: 12px; color: #c4b5fd; }
+        .xpbar-level { margin: 0; font-weight: 900; color: #78670A; font-size: 14px; }
+        .xpbar-xp { margin: 0; font-size: 12px; color: #6B47F0; }
         .xpbar-next { color: var(--text-2); }
         .xpbar-track {
           height: 6px;
-          background: rgba(255,255,255,0.08);
+          background: rgba(18, 23, 30, 0.048);
           border-radius: 999px;
           overflow: hidden;
           margin-top: 8px;

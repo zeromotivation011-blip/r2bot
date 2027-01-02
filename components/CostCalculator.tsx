@@ -51,7 +51,7 @@ export function CostCalculator({ defaults = [] }: { defaults?: string[] }) {
         <select
           value={adding}
           onChange={(e) => setAdding(e.target.value)}
-          className="flex-1 rounded-xl border border-white/15 bg-[#0a0f1e] px-3 py-2 text-sm text-white"
+          className="flex-1 rounded-xl border border-white/15 bg-[#FFFFFF] px-3 py-2 text-sm text-white"
         >
           <option value="">Select a component…</option>
           {HARDWARE_CATEGORIES.map((c) => (

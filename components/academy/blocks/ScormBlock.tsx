@@ -114,7 +114,7 @@ export function ScormBlock({ block, isCompleted, onComplete }: Props) {
       <style jsx>{`
         .sc { display: flex; flex-direction: column; gap: 8px; }
         .sc iframe {
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(18, 23, 30, 0.09);
           border-radius: 12px;
           background: #fff;
         }

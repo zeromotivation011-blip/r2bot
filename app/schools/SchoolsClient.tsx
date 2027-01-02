@@ -71,34 +71,34 @@ const FAQ = [
 
 /* ─── Sub-components ─────────────────────────────────────────────── */
 function StatCard({ n, label, tone }: { n: string; label: string; tone: 'red' | 'amber' | 'emerald' | 'cyan' }) {
-  const col = { red: '#f87171', amber: '#FF8A4C', emerald: '#34d399', cyan: '#22d3ee' }[tone]
+  const col = { red: '#D31111', amber: '#B3470E', emerald: '#1A7856', cyan: '#0A7181' }[tone]
   return (
-    <div style={{ borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)', padding: 24 }}>
+    <div style={{ borderRadius: 16, border: '1px solid rgba(18, 23, 30, 0.072)', background: 'var(--surface-1)', padding: 24 }}>
       <p style={{ fontSize: 36, fontWeight: 900, color: col, margin: 0 }}>{n}</p>
-      <p style={{ marginTop: 8, fontSize: 13, color: '#9ca3af' }}>{label}</p>
+      <p style={{ marginTop: 8, fontSize: 13, color: '#5F6B78' }}>{label}</p>
     </div>
   )
 }
 
 function FeatureCard({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
-    <div style={{ borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.025)', padding: 20 }}>
+    <div style={{ borderRadius: 16, border: '1px solid rgba(18, 23, 30, 0.072)', background: 'var(--surface-1)', padding: 20 }}>
       <div style={{ fontSize: 22, marginBottom: 8 }}>{icon}</div>
-      <h3 style={{ fontSize: 14, fontWeight: 700, color: '#fff', margin: 0 }}>{title}</h3>
-      <p style={{ marginTop: 6, fontSize: 12, color: '#9ca3af', lineHeight: 1.65 }}>{body}</p>
+      <h3 style={{ fontSize: 14, fontWeight: 700, color: '#12171E', margin: 0 }}>{title}</h3>
+      <p style={{ marginTop: 6, fontSize: 12, color: '#5F6B78', lineHeight: 1.65 }}>{body}</p>
     </div>
   )
 }
 
 function StepCard({ n, title, body, detail }: { n: number; title: string; body: string; detail: string }) {
   return (
-    <div style={{ borderRadius: 16, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.025)', padding: 20 }}>
+    <div style={{ borderRadius: 16, border: '1px solid rgba(18, 23, 30, 0.072)', background: 'var(--surface-1)', padding: 20 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-        <div style={{ flexShrink: 0, width: 36, height: 36, borderRadius: '50%', background: '#FC6818', color: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 16 }}>{n}</div>
+        <div style={{ flexShrink: 0, width: 36, height: 36, borderRadius: '50%', background: 'var(--amber)', color: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 16 }}>{n}</div>
         <div>
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: '#fff', margin: 0 }}>{title}</h3>
-          <p style={{ marginTop: 6, fontSize: 13, color: '#9ca3af', lineHeight: 1.6 }}>{body}</p>
-          <p style={{ marginTop: 8, fontSize: 12, color: '#FF8A4C', fontWeight: 500 }}>{detail}</p>
+          <h3 style={{ fontSize: 15, fontWeight: 700, color: '#12171E', margin: 0 }}>{title}</h3>
+          <p style={{ marginTop: 6, fontSize: 13, color: '#5F6B78', lineHeight: 1.6 }}>{body}</p>
+          <p style={{ marginTop: 8, fontSize: 12, color: '#B3470E', fontWeight: 500 }}>{detail}</p>
         </div>
       </div>
     </div>
@@ -108,13 +108,13 @@ function StepCard({ n, title, body, detail }: { n: number; title: string; body: 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
   return (
-    <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+    <div style={{ borderBottom: '1px solid rgba(18, 23, 30, 0.072)' }}>
       <button type="button" onClick={() => setOpen(v => !v)}
-        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', textAlign: 'left', fontSize: 14, fontWeight: 600, color: '#fff', background: 'none', border: 'none', cursor: 'pointer', gap: 16 }}>
+        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', textAlign: 'left', fontSize: 14, fontWeight: 600, color: '#12171E', background: 'none', border: 'none', cursor: 'pointer', gap: 16 }}>
         <span>{q}</span>
-        <span style={{ flexShrink: 0, color: '#FF8A4C', fontSize: 18 }}>{open ? '−' : '+'}</span>
+        <span style={{ flexShrink: 0, color: '#B3470E', fontSize: 18 }}>{open ? '−' : '+'}</span>
       </button>
-      {open && <p style={{ paddingBottom: 16, fontSize: 13, color: '#9ca3af', lineHeight: 1.7 }}>{a}</p>}
+      {open && <p style={{ paddingBottom: 16, fontSize: 13, color: '#5F6B78', lineHeight: 1.7 }}>{a}</p>}
     </div>
   )
 }
@@ -169,20 +169,20 @@ function SchoolContactForm() {
 
   if (status === 'sent') {
     return (
-      <div style={{ borderRadius: 20, border: '1px solid rgba(52,211,153,0.3)', background: 'rgba(52,211,153,0.08)', padding: 40, textAlign: 'center' }}>
+      <div style={{ borderRadius: 20, border: '1px solid rgba(52, 211, 153, 0.3)', background: 'rgba(52, 211, 153, 0.08)', padding: 40, textAlign: 'center' }}>
         <div style={{ fontSize: 40, marginBottom: 12 }}>🎉</div>
-        <h3 style={{ fontSize: 20, fontWeight: 800, color: '#fff', margin: 0 }}>Got it — thank you.</h3>
-        <p style={{ marginTop: 8, color: '#9ca3af', fontSize: 14 }}>We&apos;ve recorded your interest for {formData.schoolName || 'your school'} and will be in touch personally. School pilots are onboarded in small batches, so this may take a few days rather than a few hours.</p>
+        <h3 style={{ fontSize: 20, fontWeight: 800, color: '#12171E', margin: 0 }}>Got it — thank you.</h3>
+        <p style={{ marginTop: 8, color: '#5F6B78', fontSize: 14 }}>We&apos;ve recorded your interest for {formData.schoolName || 'your school'} and will be in touch personally. School pilots are onboarded in small batches, so this may take a few days rather than a few hours.</p>
       </div>
     )
   }
 
-  const inputStyle: React.CSSProperties = { width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: '#fff', outline: 'none', boxSizing: 'border-box' }
-  const labelStyle: React.CSSProperties = { fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 5 }
+  const inputStyle: React.CSSProperties = { width: '100%', background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.09)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: '#12171E', outline: 'none', boxSizing: 'border-box' }
+  const labelStyle: React.CSSProperties = { fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 5 }
 
   return (
-    <form onSubmit={handleSubmit} style={{ borderRadius: 20, border: '1px solid rgba(255,138,76,0.15)', background: 'rgba(255,255,255,0.02)', padding: 32 }}>
-      <h3 style={{ fontSize: 20, fontWeight: 800, color: '#fff', marginTop: 0, marginBottom: 24 }}>Get your school started</h3>
+    <form onSubmit={handleSubmit} style={{ borderRadius: 20, border: '1px solid rgba(255, 138, 76, 0.15)', background: 'var(--surface-1)', padding: 32 }}>
+      <h3 style={{ fontSize: 20, fontWeight: 800, color: '#12171E', marginTop: 0, marginBottom: 24 }}>Get your school started</h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
         <label style={{ gridColumn: '1 / -1' }}>
           <span style={labelStyle}>School name *</span>
@@ -219,11 +219,11 @@ function SchoolContactForm() {
         </label>
       </div>
       <button type="submit" disabled={status === 'sending'}
-        style={{ marginTop: 20, width: '100%', background: '#FC6818', color: '#000', padding: '13px 24px', borderRadius: 12, fontWeight: 700, fontSize: 15, border: 'none', cursor: status === 'sending' ? 'not-allowed' : 'pointer', opacity: status === 'sending' ? 0.7 : 1 }}>
+        style={{ marginTop: 20, width: '100%', background: 'var(--amber)', color: '#000', padding: '13px 24px', borderRadius: 12, fontWeight: 700, fontSize: 15, border: 'none', cursor: status === 'sending' ? 'not-allowed' : 'pointer', opacity: status === 'sending' ? 0.7 : 1 }}>
         {status === 'sending' ? 'Sending…' : 'Request your school pilot →'}
       </button>
       {error && (
-        <p role="alert" style={{ marginTop: 12, marginBottom: 0, fontSize: 13, color: '#f87171', textAlign: 'center' }}>
+        <p role="alert" style={{ marginTop: 12, marginBottom: 0, fontSize: 13, color: '#D31111', textAlign: 'center' }}>
           {error}
         </p>
       )}
@@ -237,12 +237,12 @@ function SchoolContactForm() {
 /* ─── Main export ────────────────────────────────────────────────── */
 export function SchoolsClient() {
   return (
-    <main style={{ background: '#07070f', color: '#fff', minHeight: '100vh' }}>
+    <main style={{ background: '#F4F6F8', color: '#12171E', minHeight: '100vh' }}>
 
       {/* HERO */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', padding: '80px 24px 64px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', padding: '80px 24px 64px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 100, border: '1px solid rgba(255,138,76,0.3)', background: 'rgba(255,138,76,0.08)', padding: '4px 14px', fontSize: 12, color: '#FF8A4C', fontWeight: 600 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 100, border: '1px solid rgba(255, 138, 76, 0.3)', background: 'rgba(255, 138, 76, 0.08)', padding: '4px 14px', fontSize: 12, color: '#B3470E', fontWeight: 600 }}>
             🏫 R2BOT for Schools
           </span>
           <h1 style={{ marginTop: 20, fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900, lineHeight: 1.08, maxWidth: 800 }}>
@@ -252,24 +252,24 @@ export function SchoolsClient() {
               No lab. No kits. No setup.
             </span>
           </h1>
-          <p style={{ marginTop: 16, fontSize: 17, color: '#9ca3af', maxWidth: 640, lineHeight: 1.7 }}>
+          <p style={{ marginTop: 16, fontSize: 17, color: '#5F6B78', maxWidth: 640, lineHeight: 1.7 }}>
             A free robotics platform built for the classroom — not the robotics club. Browser-native, with curriculum alignment tables for CBSE &amp; NEP 2020 schools.
           </p>
           <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href="#contact" style={{ background: '#FC6818', color: '#000', padding: '12px 24px', borderRadius: 12, fontWeight: 700, fontSize: 15, textDecoration: 'none' }}>
+            <a href="#contact" style={{ background: 'var(--amber)', color: '#000', padding: '12px 24px', borderRadius: 12, fontWeight: 700, fontSize: 15, textDecoration: 'none' }}>
               Get Your School Started →
             </a>
-            <Link href="/schools/teacher" style={{ border: '1px solid var(--text-3)', background: 'rgba(255,255,255,0.03)', color: '#fff', padding: '12px 24px', borderRadius: 12, fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
+            <Link href="/schools/teacher" style={{ border: '1px solid var(--text-3)', background: 'var(--surface-1)', color: '#12171E', padding: '12px 24px', borderRadius: 12, fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
               Teacher Dashboard
             </Link>
-            <Link href="/schools/simulate" style={{ border: '1px solid rgba(255,138,76,0.25)', background: 'rgba(255,138,76,0.08)', color: '#FF8A4C', padding: '12px 24px', borderRadius: 12, fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
+            <Link href="/schools/simulate" style={{ border: '1px solid rgba(255, 138, 76, 0.25)', background: 'rgba(255, 138, 76, 0.08)', color: '#B3470E', padding: '12px 24px', borderRadius: 12, fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
               Try Simulator →
             </Link>
           </div>
           <div style={{ marginTop: 18, display: 'flex', flexWrap: 'wrap', gap: 16 }}>
             {['Free for every school', 'CBSE & NEP 2020 alignment table', 'Works on any browser', 'No hardware needed', 'Auto-graded missions'].map(b => (
-              <span key={b} style={{ fontSize: 12, color: '#6b7280', display: 'flex', alignItems: 'center', gap: 4 }}>
-                <span style={{ color: '#10b981' }}>✓</span> {b}
+              <span key={b} style={{ fontSize: 12, color: '#5F6B78', display: 'flex', alignItems: 'center', gap: 4 }}>
+                <span style={{ color: '#0A7753' }}>✓</span> {b}
               </span>
             ))}
           </div>
@@ -277,10 +277,10 @@ export function SchoolsClient() {
       </section>
 
       {/* STATS */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', background: 'rgba(255,255,255,0.01)', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', background: 'rgba(18, 23, 30, 0.006)', padding: '56px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>Why classrooms need a no-hardware option</h2>
-          <p style={{ color: '#9ca3af', marginBottom: 28, fontSize: 14 }}>Most students read about robots in a textbook and never touch one. We&apos;re changing that.</p>
+          <p style={{ color: '#5F6B78', marginBottom: 28, fontSize: 14 }}>Most students read about robots in a textbook and never touch one. We&apos;re changing that.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
             {STATS.map(s => <StatCard key={s.n} {...s} />)}
           </div>
@@ -288,10 +288,10 @@ export function SchoolsClient() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', padding: '56px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>How it works</h2>
-          <p style={{ color: '#9ca3af', marginBottom: 28, fontSize: 14 }}>From registration to first robot in under 48 hours.</p>
+          <p style={{ color: '#5F6B78', marginBottom: 28, fontSize: 14 }}>From registration to first robot in under 48 hours.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
             {HOW_IT_WORKS.map(s => <StepCard key={s.n} {...s} />)}
           </div>
@@ -299,11 +299,11 @@ export function SchoolsClient() {
       </section>
 
       {/* TEACHER FEATURES */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', background: 'rgba(255,255,255,0.01)', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', background: 'rgba(18, 23, 30, 0.006)', padding: '56px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,138,76,0.08)', border: '1px solid rgba(255,138,76,0.2)', borderRadius: 100, padding: '3px 12px', fontSize: 12, color: '#FF8A4C', marginBottom: 12 }}>👩‍🏫 For Teachers</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255, 138, 76, 0.08)', border: '1px solid rgba(255, 138, 76, 0.2)', borderRadius: 100, padding: '3px 12px', fontSize: 12, color: '#B3470E', marginBottom: 12 }}>👩‍🏫 For Teachers</span>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>Everything a robotics teacher needs</h2>
-          <p style={{ color: '#9ca3af', marginBottom: 28, fontSize: 14 }}>Run the curriculum without needing to know any robotics yourself.</p>
+          <p style={{ color: '#5F6B78', marginBottom: 28, fontSize: 14 }}>Run the curriculum without needing to know any robotics yourself.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
             {FEATURES_TEACHER.map(f => <FeatureCard key={f.title} {...f} />)}
           </div>
@@ -311,11 +311,11 @@ export function SchoolsClient() {
       </section>
 
       {/* STUDENT FEATURES */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', padding: '56px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(0,229,255,0.08)', border: '1px solid rgba(0,229,255,0.2)', borderRadius: 100, padding: '3px 12px', fontSize: 12, color: '#00e5ff', marginBottom: 12 }}>🧑‍🎓 For Students</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(0, 229, 255, 0.08)', border: '1px solid rgba(0, 229, 255, 0.2)', borderRadius: 100, padding: '3px 12px', fontSize: 12, color: '#0A737F', marginBottom: 12 }}>🧑‍🎓 For Students</span>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>Students love the experience</h2>
-          <p style={{ color: '#9ca3af', marginBottom: 28, fontSize: 14 }}>Gamified, bilingual, browser-native. Students keep coming back — even after school hours.</p>
+          <p style={{ color: '#5F6B78', marginBottom: 28, fontSize: 14 }}>Gamified, bilingual, browser-native. Students keep coming back — even after school hours.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
             {FEATURES_STUDENT.map(f => <FeatureCard key={f.title} {...f} />)}
           </div>
@@ -323,11 +323,11 @@ export function SchoolsClient() {
       </section>
 
       {/* ADMIN FEATURES */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', background: 'rgba(255,255,255,0.01)', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', background: 'rgba(18, 23, 30, 0.006)', padding: '56px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 100, padding: '3px 12px', fontSize: 12, color: '#10b981', marginBottom: 12 }}>🏫 For Admins</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: 100, padding: '3px 12px', fontSize: 12, color: '#0A7753', marginBottom: 12 }}>🏫 For Admins</span>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>School-wide control and visibility</h2>
-          <p style={{ color: '#9ca3af', marginBottom: 28, fontSize: 14 }}>One admin panel. Every teacher, every class, every certificate.</p>
+          <p style={{ color: '#5F6B78', marginBottom: 28, fontSize: 14 }}>One admin panel. Every teacher, every class, every certificate.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
             {FEATURES_ADMIN.map(f => <FeatureCard key={f.title} {...f} />)}
           </div>
@@ -335,14 +335,14 @@ export function SchoolsClient() {
       </section>
 
       {/* CBSE ALIGNMENT TABLE */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', padding: '56px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 6 }}>CBSE &amp; NEP 2020 alignment</h2>
-          <p style={{ color: '#9ca3af', marginBottom: 24, fontSize: 14 }}>Map every R2BOT unit directly onto a syllabus chapter. Lesson plans included.</p>
-          <div style={{ overflowX: 'auto', borderRadius: 14, border: '1px solid #1a1a2e' }}>
+          <p style={{ color: '#5F6B78', marginBottom: 24, fontSize: 14 }}>Map every R2BOT unit directly onto a syllabus chapter. Lesson plans included.</p>
+          <div style={{ overflowX: 'auto', borderRadius: 14, border: '1px solid #DDE2E8' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.03)', color: '#9ca3af' }}>
+                <tr style={{ background: 'rgba(18, 23, 30, 0.018)', color: '#5F6B78' }}>
                   {['Grade', 'CBSE / ICSE Chapter', 'R2BOT Unit', 'Duration', 'NEP'].map(h => (
                     <th key={h} style={{ padding: '12px 16px', textAlign: 'left', fontWeight: 600 }}>{h}</th>
                   ))}
@@ -350,12 +350,12 @@ export function SchoolsClient() {
               </thead>
               <tbody>
                 {ALIGNMENT.map((r, i) => (
-                  <tr key={i} style={{ borderTop: '1px solid #1a1a2e', background: i % 2 ? 'rgba(255,255,255,0.015)' : 'transparent' }}>
-                    <td style={{ padding: '11px 16px', fontFamily: 'monospace', color: '#FF8A4C', fontWeight: 600 }}>{r.grade}</td>
-                    <td style={{ padding: '11px 16px', color: '#d1d5db' }}>{r.cbse}</td>
-                    <td style={{ padding: '11px 16px', color: '#00e5ff', fontWeight: 500 }}>{r.unit}</td>
-                    <td style={{ padding: '11px 16px', color: '#9ca3af' }}>{r.mins} min</td>
-                    <td style={{ padding: '11px 16px' }}>{r.nep ? <span style={{ color: '#10b981', fontWeight: 600 }}>✓</span> : <span style={{ color: 'var(--text-3)' }}>—</span>}</td>
+                  <tr key={i} style={{ borderTop: '1px solid #DDE2E8', background: i % 2 ? 'rgba(18, 23, 30, 0.009)' : 'transparent' }}>
+                    <td style={{ padding: '11px 16px', fontFamily: 'monospace', color: '#B3470E', fontWeight: 600 }}>{r.grade}</td>
+                    <td style={{ padding: '11px 16px', color: '#45505C' }}>{r.cbse}</td>
+                    <td style={{ padding: '11px 16px', color: '#0A737F', fontWeight: 500 }}>{r.unit}</td>
+                    <td style={{ padding: '11px 16px', color: '#5F6B78' }}>{r.mins} min</td>
+                    <td style={{ padding: '11px 16px' }}>{r.nep ? <span style={{ color: '#0A7753', fontWeight: 600 }}>✓</span> : <span style={{ color: 'var(--text-3)' }}>—</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -366,7 +366,7 @@ export function SchoolsClient() {
 
 
       {/* FAQ */}
-      <section style={{ borderBottom: '1px solid #1a1a2e', padding: '56px 24px' }}>
+      <section style={{ borderBottom: '1px solid #DDE2E8', padding: '56px 24px' }}>
         <div style={{ maxWidth: 700, margin: '0 auto' }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 28 }}>Frequently asked questions</h2>
           {FAQ.map(f => <FaqItem key={f.q} {...f} />)}
@@ -374,19 +374,19 @@ export function SchoolsClient() {
       </section>
 
       {/* CONTACT FORM */}
-      <section id="contact" style={{ padding: '64px 24px 80px', background: 'linear-gradient(135deg, rgba(255,138,76,0.04) 0%, rgba(249,115,22,0.04) 100%)' }}>
+      <section id="contact" style={{ padding: '64px 24px 80px', background: 'linear-gradient(135deg, rgba(255, 138, 76, 0.04) 0%, rgba(249, 115, 22, 0.04) 100%)' }}>
         <div style={{ maxWidth: 740, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 36 }}>
             <h2 style={{ fontSize: 30, fontWeight: 900, margin: 0 }}>Bring R2BOT to your school</h2>
-            <p style={{ color: '#9ca3af', marginTop: 10, fontSize: 15, lineHeight: 1.7 }}>
+            <p style={{ color: '#5F6B78', marginTop: 10, fontSize: 15, lineHeight: 1.7 }}>
               Founder-led onboarding for the first 50 schools. Fill the form — we set up a personalised demo and 30-day pilot. No commitment required.
             </p>
-            <p style={{ color: '#FF8A4C', fontSize: 13, marginTop: 6 }}>अपने स्कूल में रोबोटिक्स लाएं — 30 दिन का पायलट, कोई प्रतिबद्धता नहीं।</p>
+            <p style={{ color: '#B3470E', fontSize: 13, marginTop: 6 }}>अपने स्कूल में रोबोटिक्स लाएं — 30 दिन का पायलट, कोई प्रतिबद्धता नहीं।</p>
           </div>
           <SchoolContactForm />
-          <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 24, fontSize: 13, color: '#6b7280' }}>
-            <a href="mailto:schools@r2bot.in" style={{ color: '#9ca3af', textDecoration: 'none' }}>📧 schools@r2bot.in</a>
-            <a href="https://wa.me/919999999999?text=Hi%2C+I'm+interested+in+R2BOT+for+my+school" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af', textDecoration: 'none' }}>💬 WhatsApp us</a>
+          <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 24, fontSize: 13, color: '#5F6B78' }}>
+            <a href="mailto:schools@r2bot.in" style={{ color: '#5F6B78', textDecoration: 'none' }}>📧 schools@r2bot.in</a>
+            <a href="https://wa.me/919999999999?text=Hi%2C+I'm+interested+in+R2BOT+for+my+school" target="_blank" rel="noopener noreferrer" style={{ color: '#5F6B78', textDecoration: 'none' }}>💬 WhatsApp us</a>
             <span>🌍 Worldwide (virtual onboarding)</span>
           </div>
         </div>

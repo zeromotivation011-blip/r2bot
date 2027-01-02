@@ -19,10 +19,8 @@ export function Breadcrumbs({
       <nav
         aria-label="Breadcrumb"
         style={{
-          fontSize: 12,
+          fontSize: 14,
           color: 'var(--muted)',
-          fontFamily: 'var(--font-mono), monospace',
-          letterSpacing: '.08em',
           marginBottom: 18,
           display: 'flex',
           flexWrap: 'wrap',
@@ -36,11 +34,11 @@ export function Breadcrumbs({
           return (
             <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               {c.href && !isLast ? (
-                <a href={c.href} style={{ color: 'var(--cyan)', textTransform: 'uppercase' }}>
+                <a href={c.href} style={{ color: 'var(--text-2)' }}>
                   {c.label}
                 </a>
               ) : (
-                <span style={{ color: isLast ? '#C8D0DC' : 'var(--muted)', textTransform: isLast ? 'none' : 'uppercase' }}>
+                <span style={{ color: isLast ? '#45505C' : 'var(--muted)' }}>
                   {c.label}
                 </span>
               )}

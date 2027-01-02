@@ -48,7 +48,7 @@ export default async function JobsPage() {
           <p
             style={{
               fontSize: 18,
-              color: '#B0B8C5',
+              color: '#45505C',
               maxWidth: 640,
               margin: '0 0 18px',
               lineHeight: 1.55,
@@ -65,8 +65,8 @@ export default async function JobsPage() {
               alignItems: 'center',
               padding: '8px 14px',
               borderRadius: 999,
-              background: 'rgba(0,229,255,.06)',
-              border: '1px solid rgba(0,229,255,.25)',
+              background: 'rgba(0, 229, 255, 0.06)',
+              border: '1px solid rgba(0, 229, 255, 0.25)',
               fontFamily: 'var(--font-mono), monospace',
               fontSize: 12,
               color: 'var(--mist)',

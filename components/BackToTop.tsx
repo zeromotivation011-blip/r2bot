@@ -30,7 +30,7 @@ export function BackToTop() {
         width: 40,
         height: 40,
         borderRadius: 999,
-        background: 'rgba(11,37,64,.75)',
+        background: '#FFFFFF',
         border: '1px solid var(--border-2)',
         color: 'var(--cyan)',
         cursor: 'pointer',

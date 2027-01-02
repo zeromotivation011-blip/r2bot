@@ -40,7 +40,7 @@ export default async function LensIndex() {
           <h1 className="display" style={{ fontSize: 'clamp(40px, 5.5vw, 64px)', margin: '0 0 18px' }}>
             Don&apos;t watch 45 minutes to learn 4.
           </h1>
-          <p style={{ fontSize: 19, color: '#B0B8C5', maxWidth: 680, margin: '0 0 50px' }}>
+          <p style={{ fontSize: 19, color: '#45505C', maxWidth: 680, margin: '0 0 50px' }}>
             We watch the long robotics videos so you don&apos;t have to. Each Lens entry is a
             plain-English summary of what&apos;s worth knowing, with a link to the original.
           </p>
@@ -49,13 +49,13 @@ export default async function LensIndex() {
           {live.length > 0 && (
             <section style={{ marginBottom: 64 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 22px' }}>
-                <h2 style={{ fontSize: 22, fontWeight: 900, color: '#fff', margin: 0 }}>
+                <h2 style={{ fontSize: 22, fontWeight: 900, color: '#12171E', margin: 0 }}>
                   Fresh from YouTube
                 </h2>
                 <span style={{
                   fontSize: 11, fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase',
-                  color: '#34d399', background: 'rgba(52,211,153,0.12)',
-                  border: '1px solid rgba(52,211,153,0.3)', padding: '3px 10px', borderRadius: 999,
+                  color: '#1A7856', background: 'rgba(52, 211, 153, 0.12)',
+                  border: '1px solid rgba(52, 211, 153, 0.3)', padding: '3px 10px', borderRadius: 999,
                 }}>
                   Auto-updated
                 </span>
@@ -78,7 +78,7 @@ export default async function LensIndex() {
                       }}
                     >
                       <div className="play-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#001318"><path d="M8 5v14l11-7z" /></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
                       </div>
                     </div>
                     <div className="lens-body">
@@ -98,7 +98,7 @@ export default async function LensIndex() {
           {curated.length > 0 && (
             <section>
               {live.length > 0 && (
-                <h2 style={{ fontSize: 22, fontWeight: 900, color: '#fff', margin: '0 0 22px' }}>
+                <h2 style={{ fontSize: 22, fontWeight: 900, color: '#12171E', margin: '0 0 22px' }}>
                   Editor&apos;s picks, decoded
                 </h2>
               )}
@@ -107,7 +107,7 @@ export default async function LensIndex() {
                   <a key={v.slug} href={`/lens/${v.slug}`} className="lens-card">
                     <div className="lens-thumb">
                       <div className="play-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#001318"><path d="M8 5v14l11-7z" /></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
                       </div>
                     </div>
                     <div className="lens-body">

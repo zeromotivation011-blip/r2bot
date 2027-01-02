@@ -17,15 +17,15 @@ export default function PathsIndexPage() {
   return (
     <CopilotProvider>
       <Nav />
-      <main style={{ maxWidth: 1100, margin: '0 auto', padding: '110px 18px 80px', color: '#f4f4f5' }}>
+      <main style={{ maxWidth: 1100, margin: '0 auto', padding: '110px 18px 80px', color: '#12171E' }}>
         <header style={{ marginBottom: 32 }}>
-          <p style={{ fontSize: 11, letterSpacing: 3, color: '#FF8A4C', fontWeight: 900, textTransform: 'uppercase', margin: 0 }}>
+          <p style={{ fontSize: 11, letterSpacing: 3, color: '#B3470E', fontWeight: 900, textTransform: 'uppercase', margin: 0 }}>
             Atlas · Reading Paths
           </p>
-          <h1 style={{ fontSize: 'clamp(36px, 6vw, 60px)', fontWeight: 900, color: '#fff', margin: '8px 0 12px', lineHeight: 1.05 }}>
+          <h1 style={{ fontSize: 'clamp(36px, 6vw, 60px)', fontWeight: 900, color: '#12171E', margin: '8px 0 12px', lineHeight: 1.05 }}>
             Not sure where to start? Follow a path.
           </h1>
-          <p style={{ color: '#c4b5fd', maxWidth: 720, fontSize: 17, lineHeight: 1.55 }}>
+          <p style={{ color: '#6B47F0', maxWidth: 720, fontSize: 17, lineHeight: 1.55 }}>
             Each reading path is a curated sequence of Atlas concepts that builds toward a real-world goal.
             Mastered concepts unlock the next step. Finish a path, earn a certificate.
           </p>
@@ -70,8 +70,8 @@ export default function PathsIndexPage() {
               >
                 {p.level}
               </span>
-              <h2 style={{ fontSize: 22, fontWeight: 900, color: '#fff', margin: '6px 0 8px' }}>{p.title}</h2>
-              <p style={{ color: '#c4b5fd', fontSize: 14, margin: '0 0 12px', lineHeight: 1.5 }}>
+              <h2 style={{ fontSize: 22, fontWeight: 900, color: '#12171E', margin: '6px 0 8px' }}>{p.title}</h2>
+              <p style={{ color: '#6B47F0', fontSize: 14, margin: '0 0 12px', lineHeight: 1.5 }}>
                 {p.description}
               </p>
               <div style={{ display: 'flex', gap: 12, fontSize: 12, color: 'var(--text-2)', fontWeight: 700 }}>

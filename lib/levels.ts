@@ -12,11 +12,11 @@ export type LevelInfo = {
 };
 
 export const LEVELS: LevelInfo[] = [
-  { name: 'Rookie', emoji: '🌱', color: '#94a3b8', minXp: 0, maxXp: 200 },
-  { name: 'Apprentice', emoji: '🔧', color: '#22d3ee', minXp: 200, maxXp: 500 },
-  { name: 'Engineer', emoji: '🦾', color: '#FC6818', minXp: 500, maxXp: 1000 },
-  { name: 'Expert', emoji: '🤖', color: '#a78bfa', minXp: 1000, maxXp: 2500 },
-  { name: 'Master Builder', emoji: '👑', color: '#facc15', minXp: 2500, maxXp: Infinity },
+  { name: 'Rookie', emoji: '🌱', color: '#5F6B78', minXp: 0, maxXp: 200 },
+  { name: 'Apprentice', emoji: '🔧', color: '#0A7181', minXp: 200, maxXp: 500 },
+  { name: 'Engineer', emoji: '🦾', color: '#CB3B03', minXp: 500, maxXp: 1000 },
+  { name: 'Expert', emoji: '🤖', color: '#6F44F0', minXp: 1000, maxXp: 2500 },
+  { name: 'Master Builder', emoji: '👑', color: '#7B650A', minXp: 2500, maxXp: Infinity },
 ];
 
 export function getLevel(totalXp: number): LevelInfo {

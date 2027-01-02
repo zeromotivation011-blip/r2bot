@@ -139,9 +139,9 @@ export default async function AnalyticsPage() {
   for (const r of (nsrc.data ?? []) as { source: string | null }[]) { const s = r.source ?? 'unknown'; srcCount[s] = (srcCount[s] ?? 0) + 1 }
 
   const card = (label: string, value: number | string, sub?: string) => (
-    <div style={{ padding: 18, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+    <div style={{ padding: 18, borderRadius: 14, background: 'var(--surface-1)', border: '1px solid rgba(18, 23, 30, 0.09)' }}>
       <div style={{ color: 'var(--text-2)', fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{label}</div>
-      <div style={{ color: '#fff', fontSize: 30, fontWeight: 900, marginTop: 4 }}>{value}</div>
+      <div style={{ color: '#12171E', fontSize: 30, fontWeight: 900, marginTop: 4 }}>{value}</div>
       {sub && <div style={{ color: 'var(--text-3)', fontSize: 12, marginTop: 2 }}>{sub}</div>}
     </div>
   )
@@ -151,11 +151,11 @@ export default async function AnalyticsPage() {
     </div>
   )
   const topTable = (title: string, rows: [string, number][]) => (
-    <div style={{ padding: 18, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
-      <h3 style={{ color: '#fff', fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>{title}</h3>
+    <div style={{ padding: 18, borderRadius: 14, background: 'var(--surface-1)', border: '1px solid rgba(18, 23, 30, 0.09)' }}>
+      <h3 style={{ color: '#12171E', fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>{title}</h3>
       {rows.length === 0 ? <p style={{ color: 'var(--text-3)', fontSize: 13 }}>No data yet.</p> : rows.map(([p, v]) => (
         <div key={p} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13, padding: '4px 0', color: 'var(--text-2)' }}>
-          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p}</span><b style={{ color: '#fff' }}>{v}</b>
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p}</span><b style={{ color: '#12171E' }}>{v}</b>
         </div>
       ))}
     </div>
@@ -164,7 +164,7 @@ export default async function AnalyticsPage() {
   return (
     <main style={{ maxWidth: 1000, margin: '0 auto', padding: '100px 20px 80px' }}>
       <Link href="/admin" style={{ color: 'var(--text-2)', fontSize: 13 }}>← Admin</Link>
-      <h1 style={{ fontSize: 30, fontWeight: 900, color: '#fff', margin: '8px 0 4px' }}>Analytics</h1>
+      <h1 style={{ fontSize: 30, fontWeight: 900, color: '#12171E', margin: '8px 0 4px' }}>Analytics</h1>
       <p style={{ color: 'var(--text-2)', margin: '0 0 24px' }}>Anonymous and aggregate. No cookies, no IPs.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
@@ -178,12 +178,12 @@ export default async function AnalyticsPage() {
         {card('Certificates', certs)}
       </div>
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '28px 0 8px' }}>New accounts, last 30 days</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '28px 0 8px' }}>New accounts, last 30 days</h2>
       {bars(days30.map((d) => signupsByDay[d] ?? 0), maxSignup)}
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '28px 0 8px' }}>Page views</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '28px 0 8px' }}>Page views</h2>
       {!pvReady ? (
-        <p style={{ color: '#fbbf24', fontSize: 14 }}>Page-view tracking is not switched on yet: run migration 0044_page_views.sql in the Supabase SQL editor. Counting starts right after.</p>
+        <p style={{ color: '#85630B', fontSize: 14 }}>Page-view tracking is not switched on yet: run migration 0044_page_views.sql in the Supabase SQL editor. Counting starts right after.</p>
       ) : (
         <>
           <p style={{ color: 'var(--text-2)', fontSize: 14, margin: '0 0 8px' }}>{total7} in the last 7 days · {total30} in the last 30 days</p>
@@ -195,7 +195,7 @@ export default async function AnalyticsPage() {
         </>
       )}
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>The four numbers (last 30 days)</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>The four numbers (last 30 days)</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 13, margin: '0 0 10px' }}>
         Aggregate counters only — no cookies, no IPs, nothing stored per person.
         {visitTotal === 0 && ' Run migration 0048_visit_and_funnel_metrics.sql, then these fill in within a day.'}
@@ -207,9 +207,9 @@ export default async function AnalyticsPage() {
           { label: 'Lesson → course', value: lessonToCourse === null ? '—' : `${lessonToCourse}%`, sub: `${courseOpens} course lessons opened` },
           { label: 'Lesson → email', value: quizToEmail === null ? '—' : `${quizToEmail}%`, sub: `${leadsCaptured} emails captured` },
         ].map((k) => (
-          <div key={k.label} style={{ padding: 18, borderRadius: 14, background: 'rgba(252,104,24,0.08)', border: '1px solid rgba(252,104,24,0.35)' }}>
+          <div key={k.label} style={{ padding: 18, borderRadius: 14, background: 'rgba(252, 104, 24, 0.08)', border: '1px solid rgba(252, 104, 24, 0.35)' }}>
             <p style={{ color: 'var(--text-2)', fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1, margin: 0 }}>{k.label}</p>
-            <p style={{ color: '#fff', fontSize: 30, fontWeight: 900, margin: '6px 0 2px' }}>{k.value}</p>
+            <p style={{ color: '#12171E', fontSize: 30, fontWeight: 900, margin: '6px 0 2px' }}>{k.value}</p>
             <p style={{ color: 'var(--text-3)', fontSize: 12, margin: 0 }}>{k.sub}</p>
           </div>
         ))}
@@ -220,16 +220,16 @@ export default async function AnalyticsPage() {
         </div>
       )}
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Traffic</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>Traffic</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 14, margin: '0 0 10px' }}>{viewsToday} views today</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
         {topTable('Sections, 30 days', sectionRows)}
-        {metricsReady ? topTable('Where visitors come from', metric('ref')) : <div style={{ color: '#fbbf24', fontSize: 13 }}>Run migration 0048_visit_and_funnel_metrics.sql to see sources, countries, devices and the funnel.</div>}
+        {metricsReady ? topTable('Where visitors come from', metric('ref')) : <div style={{ color: '#85630B', fontSize: 13 }}>Run migration 0048_visit_and_funnel_metrics.sql to see sources, countries, devices and the funnel.</div>}
         {metricsReady && topTable('Countries', metric('country'))}
         {metricsReady && topTable('Devices', metric('device'))}
       </div>
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Learners and retention</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>Learners and retention</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
         {card('Came back later', users.length ? `${Math.round((retained / users.length) * 100)}%` : '—', `${retained} of ${users.length} signed in 1+ day after signing up`)}
         {card('Lessons done, 30 days', sum(doneDays))}
@@ -244,28 +244,28 @@ export default async function AnalyticsPage() {
         <div><div style={{ color: 'var(--text-2)', fontSize: 13, marginBottom: 4 }}>Leads per day</div>{bars(leadDays, Math.max(1, ...leadDays))}</div>
       </div>
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Courses</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>Courses</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 12 }}>
         {topTable('Lessons completed by course', courseRows.map(([c, v]) => [`${c} (${v.learners.size} learners)`, v.done] as [string, number]))}
         {topTable('Video courses: learners who started', Object.entries(startedBy).map(([c, s]) => [c, s.size] as [string, number]).sort((a, b) => b[1] - a[1]))}
         {topTable('Newsletter sign-ups by source', Object.entries(srcCount).sort((a, b) => b[1] - a[1]).slice(0, 8))}
       </div>
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Lessons people did not find clear, last 30 days</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>Lessons people did not find clear, last 30 days</h2>
       {unclearRows.length === 0
         ? <p style={{ color: 'var(--text-3)', fontSize: 13 }}>No &quot;Not yet&quot; answers so far.</p>
         : topTable('"Not yet" answers', unclearRows.map(([l, v]) => [`${l} (${v.yes} said yes)`, v.no] as [string, number]))}
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Content ideas: questions the Atlas could not answer</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>Content ideas: questions the Atlas could not answer</h2>
       {(gaps.data ?? []).length === 0
         ? <p style={{ color: 'var(--text-3)', fontSize: 13 }}>No open gaps recorded yet.</p>
         : topTable('Most asked, still open', ((gaps.data ?? []) as { question_text: string; frequency: number }[]).map((g) => [g.question_text.slice(0, 90), g.frequency] as [string, number]))}
 
-      <h2 style={{ color: '#fff', fontSize: 18, margin: '32px 0 8px' }}>Accounts</h2>
+      <h2 style={{ color: '#12171E', fontSize: 18, margin: '32px 0 8px' }}>Accounts</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 12 }}>
         {topTable('Sign-in method', Object.entries(providers).sort((a, b) => b[1] - a[1]))}
-        <div style={{ padding: 18, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
-          <h3 style={{ color: '#fff', fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Latest sign-ups</h3>
+        <div style={{ padding: 18, borderRadius: 14, background: 'var(--surface-1)', border: '1px solid rgba(18, 23, 30, 0.09)' }}>
+          <h3 style={{ color: '#12171E', fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Latest sign-ups</h3>
           {recent.map((u, i) => (
             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13, padding: '4px 0', color: 'var(--text-2)' }}>
               <span>{maskEmail(u.email)}</span>

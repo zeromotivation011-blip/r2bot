@@ -27,7 +27,7 @@ export default function CareersPage() {
           >
             Your robotics career — from zero to researcher.
           </h1>
-          <p style={{ fontSize: 19, color: '#B0B8C5', maxWidth: 680, margin: '0 0 36px' }}>
+          <p style={{ fontSize: 19, color: '#45505C', maxWidth: 680, margin: '0 0 36px' }}>
             Pick your current level. We&apos;ll show you exactly where to go next.
           </p>
           <CareersClient />

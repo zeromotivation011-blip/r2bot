@@ -80,7 +80,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
           <h1 className="display" style={{ fontSize: 'clamp(40px, 5.5vw, 60px)', margin: '8px 0 16px', color: 'var(--mist)' }}>
             Leaderboard
           </h1>
-          <p style={{ fontSize: 17, color: '#C8D0DC', marginBottom: 24, lineHeight: 1.55 }}>
+          <p style={{ fontSize: 17, color: '#45505C', marginBottom: 24, lineHeight: 1.55 }}>
             The top 50 R2BOT builders by XP. Earn XP by completing Academy lessons across Spark, Wire, Forge, and Edge tracks.
           </p>
 
@@ -90,7 +90,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
                 padding: '14px 16px',
                 borderRadius: 12,
                 border: '1px solid var(--cyan)',
-                background: 'rgba(0,184,212,.08)',
+                background: 'rgba(0, 184, 212, 0.08)',
                 color: 'var(--cyan-bright)',
                 fontSize: 14,
                 marginBottom: 24,
@@ -103,7 +103,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
           {/* Filters */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, marginBottom: 20 }}>
             <div>
-              <div style={{ fontSize: 11, color: '#94A3B8', letterSpacing: '.15em', textTransform: 'uppercase', marginBottom: 6 }}>Time</div>
+              <div style={{ fontSize: 11, color: '#5F6B78', letterSpacing: '.15em', textTransform: 'uppercase', marginBottom: 6 }}>Time</div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {PERIODS.map((p) => {
                   const active = p.key === period;
@@ -116,7 +116,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: '#94A3B8', letterSpacing: '.15em', textTransform: 'uppercase', marginBottom: 6 }}>Track</div>
+              <div style={{ fontSize: 11, color: '#5F6B78', letterSpacing: '.15em', textTransform: 'uppercase', marginBottom: 6 }}>Track</div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {TRACK_FILTERS.map((t) => {
                   const active = t.key === (track || '');
@@ -134,7 +134,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
 
           <div style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a href="/academy" className="btn btn-primary">Start a lesson →</a>
-            <a href="/dashboard" style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--border-2)', color: '#C8D0DC', textDecoration: 'none' }}>
+            <a href="/dashboard" style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--border-2)', color: '#45505C', textDecoration: 'none' }}>
               ← Dashboard
             </a>
           </div>
@@ -151,8 +151,8 @@ function pillStyle(active: boolean): React.CSSProperties {
     padding: '6px 12px',
     borderRadius: 999,
     border: `1px solid ${active ? 'var(--cyan)' : 'var(--border-2)'}`,
-    background: active ? 'rgba(0,184,212,.15)' : 'rgba(11,37,64,.45)',
-    color: active ? 'var(--cyan-bright)' : '#C8D0DC',
+    background: active ? 'rgba(0,184,212,.15)' : 'rgba(18, 23, 30, 0.04)',
+    color: active ? 'var(--cyan-bright)' : '#45505C',
     fontSize: 12.5,
     textDecoration: 'none',
     fontFamily: 'var(--font-mono), monospace',

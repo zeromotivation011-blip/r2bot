@@ -37,18 +37,18 @@ export default function PricingPage() {
       <Nav />
       <main id="main-content" style={{ paddingTop: 130, paddingBottom: 100, minHeight: '100vh' }}>
         <div className="container" style={{ maxWidth: 860, margin: '0 auto', padding: '0 20px' }}>
-          <p style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', fontWeight: 800, color: '#FC6818' }}>Pricing</p>
+          <p style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', fontWeight: 800, color: 'var(--amber)' }}>Pricing</p>
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 900, lineHeight: 1.1, margin: '8px 0 14px' }}>
             Everything is free.
           </h1>
-          <p style={{ fontSize: 18, color: '#b0b8c5', lineHeight: 1.6, maxWidth: 680 }}>
+          <p style={{ fontSize: 18, color: '#45505C', lineHeight: 1.6, maxWidth: 680 }}>
             R2BOT exists to make robotics interesting and understandable for everyone. There is no card to enter, no trial that expires, and no locked lesson. Create a free account to save your progress, streak and certificates.
           </p>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', marginTop: 36 }}>
             {items.map((i) => (
-              <Link key={i.t} href={i.href} style={{ display: 'block', padding: 20, borderRadius: 16, border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.03)', textDecoration: 'none', color: 'inherit' }}>
+              <Link key={i.t} href={i.href} style={{ display: 'block', padding: 20, borderRadius: 16, border: '1px solid rgba(18, 23, 30, 0.09)', background: 'var(--surface-1)', textDecoration: 'none', color: 'inherit' }}>
                 <strong style={{ fontSize: 17 }}>{i.t}</strong>
-                <p style={{ margin: '6px 0 0', fontSize: 14, color: '#9ca3af', lineHeight: 1.55 }}>{i.d}</p>
+                <p style={{ margin: '6px 0 0', fontSize: 14, color: '#5F6B78', lineHeight: 1.55 }}>{i.d}</p>
               </Link>
             ))}
           </div>

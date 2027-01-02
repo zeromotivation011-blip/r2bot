@@ -154,7 +154,7 @@ export function createRobot(canvas: HTMLCanvasElement, still: boolean, onReady: 
     w = b.width; h = b.height
     gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 1.75 : 2)); gl.setSize(w, h, false); cam.aspect = w / h
     // Wide screens keep the robot on the right, phones keep it in the upper part.
-    if (w >= 900) { cam.fov = 30; cam.setViewOffset(w, h, -w * 0.2, 0, w, h) } else { cam.fov = w / h > 0.75 ? 40 : 46; cam.setViewOffset(w, h, 0, h * 0.17, w, h) }
+    if (w >= 900) { cam.fov = 30; cam.setViewOffset(w, h, -w * 0.2, 0, w, h) } else { cam.fov = w / h > 0.75 ? 40 : 46; cam.setViewOffset(w, h, w * 0.045, h * 0.165, w, h) }
     cam.updateProjectionMatrix()
   }
   const draw1 = (dt: number) => {

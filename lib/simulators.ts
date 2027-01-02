@@ -89,7 +89,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/pid-controller', label: 'PID Controller' },
       { href: '/atlas/concept/feedback-loop', label: 'Feedback Loop (Closed-Loop Control)' },
     ],
-    accent: '#00E5FF',
+    accent: '#0B7384',
     featured: true,
   },
   {
@@ -117,7 +117,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/visualizer/compare', label: 'A* vs Dijkstra, side by side' },
       { href: '/atlas/concept/kinematics', label: 'Kinematics' },
     ],
-    accent: '#A56BFF',
+    accent: '#6244C9',
   },
   {
     id: 'slam',
@@ -147,7 +147,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/occupancy-grid', label: 'Occupancy Grid' },
       { href: '/atlas/concept/loop-closure', label: 'Loop Closure' },
     ],
-    accent: '#22C55E',
+    accent: '#15803D',
     featured: true,
   },
   {
@@ -174,7 +174,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/forward-kinematics', label: 'Forward Kinematics' },
       { href: '/atlas/concept/degrees-of-freedom', label: 'Degrees of Freedom' },
     ],
-    accent: '#FC6818',
+    accent: '#CB3B03',
   },
   {
     id: 'fusion',
@@ -200,7 +200,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/kalman-filter', label: 'Kalman Filter' },
       { href: '/atlas/concept/imu', label: 'IMU' },
     ],
-    accent: '#00B8D4',
+    accent: '#0A6C82',
   },
   {
     id: 'motor',
@@ -227,7 +227,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/motor-driver', label: 'Motor Driver' },
       { href: '/tools/motor-torque-calculator', label: 'Motor torque calculator' },
     ],
-    accent: '#F97316',
+    accent: '#AA4E0E',
   },
   {
     id: 'playground',
@@ -255,7 +255,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/robot-programming-basics', label: 'Robot Programming Basics' },
       { href: '/atlas/concept/python-robotics', label: 'Python for Robotics' },
     ],
-    accent: '#00E5FF',
+    accent: '#0B7384',
     featured: true,
   },
   {
@@ -284,7 +284,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/kinematics', label: 'Kinematics' },
       { href: '/atlas/concept/joint', label: 'Joints' },
     ],
-    accent: '#00E5FF',
+    accent: '#0B7384',
     featured: true,
   },
   {
@@ -309,7 +309,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/sense-think-act-loop', label: 'Sense–Think–Act Loop' },
       { href: '/atlas/concept/feedback-loop', label: 'Closed-Loop Control' },
     ],
-    accent: '#A56BFF',
+    accent: '#6244C9',
   },
   {
     id: 'robot-types',
@@ -332,7 +332,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/mobile-robot', label: 'Mobile Robots' },
       { href: '/atlas/concept/redundant-manipulator', label: 'Manipulators' },
     ],
-    accent: '#22C55E',
+    accent: '#15803D',
   },
   {
     id: 'line-follower',
@@ -358,7 +358,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/pid-controller', label: 'PID Controller' },
       { href: '/atlas/concept/differential-drive', label: 'Differential Drive' },
     ],
-    accent: '#FC6818',
+    accent: '#CB3B03',
     featured: true,
   },
   {
@@ -380,7 +380,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/torque', label: 'Torque' },
       { href: '/tools/motor-torque-calculator', label: 'Motor torque calculator' },
     ],
-    accent: '#22D3EE',
+    accent: '#0A7181',
   },
   {
     id: 'distance-sensor',
@@ -401,7 +401,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/time-of-flight-sensor', label: 'Time-of-Flight Sensor' },
       { href: '/atlas/concept/lidar', label: 'LiDAR' },
     ],
-    accent: '#FACC15',
+    accent: '#7B650A',
   },
   {
     id: 'two-wheel-robot',
@@ -422,7 +422,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/visualizer/line-follower', label: 'Line follower simulator' },
       { href: '/build/line-follower', label: 'Build a real line follower' },
     ],
-    accent: '#34D399',
+    accent: '#1A7856',
   },
   {
     id: 'self-balancing-robot',
@@ -443,7 +443,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/imu-sensor', label: 'IMU Sensor' },
       { href: '/learn/how-a-drone-hovers', label: 'How a drone hovers' },
     ],
-    accent: '#FC6818',
+    accent: '#CB3B03',
   },
   {
     id: 'robot-vacuum',
@@ -464,7 +464,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/visualizer/slam', label: 'SLAM simulator: how it makes the map' },
       { href: '/daily-life', label: 'Robots in daily life' },
     ],
-    accent: '#A56BFF',
+    accent: '#6244C9',
   },
   {
     id: 'teach-a-robot',
@@ -485,7 +485,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/computer-vision', label: 'Computer Vision' },
       { href: '/ai-robotics', label: 'AI and robotics guides' },
     ],
-    accent: '#F43F5E',
+    accent: '#D01132',
   },
   {
     id: 'build-a-robot',
@@ -506,7 +506,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/robots', label: 'Real robots and their jobs' },
       { href: '/daily-life', label: 'Robot or not?' },
     ],
-    accent: '#FC6818',
+    accent: '#CB3B03',
   },
   {
     id: 'robot-battery',
@@ -527,7 +527,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/lipo-battery', label: 'LiPo Battery' },
       { href: '/tools/motor-torque-calculator', label: 'Motor torque calculator' },
     ],
-    accent: '#84CC16',
+    accent: '#4B750D',
   },
   {
     id: 'line-detection',
@@ -548,7 +548,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/image-segmentation', label: 'Image Segmentation' },
       { href: '/build/vision-line-follower', label: 'Build a camera line follower' },
     ],
-    accent: '#38BDF8',
+    accent: '#0C6E9A',
   },
   {
     id: 'robot-gripper',
@@ -569,7 +569,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/atlas/concept/friction-model', label: 'Friction Model' },
       { href: '/atlas/concept/tactile-sensor', label: 'Tactile Sensor' },
     ],
-    accent: '#FB923C',
+    accent: '#A5520D',
   },
   {
     id: 'robot-swarm',
@@ -590,7 +590,7 @@ export const SIMULATORS: Simulator[] = [
       { href: '/learn/how-a-drone-hovers', label: 'How one drone hovers' },
       { href: '/explore', label: 'Explore more topics' },
     ],
-    accent: '#2DD4BF',
+    accent: '#187468',
   },
 ]
 

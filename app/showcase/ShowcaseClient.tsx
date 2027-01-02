@@ -184,7 +184,7 @@ export function ShowcaseClient({
             display: 'inline-flex',
             padding: 3,
             borderRadius: 999,
-            background: 'rgba(11,37,64,.55)',
+            background: '#FFFFFF',
             border: '1px solid var(--border)',
           }}
         >
@@ -201,7 +201,7 @@ export function ShowcaseClient({
                   borderRadius: 999,
                   border: 'none',
                   background: isActive ? 'var(--cyan)' : 'transparent',
-                  color: isActive ? '#001318' : '#C8D0DC',
+                  color: isActive ? '#FFFFFF' : '#45505C',
                   fontSize: 12.5,
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -235,7 +235,7 @@ export function ShowcaseClient({
               padding: '8px 12px',
               borderRadius: 10,
               border: '1px solid var(--border)',
-              background: 'rgba(11,37,64,.5)',
+              background: '#FFFFFF',
               color: 'var(--mist)',
               fontSize: 14,
               fontFamily: 'inherit',
@@ -255,7 +255,7 @@ export function ShowcaseClient({
             padding: '36px 24px',
             borderRadius: 14,
             border: '1px dashed var(--border-2)',
-            background: 'rgba(11,37,64,.2)',
+            background: 'rgba(255, 255, 255, 0.2)',
             textAlign: 'center',
             color: 'var(--muted)',
           }}

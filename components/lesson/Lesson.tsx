@@ -19,10 +19,11 @@ const L = {
 } as const
 
 function Tool({ tool, lang }: { tool: LessonData['tool']; lang: 'en' | 'hi' }) {
-  if (tool === 'drone') return <DroneHover lang={lang} />
-  if (tool === 'commands') return <CommandGame lang={lang} />
+  const box = 'dark-zone rounded-2xl bg-[#0E151E] p-3 sm:p-5'
+  if (tool === 'drone') return <div className={box}><DroneHover lang={lang} /></div>
+  if (tool === 'commands') return <div className={box}><CommandGame lang={lang} /></div>
   const Sim = COMPONENTS[tool === 'distance' ? 'distance-sensor' : tool]
-  return lang === 'hi' ? <HindiSimulatorText><Sim /></HindiSimulatorText> : <div><Sim /></div>
+  return lang === 'hi' ? <div className={box}><HindiSimulatorText><Sim /></HindiSimulatorText></div> : <div className={box}><Sim /></div>
 }
 
 export function Lesson({ lesson, lang }: { lesson: LessonData; lang: 'en' | 'hi' }) {

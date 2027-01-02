@@ -49,8 +49,8 @@ export function ReadingPathClient({
       : `/atlas/${concepts[0]?.type ?? 'concept'}/${concepts[0]?.slug ?? ''}`
 
   return (
-    <main style={{ maxWidth: 880, margin: '0 auto', padding: '110px 18px 80px', color: '#f4f4f5' }}>
-      <Link href="/atlas/paths" style={{ color: '#c4b5fd', fontSize: 13, textDecoration: 'none' }}>
+    <main style={{ maxWidth: 880, margin: '0 auto', padding: '110px 18px 80px', color: '#12171E' }}>
+      <Link href="/atlas/paths" style={{ color: '#6B47F0', fontSize: 13, textDecoration: 'none' }}>
         ← All reading paths
       </Link>
 
@@ -81,10 +81,10 @@ export function ReadingPathClient({
             >
               {path.level}
             </span>
-            <h1 style={{ fontSize: 'clamp(28px, 5vw, 42px)', fontWeight: 900, color: '#fff', margin: '8px 0 8px' }}>
+            <h1 style={{ fontSize: 'clamp(28px, 5vw, 42px)', fontWeight: 900, color: '#12171E', margin: '8px 0 8px' }}>
               {path.title}
             </h1>
-            <p style={{ color: '#c4b5fd', fontSize: 15, margin: 0 }}>{path.description}</p>
+            <p style={{ color: '#6B47F0', fontSize: 15, margin: 0 }}>{path.description}</p>
             <p style={{ color: 'var(--text-2)', fontSize: 12, fontWeight: 700, marginTop: 8 }}>
               <Flat t="📚" /> {total} concepts · <Flat t="⏱" /> ~{path.estimatedMinutes} min
             </p>
@@ -96,7 +96,7 @@ export function ReadingPathClient({
             <span>{hydrated ? `${masteredCount} of ${total} mastered` : 'Loading…'}</span>
             <span>{pct}%</span>
           </div>
-          <div style={{ height: 8, background: 'rgba(255,255,255,0.08)', borderRadius: 999, overflow: 'hidden' }}>
+          <div style={{ height: 8, background: 'rgba(18, 23, 30, 0.048)', borderRadius: 999, overflow: 'hidden' }}>
             <div
               style={{
                 width: `${pct}%`,
@@ -131,9 +131,9 @@ export function ReadingPathClient({
               marginTop: 18,
               padding: 14,
               borderRadius: 12,
-              background: 'rgba(16,185,129,0.18)',
-              border: '1px solid rgba(16,185,129,0.4)',
-              color: '#d1fae5',
+              background: 'rgba(16, 185, 129, 0.18)',
+              border: '1px solid rgba(16, 185, 129, 0.4)',
+              color: '#12171E',
             }}
           >
             <Flat t="🏆" /> <strong>Path complete!</strong> Certificate available below.
@@ -156,7 +156,7 @@ export function ReadingPathClient({
           const isCurrent = hydrated && i === currentIdx
           const isLocked = hydrated && i > 0 && !mastered.includes(concepts[i - 1].slug) && !isMastered
 
-          const stepColor = isMastered ? '#10b981' : isCurrent ? path.color : 'rgba(255,255,255,0.15)'
+          const stepColor = isMastered ? '#0A7753' : isCurrent ? path.color : 'rgba(255,255,255,0.15)'
           const stepBg = isMastered
             ? 'rgba(16,185,129,0.10)'
             : isCurrent
@@ -190,7 +190,7 @@ export function ReadingPathClient({
                     borderRadius: '50%',
                     display: 'grid',
                     placeItems: 'center',
-                    background: isMastered ? '#10b981' : isLocked ? 'rgba(255,255,255,0.06)' : stepColor,
+                    background: isMastered ? '#10b981' : isLocked ? 'rgba(18, 23, 30, 0.036)' : stepColor,
                     color: isMastered ? '#fff' : 'var(--amber-ink)',
                     fontWeight: 900,
                     fontSize: 15,
@@ -200,10 +200,10 @@ export function ReadingPathClient({
                   {isMastered ? '✓' : isLocked ? '🔒' : i + 1}
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <p style={{ margin: 0, fontWeight: 800, color: '#fff', fontSize: 15 }}>
+                  <p style={{ margin: 0, fontWeight: 800, color: '#12171E', fontSize: 15 }}>
                     {c.title}
                     {c.missing && (
-                      <span style={{ marginLeft: 8, fontSize: 10, color: '#FF8A4C', fontWeight: 700 }}>
+                      <span style={{ marginLeft: 8, fontSize: 10, color: '#B3470E', fontWeight: 700 }}>
                         (coming soon)
                       </span>
                     )}
@@ -212,7 +212,7 @@ export function ReadingPathClient({
                     <p
                       style={{
                         margin: '4px 0 0',
-                        color: '#c4b5fd',
+                        color: '#6B47F0',
                         fontSize: 13,
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -225,12 +225,12 @@ export function ReadingPathClient({
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
                   {typeof c.difficultyLevel === 'number' && (
-                    <span style={{ color: '#FF8A4C', fontSize: 11, letterSpacing: 1 }}>
+                    <span style={{ color: '#B3470E', fontSize: 11, letterSpacing: 1 }}>
                       {'★'.repeat(c.difficultyLevel)}
                     </span>
                   )}
                   {isMastered ? (
-                    <span style={{ fontSize: 11, color: '#10b981', fontWeight: 800 }}>Mastered</span>
+                    <span style={{ fontSize: 11, color: '#0A7753', fontWeight: 800 }}>Mastered</span>
                   ) : isCurrent ? (
                     <span style={{ fontSize: 11, color: path.color, fontWeight: 800 }}>You&apos;re here</span>
                   ) : null}
@@ -247,16 +247,16 @@ export function ReadingPathClient({
             marginTop: 26,
             padding: 24,
             borderRadius: 18,
-            background: 'linear-gradient(135deg, rgba(255,138,76,0.18), rgba(16,185,129,0.10))',
-            border: '1px solid rgba(255,138,76,0.4)',
+            background: 'linear-gradient(135deg, rgba(255, 138, 76, 0.18), rgba(16, 185, 129, 0.1))',
+            border: '1px solid rgba(255, 138, 76, 0.4)',
             textAlign: 'center',
           }}
         >
           <p style={{ fontSize: 36, margin: 0 }}><Flat t="🏆" /></p>
-          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#fde047', margin: '8px 0 6px' }}>
+          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#78670A', margin: '8px 0 6px' }}>
             Path Complete — {path.title}
           </h2>
-          <p style={{ color: '#FFC9A8', margin: '0 0 14px' }}>
+          <p style={{ color: '#AE4B0E', margin: '0 0 14px' }}>
             You&apos;ve mastered all {total} concepts. Share the win.
           </p>
           <button

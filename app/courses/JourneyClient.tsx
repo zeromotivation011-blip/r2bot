@@ -39,7 +39,7 @@ export default function JourneyClient({ courses }: { courses: JourneyCourse[] })
           return (
             <li key={c.slug} className="relative pl-14">
               {i < courses.length - 1 && <span aria-hidden className="absolute left-[19px] top-11 bottom-[-20px] w-px bg-white/15" />}
-              <span aria-hidden className={`absolute left-0 top-1 w-10 h-10 rounded-full flex items-center justify-center font-black ${cert ? 'bg-green-500 text-black' : 'border border-white/20 bg-[var(--void)] text-gray-400'}`}>{cert ? '✓' : c.order}</span>
+              <span aria-hidden className={`absolute left-0 top-1 w-10 h-10 rounded-full flex items-center justify-center font-black ${cert ? 'bg-green-500 text-paper' : 'border border-white/20 bg-[var(--void)] text-gray-400'}`}>{cert ? '✓' : c.order}</span>
               <Link href={`/courses/${c.slug}`} className="block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] hover:border-amber-500/60 transition">
                 {/* Cover art: five text blocks in a row looked like a syllabus,
                     not a catalogue. Inline SVG, so no extra requests. */}

@@ -82,14 +82,14 @@ export function AlgoCompareClient() {
         <button
           type="button"
           onClick={runBoth}
-          className="min-h-[44px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-2 text-sm font-extrabold text-[#1a0f00] hover:scale-[1.03]"
+          className="min-h-[44px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-2 text-sm font-extrabold text-paper hover:scale-[1.03]"
         >
           ▶ Run both
         </button>
         <button
           type="button"
           onClick={reset}
-          className="min-h-[44px] rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2 text-sm font-semibold text-zinc-200 hover:border-white/30"
+          className="min-h-[44px] rounded-xl border border-white/15 bg-[var(--surface-1)] px-5 py-2 text-sm font-semibold text-zinc-200 hover:border-white/30"
         >
           Reset grid
         </button>
@@ -178,7 +178,7 @@ function Stat({
   ms: number;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
       <p className="m-0 text-xs font-bold uppercase tracking-wider" style={{ color }}>
         {label}
       </p>
@@ -223,7 +223,7 @@ function GridView({
   }, [path, showPath]);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-3">
+    <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-3">
       <div className="mb-2 flex items-center justify-between">
         <p className="m-0 text-sm font-bold" style={{ color }}>
           {label}

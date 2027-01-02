@@ -31,7 +31,7 @@ export default async function AdminLensPage() {
     <CopilotProvider>
       <Nav />
       <main style={{ maxWidth: 1200, margin: '0 auto', padding: '120px 20px 80px' }}>
-        <h1 style={{ fontSize: 30, fontWeight: 900, color: '#fff', margin: '0 0 6px' }}>Content Manager · Lens</h1>
+        <h1 style={{ fontSize: 30, fontWeight: 900, color: '#12171E', margin: '0 0 6px' }}>Content Manager · Lens</h1>
         <p style={{ color: 'var(--text-2)', margin: '0 0 24px' }}>
           {error ? 'The lens_entries table isn’t set up yet — run migration 0035.' : `${items.length} curated video summaries.`}
         </p>

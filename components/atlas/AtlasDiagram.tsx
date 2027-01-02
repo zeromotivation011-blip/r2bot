@@ -17,8 +17,8 @@ export type DiagramSpec = {
   caption?: string;
 };
 
-const AMBER = '#FC6818';
-const INK = '#e2e8f0';
+const AMBER = 'var(--amber)';
+const INK = '#12171E';
 const MUTED = 'var(--text-2)';
 const BOX = '#0f172a';
 const BORDER = 'rgba(252,104,24,0.45)';
@@ -33,8 +33,8 @@ function Frame({ title, caption, children }: { title?: string; caption?: string;
       style={{
         margin: '30px 0',
         padding: '22px 20px 16px',
-        background: 'linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01))',
-        border: '1px solid rgba(255,255,255,0.10)',
+        background: 'linear-gradient(180deg, rgba(18, 23, 30, 0.018), rgba(18, 23, 30, 0.006))',
+        border: '1px solid rgba(18, 23, 30, 0.09)',
         borderRadius: 16,
       }}
     >

@@ -71,7 +71,7 @@ function ChooseCard({ title, items, tone }: { title: string; items: string[]; to
   const border = tone === 'a' ? 'border-amber-400/30' : tone === 'b' ? 'border-sky-400/30' : 'border-emerald-400/30';
   const text = tone === 'a' ? 'text-amber-200' : tone === 'b' ? 'text-sky-200' : 'text-emerald-200';
   return (
-    <section className={`rounded-2xl border ${border} bg-white/[0.03] p-5`}>
+    <section className={`rounded-2xl border ${border} bg-[var(--surface-1)] p-5`}>
       <h2 className={`text-lg font-black ${text}`}>Choose {title} when…</h2>
       <ul className="mt-3 space-y-2 text-sm text-gray-300">
         {items.map((x) => (
@@ -152,7 +152,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       </div>
 
       {c.slug === 'lidar-vs-camera-slam' && (
-        <section className="not-prose mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <section className="not-prose mt-8 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
           <h2 className="text-lg font-black text-white">What most real robots do</h2>
           <p className="mt-2 text-sm text-gray-300">
             Robot vacuums show the split at consumer scale: Roborock, Dreame and most Xiaomi models carry a small spinning lidar in the turret; iRobot&apos;s Roomba j-series uses a front camera instead. Above that price point the argument mostly disappears — Spot, warehouse AMRs and self-driving cars run lidar <em>and</em> cameras <em>and</em> an IMU through a <Link href="/atlas/concept/sensor-fusion" className="text-amber-300 underline">sensor-fusion</Link> stack, because each sensor covers the other&apos;s blind spot.

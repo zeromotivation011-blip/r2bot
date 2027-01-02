@@ -44,10 +44,10 @@ export function BucketHeatmap({
 
   const tier = (pct: number, total: number): { color: string; label?: string } => {
     if (total === 0) return { color: '#475569' }
-    if (pct >= 1) return { color: '#FF8A4C', label: '⭐ Complete!' }
-    if (pct >= 0.75) return { color: '#10b981' }
-    if (pct >= 0.25) return { color: '#FC6818' }
-    return { color: '#ef4444' }
+    if (pct >= 1) return { color: '#B3470E', label: '⭐ Complete!' }
+    if (pct >= 0.75) return { color: '#0A7753' }
+    if (pct >= 0.25) return { color: 'var(--amber)' }
+    return { color: '#D01212' }
   }
 
   return (
@@ -81,8 +81,8 @@ export function BucketHeatmap({
       </div>
       <style jsx>{`
         .bh {
-          background: rgba(11, 18, 32, 0.5);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: #FFFFFF;
+          border: 1px solid rgba(18, 23, 30, 0.072);
           border-radius: 16px;
           padding: 18px;
           margin: 18px 0;
@@ -90,7 +90,7 @@ export function BucketHeatmap({
         .bh-head { margin-bottom: 12px; }
         .bh-h2 {
           font-size: 15px; font-weight: 900;
-          color: #fde047; margin: 0 0 4px;
+          color: #78670A; margin: 0 0 4px;
           letter-spacing: 0.5px;
         }
         .bh-sub { font-size: 12px; color: var(--text-2); margin: 0; }
@@ -105,18 +105,18 @@ export function BucketHeatmap({
           background: transparent;
           border: 1px solid transparent;
           border-radius: 10px;
-          color: #c8d0dc;
+          color: #45505C;
           cursor: pointer;
           text-align: left;
           font-size: 13px;
         }
-        .bh-row:hover { background: rgba(0,229,255,0.06); border-color: rgba(0,229,255,0.18); }
+        .bh-row:hover { background: rgba(0, 229, 255, 0.06); border-color: rgba(0, 229, 255, 0.18); }
         .bh-emoji { font-size: 18px; }
-        .bh-label { font-weight: 700; color: #f4f4f5; }
+        .bh-label { font-weight: 700; color: #12171E; }
         .bh-bar {
           position: relative;
           height: 8px;
-          background: rgba(255,255,255,0.06);
+          background: rgba(18, 23, 30, 0.036);
           border-radius: 999px;
           overflow: hidden;
         }
@@ -124,11 +124,11 @@ export function BucketHeatmap({
           position: absolute; inset: 0;
           transition: width 0.4s, background 0.2s;
         }
-        .bh-count { font-weight: 800; color: #fde047; font-size: 12px; font-variant-numeric: tabular-nums; }
+        .bh-count { font-weight: 800; color: #78670A; font-size: 12px; font-variant-numeric: tabular-nums; }
         .bh-tag {
           margin-left: 8px;
           font-size: 11px;
-          color: #FF8A4C;
+          color: #B3470E;
         }
       `}</style>
     </section>

@@ -145,7 +145,7 @@ export default async function DailyLifeArticlePage({ params }: { params: Promise
         <ul className="mt-3 grid gap-3 sm:grid-cols-3">
           {more.map((s) => (
             <li key={s.slug}>
-              <Link href={`/daily-life/${s.slug}`} className="block min-h-[44px] rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-amber-400/40">
+              <Link href={`/daily-life/${s.slug}`} className="block min-h-[44px] rounded-xl border border-white/10 bg-[var(--surface-1)] p-4 hover:border-amber-400/40">
                 <span className="block text-[10px] uppercase tracking-widest text-gray-500"><Flat t={CATEGORY_EMOJI[s.category]} /> {CATEGORY_LABEL[s.category]}</span>
                 <span className="mt-1 block text-sm font-bold text-white">{s.title}</span>
                 <span className="mt-1 block text-xs text-gray-500">{s.readTime}</span>

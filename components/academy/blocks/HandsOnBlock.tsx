@@ -144,34 +144,34 @@ export function HandsOnBlock({ block, isCompleted, onComplete }: Props) {
       <style jsx>{`
         .ho { display: flex; flex-direction: column; gap: 14px; }
         .ho-head { display: flex; align-items: center; gap: 12px; }
-        .ho-title { font-size: 17px; font-weight: 800; color: #fde047; margin: 0; flex: 1; }
+        .ho-title { font-size: 17px; font-weight: 800; color: #78670A; margin: 0; flex: 1; }
         .ho-meta {
           font-size: 12px; color: var(--text-2);
-          background: rgba(255,255,255,0.04);
+          background: rgba(18, 23, 30, 0.024);
           padding: 4px 10px; border-radius: 999px;
           margin: 0;
         }
-        .ho-hardware { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+        .ho-hardware { background: rgba(18, 23, 30, 0.018); border: 1px solid rgba(18, 23, 30, 0.072);
           border-radius: 12px; padding: 12px 14px; }
         .ho-hardware h4 {
           font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
           color: var(--text-2); font-weight: 800; margin: 0 0 6px;
         }
         .ho-hardware ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
-        .ho-hardware a { color: #00E5FF; text-decoration: underline; }
-        .ho-price { color: #FF8A4C; font-weight: 800; }
+        .ho-hardware a { color: #0A737F; text-decoration: underline; }
+        .ho-price { color: #B3470E; font-weight: 800; }
         .ho-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
         .ho-step {
           display: flex; gap: 10px; align-items: flex-start;
           padding: 12px;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.08);
+          background: rgba(18, 23, 30, 0.018);
+          border: 1px solid rgba(18, 23, 30, 0.072);
           border-radius: 10px;
           cursor: pointer;
         }
         .ho-steps li.is-done .ho-step {
-          background: rgba(16,185,129,0.1);
-          border-color: rgba(16,185,129,0.35);
+          background: rgba(16, 185, 129, 0.1);
+          border-color: rgba(16, 185, 129, 0.35);
         }
         .ho-step input[type="checkbox"] {
           margin-top: 3px;
@@ -180,25 +180,25 @@ export function HandsOnBlock({ block, isCompleted, onComplete }: Props) {
           cursor: pointer;
         }
         .ho-step-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-        .ho-step-instruction { color: #f4f4f5; margin: 0; line-height: 1.5; }
+        .ho-step-instruction { color: #12171E; margin: 0; line-height: 1.5; }
         .ho-step-image, .ho-step-video {
           max-width: 100%; border-radius: 8px;
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(18, 23, 30, 0.09);
         }
         .ho-checkpoint {
-          font-size: 12px; color: #FF8A4C; font-weight: 700; margin: 0;
+          font-size: 12px; color: #B3470E; font-weight: 700; margin: 0;
         }
         .ho-submit {
-          background: rgba(255,255,255,0.03);
-          border: 1px dashed rgba(255,255,255,0.15);
+          background: rgba(18, 23, 30, 0.018);
+          border: 1px dashed rgba(18, 23, 30, 0.135);
           border-radius: 12px; padding: 14px;
         }
         .ho-submit h4 {
           font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
           color: var(--text-2); font-weight: 800; margin: 0 0 6px;
         }
-        .ho-submit-hint { font-size: 13px; color: #c4b5fd; margin: 0 0 10px; }
-        .ho-uploading { color: #fde047; font-weight: 800; margin: 8px 0 0; font-size: 12px; }
+        .ho-submit-hint { font-size: 13px; color: #6B47F0; margin: 0 0 10px; }
+        .ho-uploading { color: #78670A; font-weight: 800; margin: 8px 0 0; font-size: 12px; }
         .ho-preview { margin-top: 10px; max-width: 200px; border-radius: 8px; }
         .ho-finish {
           min-height: 52px; padding: 0 22px;

@@ -65,7 +65,7 @@ function RobotsIndexInner() {
           </span>
           <h1 className="mt-6 font-black leading-[1.05] tracking-tight text-white text-[clamp(36px,6vw,64px)]">
             Famous Robots{' '}
-            <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
+            <span className="text-amber-500">
               Everyone Should Know
             </span>
           </h1>
@@ -74,7 +74,7 @@ function RobotsIndexInner() {
             Tap any card, or compare two side-by-side.
           </p>
           <div className="mt-5 flex justify-center gap-2 flex-wrap">
-            <Link href="/robots/compare" className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-black hover:bg-amber-400"><Flat t="⚖️" /> Compare two robots →</Link>
+            <Link href="/robots/compare" className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-paper hover:bg-amber-400"><Flat t="⚖️" /> Compare two robots →</Link>
           </div>
         </div>
         <div className="mx-auto mt-8 max-w-5xl">
@@ -154,13 +154,13 @@ function RobotCard({ robot }: { robot: Robot }) {
       <CompareButton slug={robot.slug} />
       <Link
         href={`/robots/${robot.slug}`}
-        className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.01] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_18px_60px_rgba(252,104,24,0.18)]"
+        className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[var(--surface-1)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_18px_60px_rgba(252,104,24,0.18)]"
       >
         <div className="relative flex h-32 items-center justify-center bg-gradient-to-br from-amber-500/[0.08] via-white/[0.02] to-purple-500/[0.06]">
           <span className="text-6xl" aria-hidden>
             <Flat t={robot.emoji} />
           </span>
-          <span className="absolute right-3 bottom-3 rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur">
+          <span className="absolute right-3 bottom-3 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur">
             {ROBOT_TYPE_LABELS[robot.type]}
           </span>
           <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10px] font-bold text-gray-200 backdrop-blur">

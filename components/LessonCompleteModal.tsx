@@ -5,10 +5,10 @@ import { useEffect, useRef } from 'react';
 type Track = 'spark' | 'wire' | 'forge' | 'edge' | string;
 
 const TRACK_TONES: Record<string, { glow: string; accent: string; bg: string; border: string }> = {
-  spark: { glow: 'rgba(252,104,24,.45)', accent: '#FC6818', bg: 'rgba(252,104,24,.12)', border: 'rgba(252,104,24,.50)' },
-  wire:  { glow: 'rgba(0,184,212,.45)',  accent: '#00B8D4', bg: 'rgba(0,184,212,.12)', border: 'rgba(0,184,212,.50)' },
-  forge: { glow: 'rgba(165,107,255,.45)', accent: '#A56BFF', bg: 'rgba(165,107,255,.12)', border: 'rgba(165,107,255,.50)' },
-  edge:  { glow: 'rgba(34,197,94,.45)',  accent: '#22C55E', bg: 'rgba(34,197,94,.12)', border: 'rgba(34,197,94,.50)' },
+  spark: { glow: 'rgba(252,104,24,.45)', accent: 'var(--amber)', bg: 'rgba(252,104,24,.12)', border: 'rgba(252, 104, 24, 0.5)' },
+  wire:  { glow: 'rgba(0,184,212,.45)',  accent: '#0B7282', bg: 'rgba(0,184,212,.12)', border: 'rgba(0, 184, 212, 0.5)' },
+  forge: { glow: 'rgba(165,107,255,.45)', accent: '#833DEF', bg: 'rgba(165,107,255,.12)', border: 'rgba(165, 107, 255, 0.5)' },
+  edge:  { glow: 'rgba(34,197,94,.45)',  accent: '#147739', bg: 'rgba(34,197,94,.12)', border: 'rgba(34, 197, 94, 0.5)' },
 };
 
 const CONFETTI_COUNT = 28;
@@ -83,7 +83,7 @@ export function LessonCompleteModal({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(2, 6, 15, 0.72)',
+        background: '#F4F6F8',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         padding: 20,
@@ -93,7 +93,7 @@ export function LessonCompleteModal({
       {/* Confetti */}
       <div aria-hidden style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
         {Array.from({ length: CONFETTI_COUNT }).map((_, i) => {
-          const palette = ['#00E5FF', '#FC6818', '#A56BFF', '#22C55E', '#E8ECF1'];
+          const palette = ['#0A737F', 'var(--amber)', '#833DEF', '#147739', '#E8ECF1'];
           const color = palette[i % palette.length];
           const left = (i * 97) % 100;
           const delay = (i % 8) * 90;
@@ -229,8 +229,8 @@ export function LessonCompleteModal({
               marginTop: 18,
               padding: '8px 16px',
               borderRadius: 999,
-              background: 'rgba(0,184,212,.14)',
-              border: '1px solid rgba(0,184,212,.55)',
+              background: 'rgba(0, 184, 212, 0.14)',
+              border: '1px solid rgba(0, 184, 212, 0.55)',
               color: 'var(--cyan-bright)',
               fontFamily: 'var(--font-mono), monospace',
               fontSize: 14,
@@ -305,7 +305,7 @@ export function LessonCompleteModal({
                 padding: '11px 16px',
                 borderRadius: 12,
                 border: '1px solid var(--border)',
-                background: 'rgba(255,255,255,.02)',
+                background: 'var(--surface-1)',
                 color: 'var(--mist)',
                 fontWeight: 600,
                 fontSize: 14,
@@ -336,7 +336,7 @@ export function LessonCompleteModal({
                 padding: '11px 16px',
                 borderRadius: 12,
                 border: '1px solid var(--border)',
-                background: 'rgba(255,255,255,.02)',
+                background: 'var(--surface-1)',
                 color: 'var(--mist)',
                 fontWeight: 600,
                 fontSize: 14,
@@ -361,7 +361,7 @@ export function LessonCompleteModal({
         </div>
 
         <div style={{ marginTop: 18, fontSize: 11.5, color: 'var(--muted)', letterSpacing: '.04em' }}>
-          Press <kbd style={{ padding: '1px 6px', borderRadius: 4, background: 'rgba(255,255,255,.06)', border: '1px solid var(--border)', fontFamily: 'var(--font-mono), monospace', fontSize: 10.5 }}>Esc</kbd> to close
+          Press <kbd style={{ padding: '1px 6px', borderRadius: 4, background: 'rgba(18, 23, 30, 0.036)', border: '1px solid var(--border)', fontFamily: 'var(--font-mono), monospace', fontSize: 10.5 }}>Esc</kbd> to close
         </div>
       </div>
 

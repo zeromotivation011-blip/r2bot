@@ -42,7 +42,7 @@ export function AdminProjectsClient({ initial }: { initial: Project[] }) {
           padding: '36px 24px',
           borderRadius: 14,
           border: '1px dashed var(--border-2)',
-          background: 'rgba(11,37,64,.2)',
+          background: 'rgba(255, 255, 255, 0.2)',
           textAlign: 'center',
           color: 'var(--muted)',
         }}
@@ -55,7 +55,7 @@ export function AdminProjectsClient({ initial }: { initial: Project[] }) {
   return (
     <div style={{ display: 'grid', gap: 16, marginTop: 22 }}>
       {error && (
-        <p style={{ color: '#ff7a7a', fontSize: 13 }} role="alert">
+        <p style={{ color: '#D41111', fontSize: 13 }} role="alert">
           {error}
         </p>
       )}
@@ -69,7 +69,7 @@ export function AdminProjectsClient({ initial }: { initial: Project[] }) {
               padding: 18,
               borderRadius: 14,
               border: '1px solid var(--border)',
-              background: 'rgba(11,37,64,.4)',
+              background: '#FFFFFF',
               color: 'var(--mist)',
               display: 'grid',
               gap: 12,
@@ -95,7 +95,7 @@ export function AdminProjectsClient({ initial }: { initial: Project[] }) {
               </span>
             </div>
 
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#C8D0DC', whiteSpace: 'pre-wrap' }}>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#45505C', whiteSpace: 'pre-wrap' }}>
               {p.description}
             </p>
 
@@ -163,7 +163,7 @@ export function AdminProjectsClient({ initial }: { initial: Project[] }) {
 const btnApprove: React.CSSProperties = {
   padding: '8px 14px',
   borderRadius: 10,
-  background: 'rgba(0,229,255,.16)',
+  background: 'rgba(0, 229, 255, 0.16)',
   border: '1px solid var(--cyan-bright)',
   color: 'var(--cyan-bright)',
   cursor: 'pointer',
@@ -173,9 +173,9 @@ const btnApprove: React.CSSProperties = {
 const btnReject: React.CSSProperties = {
   padding: '8px 14px',
   borderRadius: 10,
-  background: 'rgba(255,87,87,.1)',
+  background: 'rgba(255, 87, 87, 0.1)',
   border: '1px solid #ff5757',
-  color: '#ff7a7a',
+  color: '#D41111',
   cursor: 'pointer',
   fontFamily: 'inherit',
   fontSize: 13,
@@ -183,9 +183,9 @@ const btnReject: React.CSSProperties = {
 const btnFeature: React.CSSProperties = {
   padding: '8px 14px',
   borderRadius: 10,
-  background: 'rgba(255,184,0,.12)',
+  background: 'rgba(255, 184, 0, 0.12)',
   border: '1px solid #FFB800',
-  color: '#FFB800',
+  color: '#84620B',
   cursor: 'pointer',
   fontFamily: 'inherit',
   fontSize: 13,

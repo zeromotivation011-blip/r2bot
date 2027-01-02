@@ -112,7 +112,7 @@ export function AtlasSearch({ entries }: { entries: AtlasSearchEntry[] }) {
         <ul
           ref={listRef}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#0a0f1e] shadow-2xl"
+          className="absolute left-0 right-0 top-full z-30 mt-2 max-h-[60vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#FFFFFF] shadow-2xl"
         >
           {results.map((r, i) => {
             const active = i === highlight;
@@ -147,7 +147,7 @@ export function AtlasSearch({ entries }: { entries: AtlasSearchEntry[] }) {
       ) : null}
 
       {open && query && results.length === 0 ? (
-        <div className="absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-white/15 bg-[#0a0f1e] px-5 py-4 text-sm text-zinc-400 shadow-2xl">
+        <div className="absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-white/15 bg-[#FFFFFF] px-5 py-4 text-sm text-zinc-400 shadow-2xl">
           No matches. Try a broader term, or ask R2 with ⌘K.
         </div>
       ) : null}

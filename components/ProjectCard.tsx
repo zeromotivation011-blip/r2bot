@@ -58,7 +58,7 @@ export function ProjectCard({
         position: 'relative',
         borderRadius: 16,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.4)',
+        background: '#FFFFFF',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
@@ -104,7 +104,7 @@ export function ProjectCard({
         <p
           style={{
             margin: 0,
-            color: '#C8D0DC',
+            color: '#45505C',
             fontSize: 14,
             lineHeight: 1.55,
             display: expandedDesc ? 'block' : '-webkit-box',
@@ -142,9 +142,9 @@ export function ProjectCard({
                 style={{
                   padding: '3px 10px',
                   borderRadius: 999,
-                  background: 'rgba(0,229,255,.06)',
-                  border: '1px solid rgba(0,229,255,.25)',
-                  color: '#C8D0DC',
+                  background: 'rgba(0, 229, 255, 0.06)',
+                  border: '1px solid rgba(0, 229, 255, 0.25)',
+                  color: '#45505C',
                   fontSize: 11.5,
                 }}
               >
@@ -225,7 +225,7 @@ export function ProjectCard({
         </div>
 
         {error && (
-          <p style={{ margin: 0, color: '#ff7a7a', fontSize: 12 }} role="alert">
+          <p style={{ margin: 0, color: '#D41111', fontSize: 12 }} role="alert">
             {error}
           </p>
         )}
@@ -240,9 +240,9 @@ export function ProjectCard({
             left: 12,
             padding: '4px 10px',
             borderRadius: 999,
-            background: 'rgba(255,184,0,.18)',
+            background: 'rgba(255, 184, 0, 0.18)',
             border: '1px solid #FFB800',
-            color: '#FFB800',
+            color: '#84620B',
             fontSize: 11,
             fontFamily: 'var(--font-mono), monospace',
             letterSpacing: '.12em',
@@ -281,7 +281,7 @@ function Thumbnail({ project, accent }: { project: Project; accent: string }) {
         aspectRatio: '16 / 9',
         background: project.thumbnail_url
           ? `center / cover no-repeat url(${project.thumbnail_url})`
-          : `linear-gradient(135deg, ${accent}33, rgba(11,37,64,.6))`,
+          : `linear-gradient(135deg, ${accent}33, rgba(18, 23, 30, 0.04))`,
         textDecoration: 'none',
       }}
       aria-label={project.video_url ? `Watch ${project.title}` : project.title}
@@ -313,7 +313,7 @@ function Thumbnail({ project, accent }: { project: Project; accent: string }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'rgba(5,8,16,.32)',
+            background: '#F4F6F8',
           }}
         >
           <span
@@ -325,7 +325,7 @@ function Thumbnail({ project, accent }: { project: Project; accent: string }) {
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 8px 22px rgba(0,229,255,.45)',
+              boxShadow: '0 8px 22px rgba(0, 229, 255, 0.225)',
             }}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="#001318" aria-hidden="true">

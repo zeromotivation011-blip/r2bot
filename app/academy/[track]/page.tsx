@@ -95,7 +95,7 @@ export default async function TrackOverviewPage({ params }: { params: Params }) 
                   borderRadius: 999,
                   border: `1px solid ${other === t ? TRACK_ACCENT[other] : 'var(--border-2)'}`,
                   background: other === t ? `${TRACK_ACCENT[other]}22` : 'transparent',
-                  color: other === t ? TRACK_ACCENT[other] : '#94A3B8',
+                  color: other === t ? TRACK_ACCENT[other] : '#5F6B78',
                   fontSize: 11.5,
                   fontFamily: 'var(--font-mono), monospace',
                   letterSpacing: '.15em',
@@ -120,7 +120,7 @@ export default async function TrackOverviewPage({ params }: { params: Params }) 
           >
             {trackLabel(t)}
           </h1>
-          <p style={{ fontSize: 19, color: '#C8D0DC', maxWidth: 680, margin: '0 0 24px', lineHeight: 1.5 }}>
+          <p style={{ fontSize: 19, color: '#45505C', maxWidth: 680, margin: '0 0 24px', lineHeight: 1.5 }}>
             {TRACK_BLURB[t]}
           </p>
 
@@ -141,7 +141,7 @@ export default async function TrackOverviewPage({ params }: { params: Params }) 
           {/* Progress bar */}
           {lessons.length > 0 && (
             <div style={{ marginBottom: 28 }}>
-              <div style={{ height: 6, background: 'rgba(255,255,255,.06)', borderRadius: 999, overflow: 'hidden' }}>
+              <div style={{ height: 6, background: 'rgba(18, 23, 30, 0.036)', borderRadius: 999, overflow: 'hidden' }}>
                 <div
                   style={{
                     width: `${pct}%`,
@@ -177,7 +177,7 @@ export default async function TrackOverviewPage({ params }: { params: Params }) 
 
           {/* Lesson list */}
           {lessons.length === 0 ? (
-            <p style={{ color: '#94A3B8' }}>No lessons yet for this track.</p>
+            <p style={{ color: '#5F6B78' }}>No lessons yet for this track.</p>
           ) : (
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {lessons.map((l, idx) => {
@@ -196,7 +196,7 @@ export default async function TrackOverviewPage({ params }: { params: Params }) 
                         padding: '16px 18px',
                         borderRadius: 14,
                         border: `1px solid ${done ? `${accent}55` : 'var(--border)'}`,
-                        background: done ? `${accent}10` : 'rgba(11,37,64,.35)',
+                        background: done ? `${accent}10` : 'rgba(18, 23, 30, 0.04)',
                         color: 'var(--mist)',
                         textDecoration: 'none',
                         transition: 'border-color .15s',
@@ -215,9 +215,9 @@ export default async function TrackOverviewPage({ params }: { params: Params }) 
                       </span>
                       <span style={{ flex: 1, minWidth: 0 }}>
                         <span style={{ display: 'block', fontSize: 16, fontWeight: 600, marginBottom: 4 }}>
-                          {l.title} {done && <span style={{ color: '#22c55e' }}>✓</span>}
+                          {l.title} {done && <span style={{ color: '#147739' }}>✓</span>}
                         </span>
-                        <span style={{ display: 'block', fontSize: 12.5, color: '#94A3B8', fontFamily: 'var(--font-mono), monospace' }}>
+                        <span style={{ display: 'block', fontSize: 12.5, color: '#5F6B78', fontFamily: 'var(--font-mono), monospace' }}>
                           {l.duration}{l.xp ? ` · +${l.xp} XP` : ''}{l.hindi_name ? ` · ${l.hindi_name}` : ''}
                         </span>
                       </span>
@@ -254,7 +254,7 @@ function Tile({ value, label }: { value: string; label: string }) {
         padding: '16px 18px',
         borderRadius: 12,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.35)',
+        background: '#FFFFFF',
       }}
     >
       <div style={{ fontSize: 24, fontFamily: 'var(--font-display), sans-serif', fontWeight: 700, color: 'var(--cyan-bright)' }}>

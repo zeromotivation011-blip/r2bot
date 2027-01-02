@@ -41,7 +41,7 @@ export default async function AdminNewsPage() {
     <CopilotProvider>
       <Nav />
       <main style={{ maxWidth: 1100, margin: '0 auto', padding: '120px 20px 80px' }}>
-        <h1 style={{ fontSize: 30, fontWeight: 900, color: '#fff', margin: '0 0 6px' }}>Content Manager · News</h1>
+        <h1 style={{ fontSize: 30, fontWeight: 900, color: '#12171E', margin: '0 0 6px' }}>Content Manager · News</h1>
         <p style={{ color: 'var(--text-2)', margin: '0 0 24px' }}>
           {tableMissing
             ? 'The news table isn’t set up yet — run migration 0033, then the news-refresh cron (or wait for it) to fill the archive.'

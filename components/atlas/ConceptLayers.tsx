@@ -24,8 +24,8 @@ export function KeyTakeaways({ items }: { items?: string[] }) {
   return (
     <section
       style={{
-        background: 'rgba(15, 18, 32, 0.55)',
-        border: '1px solid rgba(16,185,129,0.3)',
+        background: '#FFFFFF',
+        border: '1px solid rgba(16, 185, 129, 0.3)',
         borderRadius: 16,
         padding: '18px 20px',
         marginBottom: 22,
@@ -36,7 +36,7 @@ export function KeyTakeaways({ items }: { items?: string[] }) {
           fontSize: 11,
           letterSpacing: 2,
           textTransform: 'uppercase',
-          color: '#10b981',
+          color: '#0A7753',
           fontWeight: 900,
           margin: '0 0 10px',
         }}
@@ -45,8 +45,8 @@ export function KeyTakeaways({ items }: { items?: string[] }) {
       </p>
       <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
         {items.map((t, i) => (
-          <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', color: '#d1fae5', fontSize: 15 }}>
-            <span style={{ color: '#10b981', fontWeight: 900, marginTop: 2 }}>✓</span>
+          <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', color: '#12171E', fontSize: 15 }}>
+            <span style={{ color: '#0A7753', fontWeight: 900, marginTop: 2 }}>✓</span>
             <span style={{ lineHeight: 1.5 }}>{t}</span>
           </li>
         ))}
@@ -72,7 +72,7 @@ export function DeepDive(props: {
   return (
     <section
       style={{
-        border: '1px solid rgba(255,255,255,0.08)',
+        border: '1px solid rgba(18, 23, 30, 0.072)',
         borderRadius: 16,
         marginBottom: 22,
         overflow: 'hidden',
@@ -84,8 +84,8 @@ export function DeepDive(props: {
         style={{
           width: '100%',
           padding: '14px 18px',
-          background: 'rgba(15,18,32,0.55)',
-          color: '#fff',
+          background: '#FFFFFF',
+          color: '#12171E',
           border: 'none',
           textAlign: 'left',
           fontWeight: 800,
@@ -100,9 +100,9 @@ export function DeepDive(props: {
         <span style={{ color: 'var(--text-2)' }}>{open ? '▲' : '▼'}</span>
       </button>
       {open && (
-        <div style={{ padding: 18, background: 'rgba(11,18,32,0.6)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ padding: 18, background: '#FFFFFF', borderTop: '1px solid rgba(18, 23, 30, 0.054)' }}>
           {body && (
-            <p style={{ color: '#c8d0dc', lineHeight: 1.7, whiteSpace: 'pre-wrap', marginTop: 0 }}>
+            <p style={{ color: '#45505C', lineHeight: 1.7, whiteSpace: 'pre-wrap', marginTop: 0 }}>
               {body}
             </p>
           )}
@@ -116,8 +116,8 @@ export function DeepDive(props: {
           {formulaLatex && (
             <pre
               style={{
-                background: '#0b1220',
-                color: '#10b981',
+                background: '#FFFFFF',
+                color: '#0A7753',
                 padding: 14,
                 borderRadius: 10,
                 fontFamily: 'monospace',
@@ -131,8 +131,8 @@ export function DeepDive(props: {
           {codeSnippet && (
             <pre
               style={{
-                background: '#0b1220',
-                color: '#e5e7eb',
+                background: '#FFFFFF',
+                color: '#12171E',
                 padding: 14,
                 borderRadius: 10,
                 fontFamily: 'monospace',
@@ -147,8 +147,8 @@ export function DeepDive(props: {
             <div
               style={{
                 marginTop: 14,
-                background: 'rgba(249,115,22,0.10)',
-                border: '1px solid rgba(249,115,22,0.3)',
+                background: 'rgba(249, 115, 22, 0.1)',
+                border: '1px solid rgba(249, 115, 22, 0.3)',
                 borderRadius: 12,
                 padding: 14,
               }}
@@ -158,7 +158,7 @@ export function DeepDive(props: {
                   fontSize: 11,
                   letterSpacing: 2,
                   textTransform: 'uppercase',
-                  color: '#fb923c',
+                  color: '#A5520D',
                   fontWeight: 900,
                   margin: 0,
                 }}
@@ -167,7 +167,7 @@ export function DeepDive(props: {
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
                 {commonMistakes.map((m, i) => (
-                  <li key={i} style={{ color: '#FFC9A8', fontSize: 14, marginBottom: 4 }}>
+                  <li key={i} style={{ color: '#AE4B0E', fontSize: 14, marginBottom: 4 }}>
                     • {m}
                   </li>
                 ))}
@@ -178,8 +178,8 @@ export function DeepDive(props: {
             <div
               style={{
                 marginTop: 12,
-                background: 'rgba(124,58,237,0.12)',
-                border: '1px solid rgba(124,58,237,0.4)',
+                background: 'rgba(124, 58, 237, 0.12)',
+                border: '1px solid rgba(124, 58, 237, 0.4)',
                 borderRadius: 12,
                 padding: 14,
               }}
@@ -189,14 +189,14 @@ export function DeepDive(props: {
                   fontSize: 11,
                   letterSpacing: 2,
                   textTransform: 'uppercase',
-                  color: '#a78bfa',
+                  color: '#6F44F0',
                   fontWeight: 900,
                   margin: 0,
                 }}
               >
                 <Flat t="💜" /> Pro tip
               </p>
-              <p style={{ color: '#ddd6fe', fontSize: 14, margin: '6px 0 0', lineHeight: 1.5 }}>{proTip}</p>
+              <p style={{ color: '#45505C', fontSize: 14, margin: '6px 0 0', lineHeight: 1.5 }}>{proTip}</p>
             </div>
           )}
         </div>
@@ -226,8 +226,8 @@ export function RealWorldStrip({
   return (
     <section
       style={{
-        background: 'rgba(15,18,32,0.55)',
-        border: '1px solid rgba(0,229,255,0.3)',
+        background: '#FFFFFF',
+        border: '1px solid rgba(0, 229, 255, 0.3)',
         borderRadius: 16,
         padding: '18px 20px',
         marginBottom: 22,
@@ -238,7 +238,7 @@ export function RealWorldStrip({
           fontSize: 11,
           letterSpacing: 2,
           textTransform: 'uppercase',
-          color: '#00E5FF',
+          color: '#0A737F',
           fontWeight: 900,
           margin: '0 0 10px',
         }}
@@ -248,7 +248,7 @@ export function RealWorldStrip({
       {usedIn && usedIn.length > 0 && (
         <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px' }}>
           {usedIn.map((u, i) => (
-            <li key={i} style={{ color: '#c8d0dc', fontSize: 14, marginBottom: 4, display: 'flex', gap: 8 }}>
+            <li key={i} style={{ color: '#45505C', fontSize: 14, marginBottom: 4, display: 'flex', gap: 8 }}>
               <span><Flat t="🔹" /></span>
               <span>{u}</span>
             </li>
@@ -264,9 +264,9 @@ export function RealWorldStrip({
                 fontSize: 12,
                 fontWeight: 700,
                 padding: '4px 10px',
-                background: 'rgba(0,184,212,0.14)',
-                color: '#67e8f9',
-                border: '1px solid rgba(0,184,212,0.3)',
+                background: 'rgba(0, 184, 212, 0.14)',
+                color: '#0A727F',
+                border: '1px solid rgba(0, 184, 212, 0.3)',
                 borderRadius: 999,
               }}
             >
@@ -281,7 +281,7 @@ export function RealWorldStrip({
         </p>
       )}
       {indianCompanies && indianCompanies.length > 0 && (
-        <p style={{ fontSize: 12, color: '#FFC9A8', margin: '4px 0 0' }}>
+        <p style={{ fontSize: 12, color: '#AE4B0E', margin: '4px 0 0' }}>
           🇮🇳 <span style={{ fontWeight: 700 }}>In India:</span> {indianCompanies.join(' · ')}
         </p>
       )}
@@ -341,8 +341,8 @@ export function QuickChallenge({
   return (
     <section
       style={{
-        background: 'linear-gradient(135deg, rgba(124,58,237,0.16), rgba(0,229,255,0.08))',
-        border: '1px solid rgba(124,58,237,0.45)',
+        background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(0, 229, 255, 0.08))',
+        border: '1px solid rgba(124, 58, 237, 0.45)',
         borderRadius: 18,
         padding: 22,
         marginBottom: 22,
@@ -353,14 +353,14 @@ export function QuickChallenge({
           fontSize: 11,
           letterSpacing: 2,
           textTransform: 'uppercase',
-          color: '#a78bfa',
+          color: '#6F44F0',
           fontWeight: 900,
           margin: 0,
         }}
       >
         <Flat t="🎯" /> Quick challenge
       </p>
-      <p style={{ fontSize: 16, color: '#fff', lineHeight: 1.55, margin: '8px 0 14px' }}>{questionText}</p>
+      <p style={{ fontSize: 16, color: '#12171E', lineHeight: 1.55, margin: '8px 0 14px' }}>{questionText}</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {options.map((opt, i) => {
           const showCorrect = picked !== null && i === correct
@@ -381,7 +381,7 @@ export function QuickChallenge({
                 : showWrong
                   ? '2px solid #f97316'
                   : '2px solid rgba(255,255,255,0.06)'
-          const color = showCorrect ? '#d1fae5' : showWrong ? '#fed7aa' : '#f4f4f5'
+          const color = showCorrect ? '#d1fae5' : showWrong ? '#9C5A0D' : '#f4f4f5'
           return (
             <button
               key={i}
@@ -400,7 +400,7 @@ export function QuickChallenge({
                 cursor: picked === null ? 'pointer' : 'default',
               }}
             >
-              <span style={{ color: '#FF8A4C', fontWeight: 900, marginRight: 8 }}>
+              <span style={{ color: '#B3470E', fontWeight: 900, marginRight: 8 }}>
                 {String.fromCharCode(65 + i)}.
               </span>
               {opt}
@@ -410,12 +410,12 @@ export function QuickChallenge({
       </div>
 
       {isCorrect && (
-        <p style={{ marginTop: 14, color: '#10b981', fontWeight: 800, fontSize: 14 }}>
+        <p style={{ marginTop: 14, color: '#0A7753', fontWeight: 800, fontSize: 14 }}>
           <Flat t="✅" /> Correct! +5 XP bonus.
         </p>
       )}
       {isWrong && (
-        <p style={{ marginTop: 14, color: '#fb923c', fontWeight: 800, fontSize: 14 }}>
+        <p style={{ marginTop: 14, color: '#A5520D', fontWeight: 800, fontSize: 14 }}>
           <Flat t="❌" /> The answer is: {options[correct]}.
           {defaultExplanation ? ` ${defaultExplanation}` : ''}
         </p>
@@ -460,7 +460,7 @@ function MasterButton({
         background: mastered
           ? 'rgba(16,185,129,0.18)'
           : 'linear-gradient(135deg, #10b981, #059669)',
-        color: mastered ? '#10b981' : '#fff',
+        color: mastered ? '#0A7753' : '#12171E',
         border: 'none',
         borderRadius: 12,
         fontWeight: 900,
@@ -521,9 +521,9 @@ function ShareButton({ entry }: { entry: AtlasEntry }) {
         style={{
           flex: 1,
           padding: '11px 16px',
-          background: 'rgba(255,255,255,0.04)',
-          color: '#c4b5fd',
-          border: '1px solid rgba(255,255,255,0.1)',
+          background: 'var(--surface-1)',
+          color: '#6B47F0',
+          border: '1px solid rgba(18, 23, 30, 0.09)',
           borderRadius: 12,
           fontWeight: 700,
           textDecoration: 'none',

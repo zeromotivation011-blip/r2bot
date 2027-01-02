@@ -114,7 +114,7 @@ export default function ProjectDetailPage() {
                   <p className="mt-2 font-semibold">Run this exact behaviour in the browser simulator first.</p>
                   <Link
                     href={`/schools/simulate?m=${project.simulationMission}`}
-                    className="mt-3 inline-block rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-black"
+                    className="mt-3 inline-block rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-paper"
                   >
                     Launch simulation →
                   </Link>
@@ -182,7 +182,7 @@ export default function ProjectDetailPage() {
                 <div className="rounded-2xl border border-gray-800 bg-gray-900 p-8 text-center text-gray-400">
                   No matching simulation for this project yet — try the simulator directly.
                   <div className="mt-3">
-                    <Link href="/schools/simulate" className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-black inline-block">Open simulator →</Link>
+                    <Link href="/schools/simulate" className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-paper inline-block">Open simulator →</Link>
                   </div>
                 </div>
               )}
@@ -194,11 +194,11 @@ export default function ProjectDetailPage() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowCode('arduino')}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium ${showCode === 'arduino' ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'}`}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium ${showCode === 'arduino' ? 'bg-amber-500 text-paper' : 'bg-gray-800 text-gray-300'}`}
                 >Arduino C</button>
                 <button
                   onClick={() => setShowCode('python')}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium ${showCode === 'python' ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'}`}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium ${showCode === 'python' ? 'bg-amber-500 text-paper' : 'bg-gray-800 text-gray-300'}`}
                 >Python</button>
               </div>
               <pre className="whitespace-pre-wrap font-mono text-xs text-amber-100 bg-gray-950 rounded-xl p-4 border border-gray-800 overflow-x-auto">
@@ -212,7 +212,7 @@ export default function ProjectDetailPage() {
             <ol className="space-y-3">
               {project.buildSteps.map((s, i) => (
                 <li key={i} className="rounded-2xl border border-gray-800 bg-gray-900 p-5 flex gap-4">
-                  <div className="w-9 h-9 rounded-full bg-amber-500 text-black grid place-items-center font-bold flex-shrink-0">{i + 1}</div>
+                  <div className="w-9 h-9 rounded-full bg-amber-500 text-paper grid place-items-center font-bold flex-shrink-0">{i + 1}</div>
                   <div>
                     <p className="font-semibold text-white">{s.title}</p>
                     <p className="text-sm text-gray-400 mt-1">{s.body}</p>

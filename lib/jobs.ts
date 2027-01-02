@@ -32,11 +32,11 @@ export const TRACK_LABEL: Record<JobTrack, string> = {
 };
 
 export const TRACK_ACCENT: Record<JobTrack, string> = {
-  spark: '#00B8D4',
-  wire: '#A56BFF',
-  forge: '#00E5FF',
-  edge: '#FFB800',
-  all: '#8893A4',
+  spark: '#0A6C82',
+  wire: '#6244C9',
+  forge: '#0B7384',
+  edge: '#966200',
+  all: '#5F6B78',
 };
 
 export const CITY_OPTIONS = [

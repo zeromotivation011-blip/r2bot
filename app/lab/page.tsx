@@ -75,7 +75,7 @@ export default async function LabPage() {
           >
             The Lab <Flat t="🧪" />
           </h1>
-          <p style={{ fontSize: 19, color: '#B0B8C5', maxWidth: 700, margin: '0 0 36px' }}>
+          <p style={{ fontSize: 19, color: '#45505C', maxWidth: 700, margin: '0 0 36px' }}>
             Ask questions, share projects, discuss concepts with other robotics learners.
           </p>
 
@@ -159,7 +159,7 @@ function SidebarCard({ title, children }: { title: string; children: React.React
         padding: '16px 18px',
         borderRadius: 14,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.4)',
+        background: '#FFFFFF',
       }}
     >
       <div

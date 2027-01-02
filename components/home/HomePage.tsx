@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import ContinueStrip from '@/components/landing/ContinueStrip'
 import { RobotStory } from './story/RobotStory'
-import { Icon, type GlyphName } from '@/components/icons/Icon'
+import Image from 'next/image'
 import { PathSteps } from '@/components/play/PathSteps'
 import { QuestionOfDay, type DayQuestion } from '@/components/play/QuestionOfDay'
 import { WeeklyChallenge } from '@/components/play/WeeklyChallenge'
@@ -10,18 +10,19 @@ import { NewsletterForm } from './NewsletterForm'
 import { SIMULATORS } from '@/lib/simulators'
 import { WEEKLY } from '@/lib/weekly'
 
-type DoorText = [icon: GlyphName, name: string, sub: string, href: string, colour: string]
+type Look = 'play' | 'learn' | 'kids' | 'explore' | 'news'
+type DoorText = [art: Look, name: string, sub: string, href: string]
 type Step = [name: string, example: string, href: string]
 
 const T = {
   en: {
     doorsTitle: 'What do you feel like doing?',
     doors: [
-      ['gripper', 'Play', `${SIMULATORS.length} robots and ideas to control yourself`, '/visualizer', 'cyan'],
-      ['cap', 'Learn', '10 free courses, one small step at a time', '/courses', 'orange'],
-      ['dog', 'Kids', 'Robot games, no sign-in', '/kids', 'yellow'],
-      ['globe', 'Explore', 'Real robots and daily life', '/explore', 'pale'],
-      ['dish', 'News', 'What is new, in plain words', '/news', 'navy'],
+      ['play', 'Play', `${SIMULATORS.length} robots and ideas to control yourself`, '/visualizer'],
+      ['learn', 'Learn', '10 free courses, one small step at a time', '/courses'],
+      ['kids', 'Kids', 'Robot games, no sign-in', '/kids'],
+      ['explore', 'Explore', 'Real robots and daily life', '/explore'],
+      ['news', 'News', 'What is new, in plain words', '/news'],
     ] as DoorText[],
     path: 'Your path, one step at a time', pathSub: 'New to robotics? These five steps take about half an hour.',
     steps: [
@@ -39,11 +40,11 @@ const T = {
   hi: {
     doorsTitle: 'आज क्या करने का मन है?',
     doors: [
-      ['gripper', 'खेलिए', `${SIMULATORS.length} रोबोट और विचार, खुद चलाइए`, '/hi/visualizer', 'cyan'],
-      ['film', '1 मिनट के पाठ', 'वीडियो, डेमो और एक छोटा सवाल', '/hi/shorts', 'orange'],
-      ['brain', 'AI और रोबोट', 'आसान गाइड, हिंदी में', '/hi/ai-robotics', 'yellow'],
-      ['book', 'रोबोट के शब्द', 'तस्वीरों और खेल से', '/hi/ai-robotics/glossary', 'pale'],
-      ['cap', 'मुफ़्त कोर्स', '10 कोर्स (वीडियो अंग्रेज़ी में)', '/courses', 'navy'],
+      ['play', 'खेलिए', `${SIMULATORS.length} रोबोट और विचार, खुद चलाइए`, '/hi/visualizer'],
+      ['learn', '1 मिनट के पाठ', 'वीडियो, डेमो और एक छोटा सवाल', '/hi/shorts'],
+      ['kids', 'AI और रोबोट', 'आसान गाइड, हिंदी में', '/hi/ai-robotics'],
+      ['explore', 'रोबोट के शब्द', 'तस्वीरों और खेल से', '/hi/ai-robotics/glossary'],
+      ['news', 'मुफ़्त कोर्स', '10 कोर्स (वीडियो अंग्रेज़ी में)', '/courses'],
     ] as DoorText[],
     path: 'आपका रास्ता, एक-एक कदम', pathSub: 'रोबोटिक्स में नए हैं? ये पाँच कदम लगभग आधे घंटे के हैं।',
     steps: [
@@ -60,11 +61,11 @@ const T = {
   },
 }
 
-/** Big colour tiles. Each world keeps its colour across the site. */
-function Tile({ href, name, sub, icon, colour, big }: { href: string; name: string; sub: string; icon: GlyphName; colour: string; big?: boolean }) {
+/** Picture tiles. The pictures are stills of the same 3D robot. */
+function Tile({ href, name, sub, art, big }: { href: string; name: string; sub: string; art: Look; big?: boolean }) {
   return (
-    <Link href={href} className={`h-tile h-tile--${colour} ${big ? 'h-tile--big' : ''}`}>
-      <span className="h-tile__art"><Icon name={icon} size="100%" live /></span>
+    <Link href={href} className={`h-tile h-tile--${art} ${big ? 'h-tile--big' : ''}`}>
+      <Image src={`/images/home/${art}.webp`} alt="" width={900} height={900} sizes="(min-width: 900px) 560px, 100vw" className="h-tile__art" />
       <span className="h-tile__text"><span className="h-tile__name">{name}</span><span className="block">{sub}</span></span>
     </Link>
   )
@@ -81,7 +82,7 @@ export function HomePage({ lang, questions = [] }: { lang: 'en' | 'hi'; question
 
       <section className="r2-wrap r2-section">
         <h2 className="h-head">{t.doorsTitle}</h2>
-        <div className="h-tiles">{t.doors.map(([icon, name, sub, href, colour], i) => <Tile key={href} href={href} name={name} sub={sub} icon={icon} colour={colour} big={i < 2} />)}</div>
+        <div className="h-tiles">{t.doors.map(([art, name, sub, href], i) => <Tile key={href} href={href} name={name} sub={sub} art={art} big={i < 2} />)}</div>
       </section>
 
       <section id="path" className="r2-wrap r2-section scroll-mt-24">
@@ -92,12 +93,12 @@ export function HomePage({ lang, questions = [] }: { lang: 'en' | 'hi'; question
 
       <section className="r2-wrap r2-section grid items-start gap-10 lg:grid-cols-2">
         <div>
-          <h2 className="h-head mb-6">{t.watch}</h2>
+          <h2 className="h-head !mb-6">{t.watch}</h2>
           <MotionStory id="how-a-robot-finds-its-way" lang={lang} />
         </div>
         {questions.length > 0 && (
           <div>
-            <h2 className="h-head mb-6">{t.question}</h2>
+            <h2 className="h-head !mb-6">{t.question}</h2>
             <QuestionOfDay items={questions} lang={lang} />
           </div>
         )}

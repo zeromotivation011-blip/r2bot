@@ -185,10 +185,10 @@ export function trackLabel(t: AcademyTrack): string {
 export const TRACK_ORDER: AcademyTrack[] = ['spark', 'wire', 'forge', 'edge'];
 
 export const TRACK_ACCENT: Record<AcademyTrack, string> = {
-  spark: '#FFB800', // amber
-  wire: '#3B82F6', // blue
-  forge: '#A56BFF', // purple
-  edge: '#EF4444', // red
+  spark: '#966200', // amber
+  wire: '#1F5FCC', // blue
+  forge: '#6244C9', // purple
+  edge: '#C22A2A', // red
 };
 
 export const TRACK_BLURB: Record<AcademyTrack, string> = {

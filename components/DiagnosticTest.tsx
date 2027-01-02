@@ -64,7 +64,7 @@ const TRACKS: Record<Track, {
       { id: 'spark-05', title: 'The Brain — Microcontrollers in 20 Minutes' },
       { id: 'spark-06', title: 'Your Very First Circuit' },
     ],
-    color: '#00B8D4',
+    color: '#0B7282',
   },
   wire: {
     label: 'Wire',
@@ -80,7 +80,7 @@ const TRACKS: Record<Track, {
       { id: 'wire-05', title: 'Talking to Servos & Motors' },
       { id: 'wire-06', title: 'Build a Line-Following Bot' },
     ],
-    color: '#22C55E',
+    color: '#147739',
   },
   forge: {
     label: 'Forge',
@@ -96,7 +96,7 @@ const TRACKS: Record<Track, {
       { id: 'forge-05', title: 'Drones — From Build to Flight' },
       { id: 'forge-06', title: 'Simulation with Gazebo & Isaac Sim' },
     ],
-    color: '#FC6818',
+    color: 'var(--amber)',
   },
   edge: {
     label: 'Edge',
@@ -112,7 +112,7 @@ const TRACKS: Record<Track, {
       { id: 'edge-05', title: 'Designing for Manufacture' },
       { id: 'edge-06', title: 'Starting a Robotics Company' },
     ],
-    color: '#A56BFF',
+    color: '#833DEF',
   },
 };
 
@@ -171,7 +171,7 @@ export function DiagnosticTest() {
     const t = TRACKS[savedTrack];
     return (
       <div style={{
-        background: 'linear-gradient(135deg, rgba(0,184,212,.06), rgba(165,107,255,.04))',
+        background: 'linear-gradient(135deg, rgba(0, 184, 212, 0.06), rgba(165, 107, 255, 0.04))',
         border: '1px solid var(--border-2)',
         borderRadius: 20,
         padding: 40,
@@ -189,7 +189,7 @@ export function DiagnosticTest() {
           <div style={{ fontSize: 16, color: 'var(--muted)', fontFamily: 'var(--font-mono), monospace', letterSpacing: '.15em', textTransform: 'uppercase', marginBottom: 24 }}>
             {t.range}
           </div>
-          <p style={{ fontSize: 18, color: '#C8D0DC', lineHeight: 1.65, margin: '0 0 28px', maxWidth: 600 }}>
+          <p style={{ fontSize: 18, color: '#45505C', lineHeight: 1.65, margin: '0 0 28px', maxWidth: 600 }}>
             {t.blurb}
           </p>
 
@@ -248,7 +248,7 @@ export function DiagnosticTest() {
           <span>Question {step + 1} of {QUESTIONS.length}</span>
           <span>{Math.round(progress)}%</span>
         </div>
-        <div style={{ height: 3, background: 'rgba(255,255,255,.06)', borderRadius: 999, overflow: 'hidden' }}>
+        <div style={{ height: 3, background: 'rgba(18, 23, 30, 0.036)', borderRadius: 999, overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${progress}%`, background: 'linear-gradient(90deg, var(--cyan), var(--cyan-bright))', transition: 'width .35s cubic-bezier(.22,.61,.36,1)' }} />
         </div>
       </div>
@@ -268,7 +268,7 @@ export function DiagnosticTest() {
               textAlign: 'left',
               padding: '20px 24px',
               borderRadius: 14,
-              background: 'rgba(11,37,64,.4)',
+              background: '#FFFFFF',
               border: '1px solid var(--border)',
               color: 'var(--mist)',
               fontSize: 17,
@@ -286,7 +286,7 @@ export function DiagnosticTest() {
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = 'var(--border)';
-              e.currentTarget.style.background = 'rgba(11,37,64,.4)';
+              e.currentTarget.style.background = 'rgba(18, 23, 30, 0.04)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >

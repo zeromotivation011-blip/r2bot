@@ -36,7 +36,7 @@ export default function SourcesPage() {
 
       <h2>How to cite R2BOT</h2>
       <p>If you&apos;re writing something that uses an R2BOT entry, please cite us as:</p>
-      <p style={{ background: 'rgba(11,37,64,.5)', padding: '14px 18px', borderRadius: 10, fontFamily: 'var(--font-mono), monospace', fontSize: 14 }}>
+      <p style={{ background: '#FFFFFF', padding: '14px 18px', borderRadius: 10, fontFamily: 'var(--font-mono), monospace', fontSize: 14 }}>
         R2BOT. (2026). [Entry title]. https://www.r2bot.in/atlas/...
       </p>
       <p>

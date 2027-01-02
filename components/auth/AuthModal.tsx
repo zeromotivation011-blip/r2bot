@@ -51,7 +51,7 @@ export function AuthModal() {
       <style jsx>{`
         .auth-back {
           position: fixed; inset: 0; z-index: 80;
-          background: rgba(10,10,15,.78);
+          background: #F4F6F8;
           backdrop-filter: blur(6px);
           display: grid; place-items: center;
           padding: 16px;
@@ -65,31 +65,31 @@ export function AuthModal() {
           border: 1px solid var(--border);
           border-radius: 20px;
           padding: 28px 24px 22px;
-          color: #e5e7eb;
+          color: #12171E;
           max-height: 92vh; overflow-y: auto;
         }
         .auth-close {
           position: absolute; top: 12px; right: 12px;
           background: transparent; border: 0;
-          color: #6b7280; font-size: 24px; cursor: pointer; line-height: 1;
+          color: #5F6B78; font-size: 24px; cursor: pointer; line-height: 1;
         }
-        .auth-close:hover { color: #fff; }
+        .auth-close:hover { color: #12171E; }
         .auth-head { margin-bottom: 18px; }
-        .auth-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #f97316; font-weight: 900; }
-        .auth-head h2 { font-size: 24px; font-weight: 900; color: #fff; margin-top: 4px; }
-        .auth-sub { font-size: 13px; color: #9ca3af; margin-top: 2px; }
+        .auth-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #AA4E0E; font-weight: 900; }
+        .auth-head h2 { font-size: 24px; font-weight: 900; color: #12171E; margin-top: 4px; }
+        .auth-sub { font-size: 13px; color: #5F6B78; margin-top: 2px; }
         .auth-tabs { display: flex; background: var(--void); border-radius: 10px; padding: 4px; margin-bottom: 16px; }
         .auth-tab {
           flex: 1; min-height: 36px; padding: 8px;
           background: transparent; border: 0;
-          color: #9ca3af; font-weight: 700; font-size: 14px;
+          color: #5F6B78; font-weight: 700; font-size: 14px;
           border-radius: 8px; cursor: pointer;
         }
-        .auth-tab.on { background: var(--border-2); color: #fff; }
+        .auth-tab.on { background: var(--border-2); color: #12171E; }
         .auth-form { display: flex; flex-direction: column; gap: 10px; }
         .auth-form label {
           display: block;
-          font-size: 11px; letter-spacing: 0.5px; color: #9ca3af;
+          font-size: 11px; letter-spacing: 0.5px; color: #5F6B78;
           font-weight: 700; text-transform: uppercase;
         }
         .auth-form input, .auth-form select {
@@ -97,7 +97,7 @@ export function AuthModal() {
           margin-top: 4px;
           background: var(--void);
           border: 1px solid var(--border);
-          color: #fff; font-size: 15px; font-weight: 500;
+          color: #12171E; font-size: 15px; font-weight: 500;
           padding: 10px 12px; border-radius: 10px;
           outline: none;
         }
@@ -110,26 +110,26 @@ export function AuthModal() {
         }
         .auth-cta:disabled { opacity: 0.6; cursor: not-allowed; }
         .auth-link {
-          background: transparent; color: #f97316; border: 0;
+          background: transparent; color: #AA4E0E; border: 0;
           font-size: 12px; font-weight: 700; cursor: pointer;
           margin-top: 2px; text-align: left;
         }
         .auth-divider {
           margin: 16px 0 12px;
           display: flex; align-items: center; gap: 10px;
-          font-size: 11px; color: #6b7280; letter-spacing: 1px; text-transform: uppercase;
+          font-size: 11px; color: #5F6B78; letter-spacing: 1px; text-transform: uppercase;
         }
         .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border-2); }
         .auth-google {
           width: 100%; min-height: 44px;
-          background: var(--void); color: #e5e7eb;
+          background: var(--void); color: #12171E;
           border: 1px solid var(--border); border-radius: 10px;
           font-weight: 700; cursor: pointer;
         }
         .auth-google:hover { border-color: #3b82f6; }
-        .auth-err  { margin-top: 10px; font-size: 12px; color: #fca5a5; background: rgba(220,38,38,.08); border: 1px solid rgba(220,38,38,.35); padding: 8px 10px; border-radius: 8px; }
-        .auth-info { margin-top: 10px; font-size: 12px; color: #86efac; background: rgba(16,185,129,.1);  border: 1px solid rgba(16,185,129,.35);  padding: 8px 10px; border-radius: 8px; }
-        .auth-foot { margin-top: 12px; font-size: 11px; color: #6b7280; text-align: center; }
+        .auth-err  { margin-top: 10px; font-size: 12px; color: #D31111; background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.35); padding: 8px 10px; border-radius: 8px; }
+        .auth-info { margin-top: 10px; font-size: 12px; color: #107A37; background: rgba(16, 185, 129, 0.1);  border: 1px solid rgba(16, 185, 129, 0.35);  padding: 8px 10px; border-radius: 8px; }
+        .auth-foot { margin-top: 12px; font-size: 11px; color: #5F6B78; text-align: center; }
       `}</style>
     </div>
   )

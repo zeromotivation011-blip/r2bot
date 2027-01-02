@@ -138,71 +138,71 @@ export function QuizBlock({ block, isCompleted, onComplete }: Props) {
       <style jsx>{`
         .qb { display: flex; flex-direction: column; gap: 14px; }
         .qb-question {
-          font-size: 18px; font-weight: 800; color: #fff;
+          font-size: 18px; font-weight: 800; color: #12171E;
           margin: 0; line-height: 1.4;
         }
         .qb-image {
           max-width: 100%; border-radius: 12px;
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(18, 23, 30, 0.09);
         }
         .qb-options { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
         .qb-opt {
           width: 100%; text-align: left;
           display: flex; gap: 12px; align-items: center;
           padding: 14px 16px;
-          background: rgba(255,255,255,0.04);
-          border: 2px solid rgba(255,255,255,0.1);
+          background: rgba(18, 23, 30, 0.024);
+          border: 2px solid rgba(18, 23, 30, 0.09);
           border-radius: 12px;
-          color: #f4f4f5;
+          color: #12171E;
           font-size: 15px; font-weight: 600;
           cursor: pointer;
           transition: border-color .15s, background .15s;
         }
         .qb-opt:hover:not(:disabled) { border-color: #FF8A4C; }
-        .qb-opt.is-picked { border-color: #00E5FF; background: rgba(0,229,255,0.08); }
+        .qb-opt.is-picked { border-color: #00E5FF; background: rgba(0, 229, 255, 0.08); }
         .qb-opt.is-correct {
           border-color: #10b981;
-          background: rgba(16,185,129,0.14);
+          background: rgba(16, 185, 129, 0.14);
         }
         .qb-opt.is-wrong {
           border-color: #f97316;
-          background: rgba(249,115,22,0.12);
+          background: rgba(249, 115, 22, 0.12);
         }
         .qb-opt:disabled { cursor: default; }
-        .qb-opt-marker { font-size: 18px; color: #00E5FF; }
+        .qb-opt-marker { font-size: 18px; color: #0A737F; }
         .qb-opt-text { flex: 1; }
         .qb-opt-tag {
           margin-left: auto;
           padding: 2px 8px; border-radius: 999px;
-          background: rgba(16,185,129,0.18);
-          color: #10b981;
+          background: rgba(16, 185, 129, 0.18);
+          color: #0A7753;
           font-size: 11px; font-weight: 900;
         }
-        .qb-opt-tag.bad { background: rgba(249,115,22,0.18); color: #f97316; }
+        .qb-opt-tag.bad { background: rgba(249, 115, 22, 0.18); color: #AA4E0E; }
         .qb-explain {
           margin: 6px 0 0 36px;
           padding: 10px 12px;
           border-radius: 8px;
           font-size: 13px; line-height: 1.5;
         }
-        .qb-explain.is-good { background: rgba(16,185,129,0.1); color: #6ee7b7; }
-        .qb-explain.is-warn { background: rgba(255,138,76,0.1); color: #FFC9A8; }
+        .qb-explain.is-good { background: rgba(16, 185, 129, 0.1); color: #13764F; }
+        .qb-explain.is-warn { background: rgba(255, 138, 76, 0.1); color: #AE4B0E; }
         .qb-hint-row { display: flex; flex-direction: column; gap: 6px; }
         .qb-hint-btn {
           align-self: flex-start;
           padding: 6px 12px; border-radius: 999px;
-          background: rgba(255,138,76,0.1);
-          color: #FF8A4C;
-          border: 1px solid rgba(255,138,76,0.3);
+          background: rgba(255, 138, 76, 0.1);
+          color: #B3470E;
+          border: 1px solid rgba(255, 138, 76, 0.3);
           font-weight: 800; font-size: 12px;
           cursor: pointer;
         }
         .qb-hint {
           padding: 10px 12px;
-          background: rgba(255,138,76,0.06);
-          border: 1px dashed rgba(255,138,76,0.3);
+          background: rgba(255, 138, 76, 0.06);
+          border: 1px dashed rgba(255, 138, 76, 0.3);
           border-radius: 8px;
-          color: #FFC9A8; font-size: 13px;
+          color: #AE4B0E; font-size: 13px;
         }
         .qb-submit {
           min-height: 48px; padding: 0 22px;
@@ -217,16 +217,16 @@ export function QuizBlock({ block, isCompleted, onComplete }: Props) {
         .qb-result {
           display: flex; gap: 12px; align-items: center;
           padding: 12px 14px; border-radius: 12px;
-          background: rgba(255,255,255,0.04);
+          background: rgba(18, 23, 30, 0.024);
         }
         .qb-result-text { margin: 0; flex: 1; font-weight: 800; }
-        .qb-result-text.is-good { color: #10b981; }
-        .qb-result-text.is-warn { color: #FF8A4C; }
+        .qb-result-text.is-good { color: #0A7753; }
+        .qb-result-text.is-warn { color: #B3470E; }
         .qb-retry {
           padding: 8px 14px; border-radius: 8px;
-          background: rgba(255,138,76,0.18);
-          color: #fde047;
-          border: 1px solid rgba(255,138,76,0.4);
+          background: rgba(255, 138, 76, 0.18);
+          color: #78670A;
+          border: 1px solid rgba(255, 138, 76, 0.4);
           font-weight: 800; cursor: pointer;
         }
       `}</style>

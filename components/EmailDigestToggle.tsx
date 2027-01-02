@@ -37,7 +37,7 @@ export function EmailDigestToggle({ initial }: { initial: boolean }) {
         padding: '10px 16px',
         borderRadius: 12,
         border: '1px solid ' + (on ? 'var(--cyan)' : 'var(--border)'),
-        background: on ? 'rgba(0,184,212,.08)' : 'rgba(11,37,64,.4)',
+        background: on ? 'rgba(0, 184, 212, 0.08)' : '#FFFFFF',
         cursor: pending ? 'wait' : 'pointer',
         userSelect: 'none',
       }}
@@ -49,7 +49,7 @@ export function EmailDigestToggle({ initial }: { initial: boolean }) {
         disabled={pending}
         style={{ width: 16, height: 16, accentColor: 'var(--cyan-bright)', cursor: 'inherit' }}
       />
-      <span style={{ fontSize: 14, color: on ? 'var(--cyan-bright)' : '#C8D0DC' }}>
+      <span style={{ fontSize: 14, color: on ? 'var(--cyan-bright)' : '#45505C' }}>
         Weekly digest email
       </span>
     </label>

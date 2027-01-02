@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GLOSSARY } from '@/lib/ai-robotics'
+import { RobotWords } from '@/components/words/RobotWords'
+import { words } from '@/lib/words'
 import { jsonldScript } from '@/lib/seo/jsonld'
 import { HREFLANG_AI_GLOSSARY } from '@/lib/hreflang'
 
@@ -16,18 +18,12 @@ export default function Glossary() {
   const ld = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'AI and Robotics Glossary',
     hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.plain })) }
   return (
-    <main style={{ maxWidth: 760, margin: '0 auto', padding: '110px 20px 80px' }}>
+    <main id="main-content" className="r2-wrap pb-20 pt-28" lang="en">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(ld) }} />
-      <Link href="/ai-robotics" style={{ color: 'var(--text-2)', fontSize: 13 }}>← AI and Robotics</Link>
-      <h1 style={{ fontSize: 'clamp(28px,5vw,38px)', fontWeight: 900, color: '#fff', margin: '8px 0 18px' }}>AI and robotics glossary</h1>
-      <dl style={{ margin: 0 }}>
-        {terms.map((t) => (
-          <div key={t.term} style={{ padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-            <dt style={{ color: '#fff', fontWeight: 800 }}>{t.term}</dt>
-            <dd style={{ color: 'var(--text-2)', margin: '4px 0 0', lineHeight: 1.6 }}>{t.plain}</dd>
-          </div>
-        ))}
-      </dl>
+      <Link href="/ai-robotics" className="text-slate-400 underline underline-offset-4">AI and robotics</Link>
+      <h1 className="r2-display m-0 mt-3">AI and robot words, in pictures</h1>
+      <p className="r2-lede !mb-8">Guess the word from the picture. Then flip any card to see what it means.</p>
+      <RobotWords words={words('en')} lang="en" />
     </main>
   )
 }

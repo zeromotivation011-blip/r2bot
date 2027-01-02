@@ -118,17 +118,17 @@ export function ConceptCard({
         .cc-face {
           position: absolute; inset: 0;
           padding: 14px;
-          background: rgba(15, 18, 32, 0.6);
-          border: 1.5px solid rgba(255,255,255,0.08);
+          background: #FFFFFF;
+          border: 1.5px solid rgba(18, 23, 30, 0.072);
           border-left: 3px solid var(--accent);
           border-radius: 14px;
           backface-visibility: hidden;
           display: flex; flex-direction: column;
-          color: #f4f4f5;
+          color: #12171E;
         }
         .cc.is-mastered .cc-front {
-          background: linear-gradient(135deg, rgba(255,138,76,0.12), rgba(15,18,32,0.6));
-          border-color: rgba(255,138,76,0.4);
+          background: linear-gradient(135deg, rgba(255, 138, 76, 0.12), #FFFFFF);
+          border-color: rgba(255, 138, 76, 0.4);
           border-left-color: #FF8A4C;
         }
         .cc.is-locked .cc-front { filter: grayscale(0.5); opacity: 0.85; }
@@ -151,10 +151,10 @@ export function ConceptCard({
         .cc-image-placeholder {
           display: grid; place-items: center;
           font-size: 36px;
-          background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(0,229,255,0.06));
+          background: linear-gradient(135deg, rgba(18, 23, 30, 0.024), rgba(0, 229, 255, 0.06));
         }
         .cc-title {
-          font-size: 15px; font-weight: 900; color: #fff;
+          font-size: 15px; font-weight: 900; color: #12171E;
           margin: 0 0 6px;
           line-height: 1.3;
         }
@@ -162,28 +162,28 @@ export function ConceptCard({
           margin-top: auto;
           display: flex; align-items: center; justify-content: space-between;
         }
-        .cc-lock { font-size: 14px; color: #FF8A4C; }
+        .cc-lock { font-size: 14px; color: #B3470E; }
 
         .cc-back {
           transform: rotateY(180deg);
-          background: linear-gradient(135deg, var(--accent), rgba(15,18,32,0.95));
-          border-left-color: rgba(255,255,255,0.4);
+          background: linear-gradient(135deg, var(--accent), #FFFFFF);
+          border-left-color: rgba(18, 23, 30, 0.36);
         }
         .cc-back-teaser {
           flex: 1;
           margin: 0;
-          font-size: 14px; color: #fff;
+          font-size: 14px; color: #12171E;
           line-height: 1.5;
           font-weight: 600;
         }
         .cc-back-prereqs {
-          font-size: 11px; color: rgba(255,255,255,0.85);
+          font-size: 11px; color: rgba(18, 23, 30, 0.85);
           margin: 8px 0 6px;
           font-weight: 700;
         }
         .cc-back-cta {
           font-size: 13px; font-weight: 900;
-          color: #fde047;
+          color: #78670A;
         }
       `}</style>
     </Link>
@@ -205,7 +205,7 @@ function MasteryRing({ rounds, mastered }: { rounds: number; mastered: boolean }
         <circle
           cx="18" cy="18" r={radius}
           fill="none"
-          stroke={mastered ? '#FF8A4C' : '#00E5FF'}
+          stroke={mastered ? '#B3470E' : '#0A737F'}
           strokeWidth="3"
           strokeDasharray={circ}
           strokeDashoffset={offset}
@@ -213,8 +213,8 @@ function MasteryRing({ rounds, mastered }: { rounds: number; mastered: boolean }
           transform="rotate(-90 18 18)"
           style={{ transition: 'stroke-dashoffset 0.4s' }}
         />
-        {mastered && <text x="18" y="22" textAnchor="middle" fontSize="14" fill="#FF8A4C" fontWeight="900">⭐</text>}
-        {!mastered && rounds > 0 && <text x="18" y="22" textAnchor="middle" fontSize="11" fill="#00E5FF" fontWeight="900">{rounds}/3</text>}
+        {mastered && <text x="18" y="22" textAnchor="middle" fontSize="14" fill="#B3470E" fontWeight="900">⭐</text>}
+        {!mastered && rounds > 0 && <text x="18" y="22" textAnchor="middle" fontSize="11" fill="#0A737F" fontWeight="900">{rounds}/3</text>}
       </svg>
       <style jsx>{`
         .mr { line-height: 0; }
@@ -231,7 +231,7 @@ function Difficulty({ value }: { value: number }) {
         <span key={i} style={{ opacity: i < stars ? 1 : 0.2 }}>★</span>
       ))}
       <style jsx>{`
-        .dif { color: #FF8A4C; font-size: 13px; letter-spacing: 1px; }
+        .dif { color: #B3470E; font-size: 13px; letter-spacing: 1px; }
       `}</style>
     </span>
   )

@@ -133,7 +133,7 @@ export default function LessonClient({ courseSlug, courseTitle, lesson, index, t
               <p className="text-gray-400 text-sm max-w-sm">You have read what it covers. Keep going with a lesson that is ready — nothing here needs to wait for this one.</p>
               <div className="flex flex-wrap justify-center gap-2">
                 {firstReadyId && firstReadyId !== lesson.id && (
-                  <Link href={`/courses/${courseSlug}/${firstReadyId}`} className="min-h-[44px] inline-flex items-center rounded-xl bg-amber-500 px-4 font-bold text-black">
+                  <Link href={`/courses/${courseSlug}/${firstReadyId}`} className="min-h-[44px] inline-flex items-center rounded-xl bg-amber-500 px-4 font-bold text-paper">
                     Go to the first ready lesson →
                   </Link>
                 )}

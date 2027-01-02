@@ -33,7 +33,7 @@ export function PWAPrompt() {
         bottom: 12,
         zIndex: 60,
         padding: '12px 16px',
-        background: 'rgba(11,37,64,.95)',
+        background: '#FFFFFF',
         border: '1px solid var(--border-2)',
         borderRadius: 12,
         backdropFilter: 'blur(8px)',
@@ -42,7 +42,7 @@ export function PWAPrompt() {
         gap: 12,
         color: 'var(--mist)',
         fontSize: 14,
-        boxShadow: '0 10px 30px rgba(0,0,0,.35)',
+        boxShadow: '0 10px 30px rgba(18, 23, 30, 0.07)',
       }}
     >
       <span aria-hidden="true" style={{ color: 'var(--cyan)' }}>

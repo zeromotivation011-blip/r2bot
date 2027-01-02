@@ -26,10 +26,10 @@ type TrackFilter = 'all' | 'spark' | 'wire' | 'forge' | 'edge'
 type SortMode = 'recent' | 'liked'
 
 const TRACK_PILL: Record<NonNullable<CommunityBuild['track']>, { bg: string; border: string; text: string }> = {
-  spark:  { bg: 'rgba(0,184,212,0.10)',   border: 'rgba(0,184,212,0.4)',   text: '#00b8d4' },
-  wire:   { bg: 'rgba(165,107,255,0.10)', border: 'rgba(165,107,255,0.4)', text: '#a56bff' },
-  forge:  { bg: 'rgba(0,229,255,0.10)',   border: 'rgba(0,229,255,0.4)',   text: '#00e5ff' },
-  edge:   { bg: 'rgba(255,184,0,0.10)',   border: 'rgba(255,184,0,0.4)',   text: '#ffb800' },
+  spark:  { bg: 'rgba(0,184,212,0.10)',   border: 'rgba(0, 184, 212, 0.4)',   text: '#0B7282' },
+  wire:   { bg: 'rgba(165,107,255,0.10)', border: 'rgba(165, 107, 255, 0.4)', text: '#833DEF' },
+  forge:  { bg: 'rgba(0,229,255,0.10)',   border: 'rgba(0, 229, 255, 0.4)',   text: '#0A737F' },
+  edge:   { bg: 'rgba(255,184,0,0.10)',   border: 'rgba(255, 184, 0, 0.4)',   text: '#84620B' },
 }
 
 const LIKED_LS_KEY = 'r2bot_community_liked'
@@ -108,7 +108,7 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
                 cursor: 'pointer', textTransform: 'capitalize',
                 background: trackFilter === t ? 'rgba(252,104,24,0.18)' : 'rgba(255,255,255,0.04)',
                 border: `1px solid ${trackFilter === t ? 'rgba(252,104,24,0.5)' : 'rgba(255,255,255,0.12)'}`,
-                color: trackFilter === t ? '#FF8A4C' : 'var(--text-2)',
+                color: trackFilter === t ? '#B3470E' : 'var(--text-2)',
               }}
             >
               {t === 'all' ? 'All' : t}
@@ -116,7 +116,7 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
           ))}
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ display: 'inline-flex', borderRadius: 999, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', padding: 3 }}>
+          <div style={{ display: 'inline-flex', borderRadius: 999, background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)', padding: 3 }}>
             {(['recent', 'liked'] as SortMode[]).map((m) => (
               <button
                 key={m} type="button"
@@ -137,7 +137,7 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
             style={{
               padding: '8px 18px', background: '#FF8A4C', color: '#1a0f00',
               border: 'none', borderRadius: 999, fontSize: 13, fontWeight: 900, cursor: 'pointer',
-              boxShadow: '0 6px 18px rgba(252,104,24,0.25)',
+              boxShadow: '0 6px 18px rgba(252, 104, 24, 0.125)',
             }}
           >
             📸 Submit Your Build
@@ -149,15 +149,15 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
       {filtered.length === 0 ? (
         <div style={{
           maxWidth: 520, margin: '60px auto', textAlign: 'center',
-          padding: '40px 24px', background: 'rgba(255,255,255,0.03)',
-          border: '1px dashed rgba(255,255,255,0.15)', borderRadius: 18,
+          padding: '40px 24px', background: 'var(--surface-1)',
+          border: '1px dashed rgba(18, 23, 30, 0.135)', borderRadius: 18,
         }}>
           <p style={{ fontSize: 44, lineHeight: 1, marginBottom: 12 }}>🤖</p>
-          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '0 0 8px', color: '#fff' }}>
+          <h2 style={{ fontSize: 22, fontWeight: 900, margin: '0 0 8px', color: '#12171E' }}>
             Be the first to share your build!
           </h2>
           <p style={{ fontSize: 14, color: 'var(--text-2)', margin: '0 0 22px', lineHeight: 1.6 }}>
-            Complete a <Link href="/build" style={{ color: '#FF8A4C', textDecoration: 'underline' }}>Robot Project</Link> to submit here.
+            Complete a <Link href="/build" style={{ color: '#B3470E', textDecoration: 'underline' }}>Robot Project</Link> to submit here.
           </p>
           <button
             type="button" onClick={handleSubmitClick}
@@ -178,19 +178,19 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
               <article
                 key={b.id}
                 style={{
-                  background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)',
+                  background: 'var(--surface-1)', border: '1px solid rgba(18, 23, 30, 0.072)',
                   borderRadius: 16, padding: 16, display: 'flex', flexDirection: 'column', gap: 10,
                 }}
               >
                 {b.image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={b.image_url} alt={b.title} loading="lazy"
-                       style={{ width: '100%', borderRadius: 12, aspectRatio: '16/10', objectFit: 'cover', background: '#0f0f17' }} />
+                       style={{ width: '100%', borderRadius: 12, aspectRatio: '16/10', objectFit: 'cover', background: '#FFFFFF' }} />
                 ) : (
                   <div style={{
                     width: '100%', aspectRatio: '16/10', borderRadius: 12,
-                    background: 'rgba(255,255,255,0.03)', display: 'grid', placeItems: 'center',
-                    border: '1px solid rgba(255,255,255,0.06)',
+                    background: 'rgba(18, 23, 30, 0.018)', display: 'grid', placeItems: 'center',
+                    border: '1px solid rgba(18, 23, 30, 0.054)',
                   }}>
                     <span style={{ fontSize: 38, opacity: 0.5 }} aria-hidden>🤖</span>
                   </div>
@@ -207,7 +207,7 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
                   </span>
                 )}
 
-                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#fff', lineHeight: 1.3 }}>{b.title}</h3>
+                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#12171E', lineHeight: 1.3 }}>{b.title}</h3>
                 <p style={{
                   margin: 0, fontSize: 13, color: 'var(--text-2)', lineHeight: 1.55,
                   display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
@@ -220,8 +220,8 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
                     {b.tags.slice(0, 5).map((t) => (
                       <span key={t} style={{
                         fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999,
-                        background: 'rgba(252,104,24,0.10)', color: '#FF8A4C',
-                        border: '1px solid rgba(252,104,24,0.3)',
+                        background: 'rgba(252, 104, 24, 0.1)', color: '#B3470E',
+                        border: '1px solid rgba(252, 104, 24, 0.3)',
                       }}>
                         {t}
                       </span>
@@ -236,8 +236,8 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
                     style={{
                       padding: '4px 10px', borderRadius: 999, fontSize: 11, fontWeight: 800,
                       cursor: liked ? 'default' : 'pointer',
-                      background: liked ? 'rgba(249,115,22,0.18)' : 'rgba(249,115,22,0.06)',
-                      border: '1px solid rgba(249,115,22,0.3)', color: '#f97316',
+                      background: liked ? 'rgba(249, 115, 22, 0.18)' : 'rgba(249, 115, 22, 0.06)',
+                      border: '1px solid rgba(249, 115, 22, 0.3)', color: '#AA4E0E',
                     }}
                   >
                     {liked ? '❤️' : '🤍'} {b.likes}
@@ -247,7 +247,7 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
                       href={b.github_url || b.video_url || (b.project_slug ? `/build/${b.project_slug}` : '#')}
                       target={b.github_url || b.video_url ? '_blank' : undefined}
                       rel="noopener noreferrer"
-                      style={{ fontSize: 12, fontWeight: 700, color: '#FF8A4C', textDecoration: 'none' }}
+                      style={{ fontSize: 12, fontWeight: 700, color: '#B3470E', textDecoration: 'none' }}
                     >
                       View project →
                     </a>
@@ -262,12 +262,12 @@ export function CommunityGalleryClient({ initialBuilds }: Props) {
       {toast && (
         <div role="status" style={{
           position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)',
-          background: 'var(--surface-1)', border: '1px solid rgba(252,104,24,0.4)',
-          color: '#FF8A4C', padding: '12px 22px', borderRadius: 12,
+          background: 'var(--surface-1)', border: '1px solid rgba(252, 104, 24, 0.4)',
+          color: '#B3470E', padding: '12px 22px', borderRadius: 12,
           fontSize: 13, fontWeight: 700, zIndex: 100,
-          boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+          boxShadow: '0 8px 24px rgba(18, 23, 30, 0.1)',
         }}>
-          {toast} <Link href="/login" style={{ color: '#fff', textDecoration: 'underline', marginLeft: 8 }}>Sign in →</Link>
+          {toast} <Link href="/login" style={{ color: '#12171E', textDecoration: 'underline', marginLeft: 8 }}>Sign in →</Link>
         </div>
       )}
 

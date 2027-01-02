@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     lang: 'en',
     display: 'standalone',
-    background_color: '#04070f',
-    theme_color: '#04070f',
+    background_color: '#F4F6F8',
+    theme_color: '#F4F6F8',
     categories: ['education', 'science', 'technology'],
     shortcuts: [
       { name: 'Simulators', url: '/visualizer' },

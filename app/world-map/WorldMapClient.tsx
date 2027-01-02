@@ -50,12 +50,12 @@ const LAYER_OPTIONS: { id: DataLayer; label: string }[] = [
 ]
 
 const REGION_COLORS: Record<string, string> = {
-  Asia: '#FC6818',
-  Europe: '#3b82f6',
-  Americas: '#10b981',
-  Oceania: '#06b6d4',
-  Africa: '#ec4899',
-  'Middle East': '#a855f7',
+  Asia: 'var(--amber)',
+  Europe: '#1261E2',
+  Americas: '#0A7753',
+  Oceania: '#0B7183',
+  Africa: '#C8156E',
+  'Middle East': '#9130EE',
 }
 
 const TICKER_ITEMS = [
@@ -276,7 +276,7 @@ export default function WorldMapClient() {
 
       {/* ── Toast ──────────────────────────────────────────────────────────── */}
       {showShareToast && (
-        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-amber-500 text-black text-sm font-semibold px-4 py-2 rounded-full shadow-xl">
+        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-amber-500 text-paper text-sm font-semibold px-4 py-2 rounded-full shadow-xl">
           Copied to clipboard ✓
         </div>
       )}
@@ -340,7 +340,7 @@ function MapTab(props: {
               onClick={() => setLayer(opt.id)}
               className={`px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap transition-all border ${
                 layer === opt.id
-                  ? 'bg-amber-500 text-black border-amber-500'
+                  ? 'bg-amber-500 text-paper border-amber-500'
                   : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'
               }`}
             >
@@ -379,9 +379,9 @@ function MapTab(props: {
                       const isA = alpha3 === compareA?.id
                       const isB = alpha3 === compareB?.id
                       let fill = getLayerColor(data, layer)
-                      if (isA) fill = '#3b82f6'
-                      else if (isB) fill = '#ec4899'
-                      else if (isSelected) fill = '#FC6818'
+                      if (isA) fill = '#1261E2'
+                      else if (isB) fill = '#C8156E'
+                      else if (isSelected) fill = 'var(--amber)'
 
                       return (
                         <Geography
@@ -412,14 +412,14 @@ function MapTab(props: {
                               cursor: data ? 'pointer' : 'default',
                             },
                             hover: {
-                              fill: data ? '#FC6818' : fill,
-                              stroke: '#FFA878',
+                              fill: data ? 'var(--amber)' : fill,
+                              stroke: '#B1480E',
                               strokeWidth: 1,
                               outline: 'none',
                               cursor: data ? 'pointer' : 'default',
                               opacity: isHovered ? 0.95 : 1,
                             },
-                            pressed: { outline: 'none', fill: '#FC6818' },
+                            pressed: { outline: 'none', fill: 'var(--amber)' },
                           }}
                         />
                       )
@@ -430,8 +430,8 @@ function MapTab(props: {
                 {/* India hubs always visible */}
                 {INDIA_HUBS.map(hub => (
                   <Marker key={hub.name} coordinates={[hub.lng, hub.lat]}>
-                    <circle r={hub.intensity * 1.8} fill="#FF8A4C" fillOpacity={0.35} className="animate-pulse" />
-                    <circle r={2} fill="#FF8A4C" />
+                    <circle r={hub.intensity * 1.8} fill="#B3470E" fillOpacity={0.35} className="animate-pulse" />
+                    <circle r={2} fill="#B3470E" />
                   </Marker>
                 ))}
               </ZoomableGroup>
@@ -506,11 +506,11 @@ function RankedTable({ layer, onSelect }: { layer: DataLayer; onSelect: (c: Coun
       <div className="flex border-b border-gray-800">
         <button
           onClick={() => setSortBy('density')}
-          className={`flex-1 py-2 text-xs font-medium ${sortBy === 'density' ? 'bg-amber-500 text-black' : 'text-gray-400'}`}
+          className={`flex-1 py-2 text-xs font-medium ${sortBy === 'density' ? 'bg-amber-500 text-paper' : 'text-gray-400'}`}
         >Sort: Density</button>
         <button
           onClick={() => setSortBy('growth')}
-          className={`flex-1 py-2 text-xs font-medium ${sortBy === 'growth' ? 'bg-amber-500 text-black' : 'text-gray-400'}`}
+          className={`flex-1 py-2 text-xs font-medium ${sortBy === 'growth' ? 'bg-amber-500 text-paper' : 'text-gray-400'}`}
         >Sort: Growth</button>
       </div>
       <ul>
@@ -525,7 +525,7 @@ function RankedTable({ layer, onSelect }: { layer: DataLayer; onSelect: (c: Coun
               <span className="text-sm text-gray-200 truncate flex-1">{c.name}</span>
               <span
                 className="text-xs font-mono px-2 py-0.5 rounded"
-                style={{ backgroundColor: getLayerColor(c, layer) + '40', color: '#FFA878' }}
+                style={{ backgroundColor: getLayerColor(c, layer) + '40', color: '#B1480E' }}
               >{c.density}</span>
               <span className={`text-xs font-mono ${c.densityGrowthRate > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                 {c.densityGrowthRate > 0 ? '↑' : '↓'}{Math.abs(c.densityGrowthRate)}%
@@ -601,7 +601,7 @@ function CountryPanel({ country, onClose, onShare, india }: {
       <div>
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Robot Mix</p>
         <div className="flex h-2 rounded-full overflow-hidden bg-gray-800">
-          <div style={{ width: `${country.robotTypes.industrial}%`, backgroundColor: '#FC6818' }} />
+          <div style={{ width: `${country.robotTypes.industrial}%`, backgroundColor: 'var(--amber)' }} />
           <div style={{ width: `${country.robotTypes.service}%`, backgroundColor: '#3b82f6' }} />
           <div style={{ width: `${country.robotTypes.collaborative}%`, backgroundColor: '#10b981' }} />
         </div>
@@ -682,7 +682,7 @@ function Sparkline({ country }: { country: CountryData }) {
     <div className="bg-gray-800/60 rounded-xl p-2.5">
       <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">5-year trend</p>
       <svg viewBox="0 0 100 30" className="w-full h-12">
-        <polyline fill="none" stroke="#FC6818" strokeWidth="1.2" points={pts} />
+        <polyline fill="none" stroke="var(--amber)" strokeWidth="1.2" points={pts} />
         <polyline
           fill="url(#sparkfill)"
           stroke="none"
@@ -691,8 +691,8 @@ function Sparkline({ country }: { country: CountryData }) {
         />
         <defs>
           <linearGradient id="sparkfill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#FC6818" />
-            <stop offset="100%" stopColor="#FC6818" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--amber)" />
+            <stop offset="100%" stopColor="var(--amber)" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
@@ -938,7 +938,7 @@ function CompareTable({ a, b, onShare }: { a: CountryData; b: CountryData; onSha
         onClick={() => onShare(
           `${a.flagEmoji} ${a.name} (${a.density}) vs ${b.flagEmoji} ${b.name} (${b.density}) — ${insight} via r2bot.in/world-map?compare=${a.id},${b.id}`
         )}
-        className="mt-3 w-full bg-amber-500 hover:bg-amber-400 text-black font-semibold py-2 rounded-xl"
+        className="mt-3 w-full bg-amber-500 hover:bg-amber-400 text-paper font-semibold py-2 rounded-xl"
       >
         📋 Share this comparison
       </button>
@@ -1057,15 +1057,15 @@ function ScatterPlot({ onSelect }: { onSelect: (c: CountryData) => void }) {
 
           {/* Global avg crosshair */}
           <line x1={margin.left} x2={width - margin.right} y1={yScale(GLOBAL_AVERAGE_DENSITY)} y2={yScale(GLOBAL_AVERAGE_DENSITY)}
-                stroke="#FC6818" strokeDasharray="4 4" opacity={0.55} />
+                stroke="var(--amber)" strokeDasharray="4 4" opacity={0.55} />
           <text x={width - margin.right} y={yScale(GLOBAL_AVERAGE_DENSITY) - 4} textAnchor="end"
-                fill="#FFA878" fontSize="11">Global avg = 162</text>
+                fill="#B1480E" fontSize="11">Global avg = 162</text>
 
           {/* Trend line */}
           <line
             x1={xScale(trendX1)} y1={yScale(Math.max(0, trendLineY(trendX1)))}
             x2={xScale(trendX2)} y2={yScale(Math.max(0, trendLineY(trendX2)))}
-            stroke="#6366f1" strokeWidth="1.5" strokeDasharray="6 4" opacity={0.7}
+            stroke="#5054EF" strokeWidth="1.5" strokeDasharray="6 4" opacity={0.7}
           />
 
           {/* Dots */}
@@ -1083,13 +1083,13 @@ function ScatterPlot({ onSelect }: { onSelect: (c: CountryData) => void }) {
                  onClick={() => onSelect(c)}
                  style={{ cursor: 'pointer' }}>
                 <circle cx={cx} cy={cy} r={r}
-                  fill={isIndia ? '#FC6818' : REGION_COLORS[c.region]}
+                  fill={isIndia ? 'var(--amber)' : REGION_COLORS[c.region]}
                   fillOpacity={isFocus ? 0.95 : isIndia ? 0.95 : 0.7}
-                  stroke={isFocus || isIndia ? '#FFC9A8' : 'none'}
+                  stroke={isFocus || isIndia ? '#AE4B0E' : 'none'}
                   strokeWidth={isFocus ? 2 : isIndia ? 1.5 : 0}
                 />
                 {(isIndia || isKorea || isFocus) && (
-                  <text x={cx + r + 4} y={cy + 4} fontSize="11" fill="#FFC9A8" fontWeight={isIndia ? 700 : 500}>
+                  <text x={cx + r + 4} y={cy + 4} fontSize="11" fill="#AE4B0E" fontWeight={isIndia ? 700 : 500}>
                     {c.flagEmoji} {c.name}
                   </text>
                 )}
@@ -1103,10 +1103,10 @@ function ScatterPlot({ onSelect }: { onSelect: (c: CountryData) => void }) {
             const cx = xScale(ind.gdpPerCapitaUSD), cy = yScale(ind.density)
             return (
               <g>
-                <line x1={cx} y1={cy} x2={cx + 80} y2={cy - 60} stroke="#FC6818" strokeWidth="1" />
-                <rect x={cx + 78} y={cy - 88} width={170} height={36} fill="#1f2937" stroke="#FC6818" rx="6" />
-                <text x={cx + 86} y={cy - 72} fontSize="11" fill="#FC6818" fontWeight={700}>🇮🇳 India</text>
-                <text x={cx + 86} y={cy - 58} fontSize="10" fill="#FFC9A8">Biggest opportunity gap</text>
+                <line x1={cx} y1={cy} x2={cx + 80} y2={cy - 60} stroke="var(--amber)" strokeWidth="1" />
+                <rect x={cx + 78} y={cy - 88} width={170} height={36} fill="#1f2937" stroke="var(--amber)" rx="6" />
+                <text x={cx + 86} y={cy - 72} fontSize="11" fill="var(--amber)" fontWeight={700}>🇮🇳 India</text>
+                <text x={cx + 86} y={cy - 58} fontSize="10" fill="#AE4B0E">Biggest opportunity gap</text>
               </g>
             )
           })()}
@@ -1209,7 +1209,7 @@ function RaceTab() {
               if (yearIdx === RACE_YEARS.length - 1) setYearIdx(0)
               setPlaying(p => !p)
             }}
-            className="px-3 py-1.5 rounded-lg bg-amber-500 text-black text-sm font-semibold"
+            className="px-3 py-1.5 rounded-lg bg-amber-500 text-paper text-sm font-semibold"
           >
             {playing ? '⏸ Pause' : yearIdx === RACE_YEARS.length - 1 ? '↻ Replay' : '▶ Play'}
           </button>
@@ -1217,7 +1217,7 @@ function RaceTab() {
             <button
               key={s}
               onClick={() => setSpeed(s)}
-              className={`px-2 py-1 text-xs rounded ${speed === s ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'}`}
+              className={`px-2 py-1 text-xs rounded ${speed === s ? 'bg-amber-500 text-paper' : 'bg-gray-800 text-gray-300'}`}
             >{s}×</button>
           ))}
         </div>
@@ -1378,7 +1378,7 @@ function OpportunityCalculator({ india, korea }: { india: CountryData; korea: Co
               onClick={() => setTarget(p.v)}
               className={`text-xs px-2.5 py-1.5 rounded-full border ${
                 target === p.v
-                  ? 'bg-amber-500 text-black border-amber-500'
+                  ? 'bg-amber-500 text-paper border-amber-500'
                   : 'bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700'
               }`}
             >{p.label}</button>
@@ -1509,7 +1509,7 @@ function EmbedModal({ onClose, onShare }: { onClose: () => void; onShare: (s: st
         <div className="flex gap-2 mt-4">
           <button
             onClick={() => onShare(code)}
-            className="flex-1 bg-amber-500 hover:bg-amber-400 text-black font-semibold py-2 rounded-lg"
+            className="flex-1 bg-amber-500 hover:bg-amber-400 text-paper font-semibold py-2 rounded-lg"
           >Copy</button>
           <button onClick={onClose} className="flex-1 bg-gray-800 hover:bg-gray-700 text-gray-200 py-2 rounded-lg">Close</button>
         </div>

@@ -61,7 +61,7 @@ export default function ROS2Page() {
           <h1 className="display" style={{ fontSize: 'clamp(40px, 5.5vw, 60px)', margin: '0 0 16px' }}>
             Run Real ROS2 — In Your Browser.
           </h1>
-          <p style={{ fontSize: 19, color: '#B0B8C5', maxWidth: 680, margin: 0 }}>
+          <p style={{ fontSize: 19, color: '#45505C', maxWidth: 680, margin: 0 }}>
             No Linux. No installation. No VM. Real ROS2 Humble, powered by WebAssembly.
           </p>
 
@@ -74,7 +74,7 @@ export default function ROS2Page() {
               marginTop: 24,
               fontFamily: 'var(--font-mono), monospace',
               fontSize: 12,
-              color: '#94A3B8',
+              color: '#5F6B78',
               letterSpacing: '.1em',
               textTransform: 'uppercase',
             }}
@@ -85,9 +85,9 @@ export default function ROS2Page() {
                 style={{
                   padding: '8px 14px',
                   borderRadius: 999,
-                  background: 'rgba(0,184,212,.07)',
+                  background: 'rgba(0, 184, 212, 0.07)',
                   border: '1px solid var(--border-2)',
-                  color: '#C8D0DC',
+                  color: '#45505C',
                 }}
               >
                 <Flat t={f} />
@@ -98,7 +98,7 @@ export default function ROS2Page() {
 
         {/* Playground (full width) */}
         <div className="container" style={{ maxWidth: 1200, marginTop: 36 }}>
-          <ROS2Playground />
+          <div className="dark-zone"><ROS2Playground /></div>
         </div>
 
         {/* Lesson cards */}
@@ -118,7 +118,7 @@ export default function ROS2Page() {
           <h2 className="display" style={{ fontSize: 'clamp(24px, 3vw, 32px)', margin: '0 0 10px', color: 'var(--mist)' }}>
             Stuck on a real install?
           </h2>
-          <p className="mb-5 text-[15px] text-[#B0B8C5]">
+          <p className="mb-5 text-[15px] text-[#45505C]">
             The errors beginners hit first, with the causes in order and a check before every fix.{' '}
             <Link href="/ros2/fix" className="inline-flex min-h-[44px] items-center text-amber-300 underline">All ROS 2 fixes</Link>
           </p>
@@ -127,7 +127,7 @@ export default function ROS2Page() {
               <Link
                 key={f.slug}
                 href={`/ros2/fix/${f.slug}`}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-amber-400/40"
+                className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 transition hover:border-amber-400/40"
               >
                 <span className="block text-lg font-bold text-white">{f.title}</span>
                 <span className="mt-1 block text-sm text-gray-400">{f.causes.length} causes, most likely first</span>
@@ -138,7 +138,7 @@ export default function ROS2Page() {
 
         {/* CTA */}
         <div className="container" style={{ maxWidth: 920, marginTop: 56, textAlign: 'center' }}>
-          <p style={{ fontSize: 16, color: '#B0B8C5', marginBottom: 12 }}>
+          <p style={{ fontSize: 16, color: '#45505C', marginBottom: 12 }}>
             Ready for a structured path?
           </p>
           <a
@@ -148,7 +148,7 @@ export default function ROS2Page() {
               padding: '12px 24px',
               borderRadius: 999,
               border: '1px solid var(--cyan)',
-              background: 'rgba(0,184,212,.2)',
+              background: 'rgba(0, 184, 212, 0.2)',
               color: 'var(--cyan-bright)',
               fontSize: 15,
               fontWeight: 600,
@@ -172,22 +172,22 @@ function ROS2LessonCard({ title, description, code }: { title: string; descripti
         padding: 18,
         borderRadius: 14,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.4)',
+        background: '#FFFFFF',
         display: 'flex',
         flexDirection: 'column',
         gap: 10,
       }}
     >
       <div style={{ fontSize: 16, color: 'var(--mist)', fontWeight: 600 }}>{title}</div>
-      <div style={{ fontSize: 13, color: '#B0B8C5', lineHeight: 1.5 }}>{description}</div>
+      <div style={{ fontSize: 13, color: '#45505C', lineHeight: 1.5 }}>{description}</div>
       <pre
         style={{
           margin: 0,
           padding: 12,
           background: 'var(--void)',
           borderRadius: 8,
-          border: '1px solid #1e293b',
-          color: '#22c55e',
+          border: '1px solid #DDE2E8',
+          color: '#147739',
           fontFamily: 'var(--font-mono), monospace',
           fontSize: 11.5,
           lineHeight: 1.5,

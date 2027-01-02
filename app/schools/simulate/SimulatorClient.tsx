@@ -133,8 +133,8 @@ function arenaFor(m: SimMission): ArenaSpec {
         start: { x: 60, y: 60, heading: 0 },
         goal: { x: 520, y: 420, r: 24 },
         markers: [
-          { x: 60, y: 60, r: 12, colour: '#10b981', label: 'Pharmacy' },
-          { x: 520, y: 420, r: 12, colour: '#ef4444', label: 'Bed 3' },
+          { x: 60, y: 60, r: 12, colour: '#0A7753', label: 'Pharmacy' },
+          { x: 520, y: 420, r: 12, colour: '#D01212', label: 'Bed 3' },
           { x: 100, y: 280, r: 8, colour: 'var(--text-2)', label: 'Bed 1' },
           { x: 280, y: 280, r: 8, colour: 'var(--text-2)', label: 'Bed 2' },
         ],
@@ -149,10 +149,10 @@ function arenaFor(m: SimMission): ArenaSpec {
         ],
         start: { x: 50, y: 250, heading: 0 },
         markers: [
-          { x: 150, y: 120, r: 10, colour: '#FC6818', label: 'Part A' },
-          { x: 150, y: 250, r: 10, colour: '#06b6d4', label: 'Part B' },
-          { x: 150, y: 380, r: 10, colour: '#a855f7', label: 'Part C' },
-          { x: 540, y: 250, r: 20, colour: '#10b981', label: 'Assembly' },
+          { x: 150, y: 120, r: 10, colour: 'var(--amber)', label: 'Part A' },
+          { x: 150, y: 250, r: 10, colour: '#0B7183', label: 'Part B' },
+          { x: 150, y: 380, r: 10, colour: '#9130EE', label: 'Part C' },
+          { x: 540, y: 250, r: 20, colour: '#0A7753', label: 'Assembly' },
         ],
       }
     case 'farm':
@@ -160,10 +160,10 @@ function arenaFor(m: SimMission): ArenaSpec {
         walls: border,
         start: { x: 60, y: 60, heading: 0 },
         markers: [
-          { x: 200, y: 120, r: 18, colour: '#22c55e', label: 'Zone 1' },
-          { x: 450, y: 120, r: 18, colour: '#22c55e', label: 'Zone 2' },
-          { x: 200, y: 380, r: 18, colour: '#22c55e', label: 'Zone 3' },
-          { x: 450, y: 380, r: 18, colour: '#22c55e', label: 'Zone 4' },
+          { x: 200, y: 120, r: 18, colour: '#147739', label: 'Zone 1' },
+          { x: 450, y: 120, r: 18, colour: '#147739', label: 'Zone 2' },
+          { x: 200, y: 380, r: 18, colour: '#147739', label: 'Zone 3' },
+          { x: 450, y: 380, r: 18, colour: '#147739', label: 'Zone 4' },
         ],
       }
     case 'sort':
@@ -171,9 +171,9 @@ function arenaFor(m: SimMission): ArenaSpec {
         walls: [...border, { x: 200, y: 100, w: 200, h: 6 }, { x: 200, y: 400, w: 200, h: 6 }],
         start: { x: 80, y: 250, heading: 0 },
         markers: [
-          { x: 300, y: 250, r: 14, colour: '#ef4444', label: 'Red box' },
-          { x: 530, y: 80, r: 18, colour: '#ef4444', label: 'Red bin' },
-          { x: 530, y: 420, r: 18, colour: '#3b82f6', label: 'Blue bin' },
+          { x: 300, y: 250, r: 14, colour: '#D01212', label: 'Red box' },
+          { x: 530, y: 80, r: 18, colour: '#D01212', label: 'Red bin' },
+          { x: 530, y: 420, r: 18, colour: '#1261E2', label: 'Blue bin' },
         ],
       }
   }
@@ -425,7 +425,7 @@ export default function SimulatorClient() {
 
     // Goal
     if (arena.goal) {
-      ctx.strokeStyle = '#10b981'
+      ctx.strokeStyle = '#0A7753'
       ctx.lineWidth = 2
       ctx.setLineDash([6, 4])
       ctx.beginPath()
@@ -433,7 +433,7 @@ export default function SimulatorClient() {
       ctx.stroke()
       ctx.setLineDash([])
 
-      ctx.fillStyle = '#10b981'
+      ctx.fillStyle = '#0A7753'
       ctx.font = '11px monospace'
       ctx.textAlign = 'center'
       ctx.fillText('GOAL', arena.goal.x, arena.goal.y + 4)
@@ -456,7 +456,7 @@ export default function SimulatorClient() {
     }
 
     // Robot body
-    ctx.fillStyle = robotState.current.alive ? '#FC6818' : '#7f1d1d'
+    ctx.fillStyle = robotState.current.alive ? 'var(--amber)' : '#7f1d1d'
     ctx.fillRect(-15, -10, 30, 20)
     // Direction arrow
     ctx.fillStyle = '#000'
@@ -703,7 +703,7 @@ export default function SimulatorClient() {
             <div className="flex gap-1">
               {[0.5, 1, 2].map(s => (
                 <button key={s} onClick={() => setSpeedMul(s)}
-                  className={`flex-1 text-xs py-1.5 rounded-lg ${speedMul === s ? 'bg-amber-500 text-black' : 'bg-gray-800 text-gray-300'}`}>
+                  className={`flex-1 text-xs py-1.5 rounded-lg ${speedMul === s ? 'bg-amber-500 text-paper' : 'bg-gray-800 text-gray-300'}`}>
                   {s === 0.5 ? 'Slow' : s === 1 ? 'Normal' : 'Fast'}
                 </button>
               ))}
@@ -741,9 +741,9 @@ export default function SimulatorClient() {
                   className="text-xs rounded-lg border border-gray-700 bg-gray-800 px-3 py-1.5 text-gray-200 disabled:opacity-40"
                 >Reset</button>
                 {running ? (
-                  <button onClick={stop} className="text-xs rounded-lg bg-red-500 px-3 py-1.5 font-semibold text-white">■ Stop</button>
+                  <button onClick={stop} className="text-xs rounded-lg bg-red-500 px-3 py-1.5 font-semibold text-paper">■ Stop</button>
                 ) : (
-                  <button onClick={run} className="text-xs rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-black">▶ Run</button>
+                  <button onClick={run} className="text-xs rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-paper">▶ Run</button>
                 )}
               </div>
             </div>
@@ -775,11 +775,11 @@ export default function SimulatorClient() {
           <div className="rounded-2xl border border-gray-800 bg-gray-900 flex flex-col max-h-[88vh]">
             <div className="flex border-b border-gray-800">
               <button onClick={() => setTab('blocks')}
-                className={`flex-1 py-2.5 text-sm font-medium ${tab === 'blocks' ? 'bg-amber-500 text-black' : 'text-gray-300'}`}>
+                className={`flex-1 py-2.5 text-sm font-medium ${tab === 'blocks' ? 'bg-amber-500 text-paper' : 'text-gray-300'}`}>
                 🧩 BLOCKS
               </button>
               <button onClick={() => setTab('python')}
-                className={`flex-1 py-2.5 text-sm font-medium ${tab === 'python' ? 'bg-amber-500 text-black' : 'text-gray-300'}`}>
+                className={`flex-1 py-2.5 text-sm font-medium ${tab === 'python' ? 'bg-amber-500 text-paper' : 'text-gray-300'}`}>
                 🐍 PYTHON
               </button>
             </div>

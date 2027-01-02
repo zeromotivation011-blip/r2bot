@@ -134,36 +134,36 @@ export function FillBlankBlock({ block, isCompleted, onComplete }: Props) {
         .fb { display: flex; flex-direction: column; gap: 14px; }
         .fb-template {
           font-size: 17px; line-height: 1.9;
-          color: #f4f4f5; font-weight: 500;
+          color: #12171E; font-weight: 500;
         }
         .fb-input-wrap { display: inline-flex; align-items: center; gap: 4px; }
         .fb-input {
           padding: 4px 10px;
-          background: rgba(0,229,255,0.06);
-          border: 2px solid rgba(0,229,255,0.4);
+          background: rgba(0, 229, 255, 0.06);
+          border: 2px solid rgba(0, 229, 255, 0.4);
           border-radius: 8px;
-          color: #fff; font-weight: 700;
+          color: #12171E; font-weight: 700;
           font-size: 16px;
           font-family: monospace;
         }
         .fb-input:focus { outline: none; border-color: #FF8A4C; }
-        .fb-input.is-ok { background: rgba(16,185,129,0.18); border-color: #10b981; color: #6ee7b7; }
-        .fb-input.is-bad { background: rgba(249,115,22,0.18); border-color: #f97316; color: #fb923c; }
+        .fb-input.is-ok { background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #13764F; }
+        .fb-input.is-bad { background: rgba(249, 115, 22, 0.18); border-color: #f97316; color: #A5520D; }
         .fb-hint-toggle {
           width: 22px; height: 22px;
-          background: rgba(255,138,76,0.2);
-          color: #FF8A4C;
-          border: 1px solid rgba(255,138,76,0.4);
+          background: rgba(255, 138, 76, 0.2);
+          color: #B3470E;
+          border: 1px solid rgba(255, 138, 76, 0.4);
           border-radius: 50%;
           font-weight: 900;
           cursor: pointer;
         }
         .fb-hint {
-          background: rgba(255,138,76,0.08);
-          color: #FFC9A8;
+          background: rgba(255, 138, 76, 0.08);
+          color: #AE4B0E;
           padding: 10px 14px;
           border-radius: 8px;
-          border: 1px dashed rgba(255,138,76,0.3);
+          border: 1px dashed rgba(255, 138, 76, 0.3);
         }
         .fb-check {
           align-self: flex-start;
@@ -175,13 +175,13 @@ export function FillBlankBlock({ block, isCompleted, onComplete }: Props) {
         }
         .fb-check:disabled { opacity: 0.4; cursor: not-allowed; }
         .fb-result { display: flex; gap: 12px; align-items: center; }
-        .fb-result-ok { color: #10b981; font-weight: 800; margin: 0; }
-        .fb-result-warn { color: #FF8A4C; font-weight: 800; margin: 0; }
+        .fb-result-ok { color: #0A7753; font-weight: 800; margin: 0; }
+        .fb-result-warn { color: #B3470E; font-weight: 800; margin: 0; }
         .fb-retry {
           padding: 8px 14px; border-radius: 8px;
-          background: rgba(255,138,76,0.18);
-          color: #fde047; font-weight: 800;
-          border: 1px solid rgba(255,138,76,0.4);
+          background: rgba(255, 138, 76, 0.18);
+          color: #78670A; font-weight: 800;
+          border: 1px solid rgba(255, 138, 76, 0.4);
           cursor: pointer;
         }
       `}</style>

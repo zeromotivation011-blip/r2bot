@@ -81,9 +81,9 @@ const primaryBtn: React.CSSProperties = {
   borderRadius: 10,
   fontSize: 13,
   fontWeight: 700,
-  color: '#FC6818',
-  background: 'rgba(252,104,24,0.12)',
-  border: '1px solid rgba(252,104,24,0.4)',
+  color: 'var(--amber)',
+  background: 'rgba(252, 104, 24, 0.12)',
+  border: '1px solid rgba(252, 104, 24, 0.4)',
   cursor: 'pointer',
 }
 
@@ -92,9 +92,9 @@ const ghostBtn: React.CSSProperties = {
   borderRadius: 10,
   fontSize: 13,
   fontWeight: 600,
-  color: '#C8D0DC',
-  background: 'rgba(255,255,255,0.03)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  color: '#45505C',
+  background: 'rgba(18, 23, 30, 0.018)',
+  border: '1px solid rgba(18, 23, 30, 0.108)',
   textDecoration: 'none',
   cursor: 'pointer',
 }

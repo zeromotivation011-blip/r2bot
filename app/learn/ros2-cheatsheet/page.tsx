@@ -222,8 +222,8 @@ export default function Ros2CheatsheetPage() {
       </nav>
 
       <div className="not-prose mb-8 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-gray-200">
-        <strong className="text-white">The three habits that remove 80% of ROS 2 pain:</strong> source <code className="rounded bg-black/30 px-1">install/setup.bash</code> in every new terminal;
-        when a topic is silent run <code className="rounded bg-black/30 px-1">ros2 topic info -v</code> and compare QoS; when the robot does nothing, check tf with <code className="rounded bg-black/30 px-1">view_frames</code> before touching your code.
+        <strong className="text-white">The three habits that remove 80% of ROS 2 pain:</strong> source <code className="rounded bg-white/5 px-1">install/setup.bash</code> in every new terminal;
+        when a topic is silent run <code className="rounded bg-white/5 px-1">ros2 topic info -v</code> and compare QoS; when the robot does nothing, check tf with <code className="rounded bg-white/5 px-1">view_frames</code> before touching your code.
       </div>
 
       {GROUPS.map((g) => (
@@ -256,7 +256,7 @@ export default function Ros2CheatsheetPage() {
         </section>
       ))}
 
-      <section className="not-prose mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-5 print:hidden">
+      <section className="not-prose mt-12 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 print:hidden">
         <h2 className="text-lg font-black text-white">Go deeper</h2>
         <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
           <li><Link href="/atlas/concept/ros2" className="text-amber-300 hover:underline">ROS 2 — what it is and why robots use it</Link></li>

@@ -73,10 +73,10 @@ export function CourseHero({
               loading="lazy"
             />
             <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-            <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber-500 text-2xl text-black shadow-lg">
+            <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber-500 text-2xl text-paper shadow-lg">
               ▶
             </span>
-            <span className="absolute bottom-3 left-4 rounded-full bg-black/70 px-3 py-1 text-xs font-bold text-white">
+            <span className="absolute bottom-3 left-4 rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-white">
               {isTrailer ? 'Watch the trailer' : 'Watch a preview'}
             </span>
           </button>

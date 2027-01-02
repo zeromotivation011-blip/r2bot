@@ -145,7 +145,7 @@ export default function MotorTorqueCalculatorPage() {
 
         <h2 id="wheeled">Wheeled robot: the formula</h2>
         <p>The force along the ground needed to climb a slope of angle θ while accelerating at <em>a</em>:</p>
-        <pre className="not-prose overflow-x-auto rounded-xl border border-white/10 bg-black/50 p-4 font-mono text-[13px] leading-relaxed text-gray-100"><code>{`F = Crr·m·g·cos θ   (rolling resistance)
+        <pre className="not-prose overflow-x-auto rounded-xl border border-white/10 bg-[var(--surface-1)] p-4 font-mono text-[13px] leading-relaxed text-gray-100"><code>{`F = Crr·m·g·cos θ   (rolling resistance)
   + m·g·sin θ       (slope)
   + m·a             (acceleration)
 
@@ -218,7 +218,7 @@ power per motor   P = τ · v / r`}</code></pre>
           every mass sits at its full lever arm. For a joint that pivots about a horizontal axis, with only that joint
           moving and the base fixed, the torque is
         </p>
-        <pre className="not-prose overflow-x-auto rounded-xl border border-white/10 bg-black/50 p-4 font-mono text-[13px] leading-relaxed text-gray-100"><code>{`τ = g · Σ mᵢ·dᵢ   +   α · Σ Iᵢ
+        <pre className="not-prose overflow-x-auto rounded-xl border border-white/10 bg-[var(--surface-1)] p-4 font-mono text-[13px] leading-relaxed text-gray-100"><code>{`τ = g · Σ mᵢ·dᵢ   +   α · Σ Iᵢ
 
 dᵢ  horizontal distance from the joint to mass i
     (a link's mass acts at its middle; a motor or payload at its own position)

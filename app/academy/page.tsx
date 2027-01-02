@@ -85,7 +85,7 @@ export default function AcademyPage() {
             {first.description && <p className="mt-1 text-sm text-gray-300">{first.description}</p>}
             <Link
               href={`/academy/${first.track}/${first.slug}`}
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-amber-500 px-5 font-bold text-black"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-amber-500 px-5 font-bold text-paper"
             >
               Read lesson 1 →
             </Link>
@@ -94,7 +94,7 @@ export default function AcademyPage() {
 
         <ol className="mt-10 space-y-5">
           {tracks.map(({ track, lessons, minutes }, i) => (
-            <li key={track} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <li key={track} className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="text-2xl" aria-hidden><Flat t={TRACK_EMOJI[track]} size={40} live /></span>
                 <h2 className="text-xl font-black text-white">

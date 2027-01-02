@@ -72,7 +72,7 @@ export function LessonHeader({
                   padding: '5px 12px',
                   borderRadius: 999,
                   border: '1px solid var(--border-2)',
-                  background: 'rgba(0,184,212,.08)',
+                  background: 'rgba(0, 184, 212, 0.08)',
                   color: 'var(--cyan)',
                   fontSize: 13,
                 }}

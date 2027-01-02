@@ -61,7 +61,7 @@ export async function XPLeaderboard({
           padding: 18,
           borderRadius: 14,
           border: '1px dashed var(--border)',
-          background: 'rgba(11,37,64,.3)',
+          background: 'rgba(255, 255, 255, 0.3)',
           color: 'var(--muted)',
           fontSize: 14,
         }}
@@ -91,10 +91,10 @@ export async function XPLeaderboard({
               padding: '10px 14px',
               borderRadius: 12,
               border: `1px solid ${isYou ? 'var(--cyan)' : 'var(--border)'}`,
-              background: isYou ? 'rgba(0,184,212,.08)' : 'rgba(11,37,64,.3)',
+              background: isYou ? 'rgba(0,184,212,.08)' : 'rgba(18, 23, 30, 0.04)',
             }}
           >
-            <span style={{ minWidth: 32, fontFamily: 'var(--font-mono), monospace', fontSize: 13, color: idx < 3 ? 'var(--cyan-bright)' : '#94A3B8' }}>
+            <span style={{ minWidth: 32, fontFamily: 'var(--font-mono), monospace', fontSize: 13, color: idx < 3 ? 'var(--cyan-bright)' : '#5F6B78' }}>
               {medal}
             </span>
             <span
@@ -106,7 +106,7 @@ export async function XPLeaderboard({
                 width: 30,
                 height: 30,
                 borderRadius: '50%',
-                background: 'rgba(0,184,212,.18)',
+                background: 'rgba(0, 184, 212, 0.18)',
                 color: 'var(--cyan-bright)',
                 fontWeight: 700,
                 fontSize: 13,
@@ -162,9 +162,9 @@ export async function XPLeaderboard({
                 style={{
                   padding: '2px 8px',
                   borderRadius: 999,
-                  border: '1px solid rgba(252,104,24,.4)',
-                  background: 'rgba(252,104,24,.12)',
-                  color: '#FF8A4C',
+                  border: '1px solid rgba(252, 104, 24, 0.4)',
+                  background: 'rgba(252, 104, 24, 0.12)',
+                  color: '#B3470E',
                   fontSize: 10,
                   fontFamily: 'var(--font-mono), monospace',
                   whiteSpace: 'nowrap',
@@ -184,8 +184,8 @@ export async function XPLeaderboard({
 }
 
 const TRACK_BADGE_COLOR: Record<string, string> = {
-  spark: '#FFB800',
-  wire: '#3B82F6',
-  forge: '#A56BFF',
-  edge: '#EF4444',
+  spark: '#84620B',
+  wire: '#1261E2',
+  forge: '#833DEF',
+  edge: '#D01212',
 };

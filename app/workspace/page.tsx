@@ -14,7 +14,7 @@ export default function WorkspacePage() {
   return (
     <>
       <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>Workspace: write ROS2-style Python and watch a simulated robot respond</h1>
-      <WorkspaceIDEClient />
+      <div className="dark-zone"><WorkspaceIDEClient /></div>
     </>
   );
 }

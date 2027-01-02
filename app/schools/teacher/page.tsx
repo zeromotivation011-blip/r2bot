@@ -74,7 +74,7 @@ export default function TeacherDashboardPage() {
           <h1 className="text-2xl font-bold">Sign in to access the teacher dashboard</h1>
           <p className="mt-2 text-gray-400">You need a R2BOT account to create classes and track students.</p>
           <div className="mt-6 flex gap-3 justify-center">
-            <Link href="/login" className="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-black">Sign in</Link>
+            <Link href="/login" className="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-paper">Sign in</Link>
             <Link href="/schools/register" className="rounded-xl border border-gray-700 bg-gray-900 px-5 py-2.5 font-semibold text-white">Register school</Link>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function TeacherDashboardPage() {
             </div>
             <button
               onClick={() => setShowCreate(true)}
-              className="rounded-xl bg-amber-500 px-4 py-2 font-semibold text-black hover:bg-amber-400"
+              className="rounded-xl bg-amber-500 px-4 py-2 font-semibold text-paper hover:bg-amber-400"
             >+ Create class</button>
           </div>
         </header>
@@ -107,7 +107,7 @@ export default function TeacherDashboardPage() {
             {classes.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-gray-800 bg-gray-900/40 p-10 text-center">
                 <p className="text-gray-400">No classes yet. Create your first one to get a 6-character join code.</p>
-                <button onClick={() => setShowCreate(true)} className="mt-4 rounded-xl bg-amber-500 px-4 py-2 font-semibold text-black">+ Create class</button>
+                <button onClick={() => setShowCreate(true)} className="mt-4 rounded-xl bg-amber-500 px-4 py-2 font-semibold text-paper">+ Create class</button>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -161,7 +161,7 @@ function ToolCard({ title, body, cta, onClick }: { title: string; body: string; 
     <div className="rounded-2xl border border-gray-800 bg-gray-900 p-5">
       <h3 className="font-bold text-lg">{title}</h3>
       <p className="text-sm text-gray-400 mt-1">{body}</p>
-      <button onClick={onClick} className="mt-4 rounded-xl bg-amber-500 px-4 py-2 font-semibold text-black">{cta}</button>
+      <button onClick={onClick} className="mt-4 rounded-xl bg-amber-500 px-4 py-2 font-semibold text-paper">{cta}</button>
     </div>
   )
 }
@@ -184,7 +184,7 @@ function CreateClassModal({ onClose, onSubmit }: { onClose: () => void; onSubmit
       <button
         disabled={!n}
         onClick={() => onSubmit(n, g, s, school)}
-        className="mt-2 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-black disabled:opacity-40"
+        className="mt-2 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-paper disabled:opacity-40"
       >Create — generates a 6-char join code</button>
     </ModalShell>
   )
@@ -231,7 +231,7 @@ function LessonPlanModal({ onClose }: { onClose: () => void }) {
 
       <button
         onClick={() => window.print()}
-        className="mt-4 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-black print:hidden"
+        className="mt-4 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-paper print:hidden"
       >🖨 Print</button>
     </ModalShell>
   )
@@ -260,7 +260,7 @@ function WorksheetModal({ onClose }: { onClose: () => void }) {
       </div>
       <button
         onClick={() => window.print()}
-        className="mt-4 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-black print:hidden"
+        className="mt-4 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-paper print:hidden"
       >🖨 Print</button>
     </ModalShell>
   )

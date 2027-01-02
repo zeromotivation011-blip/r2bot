@@ -219,7 +219,7 @@ export default async function RobotProfilePage({
               {robot.howItWorksSteps.map((step, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4"
                 >
                   <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-amber-500/20 font-mono text-xs font-bold text-gray-200">
                     {i + 1}
@@ -234,13 +234,13 @@ export default async function RobotProfilePage({
         {/* Pop culture & team */}
         <section className="px-4 py-8">
           <div className="mx-auto grid max-w-3xl gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
               <h2 className="m-0 text-xs font-bold uppercase tracking-wider text-purple-300">
                 Where you&apos;ve probably seen it
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-200">{robot.popCulture}</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
               <h2 className="m-0 text-xs font-bold uppercase tracking-wider text-cyan-300">
                 The team behind it
               </h2>
@@ -339,7 +339,7 @@ export default async function RobotProfilePage({
 
         {/* Sources and verification date */}
         <section className="px-4 py-8" aria-labelledby="robot-sources">
-          <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
             <h2 id="robot-sources" className="m-0 text-xs font-bold uppercase tracking-wider text-zinc-400">
               Sources
             </h2>
@@ -385,7 +385,7 @@ export default async function RobotProfilePage({
                   <Link
                     key={r.slug}
                     href={`/robots/${r.slug}`}
-                    className="group rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-amber-400/40"
+                    className="group rounded-3xl border border-white/10 bg-[var(--surface-1)] p-5 transition-colors hover:border-amber-400/40"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-4xl" aria-hidden><Flat t={r.emoji} /></span>
@@ -489,7 +489,7 @@ function DocumentaryNarrative({ slug, robotName }: { slug: string; robotName: st
           <h2 className="text-2xl font-black text-white">The wow facts</h2>
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
             {d.wowFacts.map((f, i) => (
-              <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <div key={i} className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
                 <p className="text-3xl font-black text-gray-300">{i + 1}</p>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-200">{f}</p>
               </div>
@@ -504,11 +504,11 @@ function DocumentaryNarrative({ slug, robotName }: { slug: string; robotName: st
           <h2 className="text-2xl font-black text-white">The legacy</h2>
           <p className="mt-3 text-base leading-relaxed text-zinc-300">{d.legacy}</p>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/10 bg-[var(--surface-1)] p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">Economic impact</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-200">{d.economicImpact}</p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/10 bg-[var(--surface-1)] p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">Jobs affected</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-200">{d.jobsAffected}</p>
             </div>
@@ -538,7 +538,7 @@ function DocumentaryNarrative({ slug, robotName }: { slug: string; robotName: st
             ))}
           </div>
           <div className="mt-5">
-            <a href={`/robots/compare?a=${slug}`} className="inline-block rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-bold text-gray-200 hover:bg-amber-500/20">
+            <a href={`/robots/compare?a=${slug}`} className="inline-block rounded-xl border border-white/15 bg-[var(--surface-1)] px-4 py-2 text-sm font-bold text-gray-200 hover:bg-amber-500/20">
               <Flat t="⚖️" /> Compare {robotName} with another robot →
             </a>
           </div>

@@ -28,17 +28,17 @@ export function UpgradeModal({ open, onClose, reason }: UpgradeModalProps) {
       aria-modal="true"
       aria-label="Daily limit reached"
       onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,0.7)', display: 'grid', placeItems: 'center', padding: 16 }}
+      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(18, 23, 30, 0.084)', display: 'grid', placeItems: 'center', padding: 16 }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ width: '100%', maxWidth: 440, background: '#0b1220', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 20, padding: 28, color: '#e5e7eb' }}
+        style={{ width: '100%', maxWidth: 440, background: '#FFFFFF', border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 20, padding: 28, color: '#12171E' }}
       >
         <h2 style={{ margin: '0 0 10px', fontSize: 22, fontWeight: 800 }}>You have reached today&apos;s free limit</h2>
-        <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.6, color: '#b0b8c5' }}>
+        <p style={{ margin: '0 0 8px', fontSize: 15, lineHeight: 1.6, color: '#45505C' }}>
           {reason ?? 'The R2 Co-pilot has a fair daily limit so it can stay free for everyone.'} It resets tomorrow.
         </p>
-        <p style={{ margin: '0 0 20px', fontSize: 15, lineHeight: 1.6, color: '#b0b8c5' }}>
+        <p style={{ margin: '0 0 20px', fontSize: 15, lineHeight: 1.6, color: '#45505C' }}>
           In the meantime, the Atlas, Academy lessons and simulators are free and unlimited.
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

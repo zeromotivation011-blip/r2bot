@@ -121,7 +121,7 @@ export default function DiagnosticPage() {
 
           <button
             onClick={() => finishWithTrack(result)}
-            className="mt-8 rounded-xl bg-amber-500 px-6 py-3 font-semibold text-black hover:bg-amber-400 transition-colors"
+            className="mt-8 rounded-xl bg-amber-500 px-6 py-3 font-semibold text-paper hover:bg-amber-400 transition-colors"
           >
             Start Your Journey →
           </button>
@@ -197,13 +197,13 @@ export default function DiagnosticPage() {
             <button
               onClick={() => setDone(true)}
               disabled={answers[idx] === null}
-              className="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-black disabled:opacity-40 disabled:hover:bg-amber-500 hover:bg-amber-400"
+              className="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-paper disabled:opacity-40 disabled:hover:bg-amber-500 hover:bg-amber-400"
             >Finish →</button>
           ) : (
             <button
               onClick={() => setIdx(i => Math.min(QUESTIONS.length - 1, i + 1))}
               disabled={answers[idx] === null}
-              className="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-black disabled:opacity-40 disabled:hover:bg-amber-500 hover:bg-amber-400"
+              className="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-paper disabled:opacity-40 disabled:hover:bg-amber-500 hover:bg-amber-400"
             >Next →</button>
           )}
         </div>

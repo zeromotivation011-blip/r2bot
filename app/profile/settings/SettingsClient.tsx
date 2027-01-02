@@ -115,13 +115,13 @@ export default function SettingsClient() {
                   type="button"
                   key={o.v}
                   onClick={() => setLanguage(o.v)}
-                  className={`px-3 py-1.5 text-sm rounded-full border ${language === o.v ? 'bg-blue-500 text-white border-blue-500' : 'border-white/15 bg-[var(--void)] text-zinc-300'}`}
+                  className={`px-3 py-1.5 text-sm rounded-full border ${language === o.v ? 'bg-blue-500 text-paper border-blue-500' : 'border-white/15 bg-[var(--void)] text-zinc-300'}`}
                 >{o.l}</button>
               ))}
             </div>
           </div>
           <Field label="Learning goal" value={goal} onChange={setGoal} multiline maxLength={200} />
-          <button type="submit" className="rounded-xl bg-blue-500 text-white px-4 py-2 text-sm font-bold">Update profile</button>
+          <button type="submit" className="rounded-xl bg-blue-500 text-paper px-4 py-2 text-sm font-bold">Update profile</button>
           {profMsg && <Msg type={profMsg.type}>{profMsg.text}</Msg>}
         </form>
 
@@ -131,7 +131,7 @@ export default function SettingsClient() {
           <Field label="Current password (informational only)" value={pwOld} onChange={setPwOld} type="password" />
           <Field label="New password (8+ chars)" value={pwNew} onChange={setPwNew} type="password" />
           <Field label="Confirm new password"   value={pwConf} onChange={setPwConf} type="password" />
-          <button type="submit" className="rounded-xl bg-blue-500 text-white px-4 py-2 text-sm font-bold">Update password</button>
+          <button type="submit" className="rounded-xl bg-blue-500 text-paper px-4 py-2 text-sm font-bold">Update password</button>
           {pwMsg && <Msg type={pwMsg.type}>{pwMsg.text}</Msg>}
         </form>
 
@@ -145,7 +145,7 @@ export default function SettingsClient() {
             <div className="mt-3 space-y-2">
               <p className="text-sm text-red-200">Are you sure? This signs you out — to finish deletion, email <a href="mailto:hello@r2bot.in" className="underline">hello@r2bot.in</a>.</p>
               <div className="flex gap-2">
-                <button onClick={async () => { await signOut(); router.replace('/') }} className="rounded-xl bg-red-500 text-white px-4 py-2 text-sm font-bold">Sign me out</button>
+                <button onClick={async () => { await signOut(); router.replace('/') }} className="rounded-xl bg-red-500 text-paper px-4 py-2 text-sm font-bold">Sign me out</button>
                 <button onClick={() => setConfirmDelete(false)} className="rounded-xl border border-white/15 bg-[var(--void)] text-zinc-300 px-4 py-2 text-sm font-bold">Cancel</button>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function SettingsClient() {
           width: 100%;
           background: var(--void);
           border: 1px solid var(--border);
-          color: #fff; font-size: 15px;
+          color: #12171E; font-size: 15px;
           padding: 9px 12px; border-radius: 10px;
           outline: none;
         }
@@ -201,7 +201,7 @@ function Field({ label, value, onChange, multiline, type, maxLength }: {
 }
 
 function Lbl({ children }: { children: React.ReactNode }) {
-  return <p style={{ fontSize: 11, color: '#9ca3af', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 4 }}>{children}</p>
+  return <p style={{ fontSize: 11, color: '#5F6B78', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 4 }}>{children}</p>
 }
 
 function Msg({ type, children }: { type: 'ok' | 'err'; children: React.ReactNode }) {

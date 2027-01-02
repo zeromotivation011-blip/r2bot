@@ -9,12 +9,12 @@ export function UseCases({ use, lang }: { use: SimulatorUse; lang: 'en' | 'hi' }
   const l = LABELS[lang]
   return (
     <section style={{ marginTop: 46 }}>
-      <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 14px' }}>{l.heading}</h2>
+      <h2 className="display" style={{ fontSize: 24, color: '#12171E', margin: '0 0 14px' }}>{l.heading}</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
-        {([['withIt', '#22C55E'], ['withoutIt', '#F97316']] as const).map(([key, color]) => (
+        {([['withIt', '#147739'], ['withoutIt', '#AA4E0E']] as const).map(([key, color]) => (
           <div key={key} style={{ padding: 18, borderRadius: 14, border: `1px solid ${color}55`, background: `${color}10` }}>
             <h3 style={{ margin: '0 0 8px', fontSize: 16, color }}>{l[key]}</h3>
-            <p style={{ margin: 0, color: '#C8D0DC', fontSize: 15, lineHeight: 1.8 }}>{use[key]}</p>
+            <p style={{ margin: 0, color: '#45505C', fontSize: 15, lineHeight: 1.8 }}>{use[key]}</p>
           </div>
         ))}
       </div>

@@ -40,13 +40,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             role="status"
             style={{
-              background: 'rgba(11,37,64,.95)',
+              background: '#FFFFFF',
               border: '1px solid var(--border-2)',
               color: 'var(--mist)',
               padding: '10px 16px',
               borderRadius: 10,
               fontSize: 14,
-              boxShadow: '0 10px 30px rgba(0,0,0,.4)',
+              boxShadow: '0 10px 30px rgba(18, 23, 30, 0.08)',
               backdropFilter: 'blur(8px)',
               maxWidth: 320,
             }}

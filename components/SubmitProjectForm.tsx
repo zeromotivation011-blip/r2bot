@@ -128,7 +128,7 @@ export function SubmitProjectForm({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(5,8,16,.7)',
+        background: '#F4F6F8',
         backdropFilter: 'blur(6px)',
         zIndex: 90,
         display: 'flex',
@@ -142,7 +142,7 @@ export function SubmitProjectForm({
         style={{
           width: '100%',
           maxWidth: 580,
-          background: 'rgba(11,37,64,.85)',
+          background: '#FFFFFF',
           border: '1px solid var(--border-2)',
           borderRadius: 18,
           padding: 28,
@@ -176,8 +176,8 @@ export function SubmitProjectForm({
             style={{
               padding: '16px 18px',
               borderRadius: 12,
-              background: 'rgba(0,229,255,.08)',
-              border: '1px solid rgba(0,229,255,.4)',
+              background: 'rgba(0, 229, 255, 0.08)',
+              border: '1px solid rgba(0, 229, 255, 0.4)',
               color: 'var(--cyan-bright)',
               fontSize: 15,
               lineHeight: 1.55,
@@ -189,7 +189,7 @@ export function SubmitProjectForm({
           </div>
         ) : !signedIn ? (
           <div>
-            <p style={{ color: '#C8D0DC', fontSize: 15, lineHeight: 1.6, marginTop: 0 }}>
+            <p style={{ color: '#45505C', fontSize: 15, lineHeight: 1.6, marginTop: 0 }}>
               Show what you built. Sign in to submit a project for the R2BOT showcase.
             </p>
             <a
@@ -208,7 +208,7 @@ export function SubmitProjectForm({
             }}
             style={{ display: 'grid', gap: 14 }}
           >
-            <Field label="Title" hint={`${title.length}/100`} hintColor={title.length > 100 ? '#ff7a7a' : 'var(--muted)'}>
+            <Field label="Title" hint={`${title.length}/100`} hintColor={title.length > 100 ? '#D41111' : 'var(--muted)'}>
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -236,7 +236,7 @@ export function SubmitProjectForm({
             <Field
               label="Description"
               hint={`${description.length}/2000`}
-              hintColor={description.length > 2000 ? '#ff7a7a' : 'var(--muted)'}
+              hintColor={description.length > 2000 ? '#D41111' : 'var(--muted)'}
             >
               <textarea
                 value={description}
@@ -252,7 +252,7 @@ export function SubmitProjectForm({
             <Field
               label="Video URL (YouTube or Loom)"
               hint={videoUrl && !videoUrlValid ? 'Not a YouTube or Loom URL' : 'Optional'}
-              hintColor={videoUrl && !videoUrlValid ? '#ff7a7a' : 'var(--muted)'}
+              hintColor={videoUrl && !videoUrlValid ? '#D41111' : 'var(--muted)'}
             >
               <input
                 value={videoUrl}
@@ -296,7 +296,7 @@ export function SubmitProjectForm({
             <Field
               label="Tags (comma separated, max 5)"
               hint={`${tags.length}/5`}
-              hintColor={tags.length > 5 ? '#ff7a7a' : 'var(--muted)'}
+              hintColor={tags.length > 5 ? '#D41111' : 'var(--muted)'}
             >
               <input
                 value={tagsRaw}
@@ -307,7 +307,7 @@ export function SubmitProjectForm({
             </Field>
 
             {error && (
-              <p style={{ margin: 0, color: '#ff7a7a', fontSize: 13 }} role="alert">
+              <p style={{ margin: 0, color: '#D41111', fontSize: 13 }} role="alert">
                 {error}
               </p>
             )}
@@ -350,7 +350,7 @@ const inputStyle: React.CSSProperties = {
   padding: '10px 12px',
   borderRadius: 10,
   border: '1px solid var(--border)',
-  background: 'rgba(5,8,16,.5)',
+  background: '#F4F6F8',
   color: 'var(--mist)',
   fontSize: 14,
   fontFamily: 'inherit',

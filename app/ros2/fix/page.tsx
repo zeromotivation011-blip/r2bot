@@ -41,11 +41,11 @@ export default function Ros2FixHub() {
           <Link
             key={f.slug}
             href={`/ros2/fix/${f.slug}`}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-amber-400/40"
+            className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 transition hover:border-amber-400/40"
           >
             <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300">Fix</p>
             <h2 className="mt-1 text-lg font-black text-white">{f.title}</h2>
-            <pre className="mt-3 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-xs text-red-200">
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-white/5 p-3 font-mono text-xs text-red-200">
               <code>{f.errorText.split('\n').slice(0, 2).join('\n')}</code>
             </pre>
             <p className="mt-3 text-xs text-gray-500">

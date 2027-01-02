@@ -67,7 +67,7 @@ export default async function BookmarksPage() {
                 padding: '14px 18px',
                 borderRadius: 12,
                 border: '1px solid var(--border)',
-                background: 'rgba(11,37,64,.35)',
+                background: '#FFFFFF',
               }}
             >
               <a href={hrefFor(b)} style={{ color: 'var(--mist)', display: 'block' }}>

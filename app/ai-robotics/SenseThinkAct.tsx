@@ -11,23 +11,23 @@ const TASKS = [
 export default function SenseThinkAct() {
   const [i, setI] = useState(0)
   const t = TASKS[i]
-  const box = { padding: 16, borderRadius: 12, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)' } as const
-  const lab = { color: '#FC6818', fontSize: 12, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase' } as const
+  const box = { padding: 16, borderRadius: 12, background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)' } as const
+  const lab = { color: 'var(--amber)', fontSize: 12, fontWeight: 800, letterSpacing: 1, textTransform: 'uppercase' } as const
   return (
     <div>
       <div role="tablist" aria-label="Pick a robot task" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         {TASKS.map((x, n) => (
           <button key={x.id} role="tab" aria-selected={n === i} onClick={() => setI(n)}
-            style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.2)', cursor: 'pointer', fontSize: 14, fontWeight: 600,
-              background: n === i ? '#FC6818' : 'transparent', color: n === i ? '#fff' : 'var(--text-2)' }}>{x.label}</button>
+            style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid rgba(18, 23, 30, 0.18)', cursor: 'pointer', fontSize: 14, fontWeight: 600,
+              background: n === i ? '#161C24' : 'transparent', color: n === i ? '#fff' : 'var(--text-2)' }}>{x.label}</button>
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 12 }}>
-        <div style={box}><div style={lab}>1 · Sense</div><p style={{ color: '#e2e8f0', margin: '6px 0 0', lineHeight: 1.55 }}>{t.sense}</p></div>
-        <div style={box}><div style={lab}>2 · Think (AI)</div><p style={{ color: '#e2e8f0', margin: '6px 0 0', lineHeight: 1.55 }}>{t.think}</p></div>
-        <div style={box}><div style={lab}>3 · Act</div><p style={{ color: '#e2e8f0', margin: '6px 0 0', lineHeight: 1.55 }}>{t.act}</p></div>
+        <div style={box}><div style={lab}>1 · Sense</div><p style={{ color: '#12171E', margin: '6px 0 0', lineHeight: 1.55 }}>{t.sense}</p></div>
+        <div style={box}><div style={lab}>2 · Think (AI)</div><p style={{ color: '#12171E', margin: '6px 0 0', lineHeight: 1.55 }}>{t.think}</p></div>
+        <div style={box}><div style={lab}>3 · Act</div><p style={{ color: '#12171E', margin: '6px 0 0', lineHeight: 1.55 }}>{t.act}</p></div>
       </div>
-      <p style={{ color: 'var(--text-2)', margin: '12px 0 0', fontSize: 14 }}><b style={{ color: '#e2e8f0' }}>What goes wrong without the AI step:</b> {t.without}</p>
+      <p style={{ color: 'var(--text-2)', margin: '12px 0 0', fontSize: 14 }}><b style={{ color: '#12171E' }}>What goes wrong without the AI step:</b> {t.without}</p>
     </div>
   )
 }

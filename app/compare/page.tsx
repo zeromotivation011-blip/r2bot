@@ -24,7 +24,7 @@ export default function ComparePage() {
     >
       <section className="not-prose grid gap-4 sm:grid-cols-2">
         {COMPARISONS.map((c) => (
-          <Link key={c.slug} href={`/compare/${c.slug}`} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-amber-400/40">
+          <Link key={c.slug} href={`/compare/${c.slug}`} className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 transition hover:border-amber-400/40">
             <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300">Side by side</p>
             <h2 className="mt-1 text-lg font-black text-white">{c.title}</h2>
             <p className="mt-2 text-sm text-gray-400">{c.question}</p>
@@ -32,7 +32,7 @@ export default function ComparePage() {
           </Link>
         ))}
         {BLOG_COMPARISONS.map((b) => (
-          <Link key={b.href} href={b.href} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-amber-400/40">
+          <Link key={b.href} href={b.href} className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 transition hover:border-amber-400/40">
             <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500">Guide</p>
             <h2 className="mt-1 text-lg font-black text-white">{b.title}</h2>
           </Link>

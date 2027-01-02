@@ -300,7 +300,7 @@ export function DiagnosticClient() {
             <span>{isDone ? 'Your result' : `Step ${stepLabel} of ${total}`}</span>
             <span>{Math.round(((isDone ? total : step) / total) * 100)}%</span>
           </div>
-          <div style={{ height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 999, overflow: 'hidden' }}>
+          <div style={{ height: 6, background: 'rgba(18, 23, 30, 0.048)', borderRadius: 999, overflow: 'hidden' }}>
             <div
               style={{
                 width: `${((isDone ? total : step) / total) * 100}%`,
@@ -313,7 +313,7 @@ export function DiagnosticClient() {
 
         {!isDone && current && (
           <section key={current.id} className="diagnostic-fade">
-            <h1 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 900, margin: '0 0 8px', color: '#fff', lineHeight: 1.2 }}>
+            <h1 style={{ fontSize: 'clamp(24px, 4vw, 36px)', fontWeight: 900, margin: '0 0 8px', color: '#12171E', lineHeight: 1.2 }}>
               {current.prompt}
             </h1>
             {current.helper && (
@@ -334,25 +334,25 @@ export function DiagnosticClient() {
                       padding: '16px 20px',
                       display: 'flex', alignItems: 'center', gap: 14,
                       background: isSelected ? 'rgba(252,104,24, 0.12)' : 'var(--surface-1)',
-                      border: `1.5px solid ${isSelected ? '#FC6818' : 'var(--border-2)'}`,
+                      border: `1.5px solid ${isSelected ? 'var(--amber)' : 'var(--border-2)'}`,
                       borderRadius: 14,
-                      color: '#fff',
+                      color: 'var(--text-1)',
                       fontSize: 17,
                       fontWeight: 700,
                       textAlign: 'left',
                       cursor: 'pointer',
                       transition: 'border-color .15s, background .15s, transform .15s',
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#FC6818' }}
-                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = isSelected ? '#FC6818' : 'var(--border-2)' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--amber)' }}
+                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = isSelected ? 'var(--amber)' : 'var(--border-2)' }}
                   >
                     {opt.emoji && <span style={{ fontSize: 26, lineHeight: 1 }} aria-hidden><Flat t={opt.emoji} /></span>}
                     <span style={{ flex: 1 }}>{opt.label}</span>
                     {current.multiSelect && (
                       <span style={{
                         width: 22, height: 22, borderRadius: 6,
-                        border: `1.5px solid ${isSelected ? '#FC6818' : '#475569'}`,
-                        background: isSelected ? '#FC6818' : 'transparent',
+                        border: `1.5px solid ${isSelected ? 'var(--amber)' : '#475569'}`,
+                        background: isSelected ? '#161C24' : 'transparent',
                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                         color: '#1a0f00', fontSize: 14, fontWeight: 900,
                       }} aria-hidden>{isSelected ? '✓' : ''}</span>
@@ -381,7 +381,7 @@ export function DiagnosticClient() {
                   onClick={handleMultiNext}
                   disabled={(answers[current.id] ?? []).length === 0}
                   style={{
-                    background: '#FC6818', color: '#1a0f00',
+                    background: 'var(--amber)', color: '#1a0f00',
                     border: 'none', borderRadius: 12,
                     padding: '12px 22px', fontSize: 15, fontWeight: 900,
                     cursor: (answers[current.id] ?? []).length === 0 ? 'not-allowed' : 'pointer',
@@ -398,10 +398,10 @@ export function DiagnosticClient() {
         {isDone && finalTrack && (
           <section className="diagnostic-fade" style={{ textAlign: 'center' }}>
             <div style={{ fontSize: 64, lineHeight: 1, marginBottom: 14 }}><Flat t={TRACK_META[finalTrack].icon} /></div>
-            <p style={{ fontSize: 11, letterSpacing: '3px', textTransform: 'uppercase', color: '#FF8A4C', fontWeight: 900, margin: '0 0 8px' }}>
+            <p style={{ fontSize: 11, letterSpacing: '3px', textTransform: 'uppercase', color: '#B3470E', fontWeight: 900, margin: '0 0 8px' }}>
               You are a {TRACK_META[finalTrack].name} learner
             </p>
-            <h1 style={{ fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 900, margin: '0 0 12px', color: '#fff', lineHeight: 1.15 }}>
+            <h1 style={{ fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 900, margin: '0 0 12px', color: '#12171E', lineHeight: 1.15 }}>
               {TRACK_META[finalTrack].tagline}
             </h1>
             <p style={{ fontSize: 16, color: 'var(--text-2)', maxWidth: 560, margin: '0 auto 28px', lineHeight: 1.7 }}>
@@ -414,10 +414,10 @@ export function DiagnosticClient() {
                 style={{
                   display: 'inline-flex', alignItems: 'center',
                   minHeight: 52, padding: '0 26px',
-                  background: '#FC6818', color: '#1a0f00',
+                  background: 'var(--amber)', color: '#1a0f00',
                   borderRadius: 12, fontWeight: 900, fontSize: 15,
                   textDecoration: 'none',
-                  boxShadow: '0 8px 24px rgba(252,104,24,0.30)',
+                  boxShadow: '0 8px 24px rgba(252, 104, 24, 0.15)',
                 }}
               >
                 Start learning · {TRACK_META[finalTrack].firstCourseLabel} →
@@ -427,8 +427,8 @@ export function DiagnosticClient() {
                 style={{
                   display: 'inline-flex', alignItems: 'center',
                   minHeight: 52, padding: '0 22px',
-                  background: 'rgba(255,255,255,0.06)', color: '#fff',
-                  border: '1px solid rgba(255,255,255,0.16)',
+                  background: 'var(--surface-1)', color: '#12171E',
+                  border: '1px solid rgba(18, 23, 30, 0.144)',
                   borderRadius: 12, fontWeight: 700, fontSize: 14,
                   textDecoration: 'none',
                 }}
@@ -440,7 +440,7 @@ export function DiagnosticClient() {
               <p style={{ marginTop: 14, fontSize: 12, color: 'var(--text-3)' }}>Saving your track…</p>
             )}
             {error && (
-              <p style={{ marginTop: 14, fontSize: 12, color: '#fca5a5' }}>{error}</p>
+              <p style={{ marginTop: 14, fontSize: 12, color: '#D31111' }}>{error}</p>
             )}
           </section>
         )}

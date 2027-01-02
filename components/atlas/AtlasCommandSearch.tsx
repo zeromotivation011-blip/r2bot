@@ -203,7 +203,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
             display: 'inline-flex', alignItems: 'center', gap: 10,
             minHeight: 44, padding: '0 14px',
             background: 'rgba(255,255,255,0.04)',
-            border: `1px solid ${triggerHover ? '#00E5FF' : 'rgba(255,255,255,0.1)'}`,
+            border: `1px solid ${triggerHover ? '#0A737F' : 'rgba(255,255,255,0.1)'}`,
             color: triggerHover ? '#fff' : 'var(--text-2)',
             borderRadius: 12, cursor: 'pointer',
             fontWeight: 600, fontSize: 14,
@@ -215,9 +215,9 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
           <span style={{ color: 'var(--text-2)', flex: 1, textAlign: 'left' }}>Search concepts…</span>
           <span style={{
             fontSize: 11, fontWeight: 800, color: 'var(--amber-bright)',
-            background: 'rgba(255,138,76,0.14)',
+            background: 'rgba(255, 138, 76, 0.14)',
             padding: '2px 8px', borderRadius: 6,
-            border: '1px solid rgba(255,138,76,0.3)',
+            border: '1px solid rgba(255, 138, 76, 0.3)',
           }}>⌘K</span>
         </button>
       )}
@@ -239,7 +239,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
             onClick={() => setOpen(false)}
             style={{
               position: 'absolute', inset: 0,
-              background: 'rgba(5,8,16,0.7)',
+              background: '#F4F6F8',
               backdropFilter: 'blur(8px)',
             }}
           />
@@ -248,10 +248,10 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
           <div style={{
             position: 'relative',
             width: '100%', maxWidth: 720,
-            background: '#0b1220',
-            border: '1px solid rgba(124,58,237,0.45)',
+            background: '#FFFFFF',
+            border: '1px solid rgba(124, 58, 237, 0.45)',
             borderRadius: 18,
-            boxShadow: '0 30px 80px rgba(0,0,0,0.5)',
+            boxShadow: '0 30px 80px rgba(18, 23, 30, 0.1)',
             overflow: 'hidden',
             animation: 'acs-pop 0.18s cubic-bezier(.22,.61,.36,1)',
           }}>
@@ -261,7 +261,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
               display: 'grid', gridTemplateColumns: '28px 1fr auto',
               gap: 12, alignItems: 'center',
               padding: '14px 16px',
-              borderBottom: '1px solid rgba(255,255,255,0.08)',
+              borderBottom: '1px solid rgba(18, 23, 30, 0.072)',
             }}>
               <span aria-hidden style={{ fontSize: 18, color: 'var(--text-2)' }}><Flat t="🔍" /></span>
               <input
@@ -274,7 +274,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
                 autoComplete="off"
                 style={{
                   background: 'transparent', border: 'none', outline: 'none',
-                  color: '#f4f4f5', fontSize: 17,
+                  color: '#12171E', fontSize: 17,
                   width: '100%', padding: '4px 0',
                   // placeholder colour handled via global style injected above
                 }}
@@ -285,9 +285,9 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
                 aria-label="Close search"
                 style={{
                   padding: '4px 10px', borderRadius: 6,
-                  background: 'rgba(255,255,255,0.06)',
+                  background: 'rgba(18, 23, 30, 0.036)',
                   color: 'var(--text-2)', fontSize: 11, fontWeight: 800, letterSpacing: 1,
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  border: '1px solid rgba(18, 23, 30, 0.09)',
                   cursor: 'pointer',
                 }}
               >ESC</button>
@@ -297,7 +297,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
             <div style={{
               display: 'flex', flexDirection: 'column', gap: 8,
               padding: '12px 16px',
-              borderBottom: '1px solid rgba(255,255,255,0.06)',
+              borderBottom: '1px solid rgba(18, 23, 30, 0.054)',
             }}>
               {buckets.length > 0 && (
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -328,7 +328,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
                     aria-label={`Max difficulty ${d}`}
                     style={{
                       background: 'transparent', border: 'none',
-                      color: d <= difficultyMax ? '#FF8A4C' : 'rgba(255,255,255,0.18)',
+                      color: d <= difficultyMax ? '#B3470E' : 'rgba(18, 23, 30, 0.72)',
                       fontSize: 14, cursor: 'pointer', padding: '0 2px',
                     }}
                   >★</button>
@@ -396,15 +396,15 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
             <div style={{
               display: 'flex', gap: 16,
               padding: '10px 16px',
-              borderTop: '1px solid rgba(255,255,255,0.06)',
-              background: 'rgba(0,0,0,0.2)',
+              borderTop: '1px solid rgba(18, 23, 30, 0.054)',
+              background: 'rgba(18, 23, 30, 0.024)',
               fontSize: 11, color: 'var(--text-3)',
             }}>
               {[['↑↓', 'move'], ['Enter', 'open'], ['ESC', 'close']].map(([k, label]) => (
                 <span key={k}>
                   <span style={{
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.12)',
+                    background: 'rgba(18, 23, 30, 0.036)',
+                    border: '1px solid rgba(18, 23, 30, 0.108)',
                     padding: '1px 6px', borderRadius: 4,
                     marginRight: 4, color: 'var(--text-2)',
                   }}>{k}</span>
@@ -438,7 +438,7 @@ function ChipButton({ active, onClick, children }: {
         background: active
           ? 'linear-gradient(135deg, #00E5FF, #A56BFF)'
           : 'rgba(255,255,255,0.04)',
-        border: `1px solid ${active ? 'transparent' : hover ? '#FF8A4C' : 'rgba(255,255,255,0.1)'}`,
+        border: `1px solid ${active ? 'transparent' : hover ? '#B3470E' : 'rgba(255,255,255,0.1)'}`,
         color: active ? 'var(--amber-ink)' : hover ? 'var(--mist)' : 'var(--text-2)',
         fontSize: 12, fontWeight: 700, cursor: 'pointer',
         transition: 'border-color 0.12s, color 0.12s',
@@ -467,13 +467,13 @@ function ResultRow({ node, isActive, onPick, onHover, idx }: {
         display: 'grid', gridTemplateColumns: '24px 1fr auto auto',
         gap: 12, alignItems: 'center',
         padding: '10px 14px',
-        background: isActive ? 'rgba(0,184,212,0.12)' : 'transparent',
-        border: 'none', color: '#f4f4f5',
+        background: isActive ? 'rgba(0, 184, 212, 0.12)' : 'transparent',
+        border: 'none', color: '#12171E',
         cursor: 'pointer', textAlign: 'left',
         borderRadius: 8,
       }}
     >
-      <span style={{ color: '#00E5FF', fontWeight: 900 }}>{isActive ? '→' : ' '}</span>
+      <span style={{ color: '#0A737F', fontWeight: 900 }}>{isActive ? '→' : ' '}</span>
       <span style={{ display: 'flex', flexDirection: 'column', gap: 1, minWidth: 0 }}>
         <span style={{
           fontWeight: 700, fontSize: 14,
@@ -487,14 +487,14 @@ function ResultRow({ node, isActive, onPick, onHover, idx }: {
         )}
       </span>
       {typeof node.difficultyLevel === 'number' && (
-        <span style={{ color: '#FF8A4C', fontSize: 10, letterSpacing: 1 }}>
+        <span style={{ color: '#B3470E', fontSize: 10, letterSpacing: 1 }}>
           {'★'.repeat(node.difficultyLevel)}
         </span>
       )}
       {node.bucketLabel && (
         <span style={{
           fontSize: 11, color: 'var(--text-2)',
-          background: 'rgba(124,58,237,0.18)',
+          background: 'rgba(124, 58, 237, 0.18)',
           padding: '2px 8px', borderRadius: 999,
           fontWeight: 700, whiteSpace: 'nowrap',
         }}><Flat t={node.bucketEmoji} /> {node.bucketLabel}</span>

@@ -26,7 +26,7 @@ export default function CoursesPage() {
       <p className="r2-eyebrow">R2BOT Academy</p>
       <h1 className="r2-display">{courses.length} free courses, from zero to your own robot design</h1>
       <p className="r2-lede">Follow the path in order, or jump to the course you need. Each lesson is a short video of about four minutes with a quick quiz, and each course ends with a small final activity and a certificate you can verify and share. Everything is free.</p>
-      <p className="mt-3 max-w-2xl rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-gray-300">
+      <p className="mt-3 max-w-2xl rounded-xl border border-white/10 bg-[var(--surface-1)] px-4 py-3 text-sm text-gray-300">
         <strong className="text-white">{videosReady} of {lessonsTotal} videos are live right now</strong> ({coursesReady} course{coursesReady === 1 ? '' : 's'} complete). The rest are being recorded — every lesson page shows its own state, and you can get an email when a course opens.
       </p>
       <ul className="mt-5 flex flex-wrap gap-2 text-xs text-gray-300">

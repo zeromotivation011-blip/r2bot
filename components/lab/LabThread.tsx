@@ -45,9 +45,9 @@ function relativeTime(iso: string): string {
 }
 
 const TYPE_COLOUR: Record<LabContentType, string> = {
-  atlas: '#00B8D4',
-  academy: '#00E5FF',
-  pulse: '#FFB800',
+  atlas: '#0B7282',
+  academy: '#0A737F',
+  pulse: '#84620B',
   general: '#94A3B8',
 };
 
@@ -358,7 +358,7 @@ export function LabThread({
                 padding: '10px 16px',
                 borderRadius: 999,
                 border: '1px solid var(--cyan)',
-                background: 'rgba(0,184,212,.10)',
+                background: 'rgba(0, 184, 212, 0.1)',
                 color: 'var(--cyan-bright)',
                 fontSize: 13,
                 fontFamily: 'inherit',
@@ -374,7 +374,7 @@ export function LabThread({
                 padding: 18,
                 borderRadius: 14,
                 border: '1px solid var(--border-2)',
-                background: 'rgba(11,37,64,.4)',
+                background: '#FFFFFF',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
@@ -435,7 +435,7 @@ export function LabThread({
             padding: 24,
             borderRadius: 12,
             border: '1px dashed var(--border)',
-            background: 'rgba(11,37,64,.3)',
+            background: 'rgba(255, 255, 255, 0.3)',
             color: 'var(--muted)',
             fontSize: 14,
           }}
@@ -451,7 +451,7 @@ export function LabThread({
                 padding: 18,
                 borderRadius: 14,
                 border: '1px solid ' + (p.is_pinned ? 'var(--border-2)' : 'var(--border)'),
-                background: p.is_pinned ? 'rgba(0,184,212,.06)' : 'rgba(11,37,64,.35)',
+                background: p.is_pinned ? 'rgba(0, 184, 212, 0.06)' : '#FFFFFF',
               }}
             >
               <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
@@ -507,7 +507,7 @@ export function LabThread({
 
                   {expanded.has(p.id) && (
                     <div style={{ marginTop: 14 }}>
-                      <p style={{ fontSize: 14.5, color: '#C8D0DC', whiteSpace: 'pre-wrap', margin: 0 }}>
+                      <p style={{ fontSize: 14.5, color: '#45505C', whiteSpace: 'pre-wrap', margin: 0 }}>
                         {p.body}
                       </p>
 
@@ -518,7 +518,7 @@ export function LabThread({
                             style={{
                               padding: '10px 14px',
                               borderRadius: 10,
-                              background: 'rgba(11,37,64,.55)',
+                              background: '#FFFFFF',
                               border: '1px solid var(--border)',
                               display: 'flex',
                               gap: 12,
@@ -622,7 +622,7 @@ function UpvoteButton({
         padding: compact ? '4px 6px' : '6px 10px',
         borderRadius: 10,
         border: '1px solid ' + (active ? 'var(--cyan)' : 'var(--border)'),
-        background: active ? 'rgba(0,184,212,.12)' : 'transparent',
+        background: active ? 'rgba(0, 184, 212, 0.12)' : 'transparent',
         color: active ? 'var(--cyan-bright)' : 'var(--muted)',
         fontSize: compact ? 11 : 12,
         fontFamily: 'inherit',
@@ -642,7 +642,7 @@ function UpvoteButton({
 const inputStyle: React.CSSProperties = {
   padding: '10px 14px',
   borderRadius: 10,
-  background: 'rgba(5,8,16,.6)',
+  background: '#F4F6F8',
   border: '1px solid var(--border)',
   color: 'var(--mist)',
   fontSize: 14,
@@ -665,7 +665,7 @@ const ghostBtn: React.CSSProperties = {
   padding: '8px 16px',
   borderRadius: 10,
   background: 'transparent',
-  color: '#C8D0DC',
+  color: '#45505C',
   fontSize: 13,
   border: '1px solid var(--border)',
   cursor: 'pointer',

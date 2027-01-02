@@ -25,12 +25,12 @@ export function useDone(): string[] {
 export function ShortEmbed({ id, title }: { id: string; title: string }) {
   const [play, setPlay] = useState(false)
   return (
-    <div style={{ position: 'relative', width: 'min(100%, 270px)', aspectRatio: '9 / 16', borderRadius: 16, overflow: 'hidden', background: 'var(--void)', border: '1px solid rgba(255,255,255,0.14)' }}>
+    <div style={{ position: 'relative', width: 'min(100%, 270px)', aspectRatio: '9 / 16', borderRadius: 16, overflow: 'hidden', background: 'var(--void)', border: '1px solid rgba(18, 23, 30, 0.126)' }}>
       {play ? (
         <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`} title={title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }} />
       ) : (
         <button onClick={() => setPlay(true)} aria-label={`Play: ${title}`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, padding: 0, cursor: 'pointer', background: `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover` }}>
-          <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 64, height: 64, borderRadius: 999, background: '#FC6818', color: 'var(--void)', fontSize: 28, display: 'grid', placeItems: 'center' }}>▶</span>
+          <span style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 64, height: 64, borderRadius: 999, background: 'var(--amber)', color: 'var(--void)', fontSize: 28, display: 'grid', placeItems: 'center' }}>▶</span>
         </button>
       )}
     </div>
@@ -56,27 +56,27 @@ export function LessonQuiz({ slug, quiz, nextHref, nextTitle, lang = 'en' }: { s
     trackEvent('lesson_quiz_correct')
   }, [correct, slug])
   return (
-    <div style={{ padding: 18, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', margin: '24px 0' }}>
-      <div style={{ color: '#FC6818', fontWeight: 800, fontSize: 12 }}>{L.check} {done.includes(slug) && pick === null ? L.before : ''}</div>
-      <p style={{ color: '#fff', fontSize: 18, fontWeight: 700, margin: '8px 0 12px' }}>{quiz.q}</p>
+    <div style={{ padding: 18, borderRadius: 14, background: 'var(--surface-1)', border: '1px solid rgba(18, 23, 30, 0.108)', margin: '24px 0' }}>
+      <div style={{ color: 'var(--amber)', fontWeight: 800, fontSize: 12 }}>{L.check} {done.includes(slug) && pick === null ? L.before : ''}</div>
+      <p style={{ color: '#12171E', fontSize: 18, fontWeight: 700, margin: '8px 0 12px' }}>{quiz.q}</p>
       <div style={{ display: 'grid', gap: 8 }}>
         {quiz.options.map((o, i) => {
           const chosen = pick === i
           const bg = pick === null ? 'rgba(255,255,255,0.04)' : i === quiz.answer ? 'rgba(74,222,128,0.18)' : chosen ? 'rgba(248,113,113,0.18)' : 'rgba(255,255,255,0.03)'
-          return <button key={i} onClick={() => setPick(i)} style={{ textAlign: 'left', padding: '12px 14px', borderRadius: 10, color: '#fff', fontSize: 15, cursor: 'pointer', background: bg, border: '1px solid rgba(255,255,255,0.15)' }}>{o}</button>
+          return <button key={i} onClick={() => setPick(i)} style={{ textAlign: 'left', padding: '12px 14px', borderRadius: 10, color: '#12171E', fontSize: 15, cursor: 'pointer', background: bg, border: '1px solid rgba(18, 23, 30, 0.135)' }}>{o}</button>
         })}
       </div>
       {pick !== null && (
         <div style={{ marginTop: 14 }}>
-          <p style={{ color: correct ? '#4ade80' : '#fbbf24', fontWeight: 800, margin: 0 }}>{correct && <Icon name="check" size="1.5em" live />} {correct ? L.ok : L.no}</p>
-          <p style={{ color: '#e2e8f0', margin: '4px 0 12px', lineHeight: 1.6 }}>{quiz.why}</p>
+          <p style={{ color: correct ? '#16793A' : '#85630B', fontWeight: 800, margin: 0 }}>{correct && <Icon name="check" size="1.5em" live />} {correct ? L.ok : L.no}</p>
+          <p style={{ color: '#12171E', margin: '4px 0 12px', lineHeight: 1.6 }}>{quiz.why}</p>
           {correct ? (
             <>
-              <Link href={nextHref} style={{ display: 'inline-block', padding: '12px 20px', borderRadius: 12, background: '#FC6818', color: 'var(--void)', fontWeight: 800, textDecoration: 'none' }}>{L.next} {nextTitle} →</Link>
+              <Link href={nextHref} style={{ display: 'inline-block', padding: '12px 20px', borderRadius: 12, background: 'var(--amber)', color: 'var(--void)', fontWeight: 800, textDecoration: 'none' }}>{L.next} {nextTitle} →</Link>
               <div style={{ marginTop: 18 }}><InlineSignup lang={lang} /></div>
             </>
           ) : (
-            <button onClick={() => setPick(null)} style={{ padding: '10px 16px', borderRadius: 10, border: '1px solid #FC6818', background: 'transparent', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>{L.retry}</button>
+            <button onClick={() => setPick(null)} style={{ padding: '10px 16px', borderRadius: 10, border: '1px solid #FC6818', background: 'transparent', color: '#12171E', fontWeight: 700, cursor: 'pointer' }}>{L.retry}</button>
           )}
         </div>
       )}
@@ -98,8 +98,8 @@ export function ProgressBar({ slugs, lang = 'en' }: { slugs: string[]; lang?: 'e
   if (n === 0) return null
   return (
     <div style={{ margin: '14px 0' }} aria-label={lang === 'zh' ? `已完成 ${n} / ${slugs.length}` : lang === 'hi' ? `${slugs.length} में से ${n} पूरे` : lang === 'es' ? `${n} de ${slugs.length} lecciones rápidas completadas` : `${n} of ${slugs.length} quick lessons finished`}>
-      <div style={{ height: 8, borderRadius: 99, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${(n / slugs.length) * 100}%`, background: '#FC6818', transition: 'width .6s' }} />
+      <div style={{ height: 8, borderRadius: 99, background: 'rgba(18, 23, 30, 0.06)', overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${(n / slugs.length) * 100}%`, background: 'var(--amber)', transition: 'width .6s' }} />
       </div>
       <div style={{ color: 'var(--text-2)', fontSize: 12, marginTop: 4 }}>{lang === 'zh' ? `已完成 ${n} / ${slugs.length}（保存在本设备）` : lang === 'hi' ? `${slugs.length} में से ${n} पूरे (इसी डिवाइस पर सहेजे)` : lang === 'es' ? `${n} de ${slugs.length} completadas en este dispositivo` : `${n} of ${slugs.length} finished on this device`}</div>
     </div>
@@ -154,7 +154,7 @@ export function StartOrContinue({
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-green-400">✓ {T.done}</p>
         <Link
           href="/courses"
-          className="mt-3 inline-flex min-h-[48px] items-center rounded-xl bg-green-500 px-5 font-bold text-black"
+          className="mt-3 inline-flex min-h-[48px] items-center rounded-xl bg-green-500 px-5 font-bold text-paper"
         >
           {T.goDone} →
         </Link>
@@ -171,7 +171,7 @@ export function StartOrContinue({
       <p className="mt-1 text-sm text-gray-300">{next.summary}</p>
       <Link
         href={`/shorts/${next.slug}`}
-        className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-5 font-bold text-black"
+        className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-5 font-bold text-paper"
       >
         {returning ? T.goBack : T.go} →
       </Link>
@@ -197,5 +197,5 @@ export function CourseProgress({ slugs }: { slugs: string[] }) {
 
 export function Tick({ slug }: { slug: string }) {
   const done = useDone()
-  return done.includes(slug) ? <span aria-label="finished" style={{ color: '#4ade80', fontWeight: 900 }}>✓</span> : null
+  return done.includes(slug) ? <span aria-label="finished" style={{ color: '#16793A', fontWeight: 900 }}>✓</span> : null
 }

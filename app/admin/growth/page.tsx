@@ -12,15 +12,15 @@ const DAY = 86400000
 const GOAL = 1000
 const iso = (d: Date) => d.toISOString().slice(0, 10)
 
-const card = { padding: 18, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' } as const
-const h3 = { color: '#fff', fontSize: 15, fontWeight: 800, margin: '0 0 10px' } as const
+const card = { padding: 18, borderRadius: 14, background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.09)' } as const
+const h3 = { color: '#12171E', fontSize: 15, fontWeight: 800, margin: '0 0 10px' } as const
 const muted = { color: 'var(--text-2)', fontSize: 13 } as const
 
 function Stat({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
   return (
     <div style={card}>
       <div style={{ color: 'var(--text-2)', fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{label}</div>
-      <div style={{ color: '#fff', fontSize: 30, fontWeight: 900, marginTop: 4 }}>{value}</div>
+      <div style={{ color: '#12171E', fontSize: 30, fontWeight: 900, marginTop: 4 }}>{value}</div>
       {sub && <div style={{ color: 'var(--text-3)', fontSize: 12, marginTop: 2 }}>{sub}</div>}
     </div>
   )
@@ -30,9 +30,9 @@ function Bar({ pct, label, value }: { pct: number; label: string; value: string 
   return (
     <div style={{ margin: '8px 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--text-2)', marginBottom: 3 }}>
-        <span>{label}</span><b style={{ color: '#fff' }}>{value}</b>
+        <span>{label}</span><b style={{ color: '#12171E' }}>{value}</b>
       </div>
-      <div style={{ height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.08)' }}>
+      <div style={{ height: 8, borderRadius: 4, background: 'rgba(18, 23, 30, 0.048)' }}>
         <div style={{ height: 8, borderRadius: 4, width: `${Math.min(100, Math.max(1, pct))}%`, background: '#FC6818' }} />
       </div>
     </div>
@@ -111,7 +111,7 @@ export default async function GrowthPage() {
   return (
     <main style={{ maxWidth: 1000, margin: '0 auto', padding: '100px 20px 80px' }}>
       <Link href="/admin" style={{ color: 'var(--text-2)', fontSize: 13 }}>← Admin</Link>
-      <h1 style={{ fontSize: 30, fontWeight: 900, color: '#fff', margin: '8px 0 4px' }}>Growth</h1>
+      <h1 style={{ fontSize: 30, fontWeight: 900, color: '#12171E', margin: '8px 0 4px' }}>Growth</h1>
       <p style={{ ...muted, margin: '0 0 24px' }}>Are we on track? Goal: {GOAL.toLocaleString()} visitors a day by the end of December.</p>
 
       <div style={{ ...card, marginBottom: 16 }}>
@@ -136,7 +136,7 @@ export default async function GrowthPage() {
           const rows: [string, number][] = [['Enrolled', e], ['Started a lesson', started[c.slug]?.size ?? 0], ['Finished at least one lesson', finishedLessons[c.slug]?.size ?? 0], ['Submitted final activity', assigned[c.slug]?.size ?? 0], ['Got the certificate', certified[c.slug]?.size ?? 0]]
           return (
             <div key={c.slug} style={{ margin: '12px 0 18px' }}>
-              <div style={{ color: '#fff', fontWeight: 700, fontSize: 14 }}>{c.title}</div>
+              <div style={{ color: '#12171E', fontWeight: 700, fontSize: 14 }}>{c.title}</div>
               {rows.map(([l, v]) => <Bar key={l} pct={s ? (v / s) * 100 : 0} label={l} value={v} />)}
             </div>
           )
@@ -168,8 +168,8 @@ export default async function GrowthPage() {
         <h3 style={h3}>Download lists (CSV)</h3>
         <p style={muted}>Opens in Excel or Google Sheets. Emails only, no phone numbers.</p>
         <p style={{ margin: '8px 0 0', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-          <a href="/api/admin/export?kind=subscribers" style={{ color: '#FC6818', fontWeight: 700 }}>Newsletter subscribers</a>
-          <a href="/api/admin/export?kind=stalled" style={{ color: '#FC6818', fontWeight: 700 }}>Stalled learners</a>
+          <a href="/api/admin/export?kind=subscribers" style={{ color: 'var(--amber)', fontWeight: 700 }}>Newsletter subscribers</a>
+          <a href="/api/admin/export?kind=stalled" style={{ color: 'var(--amber)', fontWeight: 700 }}>Stalled learners</a>
         </p>
       </div>
     </main>

@@ -21,9 +21,9 @@ function useT() {
   return (en: string, es: string, hi: string) => (lang === 'hi' ? hi : lang === 'es' ? es : en)
 }
 
-const card = { padding: 16, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', margin: '20px 0' } as const
-const label = { color: '#FC6818', fontWeight: 700, fontSize: 14 } as const
-const btn = (on = false) => ({ padding: '8px 14px', borderRadius: 999, border: '1px solid ' + (on ? '#FC6818' : 'rgba(255,255,255,0.25)'), background: on ? 'rgba(252,104,24,0.18)' : 'transparent', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer' }) as const
+const card = { padding: 16, borderRadius: 14, background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)', margin: '20px 0' } as const
+const label = { color: 'var(--amber)', fontWeight: 700, fontSize: 14 } as const
+const btn = (on = false) => ({ padding: '8px 14px', borderRadius: 999, border: '1px solid ' + (on ? '#FC6818' : 'rgba(18, 23, 30, 0.225)'), background: on ? 'rgba(252, 104, 24, 0.18)' : 'transparent', color: '#12171E', fontWeight: 700, fontSize: 13, cursor: 'pointer' }) as const
 
 function useFrame(cb: (dt: number) => void) {
   const ref = useRef(cb)
@@ -106,13 +106,13 @@ function Echo() {
     <div style={card}>
       <div style={label}>{t('Try it: move the wall', 'Pruébalo: mueve la pared', 'आज़माइए: दीवार को खिसकाइए')}</div>
       <svg viewBox="0 0 400 120" width="100%" role="img" aria-label={t('Ultrasonic pulse travelling to a wall and back', 'Pulso ultrasónico que va a la pared y vuelve', 'आवाज़ दीवार तक जाकर लौटती हुई')}>
-        <rect x="20" y="40" width="40" height="40" rx="8" fill="#FC6818" />
+        <rect x="20" y="40" width="40" height="40" rx="8" fill="var(--amber)" />
         <circle cx="52" cy="60" r="5" fill="var(--void)" />
         <rect x={wallX} y="20" width="10" height="80" rx="3" fill="var(--text-3)" />
-        {show && [0, 1, 2].map((i) => <circle key={i} cx={pos - i * 8} cy="60" r={6 + i * 3} fill="none" stroke="#4ade80" strokeWidth="2" opacity={1 - i * 0.3} />)}
+        {show && [0, 1, 2].map((i) => <circle key={i} cx={pos - i * 8} cy="60" r={6 + i * 3} fill="none" stroke="#16793A" strokeWidth="2" opacity={1 - i * 0.3} />)}
       </svg>
       <input aria-label={t('Distance to wall', 'Distancia a la pared', 'दीवार की दूरी')} type="range" min={0.2} max={3} step={0.1} value={d} onChange={(e) => setD(Number(e.target.value))} style={{ width: '100%' }} />
-      <p style={{ color: '#e2e8f0', margin: '8px 0 0' }}>{t('Wall at', 'Pared a', 'दीवार की दूरी')} <b>{d.toFixed(1)} m</b> → {t('echo comes back after', 'el eco vuelve en', 'गूँज लौटने का समय')} <b>{ms.toFixed(1)} ms</b>. {t('The robot divides that time by two, then multiplies by the speed of sound (343 m/s).', 'El robot divide ese tiempo entre dos y lo multiplica por la velocidad del sonido (343 m/s).', 'रोबोट इस समय को दो से भाग देकर आवाज़ की रफ़्तार (343 m/s) से गुणा करता है।')}</p>
+      <p style={{ color: '#12171E', margin: '8px 0 0' }}>{t('Wall at', 'Pared a', 'दीवार की दूरी')} <b>{d.toFixed(1)} m</b> → {t('echo comes back after', 'el eco vuelve en', 'गूँज लौटने का समय')} <b>{ms.toFixed(1)} ms</b>. {t('The robot divides that time by two, then multiplies by the speed of sound (343 m/s).', 'El robot divide ese tiempo entre dos y lo multiplica por la velocidad del sonido (343 m/s).', 'रोबोट इस समय को दो से भाग देकर आवाज़ की रफ़्तार (343 m/s) से गुणा करता है।')}</p>
     </div>
   )
 }
@@ -146,11 +146,11 @@ function Feedback() {
     <div style={card}>
       <div style={label}>{t('Try it: push the arm', 'Pruébalo: empuja el brazo', 'आज़माइए: बाँह को धक्का दीजिए')}</div>
       <svg viewBox="0 0 400 130" width="100%" role="img" aria-label={t('Arm that returns to a target angle when feedback is on', 'Brazo que vuelve al ángulo pedido con realimentación', 'फ़ीडबैक चालू होने पर तय कोण पर लौटती बाँह')}>
-        <line x1="90" y1="100" x2={90 + 80 * Math.cos(tr)} y2={100 + 80 * Math.sin(tr)} stroke="#4ade80" strokeDasharray="4 4" strokeWidth="2" />
-        <line x1="90" y1="100" x2={x2} y2={y2} stroke="#FC6818" strokeWidth="10" strokeLinecap="round" />
-        <circle cx="90" cy="100" r="12" fill="var(--border-2)" stroke="#FC6818" strokeWidth="3" />
+        <line x1="90" y1="100" x2={90 + 80 * Math.cos(tr)} y2={100 + 80 * Math.sin(tr)} stroke="#16793A" strokeDasharray="4 4" strokeWidth="2" />
+        <line x1="90" y1="100" x2={x2} y2={y2} stroke="var(--amber)" strokeWidth="10" strokeLinecap="round" />
+        <circle cx="90" cy="100" r="12" fill="var(--border-2)" stroke="var(--amber)" strokeWidth="3" />
         <text x="220" y="60" fill="#e2e8f0" fontSize="16" fontWeight="700">{t('Angle', 'Ángulo', 'कोण')} {a.toFixed(0)}°</text>
-        <text x="220" y="84" fill="#4ade80" fontSize="13">{t('Target', 'Objetivo', 'लक्ष्य')} {target}°</text>
+        <text x="220" y="84" fill="#16793A" fontSize="13">{t('Target', 'Objetivo', 'लक्ष्य')} {target}°</text>
       </svg>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '8px 0' }}>
         <button style={btn(fb)} onClick={() => setFb(true)}>{t('Feedback on', 'Con realimentación', 'फ़ीडबैक चालू')}</button>
@@ -158,7 +158,7 @@ function Feedback() {
         <button style={btn()} onClick={() => { vel.current += 220 }}>{t('Push the arm', 'Empujar el brazo', 'बाँह को धक्का दें')}</button>
       </div>
       <input aria-label={t('Target angle', 'Ángulo objetivo', 'तय कोण')} type="range" min={0} max={150} value={target} onChange={(e) => setTarget(Number(e.target.value))} style={{ width: '100%' }} />
-      <p style={{ color: '#e2e8f0', margin: '8px 0 0' }}>{fb ? t('The controller keeps measuring the angle and pulls the arm back to the green target.', 'El controlador mide el ángulo sin parar y devuelve el brazo al objetivo verde.', 'कंट्रोलर कोण नापता रहता है और बाँह को हरे निशान पर लौटाता है।') : t('With no feedback the arm stays wherever it was pushed. It never knows it is wrong.', 'Sin realimentación el brazo se queda donde lo empujaste. Nunca sabe que está mal.', 'फ़ीडबैक के बिना बाँह वहीं रहती है जहाँ धक्का मिला। उसे गलती का पता ही नहीं चलता।')}</p>
+      <p style={{ color: '#12171E', margin: '8px 0 0' }}>{fb ? t('The controller keeps measuring the angle and pulls the arm back to the green target.', 'El controlador mide el ángulo sin parar y devuelve el brazo al objetivo verde.', 'कंट्रोलर कोण नापता रहता है और बाँह को हरे निशान पर लौटाता है।') : t('With no feedback the arm stays wherever it was pushed. It never knows it is wrong.', 'Sin realimentación el brazo se queda donde lo empujaste. Nunca sabe que está mal.', 'फ़ीडबैक के बिना बाँह वहीं रहती है जहाँ धक्का मिला। उसे गलती का पता ही नहीं चलता।')}</p>
     </div>
   )
 }
@@ -175,16 +175,16 @@ function Gears() {
       <div style={label}>{t('Try it: change the gear ratio', 'Pruébalo: cambia la relación de engranajes', 'आज़माइए: गियर का अनुपात बदलिए')}</div>
       <svg viewBox="0 0 400 140" width="100%" role="img" aria-label={t('Small motor gear driving a larger output gear', 'Engranaje pequeño que mueve uno grande', 'छोटा गियर बड़े गियर को घुमाता हुआ')}>
         <g transform={`translate(90 70) rotate(${rot})`}>
-          <circle r="26" fill="var(--border-2)" stroke="#FC6818" strokeWidth="3" strokeDasharray="6 4" />
-          <line x1="0" y1="0" x2="22" y2="0" stroke="#FC6818" strokeWidth="3" />
+          <circle r="26" fill="var(--border-2)" stroke="var(--amber)" strokeWidth="3" strokeDasharray="6 4" />
+          <line x1="0" y1="0" x2="22" y2="0" stroke="var(--amber)" strokeWidth="3" />
         </g>
         <g transform={`translate(${160 + Math.min(ratio, 8) * 6} 70) rotate(${-rot / ratio})`}>
-          <circle r={26 + Math.min(ratio, 8) * 6} fill="var(--border-2)" stroke="#4ade80" strokeWidth="3" strokeDasharray="6 4" />
-          <line x1="0" y1="0" x2={20 + Math.min(ratio, 8) * 6} y2="0" stroke="#4ade80" strokeWidth="3" />
+          <circle r={26 + Math.min(ratio, 8) * 6} fill="var(--border-2)" stroke="#16793A" strokeWidth="3" strokeDasharray="6 4" />
+          <line x1="0" y1="0" x2={20 + Math.min(ratio, 8) * 6} y2="0" stroke="#16793A" strokeWidth="3" />
         </g>
       </svg>
       <input aria-label={t('Gear ratio', 'Relación de engranajes', 'गियर अनुपात')} type="range" min={1} max={10} value={ratio} onChange={(e) => setRatio(Number(e.target.value))} style={{ width: '100%' }} />
-      <p style={{ color: '#e2e8f0', margin: '8px 0 0' }}>{t('Ratio', 'Relación', 'अनुपात')} <b>{ratio}:1</b> → {t('output about', 'salida de unas', 'आउटपुट करीब')} <b>{Math.round(motorRpm / ratio)} rpm</b>, {t('turning force about', 'fuerza de giro de unas', 'घुमाने की ताकत करीब')} <b>{ratio}×</b>. {t('Real gearboxes lose a little to friction.', 'Las cajas reales pierden un poco por rozamiento.', 'असली गियरबॉक्स में घर्षण से थोड़ी कम होती है।')}</p>
+      <p style={{ color: '#12171E', margin: '8px 0 0' }}>{t('Ratio', 'Relación', 'अनुपात')} <b>{ratio}:1</b> → {t('output about', 'salida de unas', 'आउटपुट करीब')} <b>{Math.round(motorRpm / ratio)} rpm</b>, {t('turning force about', 'fuerza de giro de unas', 'घुमाने की ताकत करीब')} <b>{ratio}×</b>. {t('Real gearboxes lose a little to friction.', 'Las cajas reales pierden un poco por rozamiento.', 'असली गियरबॉक्स में घर्षण से थोड़ी कम होती है।')}</p>
     </div>
   )
 }
@@ -212,19 +212,19 @@ function Tilt() {
       <svg viewBox="0 0 400 150" width="100%" role="img" aria-label={t('Balancing robot that corrects tilt when its gyroscope is on', 'Robot que corrige su inclinación con el giroscopio', 'जाइरोस्कोप से झुकाव ठीक करता रोबोट')}>
         <line x1="20" y1="130" x2="380" y2="130" stroke="#475569" strokeWidth="3" />
         <g transform={`translate(200 130) rotate(${deg})`}>
-          <rect x="-16" y="-100" width="32" height="100" rx="8" fill="#FC6818" />
+          <rect x="-16" y="-100" width="32" height="100" rx="8" fill="var(--amber)" />
           <circle cx="-5" cy="-80" r="4" fill="var(--void)" /><circle cx="5" cy="-80" r="4" fill="var(--void)" />
         </g>
-        <circle cx="200" cy="130" r="9" fill="var(--border-2)" stroke="#FC6818" strokeWidth="2" />
+        <circle cx="200" cy="130" r="9" fill="var(--border-2)" stroke="var(--amber)" strokeWidth="2" />
         <text x="270" y="40" fill="#e2e8f0" fontSize="15" fontWeight="700">{t('Tilt', 'Inclinación', 'झुकाव')} {deg.toFixed(0)}°</text>
-        <text x="270" y="62" fill={fell ? '#f87171' : '#4ade80'} fontSize="13">{fell ? t('Fell over', 'Se cayó', 'गिर गया') : t('Upright', 'De pie', 'सीधा खड़ा')}</text>
+        <text x="270" y="62" fill={fell ? '#D31111' : '#16793A'} fontSize="13">{fell ? t('Fell over', 'Se cayó', 'गिर गया') : t('Upright', 'De pie', 'सीधा खड़ा')}</text>
       </svg>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
         <button style={btn(on)} onClick={() => { setOn(true); th.current = 0.05; w.current = 0 }}>{t('Balance on', 'Equilibrio activado', 'संतुलन चालू')}</button>
         <button style={btn(!on)} onClick={() => { setOn(false); th.current = 0.05; w.current = 0 }}>{t('Balance off', 'Equilibrio apagado', 'संतुलन बंद')}</button>
         <button style={btn()} onClick={() => { w.current += 1.2 }}>{t('Nudge', 'Dar un toque', 'धक्का दें')}</button>
       </div>
-      <p style={{ color: '#e2e8f0', margin: '8px 0 0' }}>{on ? t('The sensor reports the tilt, and the controller pushes back at once.', 'El sensor avisa de la inclinación y el controlador empuja de vuelta al momento.', 'सेंसर झुकाव बताता है और कंट्रोलर तुरंत वापस धकेलता है।') : t('Without the sensor and correction, a tiny lean grows until it falls.', 'Sin sensor ni corrección, una pequeña inclinación crece hasta que se cae.', 'सेंसर और सुधार के बिना हल्का झुकाव बढ़ता जाता है और वह गिर जाता है।')}</p>
+      <p style={{ color: '#12171E', margin: '8px 0 0' }}>{on ? t('The sensor reports the tilt, and the controller pushes back at once.', 'El sensor avisa de la inclinación y el controlador empuja de vuelta al momento.', 'सेंसर झुकाव बताता है और कंट्रोलर तुरंत वापस धकेलता है।') : t('Without the sensor and correction, a tiny lean grows until it falls.', 'Sin sensor ni corrección, una pequeña inclinación crece hasta que se cae.', 'सेंसर और सुधार के बिना हल्का झुकाव बढ़ता जाता है और वह गिर जाता है।')}</p>
     </div>
   )
 }
@@ -241,8 +241,8 @@ function Loop({ steps }: { steps: [string, string, string] }) {
       <div style={label}>{t('Step by step', 'Paso a paso', 'एक-एक कदम')}</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10, marginTop: 10 }}>
         {steps.map((s, k) => (
-          <button key={k} onClick={() => { setPaused(!(paused && i === k)); setI(k) }} aria-pressed={paused && i === k} style={{ textAlign: 'left', padding: 12, borderRadius: 12, cursor: 'pointer', color: '#fff', background: i === k ? 'rgba(252,104,24,0.2)' : 'rgba(255,255,255,0.03)', border: '1px solid ' + (i === k ? '#FC6818' : 'rgba(255,255,255,0.12)'), transition: 'all .3s', transform: i === k ? 'translateY(-3px)' : 'none' }}>
-            <div style={{ color: i === k ? '#FC6818' : 'var(--text-2)', fontWeight: 800, fontSize: 11 }}>{k + 1}. {names[k]}</div>
+          <button key={k} onClick={() => { setPaused(!(paused && i === k)); setI(k) }} aria-pressed={paused && i === k} style={{ textAlign: 'left', padding: 12, borderRadius: 12, cursor: 'pointer', color: '#12171E', background: i === k ? 'rgba(252, 104, 24, 0.2)' : 'rgba(18, 23, 30, 0.018)', border: '1px solid ' + (i === k ? '#FC6818' : 'rgba(18, 23, 30, 0.108)'), transition: 'all .3s', transform: i === k ? 'translateY(-3px)' : 'none' }}>
+            <div style={{ color: i === k ? 'var(--amber)' : 'var(--text-2)', fontWeight: 800, fontSize: 11 }}>{k + 1}. {names[k]}</div>
             <div style={{ fontSize: 14, marginTop: 4 }}>{s}</div>
           </button>
         ))}

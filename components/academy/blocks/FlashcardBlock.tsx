@@ -112,14 +112,14 @@ export function FlashcardBlock({ block, isCompleted, onComplete }: Props) {
           text-align: center;
         }
         .fc-front {
-          background: linear-gradient(135deg, #1e293b, #0f172a);
-          color: #fde047;
-          border: 2px solid rgba(255,138,76,0.4);
+          background: linear-gradient(135deg, #FFFFFF, #FFFFFF);
+          color: #78670A;
+          border: 2px solid rgba(255, 138, 76, 0.4);
         }
         .fc-back {
-          background: linear-gradient(135deg, #1a1040, #0f0a1e);
-          color: #c4b5fd;
-          border: 2px solid rgba(0,229,255,0.5);
+          background: linear-gradient(135deg, #FFFFFF, #FFFFFF);
+          color: #6B47F0;
+          border: 2px solid rgba(0, 229, 255, 0.5);
           transform: rotateY(180deg);
         }
         .fc-card.is-flipped .fc-front { transform: rotateY(180deg); }
@@ -133,7 +133,7 @@ export function FlashcardBlock({ block, isCompleted, onComplete }: Props) {
         .fc-rating {
           display: flex; flex-direction: column; gap: 10px; align-items: center;
         }
-        .fc-rating-label { color: #c4b5fd; font-weight: 700; font-size: 14px; }
+        .fc-rating-label { color: #6B47F0; font-weight: 700; font-size: 14px; }
         .fc-rating-btns { display: flex; gap: 10px; }
         .fc-rate-hard, .fc-rate-easy {
           min-height: 48px; padding: 0 22px;
@@ -142,16 +142,16 @@ export function FlashcardBlock({ block, isCompleted, onComplete }: Props) {
           cursor: pointer;
         }
         .fc-rate-hard {
-          background: rgba(249,115,22,0.18);
-          color: #fb923c;
-          border: 1px solid rgba(249,115,22,0.4);
+          background: rgba(249, 115, 22, 0.18);
+          color: #A5520D;
+          border: 1px solid rgba(249, 115, 22, 0.4);
         }
         .fc-rate-easy {
           background: linear-gradient(135deg, #10b981, #059669);
           color: white;
         }
         .fc-done {
-          color: #10b981; font-weight: 800; text-align: center;
+          color: #0A7753; font-weight: 800; text-align: center;
         }
       `}</style>
     </div>

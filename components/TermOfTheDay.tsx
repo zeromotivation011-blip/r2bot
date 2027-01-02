@@ -21,7 +21,7 @@ export function TermOfTheDay() {
         maxWidth: 760,
         padding: '28px 32px',
         background:
-          'linear-gradient(135deg, rgba(0,184,212,.08), rgba(165,107,255,.04))',
+          'linear-gradient(135deg, rgba(0, 184, 212, 0.08), rgba(165, 107, 255, 0.04))',
         border: '1px solid var(--border-2)',
         borderRadius: 18,
       }}
@@ -46,7 +46,7 @@ export function TermOfTheDay() {
           {e.title}
         </a>
       </h3>
-      <p style={{ fontSize: 16, color: '#C8D0DC', lineHeight: 1.55, margin: '0 0 14px' }}>
+      <p style={{ fontSize: 16, color: '#45505C', lineHeight: 1.55, margin: '0 0 14px' }}>
         {e.summary}
       </p>
       <a

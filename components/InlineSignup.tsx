@@ -27,19 +27,19 @@ export default function InlineSignup({ lang = 'en' }: { lang?: 'en' | 'hi' | 'zh
     } catch { setS('err') }
   }
   return (
-    <div style={{ margin: '28px 0', padding: 18, borderRadius: 14, background: 'rgba(252,104,24,0.08)', border: '1px solid rgba(252,104,24,0.35)' }}>
-      <div style={{ color: '#fff', fontWeight: 800, fontSize: 17 }}>{t.h}</div>
+    <div style={{ margin: '28px 0', padding: 24, borderRadius: 20, background: 'var(--surface-1)', boxShadow: 'var(--shadow-card)' }}>
+      <div style={{ color: '#12171E', fontWeight: 800, fontSize: 17 }}>{t.h}</div>
       <p style={{ color: 'var(--text-2)', margin: '4px 0 12px', fontSize: 14 }}>{t.p}</p>
-      {s === 'ok' ? <p style={{ color: '#4ade80', fontWeight: 700, margin: 0 }}>{t.ok}</p> : (
+      {s === 'ok' ? <p style={{ color: '#16793A', fontWeight: 700, margin: 0 }}>{t.ok}</p> : (
         <form onSubmit={submit} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden name="company" value={trap} onChange={(e) => setTrap(e.target.value)}
             className="absolute -left-[9999px] h-px w-px opacity-0" />
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.ph} aria-label="Email"
-            style={{ flex: '1 1 220px', padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(0,0,0,0.25)', color: '#fff', fontSize: 15 }} />
-          <button type="submit" disabled={s === 'sending'} style={{ padding: '10px 18px', borderRadius: 10, border: 0, background: '#FC6818', color: '#fff', fontWeight: 800, cursor: 'pointer' }}>{t.b}</button>
+            style={{ flex: '1 1 220px', padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(18, 23, 30, 0.18)', background: 'rgba(18, 23, 30, 0.03)', color: '#12171E', fontSize: 15 }} />
+          <button type="submit" disabled={s === 'sending'} style={{ padding: '10px 18px', borderRadius: 10, border: 0, background: '#161C24', color: '#fff', fontWeight: 800, cursor: 'pointer' }}>{t.b}</button>
         </form>
       )}
-      {s === 'err' && <p style={{ color: '#f87171', margin: '8px 0 0', fontSize: 13 }}>{t.err}</p>}
+      {s === 'err' && <p style={{ color: '#D31111', margin: '8px 0 0', fontSize: 13 }}>{t.err}</p>}
     </div>
   )
 }

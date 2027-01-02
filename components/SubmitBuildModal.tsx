@@ -109,7 +109,7 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
       onClick={onClose}
       style={{
         position: 'fixed', inset: 0, zIndex: 200,
-        background: 'rgba(0,0,0,0.78)', backdropFilter: 'blur(6px)',
+        background: 'rgba(18, 23, 30, 0.094)', backdropFilter: 'blur(6px)',
         display: 'grid', placeItems: 'center', padding: 16, overflowY: 'auto',
       }}
     >
@@ -119,11 +119,11 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
           width: '100%', maxWidth: 640,
           background: 'var(--surface-1)', border: '1px solid var(--border)',
           borderRadius: 18, padding: 26,
-          boxShadow: '0 24px 64px rgba(0,0,0,0.55)',
+          boxShadow: '0 24px 64px rgba(18, 23, 30, 0.11)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-          <p style={{ fontSize: 11, letterSpacing: '3px', textTransform: 'uppercase', color: '#FF8A4C', fontWeight: 900, margin: 0 }}>
+          <p style={{ fontSize: 11, letterSpacing: '3px', textTransform: 'uppercase', color: '#B3470E', fontWeight: 900, margin: 0 }}>
             Share your build
           </p>
           <button
@@ -135,7 +135,7 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
         {successId ? (
           <div style={{ textAlign: 'center', padding: '20px 0' }}>
             <p style={{ fontSize: 38, marginBottom: 8 }}>🎉</p>
-            <h2 id="submit-build-title" style={{ fontSize: 22, fontWeight: 900, color: '#fff', margin: '0 0 8px' }}>
+            <h2 id="submit-build-title" style={{ fontSize: 22, fontWeight: 900, color: '#12171E', margin: '0 0 8px' }}>
               Your build is live!
             </h2>
             <p style={{ fontSize: 14, color: 'var(--text-2)', margin: '0 0 22px' }}>
@@ -156,8 +156,8 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
               <button
                 type="button" onClick={onClose}
                 style={{
-                  padding: '12px 18px', background: 'rgba(255,255,255,0.06)',
-                  color: '#fff', border: '1px solid rgba(255,255,255,0.16)',
+                  padding: '12px 18px', background: 'var(--surface-1)',
+                  color: '#12171E', border: '1px solid rgba(18, 23, 30, 0.144)',
                   borderRadius: 12, fontWeight: 700, fontSize: 14, cursor: 'pointer',
                 }}
               >
@@ -167,7 +167,7 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <h2 id="submit-build-title" style={{ fontSize: 22, fontWeight: 900, color: '#fff', margin: '8px 0 18px' }}>
+            <h2 id="submit-build-title" style={{ fontSize: 22, fontWeight: 900, color: '#12171E', margin: '8px 0 18px' }}>
               Submit your {projectTitle} build
             </h2>
 
@@ -214,13 +214,13 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
                   <span key={t} style={{
                     display: 'inline-flex', alignItems: 'center', gap: 4,
                     padding: '4px 10px', borderRadius: 999,
-                    background: 'rgba(252,104,24,0.12)', border: '1px solid rgba(252,104,24,0.4)',
-                    color: '#FF8A4C', fontSize: 12, fontWeight: 700,
+                    background: 'rgba(252, 104, 24, 0.12)', border: '1px solid rgba(252, 104, 24, 0.4)',
+                    color: '#B3470E', fontSize: 12, fontWeight: 700,
                   }}>
                     {t}
                     <button
                       type="button" onClick={() => removeTag(t)}
-                      style={{ background: 'transparent', border: 'none', color: '#FF8A4C', cursor: 'pointer', fontSize: 14, lineHeight: 1, padding: 0 }}
+                      style={{ background: 'transparent', border: 'none', color: '#B3470E', cursor: 'pointer', fontSize: 14, lineHeight: 1, padding: 0 }}
                       aria-label={`Remove tag ${t}`}
                     >×</button>
                   </span>
@@ -237,8 +237,8 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
                 <button
                   type="button" onClick={addTag} disabled={!tagInput.trim() || tags.length >= 8}
                   style={{
-                    padding: '8px 14px', background: 'rgba(255,255,255,0.08)',
-                    color: '#fff', border: '1px solid rgba(255,255,255,0.16)',
+                    padding: '8px 14px', background: 'rgba(18, 23, 30, 0.048)',
+                    color: '#12171E', border: '1px solid rgba(18, 23, 30, 0.144)',
                     borderRadius: 10, fontWeight: 700, fontSize: 13, cursor: 'pointer',
                     opacity: !tagInput.trim() || tags.length >= 8 ? 0.4 : 1,
                   }}
@@ -249,7 +249,7 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
             </Field>
 
             {error && (
-              <p style={{ marginTop: 8, marginBottom: 8, color: '#fca5a5', fontSize: 13 }}>{error}</p>
+              <p style={{ marginTop: 8, marginBottom: 8, color: '#D31111', fontSize: 13 }}>{error}</p>
             )}
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 12 }}>
@@ -257,7 +257,7 @@ export function SubmitBuildModal({ open, onClose, projectSlug, projectTitle, def
                 type="button" onClick={onClose}
                 style={{
                   padding: '11px 18px', background: 'transparent',
-                  color: 'var(--text-2)', border: '1px solid rgba(255,255,255,0.12)',
+                  color: 'var(--text-2)', border: '1px solid rgba(18, 23, 30, 0.108)',
                   borderRadius: 12, fontWeight: 700, fontSize: 14, cursor: 'pointer',
                 }}
               >
@@ -297,9 +297,9 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '10px 12px',
-  background: 'rgba(255,255,255,0.04)',
-  border: '1px solid rgba(255,255,255,0.12)',
-  color: '#fff',
+  background: 'rgba(18, 23, 30, 0.024)',
+  border: '1px solid rgba(18, 23, 30, 0.108)',
+  color: '#12171E',
   borderRadius: 10,
   fontSize: 14,
   outline: 'none',

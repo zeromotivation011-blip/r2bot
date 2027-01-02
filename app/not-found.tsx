@@ -60,7 +60,7 @@ export default function NotFound() {
               <Link
                 key={d.href}
                 href={d.href}
-                className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition-colors hover:border-amber-400/40"
+                className="group rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 text-left transition-colors hover:border-amber-400/40"
               >
                 <div className="flex items-center gap-3">
                   <Icon name={d.icon} size={30} />

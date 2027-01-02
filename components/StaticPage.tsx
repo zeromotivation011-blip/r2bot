@@ -35,7 +35,7 @@ export function StaticPage({
             {title}
           </h1>
           {lede && (
-            <p style={{ fontSize: 21, color: '#C8D0DC', lineHeight: 1.55, margin: '0 0 40px', borderLeft: '3px solid var(--cyan)', paddingLeft: 22 }}>
+            <p style={{ fontSize: 21, color: '#45505C', lineHeight: 1.55, margin: '0 0 40px', borderLeft: '3px solid var(--cyan)', paddingLeft: 22 }}>
               {lede}
             </p>
           )}

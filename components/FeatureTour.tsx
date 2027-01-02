@@ -24,7 +24,7 @@ const STEPS: Step[] = [
     body: 'Clear, beginner-to-advanced explanations of every robotics concept — from what a servo is to how SLAM and transformers work. Better than the top search result, and free forever to read.',
     href: '/atlas',
     cta: 'Explore the Atlas',
-    accent: '#FC6818',
+    accent: 'var(--amber)',
   },
   {
     icon: '🤖',
@@ -32,7 +32,7 @@ const STEPS: Step[] = [
     body: 'An AI tutor grounded in the Atlas that answers any robotics question, at your level, with sources. Press ⌘K anywhere on the site to ask.',
     href: '/copilot',
     cta: 'Meet R2 Co-pilot',
-    accent: '#38bdf8',
+    accent: '#0C6E9A',
   },
   {
     icon: '🎓',
@@ -40,7 +40,7 @@ const STEPS: Step[] = [
     body: 'Structured tracks: Spark (beginner) → Wire → Forge → Edge (research). Hands-on lessons with progress tracking. Start free with Spark.',
     href: '/academy',
     cta: 'Start learning',
-    accent: '#a78bfa',
+    accent: '#6F44F0',
   },
   {
     icon: '🛠️',
@@ -48,7 +48,7 @@ const STEPS: Step[] = [
     body: 'Guided robot builds with full parts lists and code, plus interactive simulators and a ROS2 playground — learn by actually doing, right in the browser.',
     href: '/build',
     cta: 'Start building',
-    accent: '#34d399',
+    accent: '#1A7856',
   },
   {
     icon: '🌐',
@@ -56,7 +56,7 @@ const STEPS: Step[] = [
     body: 'Stay current with automated robotics news, the best explainer videos in Lens, and robots in daily life. Fresh every day.',
     href: '/news',
     cta: 'See what’s new',
-    accent: '#fb7185',
+    accent: '#D1112D',
   },
 ];
 
@@ -124,7 +124,7 @@ export function FeatureTour() {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 20,
-        background: 'rgba(2,6,23,0.78)',
+        background: '#F4F6F8',
         backdropFilter: 'blur(6px)',
         animation: 'r2TourFade 260ms ease',
       }}
@@ -137,11 +137,11 @@ export function FeatureTour() {
           width: '100%',
           maxWidth: 460,
           overflow: 'hidden',
-          background: 'linear-gradient(180deg, #0f172a 0%, #0b1220 100%)',
-          border: '1px solid rgba(255,255,255,0.12)',
+          background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%)',
+          border: '1px solid rgba(18, 23, 30, 0.108)',
           borderRadius: 20,
           padding: '30px 28px 24px',
-          boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
+          boxShadow: '0 30px 80px rgba(18, 23, 30, 0.12)',
           animation: 'r2TourPop 320ms cubic-bezier(0.16,1,0.3,1)',
         }}
       >
@@ -157,8 +157,8 @@ export function FeatureTour() {
             height: 30,
             display: 'grid',
             placeItems: 'center',
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid rgba(255,255,255,0.10)',
+            background: 'rgba(18, 23, 30, 0.036)',
+            border: '1px solid rgba(18, 23, 30, 0.09)',
             borderRadius: 8,
             color: 'var(--text-2)',
             fontSize: 16,
@@ -178,7 +178,7 @@ export function FeatureTour() {
           } as React.CSSProperties}
         >
           {i === 0 && (
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.6, color: '#FC6818', textTransform: 'uppercase', marginBottom: 10 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.6, color: 'var(--amber)', textTransform: 'uppercase', marginBottom: 10 }}>
               Welcome to R2BOT
             </div>
           )}
@@ -202,7 +202,7 @@ export function FeatureTour() {
             {step.icon}
           </div>
 
-          <h2 style={{ margin: '0 0 10px', fontSize: 21, fontWeight: 800, color: '#fff', lineHeight: 1.25 }}>
+          <h2 style={{ margin: '0 0 10px', fontSize: 21, fontWeight: 800, color: '#12171E', lineHeight: 1.25 }}>
             {step.title}
           </h2>
           <p style={{ margin: '0 0 22px', fontSize: 15, lineHeight: 1.6, color: 'var(--text-2)' }}>
@@ -244,7 +244,7 @@ export function FeatureTour() {
                 borderRadius: 999,
                 border: 'none',
                 cursor: 'pointer',
-                background: n <= i ? step.accent : 'rgba(255,255,255,0.14)',
+                background: n <= i ? step.accent : 'rgba(18, 23, 30, 0.084)',
                 transition: 'background 0.25s',
               }}
             />
@@ -267,10 +267,10 @@ export function FeatureTour() {
                 onClick={() => setI((n) => n - 1)}
                 style={{
                   padding: '8px 14px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
+                  background: 'rgba(18, 23, 30, 0.036)',
+                  border: '1px solid rgba(18, 23, 30, 0.108)',
                   borderRadius: 999,
-                  color: '#e2e8f0',
+                  color: '#12171E',
                   fontSize: 13.5,
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -284,7 +284,7 @@ export function FeatureTour() {
               onClick={() => (last ? dismiss() : setI((n) => n + 1))}
               style={{
                 padding: '8px 18px',
-                background: '#FC6818',
+                background: 'var(--amber)',
                 border: 'none',
                 borderRadius: 999,
                 color: '#1a0f00',

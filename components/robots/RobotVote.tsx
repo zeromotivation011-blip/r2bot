@@ -83,7 +83,7 @@ export function RobotVote({ slug }: { slug: string }) {
   const coolPct = total > 0 ? Math.round(((tally?.cool ?? 0) / total) * 100) : 0;
 
   return (
-    <div className="my-6 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+    <div className="my-6 rounded-3xl border border-white/10 bg-[var(--surface-1)] p-6">
       <h3 className="text-lg font-bold text-white">What do you think?</h3>
       <p className="mt-1 text-sm text-zinc-400">
         Cast your one-and-only vote. {total > 0 ? `${total.toLocaleString()} votes so far.` : 'Be the first to vote.'}

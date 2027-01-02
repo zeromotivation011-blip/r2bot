@@ -76,7 +76,7 @@ function Field({
       <label htmlFor={id} className="mb-1 block text-sm font-medium text-gray-200">
         {label}
       </label>
-      <div className="flex items-stretch overflow-hidden rounded-lg border border-white/15 bg-black/40 focus-within:border-amber-400">
+      <div className="flex items-stretch overflow-hidden rounded-lg border border-white/15 bg-white/5 focus-within:border-amber-400">
         <input
           id={id}
           type="number"
@@ -197,13 +197,13 @@ export default function MotorTorqueCalculatorClient() {
   const jointNames = ['Shoulder (pitch)', 'Elbow', 'Wrist']
 
   return (
-    <div className="not-prose rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
-      <div role="tablist" aria-label="What are you sizing?" className="flex gap-2 rounded-xl bg-black/40 p-1">
+    <div className="not-prose rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 sm:p-6">
+      <div role="tablist" aria-label="What are you sizing?" className="flex gap-2 rounded-xl bg-white/5 p-1">
         <button
           role="tab"
           aria-selected={mode === 'drive'}
           onClick={() => setMode('drive')}
-          className={`${tabBase} ${mode === 'drive' ? 'bg-amber-500 text-black' : 'text-gray-300 hover:text-white'}`}
+          className={`${tabBase} ${mode === 'drive' ? 'bg-amber-500 text-paper' : 'text-gray-300 hover:text-white'}`}
         >
           Wheeled robot
         </button>
@@ -211,7 +211,7 @@ export default function MotorTorqueCalculatorClient() {
           role="tab"
           aria-selected={mode === 'arm'}
           onClick={() => setMode('arm')}
-          className={`${tabBase} ${mode === 'arm' ? 'bg-amber-500 text-black' : 'text-gray-300 hover:text-white'}`}
+          className={`${tabBase} ${mode === 'arm' ? 'bg-amber-500 text-paper' : 'text-gray-300 hover:text-white'}`}
         >
           Robot arm joint
         </button>
@@ -236,7 +236,7 @@ export default function MotorTorqueCalculatorClient() {
                 const s = SURFACES.find((x) => x.id === e.target.value)
                 if (s) setD((p) => ({ ...p, crr: s.crr }))
               }}
-              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-black/40 px-3 text-base text-white focus:border-amber-400 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-white/5 px-3 text-base text-white focus:border-amber-400 focus:outline-none"
             >
               {SURFACES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -259,7 +259,7 @@ export default function MotorTorqueCalculatorClient() {
               id="a-links"
               value={a.links}
               onChange={(e) => setA((s) => ({ ...s, links: Number(e.target.value) }))}
-              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-black/40 px-3 text-base text-white focus:border-amber-400 focus:outline-none sm:w-1/2"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-white/5 px-3 text-base text-white focus:border-amber-400 focus:outline-none sm:w-1/2"
             >
               <option value={1}>1 link (one joint)</option>
               <option value={2}>2 links (shoulder + elbow)</option>
@@ -295,13 +295,13 @@ export default function MotorTorqueCalculatorClient() {
       <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-500/[0.07] p-4 sm:p-5" aria-live="polite">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300">Result</p>
-          <div role="group" aria-label="Torque unit" className="flex gap-1 rounded-lg bg-black/40 p-1">
+          <div role="group" aria-label="Torque unit" className="flex gap-1 rounded-lg bg-white/5 p-1">
             {(Object.keys(torqueUnits) as TorqueUnit[]).map((u) => (
               <button
                 key={u}
                 onClick={() => setUnit(u)}
                 aria-pressed={unit === u}
-                className={`min-h-[44px] min-w-[56px] rounded-md px-3 text-sm ${unit === u ? 'bg-white text-black' : 'text-gray-300 hover:text-white'}`}
+                className={`min-h-[44px] min-w-[56px] rounded-md px-3 text-sm ${unit === u ? 'bg-slate-50 text-paper' : 'text-gray-300 hover:text-white'}`}
               >
                 {torqueUnits[u].label}
               </button>

@@ -150,8 +150,8 @@ export default function BlogPostClient({ post, related, url }: { post: BlogPostF
             <div className="mt-12 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 flex items-center justify-between flex-wrap gap-3">
               <p className="text-sm font-bold text-white">Was this article helpful?</p>
               <div className="flex gap-2">
-                <button onClick={() => vote('up')}   className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'up'   ? 'bg-emerald-500 text-white border-emerald-500' : 'border-white/15 text-zinc-200 hover:border-emerald-500/50'}`}><Flat t="👍" /> Yes</button>
-                <button onClick={() => vote('down')} className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'down' ? 'bg-red-500 text-white border-red-500'           : 'border-white/15 text-zinc-200 hover:border-red-500/50'}`}><Flat t="👎" /> Could be better</button>
+                <button onClick={() => vote('up')}   className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'up'   ? 'bg-emerald-500 text-paper border-emerald-500' : 'border-white/15 text-zinc-200 hover:border-emerald-500/50'}`}><Flat t="👍" /> Yes</button>
+                <button onClick={() => vote('down')} className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'down' ? 'bg-red-500 text-paper border-red-500'           : 'border-white/15 text-zinc-200 hover:border-red-500/50'}`}><Flat t="👎" /> Could be better</button>
               </div>
             </div>
 
@@ -160,7 +160,7 @@ export default function BlogPostClient({ post, related, url }: { post: BlogPostF
               <p className="text-xs uppercase tracking-widest font-black text-blue-300">Learn deeper</p>
               <p className="mt-2 text-lg font-bold text-white">Master every concept mentioned in this article — for free.</p>
               <p className="mt-1 text-sm text-zinc-300">R2BOT's Atlas has 500+ robotics concepts explained in simple language, with sources.</p>
-              <Link href="/atlas" className="mt-3 inline-block rounded-xl bg-blue-500 text-white px-4 py-2 text-sm font-bold">Explore R2BOT Atlas →</Link>
+              <Link href="/atlas" className="mt-3 inline-block rounded-xl bg-blue-500 text-paper px-4 py-2 text-sm font-bold">Explore R2BOT Atlas →</Link>
             </div>
 
             {/* The ask comes after the reading, not before it. */}

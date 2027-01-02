@@ -132,30 +132,30 @@ export default async function SimulatorPage({
 
       <main id="main-content" style={{ paddingTop: 120, paddingBottom: 90 }}>
         <div className="container" style={{ maxWidth: 1100 }}>
-          <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: '#6E7886', marginBottom: 14 }}>
-            <Link href="/visualizer" style={{ color: '#6E7886' }}>
+          <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: '#5F6B78', marginBottom: 14 }}>
+            <Link href="/visualizer" style={{ color: '#5F6B78' }}>
               Simulators
             </Link>
             <span style={{ margin: '0 8px' }}>/</span>
-            <span style={{ color: '#B0B8C5' }}>{sim.title}</span>
+            <span style={{ color: '#45505C' }}>{sim.title}</span>
           </nav>
 
           <h1
             className="display"
-            style={{ fontSize: 'clamp(30px, 4.2vw, 46px)', margin: '0 0 12px', color: '#E8ECF1' }}
+            style={{ fontSize: 'clamp(30px, 4.2vw, 46px)', margin: '0 0 12px', color: '#12171E' }}
           >
             {sim.heading}
           </h1>
-          <p style={{ fontSize: 18, color: '#B0B8C5', margin: '0 0 6px', maxWidth: 680 }}>
+          <p style={{ fontSize: 18, color: '#45505C', margin: '0 0 6px', maxWidth: 680 }}>
             {sim.blurb}
           </p>
-          <p style={{ fontSize: 14, color: '#6E7886', margin: '0 0 18px' }}>
+          <p style={{ fontSize: 14, color: '#5F6B78', margin: '0 0 18px' }}>
             Free · runs in your browser · no signup, no install
           </p>
 
           {/* The tool itself sits as high on the page as possible — someone
               arriving from a shared link wants to play with it, not read. */}
-          <div style={{ marginTop: 8, marginBottom: 20 }}>
+          <div className="dark-zone rounded-2xl bg-[#0E151E] p-3 sm:p-5" style={{ marginTop: 8, marginBottom: 20 }}>
             <Component />
           </div>
 
@@ -163,10 +163,10 @@ export default async function SimulatorPage({
           <SimulatorShare id={sim.id} title={sim.heading} url={url} />
 
           <section style={{ marginTop: 46 }}>
-            <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 14px' }}>
+            <h2 className="display" style={{ fontSize: 24, color: '#12171E', margin: '0 0 14px' }}>
               What you can do here
             </h2>
-            <ul style={{ margin: 0, paddingLeft: 20, color: '#B0B8C5', fontSize: 15, lineHeight: 1.9 }}>
+            <ul style={{ margin: 0, paddingLeft: 20, color: '#45505C', fontSize: 15, lineHeight: 1.9 }}>
               {sim.whatYouCanDo.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -177,7 +177,7 @@ export default async function SimulatorPage({
 
           {sim.lesson && (
             <section style={{ marginTop: 36 }}>
-              <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 12px' }}>
+              <h2 className="display" style={{ fontSize: 24, color: '#12171E', margin: '0 0 12px' }}>
                 Go deeper
               </h2>
               <Link
@@ -199,7 +199,7 @@ export default async function SimulatorPage({
           <EmbedThis id={sim.id} title={sim.heading} url={url} />
 
           <section style={{ marginTop: 36 }}>
-            <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 12px' }}>
+            <h2 className="display" style={{ fontSize: 24, color: '#12171E', margin: '0 0 12px' }}>
               Related concepts
             </h2>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -209,8 +209,8 @@ export default async function SimulatorPage({
                   href={r.href}
                   style={{
                     padding: '8px 14px', borderRadius: 999, fontSize: 14,
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    background: 'rgba(255,255,255,0.03)', color: '#C8D0DC',
+                    border: '1px solid rgba(18, 23, 30, 0.108)',
+                    background: 'rgba(18, 23, 30, 0.018)', color: '#45505C',
                   }}
                 >
                   {r.label}
@@ -220,7 +220,7 @@ export default async function SimulatorPage({
           </section>
 
           <section style={{ marginTop: 46 }}>
-            <h2 className="display" style={{ fontSize: 24, color: '#E8ECF1', margin: '0 0 14px' }}>
+            <h2 className="display" style={{ fontSize: 24, color: '#12171E', margin: '0 0 14px' }}>
               More simulators
             </h2>
             <div
@@ -237,14 +237,14 @@ export default async function SimulatorPage({
                   className="r2-lift"
                   style={{
                     display: 'block', padding: 16, borderRadius: 14,
-                    border: '1px solid rgba(255,255,255,0.10)',
-                    background: 'rgba(255,255,255,0.03)',
+                    border: '1px solid rgba(18, 23, 30, 0.09)',
+                    background: 'var(--surface-1)',
                   }}
                 >
-                  <div style={{ color: '#E8ECF1', fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
+                  <div style={{ color: '#12171E', fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
                     {s.title}
                   </div>
-                  <div style={{ color: '#6E7886', fontSize: 13, lineHeight: 1.5 }}>{s.blurb}</div>
+                  <div style={{ color: '#5F6B78', fontSize: 13, lineHeight: 1.5 }}>{s.blurb}</div>
                 </Link>
               ))}
             </div>

@@ -147,7 +147,7 @@ export default function CourseOverviewClient(p: Props) {
       <ol className="mt-3 space-y-2">
         {p.lessons.map((l, i) => {
           const num = (
-            <span className={`mt-0.5 w-6 h-6 shrink-0 rounded-full text-xs flex items-center justify-center font-bold ${done.has(l.id) ? 'bg-green-500 text-black' : 'bg-white/10 text-gray-300'}`}>{done.has(l.id) ? '✓' : i + 1}</span>
+            <span className={`mt-0.5 w-6 h-6 shrink-0 rounded-full text-xs flex items-center justify-center font-bold ${done.has(l.id) ? 'bg-green-500 text-paper' : 'bg-white/10 text-gray-300'}`}>{done.has(l.id) ? '✓' : i + 1}</span>
           )
           const body = (
             <span className="flex-1"><span className="block text-white font-semibold">{l.title}</span><span className="block text-gray-400 text-sm">{l.summary} · {l.durationMin} min</span></span>
@@ -181,7 +181,7 @@ export default function CourseOverviewClient(p: Props) {
               <label htmlFor="fa" className="sr-only">Your answer</label>
               <textarea id="fa" value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={1500}
                 placeholder="Write your answer here (at least a few sentences)…"
-                className="mt-3 w-full rounded-xl bg-black/40 border border-white/15 p-3 text-gray-100 focus:border-amber-500 outline-none" />
+                className="mt-3 w-full rounded-xl bg-white/5 border border-white/15 p-3 text-gray-100 focus:border-amber-500 outline-none" />
               <div className="flex items-center gap-3 mt-2 flex-wrap">
                 <button onClick={submit} disabled={busy || text.trim().length < 30} className="btn-primary px-5 min-h-[44px] rounded-xl font-bold disabled:opacity-50">{busy ? 'Saving…' : submitted ? 'Update my answer' : 'Submit my answer'}</button>
                 <span className="text-xs text-gray-500">{text.trim().length}/1500</span>

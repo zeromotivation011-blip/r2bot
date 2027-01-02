@@ -162,7 +162,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
                 <button
                   key={s}
                   onClick={() => setSourceFilter(s)}
-                  className={`text-xs font-bold px-3 py-1.5 rounded-full border ${sourceFilter === s ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}
+                  className={`text-xs font-bold px-3 py-1.5 rounded-full border ${sourceFilter === s ? 'bg-amber-500 text-paper border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}
                 >
                   {s === 'all' ? 'All sources' : s}
                 </button>
@@ -171,9 +171,9 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
 
             {/* Filter tabs */}
             <div className="mb-4 flex gap-2 flex-wrap">
-              <button onClick={() => setFilter('all')} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === 'all' ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}>All</button>
+              <button onClick={() => setFilter('all')} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === 'all' ? 'bg-amber-500 text-paper border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}>All</button>
               {Object.entries(TOPIC_LABELS).map(([k, label]) => (
-                <button key={k} onClick={() => setFilter(k)} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === k ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}><Flat t={label} /></button>
+                <button key={k} onClick={() => setFilter(k)} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === k ? 'bg-amber-500 text-paper border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}><Flat t={label} /></button>
               ))}
             </div>
 
@@ -211,7 +211,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
           {/* Right sidebar */}
           <aside className="space-y-4">
             {data && (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
                 <p className="text-xs uppercase tracking-widest text-gray-300 font-bold">This Week</p>
                 <p className="text-2xl font-black mt-2">{data.weeklyStats.totalArticles}</p>
                 <p className="text-xs text-zinc-400">articles aggregated</p>
@@ -227,7 +227,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
               </div>
             )}
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
               <p className="text-xs uppercase tracking-widest text-gray-300 font-bold mb-2">Watchlist</p>
               <p className="text-xs text-zinc-400 mb-2">Topics you follow bubble to the top.</p>
               <div className="space-y-1.5">
@@ -256,9 +256,9 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
             <input
               type="email" value={email} onChange={e => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="flex-1 min-w-[200px] bg-black/40 border border-white/15 text-white px-4 py-2 rounded-lg focus:outline-none focus:border-amber-400"
+              className="flex-1 min-w-[200px] bg-white/5 border border-white/15 text-white px-4 py-2 rounded-lg focus:outline-none focus:border-amber-400"
             />
-            <button onClick={submitEmail} className="rounded-xl bg-amber-500 text-black px-5 py-2 font-bold">Subscribe</button>
+            <button onClick={submitEmail} className="rounded-xl bg-amber-500 text-paper px-5 py-2 font-bold">Subscribe</button>
           </div>
           {subStatus === 'ok'  && <p className="mt-2 text-sm text-emerald-300">✓ Subscribed. Welcome.</p>}
           {subStatus === 'err' && <p className="mt-2 text-sm text-red-300">Something went wrong. Try again.</p>}
@@ -275,11 +275,11 @@ function FeaturedCard({ article: a, styles, onSave, saved }: {
   onSave: (a: EnrichedArticle) => void
   saved: boolean
 }) {
-  const s = styles[a.source] || { color: '#888', short: a.source.slice(0, 4).toUpperCase() }
+  const s = styles[a.source] || { color: '#5F6B78', short: a.source.slice(0, 4).toUpperCase() }
   return (
     <article className="rounded-2xl border border-white/15 bg-gradient-to-br from-amber-500/8 to-orange-500/4 p-4">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-white" style={{ background: s.color }}>{s.short}</span>
+        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-paper" style={{ background: s.color }}>{s.short}</span>
         <span className="text-[9px] font-bold uppercase tracking-widest text-gray-300 bg-amber-500/15 border border-amber-500/40 rounded-full px-2 py-0.5">
           🇮🇳 HIGH IMPACT · {a.indiaImpactScore}/10
         </span>
@@ -289,7 +289,7 @@ function FeaturedCard({ article: a, styles, onSave, saved }: {
         <h3 className="text-lg font-black text-white leading-snug">{a.title}</h3>
       </a>
       <p className="mt-2 text-sm text-zinc-300 line-clamp-3">{a.aiSummary || a.description}</p>
-      <div className="mt-3 rounded-lg bg-black/30 border border-white/15 p-3">
+      <div className="mt-3 rounded-lg bg-white/5 border border-white/15 p-3">
         <p className="text-[10px] uppercase tracking-widest text-gray-300 font-bold">R2BOT context</p>
         <p className="mt-1 text-xs text-zinc-200">{a.whyItMatters}</p>
       </div>
@@ -309,12 +309,12 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
   onSave: (a: EnrichedArticle) => void
   saved: boolean
 }) {
-  const s = styles[a.source] || { color: '#888', short: a.source.slice(0, 4).toUpperCase() }
+  const s = styles[a.source] || { color: '#5F6B78', short: a.source.slice(0, 4).toUpperCase() }
 
   return (
-    <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 hover:border-white/15 transition-colors">
+    <article className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 hover:border-white/15 transition-colors">
       <div className="flex flex-wrap items-center gap-2 mb-2 text-xs">
-        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-white" style={{ background: s.color }}>{s.short}</span>
+        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-paper" style={{ background: s.color }}>{s.short}</span>
         <span className="text-zinc-400">{a.source}</span>
         <span className="text-[10px] text-zinc-500">·</span>
         <span className="text-[10px] text-gray-300 font-bold"><Flat t={TOPIC_LABELS[a.topic] || a.topic} /></span>
@@ -336,7 +336,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
       </div>
 
       {expanded && (
-        <div className="mt-3 rounded-lg bg-black/30 border border-amber-500/20 p-3 space-y-2">
+        <div className="mt-3 rounded-lg bg-white/5 border border-amber-500/20 p-3 space-y-2">
           <div>
             <p className="text-[10px] uppercase tracking-widest font-bold text-gray-300">Why it matters</p>
             <p className="mt-1 text-sm text-zinc-200">{a.whyItMatters}</p>
@@ -368,7 +368,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
 }
 
 function Skeleton() {
-  return <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 animate-pulse h-32" />
+  return <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 animate-pulse h-32" />
 }
 
 function timeAgo(iso: string): string {

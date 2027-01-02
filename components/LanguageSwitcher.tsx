@@ -139,10 +139,10 @@ export function LanguageSwitcher() {
           alignItems: 'center',
           gap: 6,
           padding: '7px 10px',
-          background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.10)',
+          background: 'rgba(18, 23, 30, 0.03)',
+          border: '1px solid rgba(18, 23, 30, 0.09)',
           borderRadius: 999,
-          color: '#e2e8f0',
+          color: '#12171E',
           fontSize: 13,
           fontWeight: 600,
           cursor: 'pointer',
@@ -176,10 +176,10 @@ export function LanguageSwitcher() {
             maxHeight: 360,
             overflowY: 'auto',
             padding: 6,
-            background: '#0f172a',
-            border: '1px solid rgba(255,255,255,0.12)',
+            background: '#FFFFFF',
+            border: '1px solid rgba(18, 23, 30, 0.108)',
             borderRadius: 14,
-            boxShadow: '0 18px 44px rgba(0,0,0,0.55)',
+            boxShadow: '0 18px 44px rgba(18, 23, 30, 0.11)',
           }}
         >
           {LANGS.map((l) => {
@@ -197,10 +197,10 @@ export function LanguageSwitcher() {
                   gap: 10,
                   width: '100%',
                   padding: '9px 10px',
-                  background: isActive ? 'rgba(252,104,24,0.14)' : 'transparent',
+                  background: isActive ? 'rgba(252, 104, 24, 0.14)' : 'transparent',
                   border: 'none',
                   borderRadius: 9,
-                  color: isActive ? '#FF8A4C' : '#e2e8f0',
+                  color: isActive ? '#B3470E' : '#12171E',
                   fontSize: 13.5,
                   fontWeight: isActive ? 700 : 500,
                   cursor: 'pointer',
@@ -215,7 +215,7 @@ export function LanguageSwitcher() {
               >
                 <span aria-hidden style={{ fontSize: 16 }}>{l.flag}</span>
                 <span style={{ flex: 1 }}>{l.label}</span>
-                {isActive && <span aria-hidden style={{ color: '#FC6818' }}>✓</span>}
+                {isActive && <span aria-hidden style={{ color: 'var(--amber)' }}>✓</span>}
               </button>
             );
           })}
@@ -224,7 +224,7 @@ export function LanguageSwitcher() {
               padding: '8px 10px 4px',
               fontSize: 11,
               color: 'var(--text-3)',
-              borderTop: '1px solid rgba(255,255,255,0.08)',
+              borderTop: '1px solid rgba(18, 23, 30, 0.072)',
               marginTop: 4,
             }}
           >

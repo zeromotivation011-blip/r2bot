@@ -197,7 +197,7 @@ export default function LessonPage() {
             <button
               onClick={() => setSubmitted(true)}
               disabled={quizAnswers.filter(a => a !== undefined).length < unit.quiz.length}
-              className="mt-5 rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-black disabled:opacity-40"
+              className="mt-5 rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-paper disabled:opacity-40"
             >
               Check answers
             </button>
@@ -224,7 +224,7 @@ export default function LessonPage() {
               <Link
                 href={`/schools/simulate?m=${unit.nextMission}`}
                 onClick={markComplete}
-                className="mt-4 inline-block rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-black hover:bg-amber-400"
+                className="mt-4 inline-block rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-paper hover:bg-amber-400"
               >
                 Launch mission →
               </Link>
@@ -245,14 +245,14 @@ export default function LessonPage() {
           {nextUnit ? (
             <Link
               href={`/schools/learn/${grade}/${nextUnit.id}`}
-              className="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-black hover:bg-amber-400"
+              className="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-paper hover:bg-amber-400"
             >
               Next: {nextUnit.title} →
             </Link>
           ) : (
             <Link
               href="/schools/student"
-              className="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-black hover:bg-amber-400"
+              className="rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-paper hover:bg-amber-400"
             >
               Back to dashboard →
             </Link>

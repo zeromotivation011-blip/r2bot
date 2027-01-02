@@ -247,7 +247,7 @@ export function AtlasTranslatedEntry({ lang, type, slug }: { lang: AtlasLang; ty
 
         <h1 className="display mb-4 text-4xl leading-tight text-[var(--mist)] md:text-6xl">{t.title}</h1>
 
-        <p className="mb-7 border-l-[3px] border-[var(--cyan)] pl-5 text-xl leading-relaxed text-[#C8D0DC]">
+        <p className="mb-7 border-l-[3px] border-[var(--cyan)] pl-5 text-xl leading-relaxed text-[#45505C]">
           {t.summary}
         </p>
 

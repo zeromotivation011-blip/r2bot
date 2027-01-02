@@ -90,27 +90,27 @@ export function MatchPairsBlock({ block, isCompleted, onComplete }: Props) {
 
       <style jsx>{`
         .mp { display: flex; flex-direction: column; gap: 12px; }
-        .mp-instruction { font-size: 16px; font-weight: 700; color: #fde047; margin: 0; }
+        .mp-instruction { font-size: 16px; font-weight: 700; color: #78670A; margin: 0; }
         .mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .mp-col { display: flex; flex-direction: column; gap: 8px; }
         .mp-cell {
           min-height: 52px; padding: 10px 14px;
-          background: rgba(255,255,255,0.04);
-          border: 2px solid rgba(255,255,255,0.12);
-          color: #f4f4f5;
+          background: rgba(18, 23, 30, 0.024);
+          border: 2px solid rgba(18, 23, 30, 0.108);
+          color: #12171E;
           border-radius: 10px;
           font-size: 14px; font-weight: 700;
           cursor: pointer; text-align: center;
           transition: transform .15s, border-color .15s, background .15s;
         }
         .mp-cell:hover:not(:disabled) { border-color: #FF8A4C; transform: translateY(-1px); }
-        .mp-cell.is-picked { border-color: #00E5FF; box-shadow: 0 0 18px rgba(0,229,255,0.3); }
+        .mp-cell.is-picked { border-color: #00E5FF; box-shadow: 0 0 18px rgba(0, 229, 255, 0.15); }
         .mp-cell.is-matched {
-          background: rgba(16,185,129,0.18); border-color: #10b981; color: #6ee7b7;
+          background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #13764F;
           cursor: default;
         }
         .mp-cell.is-wrong {
-          background: rgba(249,115,22,0.18); border-color: #f97316;
+          background: rgba(249, 115, 22, 0.18); border-color: #f97316;
           animation: mp-shake .45s ease-in-out;
         }
         @keyframes mp-shake {
@@ -118,7 +118,7 @@ export function MatchPairsBlock({ block, isCompleted, onComplete }: Props) {
           25%     { transform: translateX(-6px); }
           75%     { transform: translateX(6px); }
         }
-        .mp-status { color: #c4b5fd; font-size: 13px; font-weight: 600; text-align: center; }
+        .mp-status { color: #6B47F0; font-size: 13px; font-weight: 600; text-align: center; }
       `}</style>
     </div>
   )

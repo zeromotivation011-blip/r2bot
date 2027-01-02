@@ -32,7 +32,7 @@ export default function PulseWeekly() {
           >
             This week in robotics.
           </h1>
-          <p style={{ fontSize: 18, color: '#B0B8C5', maxWidth: 620, margin: '0 0 40px' }}>
+          <p style={{ fontSize: 18, color: '#45505C', maxWidth: 620, margin: '0 0 40px' }}>
             The five most recent Pulse stories — all the major moves, in one place.
           </p>
 
@@ -76,7 +76,7 @@ export default function PulseWeekly() {
                         {p.title}
                       </a>
                     </h2>
-                    <p style={{ fontSize: 15, color: '#B0B8C5', margin: '0 0 10px', lineHeight: 1.55 }}>
+                    <p style={{ fontSize: 15, color: '#45505C', margin: '0 0 10px', lineHeight: 1.55 }}>
                       {p.summary}
                     </p>
                     <div

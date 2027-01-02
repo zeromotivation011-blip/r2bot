@@ -14,10 +14,10 @@ export type Challenge = {
 };
 
 export const LEVEL_ACCENT: Record<ChallengeLevel, string> = {
-  spark: '#00B8D4',
-  wire: '#A56BFF',
-  forge: '#00E5FF',
-  edge: '#FFB800',
+  spark: '#0A6C82',
+  wire: '#6244C9',
+  forge: '#0B7384',
+  edge: '#966200',
 };
 
 export const LEVEL_LABEL: Record<ChallengeLevel, string> = {

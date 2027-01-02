@@ -83,7 +83,7 @@ export default function PulseIndex() {
                   padding: '8px 14px',
                   border: '1px solid var(--border)',
                   borderRadius: 999,
-                  color: '#C8D0DC',
+                  color: '#45505C',
                   fontFamily: 'var(--font-mono), monospace',
                   fontSize: 13,
                   letterSpacing: '.05em',
@@ -94,7 +94,7 @@ export default function PulseIndex() {
             </div>
           </div>
 
-          <p style={{ fontSize: 19, color: '#B0B8C5', maxWidth: 680, margin: '0 0 50px' }}>
+          <p style={{ fontSize: 19, color: '#45505C', maxWidth: 680, margin: '0 0 50px' }}>
             Every major story, decoded in 60 seconds. What happened, why it matters, how it was built —
             in plain English, never engineering speak. From the USA, China, India, Japan, Europe.
           </p>

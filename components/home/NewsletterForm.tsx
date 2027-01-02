@@ -36,7 +36,7 @@ export function NewsletterForm({ lang }: { lang: 'en' | 'hi' }) {
       <label htmlFor="brief-email" className="mb-2 block text-sm text-slate-300">{t.label}</label>
       <div className="flex flex-wrap gap-2">
         <input id="brief-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"
-          className="min-h-[44px] min-w-0 flex-[1_1_200px] rounded-xl border border-white/20 bg-white/5 px-4 text-slate-100" />
+          className="min-h-[44px] min-w-0 flex-[1_1_200px] rounded-xl border border-white/20 bg-[var(--surface-1)] px-4 text-slate-100" />
         <button type="submit" disabled={status === 'loading'} className="r2-btn r2-btn--ghost">{status === 'loading' ? '…' : t.button}</button>
       </div>
       <p role="status" className={`mb-0 mt-3 text-sm ${status === 'ok' ? 'text-emerald-400' : status === 'err' ? 'text-red-300' : 'text-slate-400'}`}>

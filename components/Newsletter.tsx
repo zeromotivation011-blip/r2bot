@@ -79,7 +79,7 @@ export function Newsletter() {
             </p>
           )}
           {status === 'err' && error && (
-            <p role="alert" style={{ marginTop: 18, color: '#f87171', fontSize: 14 }}>
+            <p role="alert" style={{ marginTop: 18, color: '#D31111', fontSize: 14 }}>
               {error}
             </p>
           )}

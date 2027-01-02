@@ -29,7 +29,7 @@ function ArchiveRow({ item }: { item: ArchiveItem }) {
       style={{
         borderRadius: 14,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.35)',
+        background: '#FFFFFF',
         overflow: 'hidden',
       }}
     >
@@ -114,14 +114,14 @@ function ArchiveRow({ item }: { item: ArchiveItem }) {
             lineHeight: 1.55,
           }}
         >
-          <p style={{ margin: '14px 0 12px', color: '#C8D0DC' }}>{item.challenge.question}</p>
+          <p style={{ margin: '14px 0 12px', color: '#45505C' }}>{item.challenge.question}</p>
           {revealed ? (
             <div
               style={{
                 padding: '12px 14px',
                 borderRadius: 10,
-                background: 'rgba(0,229,255,.06)',
-                border: '1px solid rgba(0,229,255,.3)',
+                background: 'rgba(0, 229, 255, 0.06)',
+                border: '1px solid rgba(0, 229, 255, 0.3)',
               }}
             >
               <div

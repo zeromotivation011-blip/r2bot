@@ -11,19 +11,12 @@ import type { CSSProperties } from 'react'
  * card was doing this job before, which made five different courses look like
  * five random videos.
  *
- * One system, five accents — consistent enough to read as a set, distinct
- * enough to tell apart at a glance.
  */
 
-export const COURSE_ACCENT: Record<string, { from: string; to: string; ink: string }> = {
-  senses: { from: '#8FD8FF', to: '#2563EB', ink: '#06121F' },
-  motion: { from: '#FC6818', to: '#B2410B', ink: '#1A0A02' },
-  control: { from: '#F0C028', to: '#C2820A', ink: '#1A1402' },
-  hands: { from: '#4ADE80', to: '#15803D', ink: '#03130A' },
-  work: { from: '#C084FC', to: '#7C3AED', ink: '#120320' },
+// Five quiet studio walls, one for each mini-course.
+const WALL: Record<string, [string, string]> = {
+  senses: ['#EAF0F3', '#C3D4DD'], motion: ['#F6E6DC', '#E6C0AA'], control: ['#ECEAE5', '#CFCBC2'], hands: ['#E5ECE8', '#BFCEC6'], work: ['#E6E8ED', '#BEC6D1'],
 }
-
-const FALLBACK = { from: '#FC6818', to: '#B2410B', ink: '#1A0A02' }
 
 export function CourseCover({
   slug,
@@ -40,70 +33,19 @@ export function CourseCover({
   className?: string
   style?: CSSProperties
 }) {
-  const a = COURSE_ACCENT[slug] ?? FALLBACK
+  const [from, to] = WALL[slug] ?? WALL.senses
   const glyph = iconFor(icon)
   const gid = `cc-${slug}`
-
   return (
-    <svg
-      viewBox="0 0 320 180"
-      role="img"
-      aria-label={`${title} — course ${index}`}
-      className={className}
-      style={style}
-      preserveAspectRatio="xMidYMid slice"
-    >
+    <svg viewBox="0 0 320 180" role="img" aria-label={`${title}, course ${index}`} className={className} style={style} preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id={`${gid}-bg`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={a.from} />
-          <stop offset="100%" stopColor={a.to} />
-        </linearGradient>
-        <radialGradient id={`${gid}-glow`} cx="78%" cy="18%" r="70%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-        </radialGradient>
-        <pattern id={`${gid}-grid`} width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke={a.ink} strokeOpacity="0.14" strokeWidth="1" />
-        </pattern>
+        <linearGradient id={`${gid}-wall`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={from} /><stop offset="1" stopColor={to} /></linearGradient>
+        <linearGradient id={`${gid}-tile`} x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#2C3743" /><stop offset="1" stopColor="#0E141B" /></linearGradient>
       </defs>
-
-      <rect width="320" height="180" fill={`url(#${gid}-bg)`} />
-      <rect width="320" height="180" fill={`url(#${gid}-grid)`} />
-      <rect width="320" height="180" fill={`url(#${gid}-glow)`} />
-
-      {/* Diagonal band: the one shape every cover shares. */}
-      <path d="M-20 150 L120 10 L170 10 L30 150 Z" fill={a.ink} fillOpacity="0.16" />
-      <path d="M40 180 L180 40 L210 40 L70 180 Z" fill="#ffffff" fillOpacity="0.1" />
-
-      <text
-        x="24"
-        y="52"
-        fontSize="15"
-        fontWeight="800"
-        letterSpacing="3"
-        fill={a.ink}
-        fillOpacity="0.75"
-        fontFamily="ui-sans-serif, system-ui, sans-serif"
-      >
-        COURSE {index}
-      </text>
-      {glyph ? (
-        <>
-          <circle cx="238" cy="96" r="58" fill="#050D1A" fillOpacity="0.88" />
-          <svg x="200" y="58" width="76" height="76" viewBox="0 0 48 48">{GLYPHS[glyph]}</svg>
-        </>
-      ) : <text x="232" y="128" fontSize="76" textAnchor="middle" dominantBaseline="middle">{icon}</text>}
-      <text
-        x="24"
-        y="150"
-        fontSize="13"
-        fontWeight="700"
-        fill={a.ink}
-        fillOpacity="0.85"
-        fontFamily="ui-sans-serif, system-ui, sans-serif"
-      >
-        ONE MINUTE EACH
-      </text>
+      <rect width="320" height="180" fill={`url(#${gid}-wall)`} />
+      <ellipse cx="160" cy="153" rx="52" ry="6" fill="#12171E" opacity="0.16" />
+      <rect x="106" y="34" width="108" height="108" rx="28" fill={`url(#${gid}-tile)`} />
+      <svg x="126" y="54" width="68" height="68" viewBox="0 0 48 48" style={{ '--g-body': '#DCE6F2', '--g-line': '#7F93AF', '--g-cyan': '#5CC8DC', '--g-sun': '#EDC24A', '--g-orange': '#F4622A' } as CSSProperties}>{GLYPHS[glyph ?? 'robot']}</svg>
     </svg>
   )
 }

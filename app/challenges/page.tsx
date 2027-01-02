@@ -32,7 +32,7 @@ export default function ChallengesPage() {
             </span>
             <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl">
               Three challenges.{' '}
-              <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
+              <span className="text-amber-500">
                 One week.
               </span>
             </h1>
@@ -45,7 +45,7 @@ export default function ChallengesPage() {
             {challenges.map((c) => (
               <li
                 key={c.id}
-                className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-amber-400/40"
+                className="flex flex-col rounded-3xl border border-white/10 bg-[var(--surface-1)] p-6 transition-colors hover:border-amber-400/40"
               >
                 <span className="text-4xl" aria-hidden><Flat t={c.emoji} /></span>
                 <h3 className="mt-3 text-xl font-extrabold leading-tight text-white">{c.title}</h3>

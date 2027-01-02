@@ -27,7 +27,7 @@ export function LowDataMode() {
         left: 12,
         zIndex: 50,
         padding: '6px 12px',
-        background: 'rgba(11,37,64,.85)',
+        background: '#FFFFFF',
         border: '1px solid var(--border)',
         borderRadius: 999,
         color: 'var(--muted)',

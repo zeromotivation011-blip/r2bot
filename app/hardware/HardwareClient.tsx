@@ -38,7 +38,7 @@ export function HardwareClient() {
         </span>
         <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl">
           50+ Components.{' '}
-          <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">Simple Cost Guide.</span>
+          <span className="text-amber-500">Simple Cost Guide.</span>
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-zinc-400">
           Every part you need to build a robot, with a simple cost level ($ to $$$$) and example store links. Prices vary by country, so check your local shop.
@@ -56,7 +56,7 @@ export function HardwareClient() {
         <select
           value={cat}
           onChange={(e) => setCat(e.target.value as HardwareCategory | 'all')}
-          className="rounded-2xl border border-white/15 bg-[#0a0f1e] px-4 py-3 text-sm text-white outline-none"
+          className="rounded-2xl border border-white/15 bg-[#FFFFFF] px-4 py-3 text-sm text-white outline-none"
           aria-label="Category"
         >
           <option value="all">All categories</option>
@@ -67,7 +67,7 @@ export function HardwareClient() {
         <select
           value={diff}
           onChange={(e) => setDiff(e.target.value as HardwareDifficulty | 'all')}
-          className="rounded-2xl border border-white/15 bg-[#0a0f1e] px-4 py-3 text-sm text-white outline-none"
+          className="rounded-2xl border border-white/15 bg-[#FFFFFF] px-4 py-3 text-sm text-white outline-none"
           aria-label="Difficulty"
         >
           {DIFFS.map((d) => (

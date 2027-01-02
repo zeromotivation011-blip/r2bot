@@ -64,7 +64,7 @@ export default function BlogIndexClient({ posts, tags }: { posts: PostLite[]; ta
       {/* Hero */}
       <section className="mx-auto max-w-5xl text-center">
         <p className="text-xs uppercase tracking-[3px] font-black text-blue-400">R2BOT Blog</p>
-        <h1 className="mt-3 text-4xl md:text-6xl font-black">Guides, tutorials &amp; <span style={{ background: 'linear-gradient(90deg,#3b82f6,#f97316)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>insights</span>.</h1>
+        <h1 className="mt-3 text-4xl md:text-6xl font-black">Guides, tutorials &amp; insights.</h1>
         <p className="mt-4 text-lg text-zinc-300 max-w-2xl mx-auto">
           Explainers and comparisons for anyone getting into robotics, anywhere. Free, ad-free, and as practical as we can make it.
         </p>
@@ -108,13 +108,13 @@ export default function BlogIndexClient({ posts, tags }: { posts: PostLite[]; ta
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setActiveTag(null)}
-            className={`text-xs font-bold px-3 py-1.5 rounded-full border ${!activeTag ? 'bg-blue-500 text-white border-blue-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}
+            className={`text-xs font-bold px-3 py-1.5 rounded-full border ${!activeTag ? 'bg-blue-500 text-paper border-blue-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}
           >All</button>
           {tags.map(t => (
             <button
               key={t.tag}
               onClick={() => setActiveTag(t.tag === activeTag ? null : t.tag)}
-              className={`text-xs font-bold px-3 py-1.5 rounded-full border ${activeTag === t.tag ? 'bg-blue-500 text-white border-blue-500' : `border-white/15 bg-white/[0.04] ${tagClass(t.tag).split(' ').slice(1, 2).join(' ')}`}`}
+              className={`text-xs font-bold px-3 py-1.5 rounded-full border ${activeTag === t.tag ? 'bg-blue-500 text-paper border-blue-500' : `border-white/15 bg-white/[0.04] ${tagClass(t.tag).split(' ').slice(1, 2).join(' ')}`}`}
             >
               {t.tag} <span className="opacity-60">{t.count}</span>
             </button>

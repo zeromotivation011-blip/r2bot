@@ -27,10 +27,10 @@ export const dynamic = 'force-dynamic';
 type Track = 'spark' | 'wire' | 'forge' | 'edge';
 
 const TRACK_ACCENT: Record<Track, string> = {
-  spark: '#00B8D4',
-  wire: '#A56BFF',
-  forge: '#00E5FF',
-  edge: '#FFB800',
+  spark: '#0B7282',
+  wire: '#833DEF',
+  forge: '#0A737F',
+  edge: '#84620B',
 };
 
 const TRACK_TOTAL_LESSONS: Record<Track, number> = {
@@ -158,8 +158,8 @@ export default async function DashboardPage() {
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
                   padding: '6px 12px', borderRadius: 999,
-                  background: 'rgba(255,138,76,0.12)', border: '1px solid rgba(255,138,76,0.5)',
-                  color: '#FF8A4C', fontSize: 12, fontWeight: 900, letterSpacing: '1.5px', textTransform: 'uppercase',
+                  background: 'rgba(255, 138, 76, 0.12)', border: '1px solid rgba(255, 138, 76, 0.5)',
+                  color: '#B3470E', fontSize: 12, fontWeight: 900, letterSpacing: '1.5px', textTransform: 'uppercase',
                 }}>
                   ★ Pro
                   {subscription.currentPeriodEnd && (
@@ -172,7 +172,7 @@ export default async function DashboardPage() {
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: 8,
                   padding: '6px 12px', borderRadius: 999,
-                  background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)',
+                  background: 'rgba(18, 23, 30, 0.024)', border: '1px solid var(--border)',
                   color: 'var(--mist)', fontSize: 12, fontWeight: 800, letterSpacing: '1.5px', textTransform: 'uppercase',
                 }}>
                   Free Plan
@@ -341,7 +341,7 @@ async function ContinueLearning({
             padding: 22,
             borderRadius: 16,
             border: '1px solid var(--border-2)',
-            background: 'linear-gradient(135deg, rgba(0,184,212,.08), rgba(0,184,212,0))',
+            background: 'linear-gradient(135deg, rgba(0, 184, 212, 0.08), rgba(0, 184, 212, 0))',
           }}
         >
           <div
@@ -394,7 +394,7 @@ async function ContinueLearning({
               <div
                 style={{
                   height: 4,
-                  background: 'rgba(255,255,255,.06)',
+                  background: 'rgba(18, 23, 30, 0.036)',
                   borderRadius: 999,
                   overflow: 'hidden',
                 }}
@@ -418,7 +418,7 @@ async function ContinueLearning({
             padding: 22,
             borderRadius: 16,
             border: '1px dashed var(--border-2)',
-            background: 'rgba(11,37,64,.35)',
+            background: '#FFFFFF',
             color: 'var(--mist)',
           }}
         >
@@ -495,7 +495,7 @@ function StatTile({ value, label }: { value: string; label: string }) {
         padding: '20px 22px',
         borderRadius: 14,
         border: '1px solid var(--border)',
-        background: 'rgba(11,37,64,.35)',
+        background: '#FFFFFF',
       }}
     >
       <div
@@ -556,7 +556,7 @@ async function PulseStrip() {
             padding: 18,
             borderRadius: 14,
             border: '1px dashed var(--border)',
-            background: 'rgba(11,37,64,.3)',
+            background: 'rgba(255, 255, 255, 0.3)',
             color: 'var(--muted)',
             fontSize: 14,
           }}
@@ -573,7 +573,7 @@ async function PulseStrip() {
                 padding: 18,
                 borderRadius: 14,
                 border: '1px solid var(--border)',
-                background: 'rgba(11,37,64,.4)',
+                background: '#FFFFFF',
                 color: 'var(--mist)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -642,7 +642,7 @@ async function BookmarksStrip({ userId }: { userId: string }) {
                 padding: '12px 14px',
                 borderRadius: 12,
                 border: '1px solid var(--border)',
-                background: 'rgba(11,37,64,.35)',
+                background: '#FFFFFF',
                 color: 'var(--mist)',
                 fontSize: 14,
                 display: 'flex',
@@ -709,7 +709,7 @@ async function JobsForLevel({ track }: { track: Track | null }) {
             padding: 18,
             borderRadius: 14,
             border: '1px dashed var(--border)',
-            background: 'rgba(11,37,64,.3)',
+            background: 'rgba(255, 255, 255, 0.3)',
             color: 'var(--muted)',
             fontSize: 14,
           }}
@@ -725,7 +725,7 @@ async function JobsForLevel({ track }: { track: Track | null }) {
                 padding: 16,
                 borderRadius: 14,
                 border: '1px solid var(--border)',
-                background: 'rgba(11,37,64,.4)',
+                background: '#FFFFFF',
                 color: 'var(--mist)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -744,7 +744,7 @@ async function JobsForLevel({ track }: { track: Track | null }) {
                 {timeAgo(j.posted_at ?? j.fetched_at)}
               </div>
               <div style={{ fontSize: 15, lineHeight: 1.4, fontWeight: 600 }}>{j.title}</div>
-              <div style={{ fontSize: 13, color: '#C8D0DC' }}>{j.company}</div>
+              <div style={{ fontSize: 13, color: '#45505C' }}>{j.company}</div>
               <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
                 <Flat t="📍" /> {j.location} · <Flat t="💰" /> {formatSalary(j)}
               </div>
@@ -810,7 +810,7 @@ async function RecentChatsStrip({ userId }: { userId: string }) {
                 padding: 16,
                 borderRadius: 14,
                 border: '1px solid var(--border)',
-                background: 'rgba(11,37,64,.4)',
+                background: '#FFFFFF',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 10,
@@ -870,7 +870,7 @@ async function CertificatesStrip({ userId }: { userId: string }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
           {certs.map((c) => {
             const trackKey = c.track as Track;
-            const accent = TRACK_ACCENT[trackKey] ?? '#00B8D4';
+            const accent = TRACK_ACCENT[trackKey] ?? '#0B7282';
             const shortId = String(c.certificate_id).slice(0, 8);
             return (
               <article
@@ -879,7 +879,7 @@ async function CertificatesStrip({ userId }: { userId: string }) {
                   padding: 16,
                   borderRadius: 14,
                   border: '1px solid var(--border)',
-                  background: 'rgba(11,37,64,.4)',
+                  background: '#FFFFFF',
                   color: 'var(--mist)',
                   display: 'flex',
                   flexDirection: 'column',
@@ -1011,7 +1011,7 @@ async function AtlasCoverage({ userId }: { userId: string }) {
                   fontFamily: 'var(--font-mono), monospace',
                   fontSize: 11,
                   letterSpacing: '.15em',
-                  color: pct >= 100 ? '#001318' : 'var(--mist)',
+                  color: pct >= 100 ? '#FFFFFF' : 'var(--mist)',
                   textTransform: 'uppercase',
                 }}
               >
@@ -1021,7 +1021,7 @@ async function AtlasCoverage({ userId }: { userId: string }) {
                 style={{
                   fontFamily: 'var(--font-mono), monospace',
                   fontSize: 13,
-                  color: pct >= 100 ? '#001318' : 'var(--muted)',
+                  color: pct >= 100 ? '#FFFFFF' : 'var(--muted)',
                 }}
               >
                 {known} / {total} understood
@@ -1077,7 +1077,7 @@ function Skeleton({ h, label }: { h: number; label: string }) {
         height: h,
         borderRadius: 14,
         border: '1px dashed var(--border)',
-        background: 'rgba(11,37,64,.2)',
+        background: 'rgba(255, 255, 255, 0.2)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

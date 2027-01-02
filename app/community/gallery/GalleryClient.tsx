@@ -27,12 +27,12 @@ const LIKED_LS_KEY = 'r2bot_liked_builds';
 const TRACKS = ['spark', 'wire', 'forge', 'edge', 'kids', 'other'];
 
 const TRACK_COLORS: Record<string, { bg: string; border: string; text: string }> = {
-  spark:  { bg: 'rgba(0,184,212,0.1)',   border: 'rgba(0,184,212,0.3)',   text: '#00b8d4' },
-  wire:   { bg: 'rgba(165,107,255,0.1)', border: 'rgba(165,107,255,0.3)', text: '#a56bff' },
-  forge:  { bg: 'rgba(0,229,255,0.1)',   border: 'rgba(0,229,255,0.3)',   text: '#00e5ff' },
-  edge:   { bg: 'rgba(255,184,0,0.1)',   border: 'rgba(255,184,0,0.3)',   text: '#ffb800' },
-  kids:   { bg: 'rgba(249,115,22,0.1)',  border: 'rgba(249,115,22,0.3)',  text: '#f97316' },
-  other:  { bg: 'rgba(107,114,128,0.1)', border: 'rgba(107,114,128,0.3)', text: '#9ca3af' },
+  spark:  { bg: 'rgba(0,184,212,0.1)',   border: 'rgba(0, 184, 212, 0.3)',   text: '#0B7282' },
+  wire:   { bg: 'rgba(165,107,255,0.1)', border: 'rgba(165, 107, 255, 0.3)', text: '#833DEF' },
+  forge:  { bg: 'rgba(0,229,255,0.1)',   border: 'rgba(0, 229, 255, 0.3)',   text: '#0A737F' },
+  edge:   { bg: 'rgba(255,184,0,0.1)',   border: 'rgba(255, 184, 0, 0.3)',   text: '#84620B' },
+  kids:   { bg: 'rgba(249,115,22,0.1)',  border: 'rgba(249, 115, 22, 0.3)',  text: '#AA4E0E' },
+  other:  { bg: 'rgba(107,114,128,0.1)', border: 'rgba(107, 114, 128, 0.3)', text: '#9ca3af' },
 };
 
 export function GalleryClient() {
@@ -96,16 +96,16 @@ export function GalleryClient() {
       <header style={{ textAlign: 'center', marginBottom: 40 }}>
         <span style={{
           display: 'inline-flex', alignItems: 'center', gap: 6, borderRadius: 100,
-          border: '1px solid rgba(249,115,22,0.35)', background: 'rgba(249,115,22,0.1)',
-          padding: '5px 16px', fontSize: 13, color: '#f97316', fontWeight: 600, marginBottom: 16,
+          border: '1px solid rgba(249, 115, 22, 0.35)', background: 'rgba(249, 115, 22, 0.1)',
+          padding: '5px 16px', fontSize: 13, color: '#AA4E0E', fontWeight: 600, marginBottom: 16,
         }}>🛠️ I Made It! Gallery</span>
-        <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 900, color: '#fff', margin: 0 }}>
+        <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 900, color: '#12171E', margin: 0 }}>
           Builds from the{' '}
           <span style={{ background: 'linear-gradient(90deg, #f9a8d4, #FFC9A8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             R2BOT community
           </span>
         </h1>
-        <p style={{ color: '#9ca3af', marginTop: 10, fontSize: 15, maxWidth: 500, margin: '10px auto 0' }}>
+        <p style={{ color: '#5F6B78', marginTop: 10, fontSize: 15, maxWidth: 500, margin: '10px auto 0' }}>
           Robots built by R2BOT learners. Share yours — the next builder is watching.
         </p>
 
@@ -133,9 +133,9 @@ export function GalleryClient() {
             key={m} type="button" onClick={() => setSortMode(m)}
             style={{
               padding: '5px 14px', borderRadius: 999, fontSize: 12, fontWeight: 700,
-              border: '1px solid rgba(255,255,255,0.12)',
-              background: sortMode === m ? 'rgba(252,104,24,0.18)' : 'transparent',
-              color: sortMode === m ? '#FF8A4C' : '#9ca3af',
+              border: '1px solid rgba(18, 23, 30, 0.108)',
+              background: sortMode === m ? 'rgba(252, 104, 24, 0.18)' : 'transparent',
+              color: sortMode === m ? '#B3470E' : '#5F6B78',
               cursor: 'pointer',
             }}
           >
@@ -147,7 +147,7 @@ export function GalleryClient() {
       {/* Track filter */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 28 }}>
         {['all', ...TRACKS].map(t => {
-          const tc = t === 'all' ? { bg: 'rgba(255,255,255,0.06)', border: 'rgba(255,255,255,0.15)', text: '#fff' } : (TRACK_COLORS[t] ?? TRACK_COLORS.other);
+          const tc = t === 'all' ? { bg: 'rgba(255,255,255,0.06)', border: 'rgba(18, 23, 30, 0.135)', text: '#fff' } : (TRACK_COLORS[t] ?? TRACK_COLORS.other);
           const active = activeTrack === t;
           return (
             <button
@@ -158,8 +158,8 @@ export function GalleryClient() {
                 padding: '6px 14px', borderRadius: 100, fontSize: 12, fontWeight: 600,
                 cursor: 'pointer', textTransform: 'capitalize',
                 background: active ? tc.bg : 'transparent',
-                border: `1px solid ${active ? tc.border : 'rgba(255,255,255,0.1)'}`,
-                color: active ? tc.text : '#9ca3af',
+                border: `1px solid ${active ? tc.border : 'rgba(18, 23, 30, 0.09)'}`,
+                color: active ? tc.text : '#5F6B78',
                 transition: 'all 0.15s',
               }}
             >
@@ -172,9 +172,9 @@ export function GalleryClient() {
       {/* Grid */}
       <section>
         {filtered === null ? (
-          <p style={{ textAlign: 'center', color: '#9ca3af', padding: '40px 0' }}>Loading builds…</p>
+          <p style={{ textAlign: 'center', color: '#5F6B78', padding: '40px 0' }}>Loading builds…</p>
         ) : filtered.length === 0 ? (
-          <p style={{ textAlign: 'center', color: '#9ca3af', padding: '40px 0' }}>No builds in this track yet — be the first!</p>
+          <p style={{ textAlign: 'center', color: '#5F6B78', padding: '40px 0' }}>No builds in this track yet — be the first!</p>
         ) : (
           <div style={{ columns: 'auto 280px', columnGap: 16 }}>
             {filtered.map(b => {
@@ -184,7 +184,7 @@ export function GalleryClient() {
                   key={b.id}
                   style={{
                     breakInside: 'avoid', marginBottom: 16,
-                    background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)',
+                    background: 'var(--surface-1)', border: '1px solid rgba(18, 23, 30, 0.072)',
                     borderRadius: 20, padding: 20,
                     transition: 'border-color 0.2s',
                   }}
@@ -206,13 +206,13 @@ export function GalleryClient() {
                     </span>
                   )}
 
-                  <h3 style={{ fontSize: 15, fontWeight: 700, color: '#fff', margin: 0 }}>{b.title}</h3>
-                  <p style={{ marginTop: 6, fontSize: 13, color: '#9ca3af', lineHeight: 1.6 }}>{b.description}</p>
+                  <h3 style={{ fontSize: 15, fontWeight: 700, color: '#12171E', margin: 0 }}>{b.title}</h3>
+                  <p style={{ marginTop: 6, fontSize: 13, color: '#5F6B78', lineHeight: 1.6 }}>{b.description}</p>
 
                   {/* Meta chips */}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
                     {b.hours_spent != null && (
-                      <span style={{ fontSize: 11, background: 'rgba(0,184,212,0.1)', border: '1px solid rgba(0,184,212,0.25)', color: '#00b8d4', borderRadius: 100, padding: '2px 8px' }}>
+                      <span style={{ fontSize: 11, background: 'rgba(0, 184, 212, 0.1)', border: '1px solid rgba(0, 184, 212, 0.25)', color: '#0B7282', borderRadius: 100, padding: '2px 8px' }}>
                         ⏱ {b.hours_spent}h
                       </span>
                     )}
@@ -223,9 +223,9 @@ export function GalleryClient() {
                       aria-label={likedSet.has(b.id) ? 'Liked' : 'Like this build'}
                       style={{
                         fontSize: 11,
-                        background: likedSet.has(b.id) ? 'rgba(249,115,22,0.18)' : 'rgba(249,115,22,0.08)',
-                        border: '1px solid rgba(249,115,22,0.3)',
-                        color: '#f97316',
+                        background: likedSet.has(b.id) ? 'rgba(249, 115, 22, 0.18)' : 'rgba(249, 115, 22, 0.08)',
+                        border: '1px solid rgba(249, 115, 22, 0.3)',
+                        color: '#AA4E0E',
                         borderRadius: 100, padding: '2px 8px',
                         cursor: likedSet.has(b.id) ? 'default' : 'pointer',
                         fontWeight: 700,
@@ -238,8 +238,8 @@ export function GalleryClient() {
                   {/* Author + date */}
                   <div style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                      <span style={{ fontSize: 12, color: '#d1d5db', fontWeight: 600 }}>{b.author_name ?? 'Anonymous'}</span>
-                      {b.location && <span style={{ fontSize: 11, color: '#6b7280', marginLeft: 6 }}>📍 {b.location}</span>}
+                      <span style={{ fontSize: 12, color: '#45505C', fontWeight: 600 }}>{b.author_name ?? 'Anonymous'}</span>
+                      {b.location && <span style={{ fontSize: 11, color: '#5F6B78', marginLeft: 6 }}>📍 {b.location}</span>}
                     </div>
                     <span style={{ fontFamily: 'monospace', fontSize: 10, color: '#4b5563' }}>
                       {new Date(b.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' })}
@@ -253,10 +253,10 @@ export function GalleryClient() {
       </section>
 
       {/* Bottom CTA */}
-      <div style={{ textAlign: 'center', marginTop: 48, padding: '32px', background: 'rgba(249,115,22,0.05)', border: '1px solid rgba(249,115,22,0.15)', borderRadius: 20 }}>
-        <p style={{ fontSize: 18, fontWeight: 700, color: '#fff' }}>Your build could be next. 🤖</p>
-        <p style={{ color: '#9ca3af', fontSize: 14, marginTop: 6 }}>Start with the Spark track — free, browser-only, takes 90 minutes.</p>
-        <a href="/academy" style={{ display: 'inline-block', marginTop: 16, background: '#FC6818', color: '#000', padding: '10px 22px', borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
+      <div style={{ textAlign: 'center', marginTop: 48, padding: '32px', background: 'rgba(249, 115, 22, 0.05)', border: '1px solid rgba(249, 115, 22, 0.15)', borderRadius: 20 }}>
+        <p style={{ fontSize: 18, fontWeight: 700, color: '#12171E' }}>Your build could be next. 🤖</p>
+        <p style={{ color: '#5F6B78', fontSize: 14, marginTop: 6 }}>Start with the Spark track — free, browser-only, takes 90 minutes.</p>
+        <a href="/academy" style={{ display: 'inline-block', marginTop: 16, background: 'var(--amber)', color: '#000', padding: '10px 22px', borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: 'none' }}>
           Start Learning →
         </a>
       </div>
@@ -308,43 +308,43 @@ function SubmitForm({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} style={{ marginBottom: 32, background: 'rgba(249,115,22,0.05)', border: '1px solid rgba(249,115,22,0.2)', borderRadius: 20, padding: 24 }}>
-      <h2 style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 16 }}>Share your build</h2>
+    <form onSubmit={submit} style={{ marginBottom: 32, background: 'rgba(249, 115, 22, 0.05)', border: '1px solid rgba(249, 115, 22, 0.2)', borderRadius: 20, padding: 24 }}>
+      <h2 style={{ fontSize: 18, fontWeight: 800, color: '#12171E', marginBottom: 16 }}>Share your build</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
         <label style={{ display: 'block' }}>
-          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 4 }}>Title *</span>
+          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 4 }}>Title *</span>
           <input name="title" required maxLength={120}
-            style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#fff', outline: 'none', boxSizing: 'border-box' }} />
+            style={{ width: '100%', background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#12171E', outline: 'none', boxSizing: 'border-box' }} />
         </label>
         <label style={{ display: 'block' }}>
-          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 4 }}>Track</span>
+          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 4 }}>Track</span>
           <select name="track" defaultValue=""
-            style={{ width: '100%', background: 'var(--void)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#fff', outline: 'none', boxSizing: 'border-box' }}>
+            style={{ width: '100%', background: 'var(--void)', border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#12171E', outline: 'none', boxSizing: 'border-box' }}>
             <option value="">— pick one —</option>
             {TRACKS.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
         </label>
         <label style={{ display: 'block', gridColumn: '1 / -1' }}>
-          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 4 }}>What you built *</span>
+          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 4 }}>What you built *</span>
           <textarea name="description" required rows={3} maxLength={2000}
-            style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#fff', outline: 'none', resize: 'none', boxSizing: 'border-box' }} />
+            style={{ width: '100%', background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#12171E', outline: 'none', resize: 'none', boxSizing: 'border-box' }} />
         </label>
         <label style={{ display: 'block' }}>
-          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 4 }}>Approx. cost (optional)</span>
+          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 4 }}>Approx. cost (optional)</span>
           <input name="cost_inr" type="number" min="0"
-            style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#fff', outline: 'none', boxSizing: 'border-box' }} />
+            style={{ width: '100%', background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#12171E', outline: 'none', boxSizing: 'border-box' }} />
         </label>
         <label style={{ display: 'block' }}>
-          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 4 }}>Hours spent</span>
+          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 4 }}>Hours spent</span>
           <input name="hours_spent" type="number" min="0"
-            style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#fff', outline: 'none', boxSizing: 'border-box' }} />
+            style={{ width: '100%', background: 'rgba(18, 23, 30, 0.024)', border: '1px solid rgba(18, 23, 30, 0.108)', borderRadius: 10, padding: '9px 12px', fontSize: 13, color: '#12171E', outline: 'none', boxSizing: 'border-box' }} />
         </label>
         <label style={{ display: 'block', gridColumn: '1 / -1' }}>
-          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#6b7280', display: 'block', marginBottom: 4 }}>Photo (optional)</span>
-          <input name="photo" type="file" accept="image/*" style={{ fontSize: 13, color: '#9ca3af' }} />
+          <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#5F6B78', display: 'block', marginBottom: 4 }}>Photo (optional)</span>
+          <input name="photo" type="file" accept="image/*" style={{ fontSize: 13, color: '#5F6B78' }} />
         </label>
       </div>
-      {err && <p style={{ marginTop: 12, background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 10, padding: '8px 12px', fontSize: 13, color: '#fca5a5' }}>{err}</p>}
+      {err && <p style={{ marginTop: 12, background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 10, padding: '8px 12px', fontSize: 13, color: '#D31111' }}>{err}</p>}
       <button type="submit" disabled={busy}
         style={{ marginTop: 16, background: 'linear-gradient(90deg,#FC6818,#f97316)', color: '#000', padding: '10px 22px', borderRadius: 12, fontWeight: 700, fontSize: 14, border: 'none', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.6 : 1 }}>
         {busy ? 'Uploading…' : 'Submit build'}

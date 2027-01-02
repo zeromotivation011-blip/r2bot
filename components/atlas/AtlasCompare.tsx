@@ -82,7 +82,7 @@ export function AtlasCompare({
             className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-cyan-400/60"
             autoFocus
           />
-          <ul className="mt-3 max-h-72 overflow-y-auto rounded-xl border border-white/10 bg-[#0a0f1e]">
+          <ul className="mt-3 max-h-72 overflow-y-auto rounded-xl border border-white/10 bg-[#FFFFFF]">
             {candidates.length === 0 ? (
               <li className="px-4 py-3 text-sm text-zinc-400">{loading ? 'Loading terms…' : 'No matches.'}</li>
             ) : (
@@ -120,7 +120,7 @@ function extractSection(body: string, heading: string): string {
 
 function SideBySide({ title, summary, body }: { title: string; summary: string; body: string }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="rounded-xl border border-white/10 bg-[var(--surface-1)] p-4">
       <h4 className="m-0 text-lg font-bold text-white">{title}</h4>
       <p className="mt-1 text-xs text-zinc-400">{summary}</p>
       <CompareSection label="What is it?" content={extractSection(body, 'What is')} />

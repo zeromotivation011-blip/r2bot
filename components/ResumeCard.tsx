@@ -97,7 +97,7 @@ export function ResumeCard() {
         maxWidth: 760,
         padding: '18px 22px',
         borderLeft: '3px solid var(--cyan)',
-        background: 'linear-gradient(90deg, rgba(0,184,212,.08), rgba(0,184,212,0))',
+        background: 'linear-gradient(90deg, rgba(0, 184, 212, 0.08), rgba(0, 184, 212, 0))',
         border: '1px solid var(--border-2)',
         borderRadius: 12,
         display: 'flex',

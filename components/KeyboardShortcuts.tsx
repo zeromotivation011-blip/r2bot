@@ -53,7 +53,7 @@ export function KeyboardShortcuts() {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(5,8,16,.7)',
+        background: '#F4F6F8',
         backdropFilter: 'blur(6px)',
         zIndex: 1000,
         display: 'flex',
@@ -66,7 +66,7 @@ export function KeyboardShortcuts() {
         onClick={(e) => e.stopPropagation()}
         style={{
           width: 'min(480px, 100%)',
-          background: 'rgba(11,37,64,.95)',
+          background: '#FFFFFF',
           border: '1px solid var(--border-2)',
           borderRadius: 16,
           padding: 28,
@@ -109,7 +109,7 @@ export function KeyboardShortcuts() {
                   fontFamily: 'var(--font-mono), monospace',
                   fontSize: 12,
                   padding: '3px 8px',
-                  background: 'rgba(255,255,255,.06)',
+                  background: 'rgba(18, 23, 30, 0.036)',
                   border: '1px solid var(--border)',
                   borderRadius: 6,
                   color: 'var(--cyan-bright)',

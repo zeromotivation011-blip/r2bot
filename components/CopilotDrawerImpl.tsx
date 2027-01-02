@@ -485,7 +485,7 @@ export default function CopilotDrawerImpl() {
             margin: '4px 0 12px',
             padding: 3,
             borderRadius: 999,
-            background: 'rgba(11,37,64,.55)',
+            background: '#FFFFFF',
             border: '1px solid var(--border)',
             alignSelf: 'flex-start',
           }}
@@ -507,7 +507,7 @@ export default function CopilotDrawerImpl() {
                   borderRadius: 999,
                   border: 'none',
                   background: isActive ? 'var(--cyan)' : 'transparent',
-                  color: isActive ? '#001318' : '#C8D0DC',
+                  color: isActive ? '#001318' : '#45505C',
                   fontFamily: 'inherit',
                   fontSize: 12,
                   fontWeight: 600,
@@ -529,8 +529,8 @@ export default function CopilotDrawerImpl() {
               marginBottom: 12,
               padding: '10px 14px',
               borderRadius: 10,
-              background: 'rgba(252,104,24,.10)',
-              border: '1px solid rgba(252,104,24,.45)',
+              background: 'rgba(252, 104, 24, 0.1)',
+              border: '1px solid rgba(252, 104, 24, 0.45)',
               color: 'var(--amber)',
               fontSize: 13,
               lineHeight: 1.4,
@@ -616,8 +616,8 @@ export default function CopilotDrawerImpl() {
                                   padding: '6px 12px',
                                   borderRadius: 999,
                                   border: '1px solid var(--border-2)',
-                                  background: 'rgba(11,37,64,.5)',
-                                  color: '#C8D0DC',
+                                  background: '#FFFFFF',
+                                  color: '#45505C',
                                   fontSize: 12.5,
                                   fontFamily: 'inherit',
                                   cursor: 'pointer',
@@ -669,8 +669,8 @@ export default function CopilotDrawerImpl() {
               title="Voice input (Chrome only)"
               style={{
                 background: listening ? 'rgba(255,72,72,.18)' : 'transparent',
-                border: `1px solid ${listening ? '#ff5757' : 'var(--border)'}`,
-                color: listening ? '#ff5757' : 'var(--mist)',
+                border: `1px solid ${listening ? '#D01111' : 'var(--border)'}`,
+                color: listening ? '#D01111' : 'var(--mist)',
                 borderRadius: 999,
                 width: 36,
                 height: 36,
@@ -684,8 +684,8 @@ export default function CopilotDrawerImpl() {
             >
               <style>{`
                 @keyframes r2VoicePulse {
-                  0%, 100% { box-shadow: 0 0 0 0 rgba(255,87,87,.55); }
-                  50% { box-shadow: 0 0 0 6px rgba(255,87,87,0); }
+                  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 87, 87, 0.275); }
+                  50% { box-shadow: 0 0 0 6px rgba(255, 87, 87, 0); }
                 }
               `}</style>
               <svg

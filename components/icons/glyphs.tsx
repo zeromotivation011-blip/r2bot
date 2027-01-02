@@ -2,12 +2,12 @@
 // no outlines around shapes, and one moving part each (class i-*, see globals.css).
 // Add a new one here, then point an emoji or a page at it in Icon.tsx.
 
-const C = '#29C7E0' // cyan: the sensing, thinking part
-const O = '#FC6818' // signal orange: the part that acts
-const P = '#DCE6F2' // pale: the body
-const L = '#7F93AF' // floor and quiet lines
+const C = 'var(--g-cyan)' // cyan: the sensing, thinking part
+const O = 'var(--g-orange)' // signal orange: the part that acts
+const P = 'var(--g-body)' // pale: the body
+const L = 'var(--g-line)' // floor and quiet lines
 const K = '#0A1120' // ink: eyes, gaps
-const Y = '#F0C028' // robot yellow: light, reward
+const Y = 'var(--g-sun)' // robot yellow: light, reward
 
 const ln = (d: string, c: string, w = 4, cls?: string) => <path className={cls} d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
 const gear = (cx: number, cy: number, r: number, c: string) => (

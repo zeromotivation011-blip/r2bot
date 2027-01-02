@@ -205,7 +205,7 @@ export default function ClassDetailPage() {
                 href={`/schools/simulate?m=${assignMission}`}
                 target="_blank"
                 rel="noopener"
-                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black"
+                className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-paper"
               >Preview →</a>
               <button
                 onClick={() => {
@@ -258,7 +258,7 @@ function NotAuthed() {
       <div>
         <div className="text-4xl mb-2">🔐</div>
         <p>Please sign in to view this class.</p>
-        <Link href="/login" className="mt-3 inline-block rounded-xl bg-amber-500 px-4 py-2 font-semibold text-black">Sign in</Link>
+        <Link href="/login" className="mt-3 inline-block rounded-xl bg-amber-500 px-4 py-2 font-semibold text-paper">Sign in</Link>
       </div>
     </div>
   )

@@ -93,7 +93,7 @@ export function CompareButton({ slug }: { slug: string }) {
       className={`absolute right-3 top-3 z-10 rounded-full border px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur transition-colors ${
         active
           ? 'border-emerald-400/60 bg-emerald-500/30 text-emerald-100'
-          : 'border-white/15 bg-black/40 text-zinc-200 hover:border-emerald-400/50'
+          : 'border-white/15 bg-white/5 text-zinc-200 hover:border-emerald-400/50'
       }`}
     >
       <Flat t={active ? '✓ In compare' : '⚖ Compare'} />
@@ -217,7 +217,7 @@ export function CompareDrawer() {
             </table>
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-300">
+          <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 text-sm text-zinc-300">
             <span className="font-bold text-gray-300">{robots[0].name}</span> is in your comparison.
             Add one more robot to see them side-by-side.
             <button

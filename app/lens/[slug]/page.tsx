@@ -84,7 +84,7 @@ export default async function LensVideoPage(
             {video.title}
           </h1>
 
-          <p style={{ fontSize: 21, lineHeight: 1.55, color: '#C8D0DC', margin: '0 0 32px', borderLeft: '3px solid var(--cyan)', paddingLeft: 22 }}>
+          <p style={{ fontSize: 21, lineHeight: 1.55, color: '#45505C', margin: '0 0 32px', borderLeft: '3px solid var(--cyan)', paddingLeft: 22 }}>
             {video.summary}
           </p>
 
@@ -92,7 +92,7 @@ export default async function LensVideoPage(
           {video.externalUrl && (
             <div style={{
               padding: 22,
-              background: 'rgba(0,184,212,.06)',
+              background: 'rgba(0, 184, 212, 0.06)',
               border: '1px solid var(--border-2)',
               borderRadius: 14,
               marginBottom: 40,
@@ -110,9 +110,9 @@ export default async function LensVideoPage(
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: '0 0 0 8px rgba(0,184,212,.12)',
+                boxShadow: '0 0 0 8px rgba(0, 184, 212, 0.06)',
               }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="#001318"><path d="M8 5v14l11-7z" /></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
               </div>
               <div style={{ flex: 1, minWidth: 220 }}>
                 <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, letterSpacing: '.3em', color: 'var(--cyan)', textTransform: 'uppercase', marginBottom: 6 }}>
@@ -136,11 +136,11 @@ export default async function LensVideoPage(
           </div>
 
           {COPILOT_ENABLED && (
-            <div style={{ margin: '50px 0 40px', padding: 26, background: 'linear-gradient(135deg, rgba(0,184,212,.06), rgba(165,107,255,.04))', border: '1px solid var(--border-2)', borderRadius: 16 }}>
+            <div style={{ margin: '50px 0 40px', padding: 26, background: 'linear-gradient(135deg, rgba(0, 184, 212, 0.06), rgba(165, 107, 255, 0.04))', border: '1px solid var(--border-2)', borderRadius: 16 }}>
               <div style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 11, letterSpacing: '.3em', color: 'var(--cyan)', textTransform: 'uppercase', marginBottom: 10 }}>
                 Still curious?
               </div>
-              <p style={{ fontSize: 17, color: '#C8D0DC', margin: '0 0 18px' }}>
+              <p style={{ fontSize: 17, color: '#45505C', margin: '0 0 18px' }}>
                 Ask R2 Co-pilot anything you didn&apos;t understand. It&apos;ll explain it plainly.
               </p>
               <AskAboutThisButton topic={video.title} />
@@ -156,7 +156,7 @@ export default async function LensVideoPage(
                   <a key={o.slug} href={`/lens/${o.slug}`} className="lens-card" style={{ cursor: 'pointer' }}>
                     <div className="lens-thumb">
                       <div className="play-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#001318"><path d="M8 5v14l11-7z" /></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z" /></svg>
                       </div>
                     </div>
                     <div className="lens-body">

@@ -102,7 +102,7 @@ export default function StudentPortalPage() {
                   <h2 className="mt-3 text-xl font-bold text-white">{g.label}</h2>
                   <p className="text-sm text-gray-400 mt-1">{g.tagline}</p>
                   <p className="mt-4 text-xs text-gray-500">{units} units · {missions} missions</p>
-                  <div className="mt-4 inline-block rounded-xl bg-amber-500 px-4 py-1.5 text-sm font-semibold text-black">
+                  <div className="mt-4 inline-block rounded-xl bg-amber-500 px-4 py-1.5 text-sm font-semibold text-paper">
                     Start Learning →
                   </div>
                 </button>
@@ -132,7 +132,7 @@ export default function StudentPortalPage() {
                 <p className="text-amber-300 font-semibold">Take the 20-question placement test</p>
                 <p className="text-xs text-gray-400">Get matched to Beginner, Explorer, or Builder.</p>
               </div>
-              <Link href="/schools/diagnostic" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black">Take diagnostic →</Link>
+              <Link href="/schools/diagnostic" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-paper">Take diagnostic →</Link>
             </div>
           )}
 
@@ -251,7 +251,7 @@ function DashCard(props: {
             <svg viewBox="0 0 36 36" className="w-12 h-12">
               <circle cx="18" cy="18" r="15" fill="none" stroke="#1f2937" strokeWidth="3" />
               <circle
-                cx="18" cy="18" r="15" fill="none" stroke="#FC6818" strokeWidth="3"
+                cx="18" cy="18" r="15" fill="none" stroke="var(--amber)" strokeWidth="3"
                 strokeDasharray={`${ringPercent}, 100`}
                 transform="rotate(-90 18 18)" strokeLinecap="round"
               />
@@ -272,7 +272,7 @@ function DashCard(props: {
 
       <Link
         href={cta.href}
-        className="mt-auto inline-block rounded-xl bg-amber-500 px-4 py-2 text-center text-sm font-semibold text-black hover:bg-amber-400 transition-colors mt-4"
+        className="mt-auto inline-block rounded-xl bg-amber-500 px-4 py-2 text-center text-sm font-semibold text-paper hover:bg-amber-400 transition-colors mt-4"
       >
         {cta.label} →
       </Link>
@@ -304,7 +304,7 @@ function ProgressModal({ xp, completedLessons, completedMissions, totalLessons, 
           <Row label="Missions completed" value={`${completedMissions} / ${totalMissions}`} />
           <Row label="Badges"             value={badgesFor(xp)} />
         </div>
-        <button onClick={onClose} className="mt-6 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-black">Close</button>
+        <button onClick={onClose} className="mt-6 w-full rounded-xl bg-amber-500 px-4 py-2.5 font-semibold text-paper">Close</button>
       </div>
     </div>
   )

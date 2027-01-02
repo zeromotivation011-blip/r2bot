@@ -40,7 +40,7 @@ function KidsShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="min-h-screen text-white"
+      className="dark-zone min-h-screen text-white"
       style={{
         background: 'var(--spark-bg, #0F0A1E)',
         fontSize: '18px',

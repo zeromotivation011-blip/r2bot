@@ -57,8 +57,8 @@ export function BucketGrid({
           const completed = pct === 100 && b.count > 0
           const cardStyle: React.CSSProperties = {
             display: 'block',
-            background: 'rgba(15, 18, 32, 0.55)',
-            border: `1.5px solid ${completed ? '#FF8A4C' : 'rgba(255,255,255,0.08)'}`,
+            background: 'var(--surface-1)',
+            border: `1.5px solid ${completed ? '#B3470E' : 'var(--border)'}`,
             borderLeft: `4px solid ${b.color}`,
             borderRadius: 14,
             padding: 16,
@@ -73,9 +73,9 @@ export function BucketGrid({
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
                 <span style={{ fontSize: 26, lineHeight: 1 }}><Flat t={b.emoji} /></span>
-                <span style={{ fontWeight: 900, color: '#fff', fontSize: 15 }}>{b.name}</span>
+                <span style={{ fontWeight: 900, color: '#12171E', fontSize: 15 }}>{b.name}</span>
                 {completed && (
-                  <span style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 800, color: '#FF8A4C' }}>
+                  <span style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 800, color: '#B3470E' }}>
                     <Flat t="⭐" /> done
                   </span>
                 )}
@@ -84,7 +84,7 @@ export function BucketGrid({
                 <span>{b.count} concepts</span>
                 <span>{masteredCount}/{b.count}</span>
               </div>
-              <div style={{ height: 5, background: 'rgba(255,255,255,0.06)', borderRadius: 999, overflow: 'hidden' }}>
+              <div style={{ height: 5, background: 'rgba(18, 23, 30, 0.036)', borderRadius: 999, overflow: 'hidden' }}>
                 <div
                   style={{
                     width: `${pct}%`,
@@ -119,7 +119,7 @@ export function BucketGrid({
       <style jsx>{`
         .bg-card:hover {
           transform: translateY(-2px);
-          box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+          box-shadow: 0 12px 28px rgba(18, 23, 30, 0.07);
         }
       `}</style>
     </section>

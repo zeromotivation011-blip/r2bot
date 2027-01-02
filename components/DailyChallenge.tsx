@@ -130,7 +130,7 @@ export function DailyChallenge({
           minHeight: compact ? 280 : 380,
           borderRadius: 18,
           border: '1px solid var(--border-2)',
-          background: 'rgba(11,37,64,.3)',
+          background: 'rgba(255, 255, 255, 0.3)',
         }}
       />
     );
@@ -145,7 +145,7 @@ export function DailyChallenge({
         borderRadius: 18,
         padding: compact ? '24px 26px' : 'clamp(28px, 4vw, 40px)',
         border: '1px solid var(--border-2)',
-        background: `linear-gradient(135deg, ${accent}10, rgba(11,37,64,.45))`,
+        background: `linear-gradient(135deg, ${accent}10, rgba(18, 23, 30, 0.04))`,
         overflow: 'hidden',
       }}
     >
@@ -217,8 +217,8 @@ export function DailyChallenge({
             style={{
               padding: '4px 10px',
               borderRadius: 999,
-              background: 'rgba(0,229,255,.08)',
-              border: '1px solid rgba(0,229,255,.4)',
+              background: 'rgba(0, 229, 255, 0.08)',
+              border: '1px solid rgba(0, 229, 255, 0.4)',
               color: 'var(--cyan-bright)',
               fontSize: 11.5,
               fontFamily: 'var(--font-mono), monospace',
@@ -284,9 +284,9 @@ export function DailyChallenge({
                   margin: '0 0 14px',
                   padding: '10px 14px',
                   borderRadius: 10,
-                  background: 'rgba(255,184,0,.08)',
-                  border: '1px solid rgba(255,184,0,.35)',
-                  color: '#F5DA8C',
+                  background: 'rgba(255, 184, 0, 0.08)',
+                  border: '1px solid rgba(255, 184, 0, 0.35)',
+                  color: '#81630B',
                   fontSize: 14,
                   lineHeight: 1.5,
                 }}
@@ -306,7 +306,7 @@ export function DailyChallenge({
               padding: '12px 14px',
               borderRadius: 12,
               border: '1px solid var(--border)',
-              background: 'rgba(5,8,16,.5)',
+              background: '#F4F6F8',
               color: 'var(--mist)',
               fontSize: 15,
               lineHeight: 1.5,
@@ -359,8 +359,8 @@ function RevealedAnswer({
         style={{
           padding: '14px 18px',
           borderRadius: 12,
-          background: 'rgba(0,229,255,.06)',
-          border: '1px solid rgba(0,229,255,.35)',
+          background: 'rgba(0, 229, 255, 0.06)',
+          border: '1px solid rgba(0, 229, 255, 0.35)',
           color: 'var(--mist)',
           marginBottom: 16,
           lineHeight: 1.6,
@@ -456,8 +456,8 @@ function CompletedView({
           margin: '0 0 16px',
           padding: '12px 16px',
           borderRadius: 12,
-          background: 'rgba(0,229,255,.08)',
-          border: '1px solid rgba(0,229,255,.35)',
+          background: 'rgba(0, 229, 255, 0.08)',
+          border: '1px solid rgba(0, 229, 255, 0.35)',
           color: 'var(--cyan-bright)',
           fontSize: 14,
         }}
@@ -483,9 +483,9 @@ function CompletedView({
             style={{
               padding: '12px 14px',
               borderRadius: 10,
-              background: 'rgba(5,8,16,.4)',
+              background: '#F4F6F8',
               border: '1px solid var(--border)',
-              color: '#C8D0DC',
+              color: '#45505C',
               fontSize: 14.5,
               lineHeight: 1.55,
               whiteSpace: 'pre-wrap',
@@ -513,8 +513,8 @@ function CompletedView({
           style={{
             padding: '12px 14px',
             borderRadius: 10,
-            background: 'rgba(0,184,212,.06)',
-            border: '1px solid rgba(0,184,212,.3)',
+            background: 'rgba(0, 184, 212, 0.06)',
+            border: '1px solid rgba(0, 184, 212, 0.3)',
             color: 'var(--mist)',
             fontSize: 14.5,
             lineHeight: 1.55,
