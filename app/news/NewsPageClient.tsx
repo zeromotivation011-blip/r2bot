@@ -325,7 +325,6 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
         <span className="text-[10px] text-zinc-500">·</span>
         <span className="text-[10px] text-gray-300 font-bold">{TOPIC_LABELS[a.topic] || a.topic}</span>
         <span title="sentiment" className="text-base">{SENTIMENT_EMOJI[a.sentiment]}</span>
-        {a.isTrending  && <span className="text-[9px] font-bold uppercase tracking-widest bg-orange-500 text-black rounded px-1.5 py-0.5">TRENDING</span>}
         <span className="ml-auto text-[10px] text-zinc-500" suppressHydrationWarning>{timeAgo(a.publishedAt)} · {a.readingTime} min</span>
       </div>
 

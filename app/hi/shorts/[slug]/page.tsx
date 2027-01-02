@@ -6,6 +6,7 @@ import { SHORTS, getShort, liveShorts, isLive, liveVideoIds } from '@/lib/shorts
 import { SHORTS_HI } from '@/lib/shorts-hi'
 import ShortDemo from '@/components/shorts/ShortsDemos'
 import { ShortEmbed, LessonQuiz } from '@/components/shorts/ShortsClient'
+import { LessonExtras, MoreLessons } from '@/components/shorts/LessonExtras'
 import { jsonldScript } from '@/lib/seo/jsonld'
 
 const BASE = 'https://www.r2bot.in'
@@ -34,6 +35,7 @@ export default async function ZhShort({ params }: { params: Promise<{ slug: stri
   const z = SHORTS_HI[slug]
   if (!s || !z) notFound()
   const next = (s.next && SHORTS_HI[s.next] ? getShort(s.next) : undefined) ?? liveShorts().find((x) => SHORTS_HI[x.slug] && x.slug !== slug) ?? SHORTS[0]
+  const related = liveShorts().filter((x) => x.course === s.course && x.slug !== slug && SHORTS_HI[x.slug]).slice(0, 5).map((x) => ({ href: `/hi/shorts/${x.slug}`, title: SHORTS_HI[x.slug].title }))
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', inLanguage: 'hi', headline: z.title, description: z.summary, author: { '@type': 'Organization', name: 'R2BOT' }, mainEntityOfPage: `${BASE}/hi/shorts/${slug}` },
     ...liveVideoIds(s).map((id) => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: z.title, description: z.summary, thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, embedUrl: `https://www.youtube.com/embed/${id}`, uploadDate: s.publishAt ? s.publishAt.slice(0, 10) : (s.videoPublished ?? '2026-11-06') })),
@@ -53,14 +55,16 @@ export default async function ZhShort({ params }: { params: Promise<{ slug: stri
           </details>
         )}
       </div>
-      <ShortDemo kind={s.demo} loop={z.loop} />
-      {z.what.map((p, i) => <p key={i} style={{ color: 'var(--text-2)', fontSize: 17, lineHeight: 1.8 }}>{p}</p>)}
+      <ShortDemo kind={s.demo} loop={z.loop} lang="hi" />
+      {z.what.map((p, i) => <p key={i} className="r2-body r2-lesson__p">{p}</p>)}
+      <LessonExtras slug={slug} lang="hi" />
       <div className="r2-lesson__pair">
         <div className="r2-card r2-note r2-note--yes"><span className="r2-note__label">इससे आप क्या कर सकते हैं</span><p className="r2-body">{z.withIt}</p></div>
         <div className="r2-card r2-note r2-note--no"><span className="r2-note__label">इसके बिना क्या होगा</span><p className="r2-body">{z.without}</p></div>
       </div>
       <div className="r2-card r2-note"><span className="r2-note__label">कहाँ गड़बड़ हो सकती है</span><p className="r2-body">{z.limit}</p></div>
       <LessonQuiz slug={slug} lang="hi" quiz={{ q: z.quiz.q, options: z.quiz.options, answer: s.quiz.answer, why: z.quiz.why }} nextHref={`/hi/shorts/${next.slug}`} nextTitle={SHORTS_HI[next.slug].title.split(':')[0]} />
+      <MoreLessons lang="hi" items={related} />
       <p><Link href={`/shorts/${slug}`} className="r2-link">English version →</Link></p>
     </main>
   )

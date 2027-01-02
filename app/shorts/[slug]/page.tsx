@@ -7,6 +7,7 @@ import ShortDemo from '@/components/shorts/ShortsDemos'
 import { ShortEmbed, LessonQuiz, ProgressBar } from '@/components/shorts/ShortsClient'
 import ShareBar from '@/components/ShareBar'
 import { authorRef } from '@/lib/author'
+import { LessonExtras } from '@/components/shorts/LessonExtras'
 import { jsonldScript } from '@/lib/seo/jsonld'
 
 const BASE = 'https://www.r2bot.in'
@@ -87,6 +88,7 @@ export default async function ShortPage({ params }: { params: Promise<{ slug: st
       <ShortDemo kind={s.demo} loop={s.loop} />
 
       {s.what.map((p, i) => <p key={i} className="r2-body r2-lesson__p">{p}</p>)}
+      <LessonExtras slug={s.slug} lang="en" />
       <div className="r2-lesson__pair">
         <div className="r2-card r2-note r2-note--yes">
           <span className="r2-note__label">With it you can</span>

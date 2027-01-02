@@ -84,13 +84,13 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'quadruped',
     status: 'active',
     oneLiner: "Boston Dynamics' quadruped robot dog — inspecting power plants, oil rigs, and construction sites worldwide.",
-    hookLine: 'This dog-robot inspects nuclear power plants that would kill a human.',
+    hookLine: 'This robot dog walks into places that are too dangerous for people.',
     statChips: [
       { icon: '📅', text: 'Born 2019' },
       { icon: '🌍', text: '1,500+ in customer hands' },
       { icon: '⚡', text: '90 min battery' },
     ],
-    inOneSentence: "Spot is a robot dog that walks into places that would hurt you, sees what's there, and walks back out.",
+    inOneSentence: "Spot is a robot dog that walks into dangerous places, looks around, and walks back out.",
     wowFactors: [
       'It climbs stairs and steps up to 30 cm high without wheels or tracks.',
       'Companies send it on inspection rounds in factories, power plants and building sites.',
@@ -1520,7 +1520,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'active',
     oneLiner: 'The humanoid that made a walking, kung-fu-kicking robot cost less than a small car.',
-    hookLine: 'A university lab can now buy a walking humanoid for the price of a used hatchback.',
+    hookLine: "A university lab can now buy a walking humanoid for less than many small cars cost.",
     statChips: [
       { icon: '📅', text: 'Born 2024' },
       { icon: '📏', text: '1.32 m tall' },
@@ -1529,9 +1529,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'G1 is a child-sized humanoid robot that folds up to carry, walks for about two hours on a charge, and sells for a fraction of what rivals charge.',
     wowFactors: [
-      'It launched at US$16,000, roughly a sixth of the US$90,000 price tag on its bigger sibling, the H1.',
-      'Its hips and waist rotate so far that it can fold itself into a 69 cm package and be carried like luggage.',
-      'The EDU version can be fitted with 43 motorized joints, including three-finger hands with force control.',
+      "It launched at US$16,000. Its bigger sibling, the H1, listed at US$90,000.",
+      "Its hips and waist bend so far that it folds into a 69 cm package for carrying.",
+      "The EDU version can have up to 43 motorized joints, including three-finger hands.",
     ],
     howItWorksSteps: [
       'A 3D LiDAR on the head and a depth camera scan the floor and obstacles several times a second.',
@@ -1540,10 +1540,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Dual encoders on every joint report exact position so the controller can correct a wobble within milliseconds.',
       'A 9,000 mAh quick-release battery powers around two hours of walking before you swap it.',
     ],
-    popCulture: 'G1 is the robot in most of the viral "robot does kung fu" and "robot boxing match" clips of 2025, and dozens of research labs post G1 experiments on social media every week.',
+    popCulture: "G1 appears in many \"robot does kung fu\" and robot boxing videos from 2025 onwards.",
     teamBehind: 'Unitree Robotics of Hangzhou, China, founded and led by CEO Wang Xingxing. Unitree says it designs almost every motor, gearbox and circuit board itself, which is a big part of how it undercuts rivals on price.',
     description:
-      "Unitree G1 is a compact humanoid robot that Unitree unveiled at the ICRA robotics conference in May 2024, with a list price of US$16,000, since lowered to US$13,500 for the base model. Standing 1.32 m tall and weighing about 35 kg, it is far smaller than factory humanoids such as Digit or Apollo, and that is the point: it is light enough for a graduate student to lift and cheap enough for a teaching lab to own. The base model has 23 degrees of freedom; the EDU version stretches to 43 with optional wrists and three-finger Dex3-1 hands. A 9,000 mAh battery gives roughly two hours of runtime. Unitree has not published a top speed on its spec page, although trade press reported a 2 m/s walking speed at launch. The G1 has become the default research humanoid worldwide, appearing in reinforcement-learning papers, dance videos and even staged boxing matches.",
+      "Unitree G1 is a compact humanoid robot that Unitree unveiled at the ICRA robotics conference in May 2024, with a list price of US$16,000, since lowered to US$13,500 for the base model. Standing 1.32 m tall and weighing about 35 kg, it is far smaller than factory humanoids such as Digit or Apollo, and that is the point: it is light enough for a graduate student to lift and cheap enough for a teaching lab to own. The base model has 23 degrees of freedom; the EDU version stretches to 43 with optional wrists and three-finger Dex3-1 hands. A 9,000 mAh battery gives roughly two hours of runtime. Unitree has not published a top speed on its spec page, although trade press reported a 2 m/s walking speed at launch. The G1 is now common in robot-learning research, dance videos and even staged boxing matches. Unitree has since released a smaller and cheaper humanoid, the R1, from US$4,900.",
     specs: { height: '132 cm (69 cm folded)', weight: 'About 35 kg', payload: 'About 2 kg per arm (3 kg on EDU)', battery: '9,000 mAh, about 2 h', dof: '23 (up to 43 on EDU)' },
     capabilities: [
       'Dynamic bipedal walking and running',
@@ -1554,9 +1554,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Quick-swap battery',
     ],
     funFacts: [
-      'G1 launched at US$16,000; the H1 that preceded it listed at US$90,000.',
-      'Folded, it measures just 69 cm tall, shorter than a golf bag.',
-      'Its waist can twist a full 155 degrees in each direction, far beyond what a human spine allows.',
+      "G1 launched at US$16,000 and now starts at US$13,500.",
+      "Folded, it is only 69 cm tall.",
+      "Unitree later brought out a smaller humanoid, the R1, which costs even less.",
     ],
     imageAlt: 'Unitree G1 compact humanoid robot standing upright',
     metaTitle: 'Unitree G1 — Specs, Price & How It Works',
@@ -1571,8 +1571,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Unitree — G1 product page and specifications', url: 'https://www.unitree.com/g1/' },
       { name: 'The Robot Report — Unitree Robotics unveils G1 humanoid for $16K (May 2024)', url: 'https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/' },
+      { name: "ThePricer: what Unitree humanoids cost (2026)", url: "https://www.thepricer.org/how-much-does-an-unitree-humanoid-robot-cost/" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'unitree-go2',
@@ -1586,7 +1587,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'quadruped',
     status: 'active',
     oneLiner: 'The US$1,600 robot dog that put a LiDAR-equipped quadruped within reach of students and hobbyists.',
-    hookLine: 'The robot dog on the campus lawn probably cost less than the laptop controlling it.',
+    hookLine: "The robot dog on the campus lawn may have cost less than the laptop controlling it.",
     statChips: [
       { icon: '📅', text: 'Born 2023' },
       { icon: '💵', text: 'From US$1,600' },
@@ -1595,9 +1596,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Go2 is a 15 kg four-legged robot with a LiDAR under its chin that walks, runs and climbs steps for one to four hours on a charge.',
     wowFactors: [
-      'At US$1,600 it costs about one fortieth of a Boston Dynamics Spot.',
-      'In lab tests the top model reaches roughly 5 m/s, which is a fast human sprint.',
-      'A hemispherical 4D LiDAR sees 360 degrees around and 90 degrees up, down to 5 cm from the body.',
+      "It starts at US$1,600. Boston Dynamics Spot launched at US$74,500.",
+      "In lab tests the top model reaches about 5 m/s, as fast as a person running hard.",
+      "Its LiDAR sees all the way round and can notice things just 5 cm away.",
     ],
     howItWorksSteps: [
       'The chin-mounted 4D LiDAR L2 and a wide-angle camera build a live 3D picture of the ground ahead.',
@@ -1606,10 +1607,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'On the EDU model, force sensors in each foot report ground contact so the gait can adapt to grass, gravel or stairs.',
       'An 8,000 mAh battery (15,000 mAh on EDU) powers one to two hours of walking, or up to four on the long-range pack.',
     ],
-    popCulture: 'Go2 is the robot dog you see in campus demos, trade-show booths and countless "I bought a robot dog" videos; it is also a favorite base for ChatGPT-controlled robot experiments.',
+    popCulture: "Go2 is a common sight at campus demos and trade shows, and a popular base for experiments with AI-controlled robots.",
     teamBehind: 'Unitree Robotics, Hangzhou, China, founded by CEO Wang Xingxing. The Go2 replaced the Go1, which sold for US$2,700, and Wang has said the company builds nearly every mechanical part and circuit board in-house.',
     description:
-      'Unitree Go2 is a quadruped robot announced in July 2023 that made the robot dog a mainstream research and education tool. It weighs about 15 kg, stands 40 cm tall and comes in several versions: the Air at US$1,600, the Pro at US$2,800, the X at US$4,500, and an EDU model priced on request. The Air carries about 7 kg at up to 2.5 m/s, while the Pro, X and EDU variants reach 3.7 m/s in normal use and roughly 5 m/s in lab tests. All versions carry a 4D LiDAR with a 360-by-90 degree field of view and can climb slopes of 30 to 40 degrees and steps of about 15 to 16 cm. Runtime is one to two hours on the standard 8,000 mAh battery and two to four hours on the EDU long-endurance pack. Because the price is so low and the SDK is open, Go2 has become the default platform for quadruped locomotion research worldwide.',
+      'Unitree Go2 is a quadruped robot announced in July 2023 that made the robot dog a mainstream research and education tool. It weighs about 15 kg, stands 40 cm tall and comes in several versions: the Air at US$1,600, the Pro at US$2,800, the X at US$4,500, and an EDU model priced on request. The Air carries about 7 kg at up to 2.5 m/s, while the Pro, X and EDU variants reach 3.7 m/s in normal use and roughly 5 m/s in lab tests. All versions carry a 4D LiDAR with a 360-by-90 degree field of view and can climb slopes of 30 to 40 degrees and steps of about 15 to 16 cm. Runtime is one to two hours on the standard 8,000 mAh battery and two to four hours on the EDU long-endurance pack. Because the price is so low and the SDK is open, Go2 has become a very common robot for walking research.',
     specs: { height: '40 cm standing', weight: 'About 15 kg with battery', speed: '2.5 to 3.7 m/s (about 5 m/s in lab tests)', payload: 'About 7 to 8 kg (up to 12 kg)', battery: '8,000 mAh, 1 to 2 h (EDU 15,000 mAh, 2 to 4 h)', dof: '12 joint motors' },
     capabilities: [
       'Walking, trotting and running gaits',
@@ -1637,8 +1638,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Unitree — Go2 product page and specifications', url: 'https://www.unitree.com/go2' },
       { name: 'IEEE Spectrum — Unitree Go2 quadruped robot, July 2023', url: 'https://spectrum.ieee.org/quadruped-robot-unitree-go2' },
+      { name: "ThePricer: what Unitree robots cost (2026)", url: "https://www.thepricer.org/how-much-does-an-unitree-humanoid-robot-cost/" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'digit',
@@ -1720,19 +1722,19 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2023,
     type: 'humanoid',
     status: 'active',
-    oneLiner: 'The full-size humanoid that set a 3.3 m/s walking record and danced on Chinese national television.',
-    hookLine: 'The fastest-walking humanoid on record is also the one doing folk dances on live TV.',
+    oneLiner: "The full-size humanoid that set a walking-speed record in 2024, danced on Chinese national television, and later learned to sprint.",
+    hookLine: "It once held the record for the fastest humanoid. The record has been broken again and again since.",
     statChips: [
-      { icon: '📅', text: 'Born 2023' },
-      { icon: '📏', text: '1.80 m tall' },
-      { icon: '⚡', text: '3.3 m/s record' },
-      { icon: '🦵', text: '360 N·m knees' },
+      { icon: "📅", text: "Born 2023" },
+      { icon: "📏", text: "1.80 m tall" },
+      { icon: "🏃", text: "3.3 m/s in 2024" },
+      { icon: "💪", text: "360 N·m knees" },
     ],
-    inOneSentence: 'H1 is an adult-sized humanoid with extremely powerful leg motors that lets it walk faster than any other humanoid on record and do standing backflips.',
+    inOneSentence: "H1 is an adult-sized humanoid with very strong leg motors that let it walk fast, run and do a standing backflip.",
     wowFactors: [
-      'Its 3.3 m/s walking speed is listed by Unitree as a world record for a full-size humanoid.',
-      'Each knee motor peaks at 360 N·m, and Unitree quotes a torque density of 189 N·m per kilogram.',
-      'At US$90,000 it was the humanoid that forced every rival to start talking about price.',
+      "In 2024 its 3.3 m/s was a world record for a full-size humanoid.",
+      "In April 2026 Unitree said a stripped-down H1, with no head or arms, hit about 10 m/s.",
+      "Each knee motor can push with up to 360 N·m.",
     ],
     howItWorksSteps: [
       'A 3D LiDAR plus a depth camera give 360-degree depth sensing of the surroundings.',
@@ -1744,25 +1746,24 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: "A troupe of H1 robots performed a folk dance with human dancers at China's 2025 Spring Festival Gala, and H1 backflip clips circulated worldwide in 2024.",
     teamBehind: 'Unitree Robotics of Hangzhou, led by founder and CEO Wang Xingxing. Unitree showed H1 publicly in 2023 and drew global attention with balance demos at CES 2024 and NVIDIA GTC; NVIDIA lists Unitree as a partner.',
     description:
-      'Unitree H1 is a full-size general-purpose humanoid that Unitree introduced in 2023. It stands about 180 cm tall, weighs about 47 kg and has five motorized joints per leg and four per arm, with the option to add more. What sets it apart is raw actuator power: a knee torque of roughly 360 N·m and a quoted torque density of 189 N·m/kg, which is how it hit a 3.3 m/s walking speed that Unitree describes as a world record, with the potential to exceed 5 m/s. A 15 Ah, 0.864 kWh battery can be swapped quickly. Trade press reported a list price of US$90,000 at the time the cheaper G1 launched. A heavier successor, the H1-2, stands 178 cm, weighs about 70 kg and has 27 degrees of freedom with 7-DOF arms, trading top speed for dexterity. H1 remains the robot most people picture when they hear "Chinese humanoid".',
+      'Unitree H1 is a full-size general-purpose humanoid that Unitree introduced in 2023. It stands about 180 cm tall, weighs about 47 kg and has five motorized joints per leg and four per arm, with the option to add more. What sets it apart is raw actuator power: a knee torque of roughly 360 N·m and a quoted torque density of 189 N·m/kg, which is how it hit 3.3 m/s in 2024, a record at the time. Speeds have jumped since: in April 2026 Unitree reported about 10 m/s from an H1 with its head and arms removed, and other robots have gone faster. A 15 Ah, 0.864 kWh battery can be swapped quickly. Trade press reported a list price of US$90,000 at the time the cheaper G1 launched. A heavier successor, the H1-2, stands 178 cm, weighs about 70 kg and has 27 degrees of freedom with 7-DOF arms, trading top speed for dexterity.',
     specs: { height: 'About 180 cm', weight: 'About 47 kg', speed: '3.3 m/s (potential over 5 m/s)', battery: '15 Ah, 0.864 kWh, quick swap', dof: '5 per leg, 4 per arm (expandable)' },
     capabilities: [
-      'Record-setting walking speed',
-      'Standing backflips',
-      'Dynamic balance on uneven ground',
-      '360-degree depth sensing',
-      'Expandable arm joints',
-      'Quick-swap battery',
+      "Fast walking and running",
+      "Standing backflips",
+      "Balancing on uneven ground",
+      "Seeing depth all around",
+      "Adding extra arm joints",
+      "Quick battery swap",
     ],
     funFacts: [
-      'Unitree quotes a potential top speed of more than 5 m/s, faster than most adults can run.',
-      'The H1-2 variant weighs 23 kg more than the original and adds three joints to each arm.',
-      'The H1 listed at US$90,000, about six times the price of the G1 that followed.',
+      "The 10 m/s run in 2026 used an H1 with its head and arms taken off to save weight.",
+      "The H1-2 version weighs 23 kg more than the original and adds three joints to each arm.",
+      "The H1 listed at US$90,000, several times the price of the G1 that followed.",
     ],
     imageAlt: 'Unitree H1 full-size humanoid robot walking',
     metaTitle: 'Unitree H1 — Specs, Price & How It Works',
-    metaDescription:
-      'Unitree H1 humanoid: 1.80 m, 47 kg, 3.3 m/s walking record, 360 N·m knees, US$90,000. Sourced specs, how it works and the H1-2 upgrade.',
+    metaDescription: "Unitree H1 humanoid: 1.80 m, 47 kg, 360 N·m knees, US$90,000. Its 2024 speed record, what has beaten it since, and how it works.",
     atlasSlug: 'humanoid-robot',
     atlasLearnLinks: [
       { label: 'Humanoid Robot — Atlas', href: '/atlas/concept/humanoid-robot' },
@@ -1772,8 +1773,10 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Unitree — H1 and H1-2 product page and specifications', url: 'https://unitree.com/h1' },
       { name: 'The Robot Report — Unitree unveils G1 humanoid for $16K (H1 pricing and history)', url: 'https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/' },
+      { name: "CGTN: humanoid robot reaches 10 m/s in test (Apr 2026)", url: "https://news.cgtn.com/news/2026-04-13/Humanoid-robot-reaches-10-m-s-in-test-company-says-1Mj0fO3i5MI/share_amp.html" },
+      { name: "China Daily: H1 without head and arms (Apr 2026)", url: "https://www.chinadaily.com.cn/a/202604/27/WS69eebf4ca310d6866eb45ac5.html" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'neo-1x',
@@ -1810,7 +1813,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: "When orders opened in October 2025, much of the talk was about privacy: a person could see through the robot and steer it. 1X says the robots it ships now work without remote control.",
     teamBehind: '1X Technologies was founded in Norway in 2014 as Halodi Robotics by roboticist Bernt Børnich, renamed 1X in 2022 and now headquartered in Palo Alto, California, with manufacturing in Moss, Norway. The OpenAI Startup Fund led its US$23.5 million Series A2 in 2023 and EQT Ventures led a US$100 million Series B in 2024.',
     description:
-      "NEO is a home humanoid robot from 1X Technologies that opened for pre-orders on 28 October 2025, with deliveries scheduled for 2026. It stands 1.68 m tall and weighs about 30 kg, remarkably light for a humanoid, and is covered in a soft knit suit so it is safe around people and furniture. 1X quotes a carrying capacity of up to 25 kg, a 0.75 kWh battery good for about four hours, and motor noise of 22 dB thanks to a tendon-based drive system in place of gearboxes. Buyers pay US$20,000 outright or US$499 a month; a US$200 deposit secures a slot. The biggest talking point is how NEO learns: when its onboard AI cannot finish a chore, a 1X employee can take remote control to complete it, and that episode becomes training data. 1X says personal data from these sessions is not saved, but the approach has fueled an industry-wide debate about privacy and about how autonomous today's home robots really are. The first robots were delivered in December 2026 to friends and family of the company in the San Francisco Bay Area. Developers are next, in 2027, and 1X has given no date for ordinary homes. The company says the delivered robots work on their own, without remote control.",
+      "NEO is a home humanoid robot from 1X Technologies that opened for pre-orders on 28 October 2025, with deliveries scheduled for 2026. It stands 1.68 m tall and weighs about 30 kg, remarkably light for a humanoid, and wears a soft knit suit. 1X quotes a carrying capacity of up to 25 kg, a 0.75 kWh battery good for about four hours, and motor noise of 22 dB thanks to a tendon-based drive system in place of gearboxes. Buyers pay US$20,000 outright or US$499 a month; a US$200 deposit secures a slot. The biggest talking point is how NEO learns: when its onboard AI cannot finish a chore, a 1X employee can take remote control to complete it, and that episode becomes training data. 1X says personal data from these sessions is not saved. The first robots were delivered in December 2026 to friends and family of the company in the San Francisco Bay Area. Developers are next, in 2027, and 1X has given no date for ordinary homes. The company says the delivered robots work on their own, without remote control.",
     specs: { height: '168 cm', weight: 'About 30 kg', payload: 'Carries up to 25 kg', battery: '0.75 kWh, about 4 h' },
     capabilities: [
       'Household chores such as laundry and tidying',
@@ -1931,9 +1934,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'ANYmal is a four-legged inspection robot that walks autonomous rounds through industrial plants, reading gauges, listening for faults and sniffing for gas, and the X model is explosion-proof.',
     wowFactors: [
-      'ANYmal X carries ATEX and IECEx certification for Zone 1, meaning it can work where flammable gas may be present.',
-      'It climbs stairs as steep as 45 degrees with 23 cm risers, including open grated steps.',
-      'It is rated IP67, so it keeps working in dust storms and heavy rain.',
+      "ANYmal X is certified to work where flammable gas may be in the air.",
+      "It climbs stairs as steep as 45 degrees, including open metal steps.",
+      "More than 200 ANYmal robots had been put to work by late 2025.",
     ],
     howItWorksSteps: [
       'A 16-channel LiDAR sweeping 300,000 points a second at 360 degrees builds a map while the robot walks.',
@@ -1942,10 +1945,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Optional gas sensors (such as Honeywell SensePoint) sample the air at each checkpoint.',
       'After a mission of up to about 1.5 km, it returns to its dock, where a full charge takes three hours.',
     ],
-    popCulture: 'ANYmal is the robot in most "robot inspects offshore platform" news footage from Europe, and it starred in the viral ETH Zurich clips of a quadruped recovering after being shoved.',
-    teamBehind: "ANYbotics was founded in Zurich in 2016 as a spin-off of ETH Zurich's legged-robotics research by Péter Fankhauser and Hanspeter Fässler. The company employs around 150 people, raised a US$50 million Series B in May 2023 and won the IEEE Robotics and Automation Award for Product Innovation in 2022.",
+    popCulture: "ANYmal is often shown in news reports about robots inspecting offshore platforms and factories.",
+    teamBehind: "ANYbotics was founded in Zurich in 2016 as a spin-off of ETH Zurich by Péter Fankhauser, Hanspeter Fässler and colleagues. By September 2025 it had raised more than US$150 million in total.",
     description:
-      'ANYmal is an autonomous legged inspection robot from ANYbotics, a 2016 spin-off of ETH Zurich in Switzerland. Its job is to walk routine inspection rounds in places that are tedious or dangerous for people: chemical plants, mines, offshore platforms and power stations. The explosion-proof ANYmal X version weighs 60.1 kg including its inspection and gas-sensor payloads, walks at up to 1.0 m/s, and runs 60 to 120 minutes on a swappable 932 Wh battery, covering about 2.5 km per charge. It is rated IP67, operates from 0 to 40 °C, and is ATEX and IECEx certified for Zone 1 hazardous areas. Its pan-tilt head carries a 20x optical zoom camera, a radiometric thermal camera reading from -10 to 400 °C, and a microphone, with optional gas sensors. ANYmal can climb stairs up to 45 degrees and squeeze through gaps 60 cm wide. Research versions are used at ETH Zurich, the University of Oxford and many other labs.',
+      'ANYmal is an autonomous legged inspection robot from ANYbotics, a 2016 spin-off of ETH Zurich in Switzerland. Its job is to walk routine inspection rounds in places that are tedious or dangerous for people: chemical plants, mines, offshore platforms and power stations. The explosion-proof ANYmal X version weighs 60.1 kg including its inspection and gas-sensor payloads, walks at up to 1.0 m/s, and runs 60 to 120 minutes on a swappable 932 Wh battery, covering about 2.5 km per charge. It is rated IP67, operates from 0 to 40 °C, and is ATEX and IECEx certified for Zone 1 hazardous areas. Its pan-tilt head carries a 20x optical zoom camera, a radiometric thermal camera reading from -10 to 400 °C, and a microphone, with optional gas sensors. ANYmal can climb stairs up to 45 degrees and squeeze through gaps 60 cm wide. ANYbotics announced on 27 October 2026 that the X version was shipping. Research versions are used in university labs.',
     specs: { height: '87 cm walking', weight: '60.1 kg (ANYmal X, with payloads)', speed: '1.0 m/s max', battery: '932 Wh, 60 to 120 min' },
     capabilities: [
       'Autonomous inspection rounds',
@@ -1973,8 +1976,10 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'ANYbotics — ANYmal X technical specifications (PDF)', url: 'https://www.anybotics.com/anymal-x-technical-specifications.pdf' },
       { name: 'Wikipedia — ANYbotics', url: 'https://en.wikipedia.org/wiki/ANYbotics' },
+      { name: "The Robot Report: ANYbotics passes $150M in funding (Sep 2025)", url: "https://www.therobotreport.com/anybotics-earns-strategic-investment-from-climate-investment/" },
+      { name: "F4 Fund: ANYbotics profile, ANYmal X shipping (Oct 2026)", url: "https://f4.fund/startups/anybotics" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'phoenix-sanctuary',
@@ -2055,12 +2060,12 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'humanoid',
     status: 'active',
     oneLiner: 'The grey-skinned humanoid whose eerily human facial expressions went viral before it ever walked.',
-    hookLine: 'Ten million people watched a robot wake up, blink, and look surprised at its own hand.',
+    hookLine: "More than ten million people watched a robot wake up, blink, and look surprised at its own hand.",
     statChips: [
-      { icon: '📅', text: 'Revealed Dec 2021' },
-      { icon: '🎭', text: 'Facial expression first' },
-      { icon: '💵', text: 'Over US$133,000' },
-      { icon: '🏢', text: 'Engineered Arts, est. 2004' },
+      { icon: "📅", text: "Revealed Dec 2021" },
+      { icon: "🙂", text: "Face comes first" },
+      { icon: "🚶", text: "Cannot walk" },
+      { icon: "🏢", text: "Engineered Arts, est. 2004" },
     ],
     inOneSentence: 'Ameca is a humanoid robot built to communicate through lifelike facial expressions and gestures, used mainly as a research platform and a crowd magnet at exhibitions.',
     wowFactors: [
@@ -2075,10 +2080,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Arm and torso actuators add gestures that match the words, timed by the Tritium operating system Engineered Arts wrote in-house.',
       'Because the head and arms are modular, researchers can swap parts or run the head alone on a desk.',
     ],
-    popCulture: 'Ameca was the star of CES 2022, has toured science museums worldwide, and reappears every time a new chatbot is wired into a robot face.',
+    popCulture: "Ameca was one of the most talked-about robots at CES 2022 and has since been shown at museums and exhibitions in many countries.",
     teamBehind: 'Engineered Arts was founded in Falmouth, Cornwall, England in October 2004 by Will Jackson. It began with mechanical theater for the Eden Project, then built the RoboThespian entertainment humanoid, of which more than fifty are permanently installed worldwide.',
     description:
-      "Ameca is a humanoid robot from Engineered Arts, a company in Falmouth, Cornwall that has built entertainment humanoids since 2004. Ameca went viral in early December 2021 when a short clip of it appearing to wake up, blink and look at its own hand drew more than 10 million views in a week; it was then launched formally at CES in Las Vegas in January 2022. Founder Will Jackson describes it as a hardware platform for AI research in vision, speech and face recognition, and says the human face is a very high bandwidth communication tool, which is why Ameca is built around facial expression rather than walking or lifting. The robot has grey skin and intentionally neutral features. Ameca runs on Tritium, the company's own operating system, which lets non-programrs script behavior. It is sold or rented for more than US$133,000 and has become the default face for public demonstrations of conversational AI in a physical body.",
+      "Ameca is a humanoid robot from Engineered Arts, a company in Falmouth, Cornwall that has built entertainment humanoids since 2004. Ameca went viral in early December 2021 when a short clip of it appearing to wake up, blink and look at its own hand drew more than 10 million views in a week; it was then launched formally at CES in Las Vegas in January 2022. Founder Will Jackson describes it as a hardware platform for AI research in vision, speech and face recognition, and says the human face is a very high bandwidth communication tool, which is why Ameca is built around facial expression rather than walking or lifting. The robot has grey skin and intentionally neutral features. Ameca runs on Tritium, the company's own operating system, which lets people who do not code plan what it does. News reports at launch put its price above US$133,000; the company does not publish one. Engineered Arts restructured as a US company in December 2024.",
     specs: {},
     capabilities: [
       'Lifelike facial expressions',
@@ -2089,14 +2094,13 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Modular head and arms',
     ],
     funFacts: [
-      'Ameca cannot walk; the first versions are mounted on a static base so all the engineering goes into the face and arms.',
-      'Engineered Arts wrote its own operating system, Tritium, rather than using ROS.',
-      'Its predecessor RoboThespian stands 1.75 m, weighs 33 kg and has over 30 axes of movement.',
+      "Ameca cannot walk. All the engineering goes into the face and arms.",
+      "Its maker wrote its own robot software, called Tritium.",
+      "The company became a US company in 2024, after twenty years in Cornwall, England.",
     ],
     imageAlt: 'Engineered Arts Ameca humanoid robot with a grey face showing a surprised expression',
     metaTitle: 'Ameca by Engineered Arts — Specs, Price & How It Works',
-    metaDescription:
-      'Ameca humanoid robot by Engineered Arts: the viral expressive face, how its actuators and Tritium software work, price over US$133,000. Sourced profile.',
+    metaDescription: "Ameca humanoid robot by Engineered Arts: the expressive face that went viral, how it moves, what it can and cannot do, with sources.",
     atlasSlug: 'human-robot-interaction',
     atlasLearnLinks: [
       { label: 'Human-Robot Interaction — Atlas', href: '/atlas/concept/human-robot-interaction' },
@@ -2106,8 +2110,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Reuters via Global News — Ameca robot shows off human-like expressions (3 Dec 2021)', url: 'https://globalnews.ca/news/8422932/ameca-robot-android-engineered-arts-video/amp' },
       { name: 'Wikipedia — Engineered Arts', url: 'https://en.wikipedia.org/wiki/Engineered_Arts' },
+      { name: "Business Wire: Engineered Arts restructures as a US company (Dec 2024)", url: "https://www.businesswire.com/news/home/20241217807895/en/" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'stretch',
@@ -2123,16 +2128,16 @@ const ROBOTS_UNSORTED: Robot[] = [
     oneLiner: 'The box-unloading robot from Boston Dynamics that empties a truck trailer at up to 800 cases an hour.',
     hookLine: 'Unloading a 53-foot trailer by hand is the worst job in the warehouse. This robot volunteered.',
     statChips: [
-      { icon: '📅', text: 'Born 2021' },
-      { icon: '📦', text: 'Up to 800 cases/h' },
-      { icon: '🏋️', text: '23 kg per case' },
-      { icon: '🔋', text: 'Up to 16 h' },
+      { icon: "📅", text: "Born 2021" },
+      { icon: "📦", text: "50M+ boxes unloaded" },
+      { icon: "⚖️", text: "23 kg per case" },
+      { icon: "🔋", text: "Up to 16 h" },
     ],
     inOneSentence: 'Stretch is a wheeled robot with a long vacuum-gripper arm that drives into a trailer and lifts out boxes one after another for an entire shift.',
     wowFactors: [
-      'It moves 600 to 800 cases an hour and can run for up to two shifts without a human stepping in.',
-      'Its arm reaches 3.2 m up and 1.95 m out, enough to clear the top of a floor-loaded trailer.',
-      'The vacuum gripper can lift partially crushed boxes that would defeat a rigid hand.',
+      "By December 2026 Stretch robots had unloaded more than 50 million boxes for customers.",
+      "Its arm reaches 3.2 m up, enough to clear the top of a full trailer.",
+      "The vacuum gripper can lift boxes that are partly crushed.",
     ],
     howItWorksSteps: [
       'A camera system with its own lighting scans the wall of boxes; a pre-trained vision model picks out each case.',
@@ -2141,10 +2146,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'The case is placed on a telescopic conveyor that extends into the trailer alongside the robot.',
       'Four independently driven wheels inch the robot deeper into the trailer as the wall recedes.',
     ],
-    popCulture: "Stretch is the robot in Boston Dynamics' Handle-successor videos and in DHL's warehouse automation announcements; it is the company's first robot designed from day one as a commercial product.",
+    popCulture: "Stretch was Boston Dynamics' first robot made for one warehouse job. DHL was its first customer.",
     teamBehind: "Boston Dynamics, Waltham, Massachusetts, majority-owned by Hyundai since December 2020 (a stake valued at about US$880 million). Stretch grew out of Handle, the company's 2017 wheel-and-leg box-moving robot, and moves cases about five times faster.",
     description:
-      'Stretch is a mobile manipulation robot that Boston Dynamics revealed on 29 March 2021 and began selling in 2022. It is built for one job that warehouses struggle to staff: unloading floor-loaded trailers and shipping containers. A square mobile base about 1 by 1.25 m carries a custom 7-DoF arm with a vacuum gripper, and the whole machine weighs around 1,300 kg. Stretch lifts cases up to 50 lb (23 kg) at a rate of 600 to 800 cases an hour, reaching 10.5 ft (3.2 m) up and 6.4 ft (1.95 m) out. The battery lasts up to 16 hours, and a fast charger restores 90 percent in 1 hour 45 minutes. A machine-learning vision system recognizes most packages the first time it sees them and improves with use; a Label Sense feature turns cases so barcodes face the same way. DHL Supply Chain, Gap Inc. and Arvato are named customers. Boston Dynamics plans to extend Stretch into mobile palletizing and other inbound and outbound warehouse work.',
+      'Stretch is a mobile manipulation robot that Boston Dynamics revealed on 29 March 2021 and began selling in 2022. It is built for one job that warehouses struggle to staff: unloading floor-loaded trailers and shipping containers. A square mobile base about 1 by 1.25 m carries a custom 7-DoF arm with a vacuum gripper, and the whole machine weighs around 1,300 kg. Stretch lifts cases up to 50 lb (23 kg) at a rate of 600 to 800 cases an hour, reaching 10.5 ft (3.2 m) up and 6.4 ft (1.95 m) out. The battery lasts up to 16 hours, and a fast charger restores 90 percent in 1 hour 45 minutes. A machine-learning vision system recognizes most packages the first time it sees them and improves with use; a Label Sense feature turns cases so barcodes face the same way. Customers include DHL, Gap Inc., Otto Group and Maersk. In December 2026 Boston Dynamics said Stretch had unloaded more than 50 million boxes, and a second generation had launched the month before.',
     specs: { weight: 'About 1,300 kg (2,866 lb)', payload: '23 kg (50 lb) per case', battery: 'Up to 16 h; 90 percent charge in 1 h 45 min', reach: '3.2 m vertical, 1.95 m horizontal', dof: '7-DoF arm' },
     capabilities: [
       'Autonomous trailer and container unloading',
@@ -2172,8 +2177,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Boston Dynamics — Stretch brochure 2025 (PDF)', url: 'https://bostondynamics.com/wp-content/uploads/2024/01/Stretch-Brochure-2025-compressed.pdf' },
       { name: 'The Robot Report — Boston Dynamics Stretch robot for truck unloading (29 Mar 2021)', url: 'https://www.therobotreport.com/boston-dynamics-stretch-robot-truck-unloading-palletizing/' },
+      { name: "Morningstar / Business Wire: 50 million boxes (Dec 2026)", url: "https://www.morningstar.com/news/business-wire/20261202366665/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'proteus-amazon',
@@ -2612,7 +2618,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: 'Unimate was inducted into the Robot Hall of Fame in 2003 and holds the Guinness World Records title for the first industrial production robot (General Motors, 1961). In 1966 it was a guest on The Tonight Show Starring Johnny Carson.',
     teamBehind: 'Inventor George Devol filed the patent for a "Programmed Article Transfer" on 10 December 1954; it was granted on 13 June 1961 as US 2,988,237. He met engineer Joseph Engelberger in 1956, at a party according to several accounts. Devol licensed the patent to Manning, Maxwell and Moore, where Engelberger was chief engineer of the aircraft products division; when that company was sold, Engelberger found a backer in Condec, which financed a new division, Unimation Incorporated, with Engelberger as president. Engelberger is the man most often called the father of robotics.',
     description:
-      'Unimate was the first industrial robot. Its inventor, George Devol, filed the patent in 1954, and after meeting the engineer and entrepreneur Joseph Engelberger in 1956 the two built it through Unimation. Devol sold the first unit to General Motors himself in 1960, and in 1961 it went to work at GM\'s plant in Ewing Township, near Trenton, New Jersey (later known as Inland Fisher Guide), unloading a die-casting press: lifting red-hot metal parts and putting them into cooling liquid; it was also used to weld such parts onto car bodies. The hydraulic arm had five degrees of freedom by most accounts. Its program was stored on a rotating magnetic drum and taught by moving the arm through each position and recording it; the first prototypes used vacuum tubes as switches and later ones transistors. Sources differ on its weight: The Henry Ford lists the first installed unit, now in its collection, at 3,000 lb, while the Smithsonian quotes a figure of 4,000 lb and a price of US$25,000. GM soon installed 450 die-casting robots. Kawasaki signed a licence with Unimation in 1968 and in 1969 completed the Kawasaki-Unimate, Japan\'s first domestically made industrial robot. Unimate was inducted into the Robot Hall of Fame in 2003. Teach-and-repeat programming, its core idea, is still how many factory arms are set up today.',
+      'Unimate was the first industrial robot. Its inventor, George Devol, filed the patent in 1954, and after meeting the engineer and entrepreneur Joseph Engelberger in 1956 the two built it through Unimation. Devol sold the first unit to General Motors himself in 1960, and in 1961 it went to work at GM\'s plant in Ewing Township, near Trenton, New Jersey (later known as Inland Fisher Guide), unloading a die-casting press: lifting red-hot metal parts and putting them into cooling liquid; it was also used to weld such parts onto car bodies. The hydraulic arm had five degrees of freedom by most accounts. Its program was stored on a rotating magnetic drum and taught by moving the arm through each position and recording it; the first prototypes used vacuum tubes as switches and later ones transistors. The first installed unit, now at The Henry Ford museum, is listed at 3,000 lb. Kawasaki signed a licence with Unimation in 1968 and in 1969 completed the Kawasaki-Unimate, Japan\'s first domestically made industrial robot. Unimate was inducted into the Robot Hall of Fame in 2003. Teach-and-repeat programming, its core idea, is still how many factory arms are set up today.',
     specs: { weight: '3,000 lb (about 1,360 kg) for the first installed unit per The Henry Ford; 4,000 lb is also quoted', dof: '5 (the National Inventors Hall of Fame describes six)' },
     capabilities: [
       'Die-casting part handling',
@@ -2630,7 +2636,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     imageAlt: 'Unimate industrial robot arm on a 1960s General Motors assembly line',
     metaTitle: 'Unimate: The First Industrial Robot (1961) and How It Worked',
     metaDescription:
-      'Unimate, the first industrial robot: a hydraulic arm with drum memory that unloaded die castings at GM in 1961. How it was taught, who built it, what followed.',
+      'Unimate, the first industrial robot: a hydraulic arm with drum memory that unloaded die castings at GM in 1961. How it was taught and who built it.',
     atlasSlug: 'industrial-robot',
     atlasLearnLinks: [
       { label: 'Industrial Robot — Atlas', href: '/atlas/concept/industrial-robot' },
@@ -2661,8 +2667,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 1966,
     type: 'educational',
     status: 'retired',
-    oneLiner: 'The wobbly 1960s research robot that invented the algorithms your GPS, video games and Mars rovers still use.',
-    hookLine: 'The route your phone just calculated was first worked out by a robot that shook when it moved.',
+    oneLiner: "The wobbly 1960s research robot whose team invented a route-finding method still used in games and robots.",
+    hookLine: "A* is one of the best-known ways to find a short route. It was invented for a robot that shook when it moved.",
     statChips: [
       { icon: '📅', text: 'Built 1966 to 1972' },
       { icon: '🧠', text: 'Invented A* search' },
@@ -2671,9 +2677,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Shakey was the first mobile robot that could look at a room, reason about what it saw, make a plan and carry it out, with all its thinking done over a radio link to a room-sized mainframe.',
     wowFactors: [
-      'Its team invented the A* search algorithm in 1968, still the standard way to find the shortest path in maps and games.',
-      'Life magazine called it the "first electronic person" in 1970.',
-      'It received an IEEE Milestone in 2017, the first robot to be honored that way.',
+      "Its team published the A* search method in 1968. Games and robots still use it to find short routes.",
+      "Life magazine called it the \"first electronic person\" in 1970.",
+      "It received an IEEE Milestone in 2017.",
     ],
     howItWorksSteps: [
       'A television camera with 120 lines of resolution and bump detectors sensed the rooms of SRI\'s lab.',
@@ -2682,10 +2688,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'The STRIPS planner worked out a sequence of actions to reach a goal, such as pushing a box off a platform.',
       'PLANEX monitored execution, and if a step failed the system replanned and tried again; A* found the shortest route between waypoints.',
     ],
-    popCulture: 'Shakey appears in nearly every history of artificial intelligence; it is on display in a glass case at the Computer History Museum in Mountain View, California.',
+    popCulture: "Shakey appears in most histories of artificial intelligence. It is on display at the Computer History Museum in Mountain View, California.",
     teamBehind: 'Built at the Stanford Research Institute\'s Artificial Intelligence Center (now SRI International) with DARPA funding, from a 1964 proposal for "Intelligent Automata". The project was initiated by Charles Rosen and managed by Nils Nilsson and Peter Hart, with a team including Richard Duda, Bertram Raphael, Richard Fikes and Helen Chan Wolf.',
     description:
-      'Shakey was the first mobile robot able to reason about its own actions. It was developed between about 1966 and 1972 at the Stanford Research Institute\'s Artificial Intelligence Center with funding from DARPA, which had responded to a 1964 SRI proposal for intelligent automata. The robot itself was a tall wheeled cabinet with a television camera, bump sensors and a radio antenna; it shook as it moved, which gave it its name. All of its computation happened off-board on time-shared mainframes, first an SDS 940 and later a DEC PDP-10. To make Shakey work, the team created tools that outlived it: the A* shortest-path algorithm (1968), the STRIPS planner and the PLANEX execution monitor, the Hough transform for finding lines in images, and the visibility-graph method of navigation. Life magazine called it the first electronic person in 1970. Shakey received an IEEE Milestone in 2017 and now sits in the Computer History Museum.',
+      'Shakey was the first mobile robot able to reason about its own actions. It was developed between about 1966 and 1972 at the Stanford Research Institute\'s Artificial Intelligence Center with funding from DARPA, which had responded to a 1964 SRI proposal for intelligent automata. The robot itself was a tall wheeled cabinet with a television camera, bump sensors and a radio antenna; it shook as it moved, which gave it its name. All of its computation happened off-board on time-shared mainframes, first an SDS 940 and later a DEC PDP-10. To make Shakey work, the team created tools that outlived it: the A* shortest-path algorithm (1968), the STRIPS planner and the PLANEX execution monitor, the modern form of the Hough transform for finding lines in images, and the visibility-graph method of navigation. Life magazine called it the first electronic person in 1970. Shakey received an IEEE Milestone in 2017 and now sits in the Computer History Museum.',
     specs: {},
     capabilities: [
       'Perceiving a room with a TV camera',
@@ -2696,9 +2702,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Accepting goals typed in simple English',
     ],
     funFacts: [
-      'Its name comes from the way it shook when it moved; one team member reportedly said "it shakes like hell".',
-      'A* search, invented for Shakey in 1968, is still taught in every introductory AI course.',
-      'Shakey\'s brain was a mainframe in another room, connected by radio.',
+      "Its name comes from the way it shook when it moved.",
+      "A* search, invented for Shakey in 1968, is still taught in AI courses.",
+      "Shakey's brain was a computer in another room, connected by radio.",
     ],
     imageAlt: 'Shakey the robot, a tall wheeled cabinet with a TV camera, at SRI in the late 1960s',
     metaTitle: 'Shakey by SRI — Specs, History & How It Worked',
@@ -2728,7 +2734,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'space',
     status: 'retired',
     oneLiner: 'The microwave-sized rover that was the first wheeled robot to drive on Mars, in July 1997.',
-    hookLine: 'The first thing to drive on Mars was the size of a microwave oven and moved slower than a snail.',
+    hookLine: "The first thing to drive on Mars was the size of a microwave oven and moved about as fast as a snail.",
     statChips: [
       { icon: '📅', text: 'Landed 4 July 1997' },
       { icon: '⚖️', text: '11.5 kg' },
@@ -2794,7 +2800,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'space',
     status: 'retired',
     oneLiner: 'The 1.8 kg helicopter that made the first powered flight on another planet and then flew 71 more times.',
-    hookLine: 'A drone lighter than a bag of sugar flew through air one percent as thick as Earth\'s, on a planet 300 million km away.',
+    hookLine: "A helicopter lighter than two bags of sugar flew on Mars, where the air is about one percent as thick as Earth's.",
     statChips: [
       { icon: '📅', text: 'First flight 19 Apr 2021' },
       { icon: '⚖️', text: '1.8 kg' },
@@ -2817,7 +2823,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     popCulture: 'Ingenuity\'s first flight was compared to the Wright brothers\', and NASA fixed a scrap of fabric from the 1903 Wright Flyer to the helicopter; its final-flight rotor damage made headlines worldwide in January 2024.',
     teamBehind: 'NASA\'s Jet Propulsion Laboratory built Ingenuity for about US$80 million. In its final years the team was led by Joshua Anderson with chief engineer Travis Brown; JPL director Laurie Leshin announced its retirement.',
     description:
-      'Ingenuity was a technology demonstration helicopter that traveled to Mars attached to the belly of the Perseverance rover. It weighed just 1.8 kg (4 lb) and cost about US$80 million to build. On 19 April 2021 it rose to 3 m and hovered for 39.1 seconds, the first powered, controlled flight on another planet. The plan called for up to five flights in 30 Martian days; instead Ingenuity flew 72 times over almost three years, logging more than two hours in the air. Its records include a single flight of 704 m, a top speed of 10 m/s and an altitude of 24 m. Flying on Mars is hard because the atmosphere is about one percent as dense as Earth\'s, so the rotors must spin very fast and the whole craft must be extremely light. The final flight was on 18 January 2024; images showed damage to at least one rotor, and NASA retired the helicopter on 25 January 2024. Its success led NASA to include helicopters in Mars Sample Return planning.',
+      'Ingenuity was a technology demonstration helicopter that traveled to Mars attached to the belly of the Perseverance rover. It weighed just 1.8 kg (4 lb) and cost about US$80 million to build. On 19 April 2021 it rose to 3 m and hovered for 39.1 seconds, the first powered, controlled flight on another planet. The plan called for up to five flights in 30 Martian days; instead Ingenuity flew 72 times over almost three years, logging more than two hours in the air. Its records include a single flight of 704 m, a top speed of 10 m/s and an altitude of 24 m. Flying on Mars is hard because the atmosphere is about one percent as dense as Earth\'s, so the rotors must spin very fast and the whole craft must be extremely light. The final flight was on 18 January 2024; images showed damage to at least one rotor, and NASA retired the helicopter on 25 January 2024. Its success showed that future missions can explore from the air.',
     specs: { weight: '1.8 kg (4 lb)', speed: '10 m/s max', battery: 'Solar-charged lithium-ion' },
     capabilities: [
       'Autonomous powered flight on Mars',
@@ -2859,8 +2865,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2001,
     type: 'space',
     status: 'active',
-    oneLiner: 'The 17 m robot arm that built the International Space Station and catches cargo ships out of orbit.',
-    hookLine: 'A spacecraft the weight of a loaded truck comes at you at 28,000 km/h. This arm reaches out and grabs it.',
+    oneLiner: "The 17 m robot arm that helped build the International Space Station and catches cargo ships.",
+    hookLine: "Both are racing around Earth at 28,000 km/h. Side by side, they drift together, and the arm reaches out to catch the ship.",
     statChips: [
       { icon: '📅', text: 'Launched 19 Apr 2001' },
       { icon: '📏', text: '17 m long' },
@@ -2880,7 +2886,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'A Latching End Effector at each end grips a grapple fixture, powers the arm through it and locks on.',
       'To relocate, the free end grabs a new fixture, the old end lets go, and the arm steps across the station.',
     ],
-    popCulture: 'Canadarm2 appears on Canada\'s five-dollar banknote and in almost every photo of a Dragon or Cygnus capsule arriving at the station; its predecessor flew on the Space Shuttle.',
+    popCulture: "Canadarm2 appears on Canada's five-dollar banknote. Its older brother, the first Canadarm, flew on the Space Shuttle.",
     teamBehind: 'Developed for the Canadian Space Agency, with Spar Aerospace as prime contractor; Spar\'s space division was acquired by MacDonald, Dettwiler and Associates (now MDA Space) of Brampton, Ontario in 1999. The program cost about CAD 1.4 billion.',
     description:
       'Canadarm2 is the robotic arm of the International Space Station and Canada\'s best-known contribution to the program. It launched aboard Space Shuttle Endeavour on 19 April 2001 on mission STS-100 and was installed during the first Canadian spacewalk. The arm is 17 m long, has a mass of about 1,500 kg and seven degrees of freedom: three at the shoulder, one at the elbow and three at the wrist. It can move payloads of up to 116,000 kg, and because both ends can latch onto grapple fixtures, it can walk end over end around the station\'s exterior. Its first job was assembling the station module by module; today it relocates the Dextre robotic hand, moves spare parts, supports spacewalking astronauts and performs "cosmic catches" of unpiloted cargo ships, beginning with Japan\'s HTV on 17 September 2009 and including SpaceX\'s Dragon. Built by prime contractor Spar Aerospace, later part of MDA of Brampton, Ontario, for about CAD 1.4 billion, it was designed to be refurbished in orbit.',
@@ -2947,10 +2953,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Operators on the station or on the ground command tasks such as flipping switches or cleaning air filters.',
       'A mobility platform added in 2014 gave R2 two legs with grippers for climbing around the inside of the station.',
     ],
-    popCulture: 'Robonaut 2 arrived on the final flight of shuttle Discovery and was a regular in NASA\'s ISS social-media posts; GM used the same technology in its RoboGlove for factory workers.',
+    popCulture: "Robonaut 2 went up on the last flight of shuttle Discovery. Since October 2024 both have been on display at the same Smithsonian museum in Virginia.",
     teamBehind: 'Developed jointly by NASA\'s Johnson Space Center and General Motors under a cooperative agreement that began about three years before launch; Nic Radford served as deputy project manager. GM planned to apply R2 technology to vehicle safety and manufacturing.',
     description:
-      'Robonaut 2, or R2, is a humanoid robot developed jointly by NASA and General Motors and launched to the International Space Station on 24 February 2011 aboard shuttle Discovery on STS-133, making it the first human-like robot in space. The initial version was an upper body only, fixed to a stanchion: about 150 kg (330 lb), 101 cm from waist to head, with 42 degrees of freedom, hands with 12 degrees of freedom each, more than 350 sensors and 38 PowerPC processors in the torso. Each arm can hold about 9 kg in Earth gravity. Its purpose was to use the same tools as astronauts, starting with simple chores such as flipping switches, cleaning air filters and holding tools, while NASA tested how a humanoid coped with microgravity, radiation and electromagnetic interference. In 2014 a mobility platform gave R2 two legs for moving inside the station. NASA called it a prototype without the protection needed for spacewalks; the longer goal was a robot that could stand in for astronauts on dangerous tasks.',
+      'Robonaut 2, or R2, is a humanoid robot developed jointly by NASA and General Motors and launched to the International Space Station on 24 February 2011 aboard shuttle Discovery on STS-133, making it the first human-like robot in space. The initial version was an upper body only, fixed to a stanchion: about 150 kg (330 lb), 101 cm from waist to head, with 42 degrees of freedom, hands with 12 degrees of freedom each, more than 350 sensors and 38 PowerPC processors in the torso. Each arm can hold about 9 kg in Earth gravity. Its purpose was to use the same tools as astronauts, starting with simple chores such as flipping switches, cleaning air filters and holding tools, while NASA tested how a humanoid coped with microgravity, radiation and electromagnetic interference. In 2014 R2 was given two legs for moving inside the station, but electrical trouble followed, and it came back to Earth for repairs in May 2018. NASA called it a prototype without the protection needed for spacewalks; the longer goal was a robot that could stand in for astronauts on dangerous tasks.',
     specs: { height: '101 cm waist to head', weight: 'About 150 kg (330 lb)', payload: 'About 9 kg per arm in Earth gravity', dof: '42 (12 per hand)' },
     capabilities: [
       'Using standard astronaut tools',
@@ -2961,9 +2967,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Working safely beside crew',
     ],
     funFacts: [
-      'R2 flew on the last mission of Space Shuttle Discovery.',
-      'Its torso hides 38 processors and over 350 sensors.',
-      'The robot was legless for its first three years in orbit.',
+      "R2 flew on the last mission of Space Shuttle Discovery.",
+      "It came back to Earth for repairs in May 2018, on a SpaceX Dragon cargo ship.",
+      "The fault was a missing ground wire in its computer chassis.",
     ],
     imageAlt: 'NASA Robonaut 2 humanoid robot torso aboard the International Space Station',
     metaTitle: 'Robonaut 2 by NASA & GM — Specs, History & How It Works',
@@ -2978,8 +2984,10 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'IEEE Spectrum — NASA ready to send humanoid robot to space (3 Sep 2010)', url: 'https://spectrum.ieee.org/nasa-ready-to-send-humanoid-robot-to-space' },
       { name: 'NASA — Robonaut 2 on the International Space Station', url: 'https://www.nasa.gov/?p=142770' },
+      { name: "Space.com: Robonaut returns to Earth for repairs (2018)", url: "https://www.space.com/40524-robonaut-returns-earth-after-seven-years.html" },
+      { name: "Space.com: Robonaut 2 at the Smithsonian (2024)", url: "https://www.space.com/robonaut-2-r2-humanoid-smithsonian-display" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'bigdog',
@@ -2993,7 +3001,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'quadruped',
     status: 'retired',
     oneLiner: 'The petrol-engined robot mule whose "don\'t kick the robot" video made the world care about legged machines.',
-    hookLine: 'Someone kicked a 110 kg robot on an icy car park. It staggered, caught itself, and kept walking. The internet never forgot.',
+    hookLine: "Someone kicked a 110 kg robot. It staggered, caught itself, and kept walking.",
     statChips: [
       { icon: '📅', text: 'Born 2005' },
       { icon: '⚖️', text: '110 kg' },
@@ -3013,7 +3021,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'A ruggedized PC/104 computer with a Pentium M runs the balance controller, adjusting each footfall to stay upright.',
       'Stereo vision on a second processor helps it read the terrain ahead.',
     ],
-    popCulture: 'The 2008 BigDog video, with its engineer\'s kick on ice, became one of the first viral robot clips and the template for every Boston Dynamics video since; BigDog is the ancestor of LS3, Spot and, by extension, the company\'s whole legged line.',
+    popCulture: "The 2008 BigDog video, in which a person kicks the robot and it keeps its balance, was one of the first robot clips to go viral.",
     teamBehind: 'Boston Dynamics, led by founder Marc Raibert, with the Harvard University Concord Field Station, funded by DARPA to build a robotic pack mule. Development ran from 2005 to 2010, and the program was discontinued at the end of 2013.',
     description:
       'BigDog was a rough-terrain quadruped robot that Boston Dynamics built from 2005 with funding from DARPA, which wanted a robotic pack mule to carry equipment for soldiers. It was about 0.91 m long and 0.76 m tall, weighed 110 kg (240 lb), ran at up to 6.4 km/h (4 mph), carried a payload of 150 kg (340 lb) and could climb a 35-degree incline. Power came from a 15 hp single-cylinder two-stroke engine driving a hydraulic pump that fed 16 cylinders, four per leg. Around 50 sensors, a laser gyroscope and stereo vision fed a ruggedized PC/104 computer that kept it balanced over mud, snow and ice. BigDog set a legged-vehicle endurance record with a 12.8-mile hike in eight hours. The project was shelved at the end of 2013 because the engine was too loud for combat use, but it led directly to the larger LS3 and to the quiet, electric Spot that Boston Dynamics released in 2020.',
@@ -3058,8 +3066,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2010,
     type: 'educational',
     status: 'retired',
-    oneLiner: 'The US$400,000 two-armed research robot that gave the world ROS and taught a generation of labs to fold towels.',
-    hookLine: 'The software running most research robots today was written so one expensive robot could fetch a beer.',
+    oneLiner: "The US$400,000 two-armed research robot that helped spread ROS, the software many robots use today.",
+    hookLine: "One expensive robot, lent to eleven labs for free, helped make ROS the common language of robot research.",
     statChips: [
       { icon: '📅', text: 'Shipped 2010' },
       { icon: '💵', text: 'US$400,000' },
@@ -3068,9 +3076,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'PR2 was a mobile robot with two seven-jointed arms and an omnidirectional base that Willow Garage gave to eleven labs in 2010 to make the Robot Operating System the shared language of robotics.',
     wowFactors: [
-      'Willow Garage gave away eleven PR2s, worth US$400,000 each, on two-year loans just to seed the ROS community.',
-      'It carried two 8-core servers with 24 GB of RAM each, a supercomputer by 2010 robot standards.',
-      'ROS, the software written for PR2, reached version 1.0 in January 2010 and is now the standard toolkit for research robots.',
+      "Willow Garage lent eleven PR2s, worth US$400,000 each, to research teams for two years.",
+      "It carried two 8-core servers with 24 GB of memory each.",
+      "ROS, the software it ran, reached version 1.0 in January 2010.",
     ],
     howItWorksSteps: [
       'Cameras, laser rangefinders and an inertial measurement unit on the head and base map the room.',
@@ -3079,7 +3087,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'An omnidirectional base lets the robot slide sideways to line up with a table or a door.',
       'Sixteen laptop batteries power the whole system for a few hours of experiments.',
     ],
-    popCulture: 'PR2 starred in the viral towel-folding and beer-fetching videos of 2010 and 2011 and in the Berkeley "robot learns to fold laundry" research that launched a thousand news stories.',
+    popCulture: "PR2 starred in videos of a robot folding towels and fetching a drink in 2010 and 2011.",
     teamBehind: 'Willow Garage was created in Menlo Park, California in late 2006 by Scott Hassan, an early Google engineer. It shut down in early 2014, but spun out Suitable Technologies, Unbounded Robotics, Industrial Perception (bought by Google in 2013) and the Open Source Robotics Foundation, now Open Robotics, which still stewards ROS.',
     description:
       'PR2, the Personal Robot 2, was built by Willow Garage of Menlo Park, California, a research lab founded by Scott Hassan in late 2006 to accelerate personal robotics. Ready for beta production in January 2010, PR2 had two 7-DOF arms with 1.8 kg payload grippers, an omnidirectional base, a 5-megapixel camera, laser rangefinders and an IMU, and two 8-core servers with 24 GB of RAM each, all powered by sixteen laptop batteries. In June 2010 Willow Garage lent PR2s to eleven research teams for two years, and from September 2010 sold them for US$400,000; by December 2010 Samsung, LAAS-CNRS in Toulouse, the University of Washington and George Washington University had bought units, and sixteen labs worldwide were using the robot. Its real legacy is software: the Robot Operating System, released at version 1.0 in January 2010, became the standard research toolkit. Willow Garage closed in early 2014, but ROS lives on under Open Robotics.',
@@ -3093,9 +3101,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Full ROS software stack',
     ],
     funFacts: [
-      'Each PR2 cost US$400,000, about the price of a house in 2010.',
-      'Sixteen laptop batteries powered the robot.',
-      'By December 2010 sixteen labs around the world were using a PR2.',
+      "Each PR2 cost US$400,000.",
+      "Sixteen laptop batteries powered the robot.",
+      "By December 2010 sixteen labs around the world were using a PR2.",
     ],
     imageAlt: 'Willow Garage PR2 research robot with two arms in a laboratory',
     metaTitle: 'PR2 by Willow Garage — Specs, History & How It Worked',
@@ -3124,7 +3132,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2012,
     type: 'cobot',
     status: 'retired',
-    oneLiner: 'The red two-armed cobot with a cartoon face that you programd by grabbing its wrists and showing it the job.',
+    oneLiner: 'The red two-armed cobot with a cartoon face that you programmed by grabbing its wrists and showing it the job.',
     hookLine: 'A factory robot you could teach by hand, that looked at you with cartoon eyes, and sold for the price of a car.',
     statChips: [
       { icon: '📅', text: 'Launched 2012' },
@@ -3134,9 +3142,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Baxter was a two-armed collaborative robot designed to work next to people on simple factory tasks, taught by physically guiding its arms rather than by writing code.',
     wowFactors: [
-      'At US$22,000 it cost a fraction of a conventional industrial arm and was meant for small factories that had never automated.',
-      'Its series-elastic actuators made it safe to bump into, but their springiness also hurt precision and became a reason the company failed.',
-      'Rethink raised about US$150 million and still shut down in October 2018 after a sale fell through at the last minute.',
+      "At US$22,000 it cost far less than a normal industrial arm and was meant for small factories.",
+      "Springs in its joints made it safer to bump into, but also less precise.",
+      "Rethink raised about US$150 million and still shut down in October 2018.",
     ],
     howItWorksSteps: [
       'A worker grabs a cuff on the arm, moves it to a pick point, and presses a button; Baxter records the position.',
@@ -3145,10 +3153,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'The screen face shows eyes that look where the arm is about to move, so people nearby know what it will do.',
       'The robot repeats the taught sequence, pausing if a person gets in the way.',
     ],
-    popCulture: 'Baxter\'s friendly screen face made it the poster robot for the "robots are coming to the factory" articles of 2012 to 2015, and its 2018 demise became a cautionary tale about hype in robotics.',
+    popCulture: "Baxter's screen face was used in many news stories about robots coming to factories between 2012 and 2015.",
     teamBehind: 'Rethink Robotics was founded in 2008 as Heartland Robotics by Rodney Brooks, co-founder of iRobot, with Ann Whitaker. It raised US$149.5 million, launched the one-armed Sawyer in 2015, closed on 3 October 2018, and sold its intellectual property to Germany\'s HAHN Group.',
     description:
-      'Baxter was a collaborative robot from Rethink Robotics of Boston, introduced in 2012 at a price of US$22,000, which IEEE Spectrum called ridiculously low for an industrial robot at the time. It had two arms with seven joints each, an animated face on a screen, and a bright red body, and it was programd by demonstration: a worker guided the arms through a task and Baxter remembered it. The idea, from founder Rodney Brooks, was to bring automation to small manufacturers that could not afford integrators or engineers. Its joints used series-elastic actuators, springs between motor and link, which made contact with people safe but cost precision and speed. A more accurate one-armed robot, Sawyer, followed in 2015. Despite raising US$149.5 million and finding a loyal following among university research labs, sales fell short, distributors switched to rival Universal Robots, and a planned acquisition collapsed. Rethink shut down on 3 October 2018, and HAHN Group bought its intellectual property.',
+      'Baxter was a collaborative robot from Rethink Robotics of Boston, introduced in 2012 at a price of US$22,000, which IEEE Spectrum called ridiculously low for an industrial robot at the time. It had two arms with seven joints each, an animated face on a screen, and a bright red body, and it was programmed by demonstration: a worker guided the arms through a task and Baxter remembered it. The idea, from founder Rodney Brooks, was to bring automation to small manufacturers that could not afford integrators or engineers. Its joints used series-elastic actuators, springs between motor and link, which made contact with people safe but cost precision and speed. A more accurate one-armed robot, Sawyer, followed in 2015. Despite raising US$149.5 million and finding a loyal following among university research labs, sales fell short, distributors switched to rival Universal Robots, and a planned acquisition collapsed. Rethink shut down on 3 October 2018, and HAHN Group bought its intellectual property. The name was relaunched in 2024 and closed a second time in 2025.',
     specs: { dof: 'Two 7-DOF arms' },
     capabilities: [
       'Teach-by-demonstration programming',
@@ -3159,9 +3167,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Research SDK (Baxter Research Robot)',
     ],
     funFacts: [
-      'Rethink had US$62 million in funding before Baxter even shipped.',
-      'The one-armed Sawyer, launched in 2015, survived Baxter and is still sold by HAHN Robotics.',
-      'Baxter\'s eyes on the screen looked toward where the arm was about to move.',
+      "The name Rethink Robotics came back in 2024 with new robots, and closed again in 2025.",
+      "A more accurate one-armed robot, Sawyer, followed in 2015.",
+      "Baxter's eyes on the screen looked toward where the arm was about to move.",
     ],
     imageAlt: 'Rethink Robotics Baxter red two-armed collaborative robot with a screen face',
     metaTitle: 'Baxter by Rethink Robotics — Specs, Price & History',
@@ -3176,8 +3184,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'IEEE Spectrum — Rethink Robotics, pioneer of collaborative robots, shuts down (4 Oct 2018)', url: 'https://spectrum.ieee.org/rethink-robotics-pioneer-of-collaborative-robots-shuts-down' },
       { name: 'The Robot Report — Rethink Robotics shutdown (13 Nov 2018)', url: 'https://www.therobotreport.com/rethink-robotics-shutdown/' },
+      { name: "The Robot Report: Rethink Robotics shuts down again (Sep 2025)", url: "https://www.therobotreport.com/rethink-robotics-shuts-down-again/" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'abb-yumi',
@@ -3211,10 +3220,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'On an unexpected impact the robot stops within milliseconds; ABB\'s SafeMove Collaborative software supervises speed and position.',
       'Operators program it by teaching rather than coding, moving the arms and recording positions.',
     ],
-    popCulture: 'YuMi conducted the Lucca Philharmonic Orchestra with Andrea Bocelli in 2017 and is the robot in most "cobots in electronics" trade-show footage; it was first shown as a concept called Frida.',
-    teamBehind: 'ABB Robotics, headquartered in Zurich, Switzerland, one of the world\'s four largest industrial robot makers. ABB announced YuMi in September 2014 and launched it commercially at the Hannover Messe on 15 April 2015; the concept had been shown as Frida in 2013.',
+    popCulture: "YuMi conducted an orchestra with the tenor Andrea Bocelli in Pisa in 2017. An earlier version was shown as a concept called Frida.",
+    teamBehind: "ABB Robotics of Zurich, Switzerland, one of the world's largest makers of industrial robots. ABB announced YuMi in September 2014 and launched it at the Hannover Messe on 15 April 2015. In October 2025 SoftBank agreed to buy ABB's robotics business.",
     description:
-      'YuMi, whose name means "you and me", is ABB\'s dual-arm collaborative robot, model IRB 14000. ABB announced it in September 2014 and launched it at the Hannover Messe trade fair on 15 April 2015, after showing a concept called Frida in 2013. It was built for small-parts assembly in consumer electronics, toys and watches, where parts are tiny and people and robots need to share a bench. Each of the two arms has seven axes, a payload of 0.5 kg and a reach of 559 mm, with pose repeatability of 0.02 mm and a top tool speed of 1.5 m/s; the whole robot weighs 38 kg and sits on a base of 399 by 496 mm. Safety comes from the structure: a magnesium skeleton under floating plastic covers and soft padding, no pinch points, and the ability to pause within milliseconds of an unexpected impact, with SafeMove Collaborative software included. YuMi is taught rather than coded. Trade press put its price at around US$40,000 at launch.',
+      'YuMi, whose name means "you and me", is ABB\'s dual-arm collaborative robot, model IRB 14000. ABB announced it in September 2014 and launched it at the Hannover Messe trade fair on 15 April 2015, after showing an earlier concept called Frida. It was built for small-parts assembly in consumer electronics, toys and watches, where parts are tiny and people and robots need to share a bench. Each of the two arms has seven axes, a payload of 0.5 kg and a reach of 559 mm, with pose repeatability of 0.02 mm and a top tool speed of 1.5 m/s; the whole robot weighs 38 kg and sits on a base of 399 by 496 mm. Safety comes from the structure: a magnesium skeleton under floating plastic covers and soft padding, no pinch points, and the ability to pause within milliseconds of an unexpected impact, with SafeMove Collaborative software included. YuMi is taught rather than coded. Trade press put its price at around US$40,000 at launch.',
     specs: { weight: '38 kg', speed: '1.5 m/s TCP', payload: '0.5 kg per arm', reach: '559 mm', dof: '7 axes per arm (14 total)' },
     capabilities: [
       'Small-parts assembly',
@@ -3225,9 +3234,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Integrated vision options',
     ],
     funFacts: [
-      'YuMi\'s 0.02 mm repeatability is about a quarter of the width of a human hair.',
-      'The robot was called Frida when ABB first showed the concept in 2013.',
-      'In 2017 a YuMi conducted an orchestra accompanying tenor Andrea Bocelli in Pisa.',
+      "The name means \"you and me\".",
+      "Before launch the concept was called Frida.",
+      "In 2017 a YuMi conducted an orchestra in Pisa.",
     ],
     imageAlt: 'ABB YuMi dual-arm collaborative robot assembling small electronic parts',
     metaTitle: 'YuMi by ABB — Specs, Price & How It Works',
@@ -3242,8 +3251,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'ABB — IRB 14000 YuMi dual-arm datasheet (PDF, 2021)', url: 'https://library.e.abb.com/public/ac2e1166cbf04ed192493bad15b6bca3/IRB%2014000_YuMi_DualArm-datasheet_digital_20210331.pdf' },
       { name: 'Robotiq blog — Is ABB YuMi the next generation of collaborative robot? (15 Apr 2015)', url: 'https://blog.robotiq.com/does-abb-yumi-is-the-next-generation-of-collaborative-robot' },
+      { name: "TechCrunch: SoftBank to buy ABB's robotics unit (Oct 2025)", url: "https://techcrunch.com/2025/10/08/softbank-bulks-up-its-robotics-portfolio-with-abb-groups-robotics-unit" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'kuka-lbr-iiwa',
@@ -3256,8 +3266,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2013,
     type: 'cobot',
     status: 'active',
-    oneLiner: 'The first mass-produced robot arm with a torque sensor in every joint, so it can feel what it touches.',
-    hookLine: 'Most robot arms are blind to touch. This one notices a fingertip\'s worth of resistance and stops.',
+    oneLiner: "A light robot arm with a torque sensor in every joint, so it can feel what it touches.",
+    hookLine: "Most robot arms cannot feel. This one notices when something pushes back, and stops.",
     statChips: [
       { icon: '📅', text: 'Launched 2013' },
       { icon: '🦾', text: '7 axes' },
@@ -3266,9 +3276,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'The LBR iiwa is a lightweight seven-axis industrial arm with joint torque sensing that lets it work in direct contact with people and parts, feeling its way into fits that rigid robots would jam.',
     wowFactors: [
-      'KUKA calls it the world\'s first series-produced sensitive lightweight robot, with torque sensors in all seven axes.',
-      'Because it feels force, it can press a peg into a hole by searching for the fit the way a human hand does.',
-      'It mounts on the floor, wall or ceiling and can be carried by two people, unlike most industrial arms.',
+      "KUKA calls it the first lightweight robot of its kind made in series, with torque sensors in all seven axes.",
+      "Because it feels force, it can fit a peg into a hole by searching gently, the way a hand does.",
+      "It can be mounted on a floor, a wall or a ceiling.",
     ],
     howItWorksSteps: [
       'A torque sensor in each of the seven joints measures how hard the arm is pushing or being pushed.',
@@ -3277,7 +3287,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'The seventh axis adds redundancy, so the elbow can swing out of the way while the hand stays still.',
       'If a collision exceeds a set threshold, the arm stops within a fraction of a second.',
     ],
-    popCulture: 'The LBR iiwa is the arm in countless lab videos and in KUKA\'s "robot vs table tennis champion" marketing; it is also a common base for medical and research robots because of its sensitivity.',
+    popCulture: "The LBR iiwa is a favourite in research labs and medical projects, because it can feel force in every joint.",
     teamBehind: 'KUKA of Augsburg, Germany, one of the big four industrial robot makers, building on years of lightweight-robot research with the German Aerospace Center (DLR). LBR stands for Leichtbauroboter, German for lightweight robot, and iiwa for intelligent industrial work assistant.',
     description:
       'The KUKA LBR iiwa is a seven-axis lightweight robot arm first launched in 2013 and described by KUKA as the world\'s first series-produced sensitive lightweight robot. LBR stands for Leichtbauroboter, German for lightweight robot, and iiwa for intelligent industrial work assistant. It comes in two sizes: the LBR iiwa 7 R800 with a 7 kg payload and 800 mm reach, and the LBR iiwa 14 R820 with 14 kg and 820 mm. Both have joint torque sensors in all seven axes, repeatability of ±0.1 mm, IP54 protection and can be mounted on the floor, wall or ceiling, with cleanroom variants available. The torque sensing is the point: the arm can detect contact, yield like a spring, and perform compliant assembly tasks such as fitting parts together by feel, while stopping safely if it bumps a person. That has made it a favorite not only on production lines but in research labs and medical systems. Trade press puts single-unit prices around US$68,000.',
@@ -3291,9 +3301,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Cleanroom variants',
     ],
     funFacts: [
-      'The seventh axis lets the elbow move while the hand stays put, like a human arm.',
-      'KUKA says the iiwa was the first sensitive lightweight robot made in series production.',
-      'The name is half German, half English: Leichtbauroboter plus intelligent industrial work assistant.',
+      "The seventh axis lets the elbow move while the hand stays put, like a human arm.",
+      "The name is half German, half English.",
+      "KUKA now also sells a newer and simpler cobot, the LBR iisy.",
     ],
     imageAlt: 'KUKA LBR iiwa seven-axis lightweight robot arm in orange and white',
     metaTitle: 'KUKA LBR iiwa — Specs, Price & How It Works',
@@ -3308,8 +3318,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'KUKA — LBR iiwa product page and specifications', url: 'https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa' },
       { name: 'Standard Bots — KUKA iiwa overview (launch year, repeatability, pricing)', url: 'https://standardbots.com/blog/iiwa' },
+      { name: "KUKA: LBR iisy launch (Jul 2026)", url: "https://www.kuka.com/lbr-iisy-iiqkaos2-launch" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'franka-research-3',
@@ -3322,8 +3333,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2017,
     type: 'cobot',
     status: 'active',
-    oneLiner: 'The sensitive, affordable seven-axis arm that became the default hardware in robot-learning papers worldwide.',
-    hookLine: 'Open a robot-learning paper from the last five years and there is a good chance this white arm is in Figure 1.',
+    oneLiner: "The sensitive seven-axis arm found in robot-learning labs around the world.",
+    hookLine: "Open a recent paper on robot learning and you may well see this white arm in the first picture.",
     statChips: [
       { icon: '📅', text: 'Announced 2016' },
       { icon: '🦾', text: '7 axes, 3 kg payload' },
@@ -3343,10 +3354,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Researchers connect over Ethernet through the Franka Control Interface and send torque, velocity or position commands from their own software.',
       'A two-finger gripper, cameras and learning code sit on top; the arm itself weighs about 18.3 kg.',
     ],
-    popCulture: 'The white Panda arm is the standard platform of the imitation-learning and reinforcement-learning boom, appearing in demos from Google, Stanford, Berkeley and dozens of other labs; IEEE Robotics and Automation Magazine surveyed its role in 2024.',
-    teamBehind: 'Franka Emika (now Franka Robotics) was founded in Munich by Sami Haddadin, a researcher mentored by Gerd Hirzinger of the German Aerospace Center (DLR), with KUKA among early investors. The team won Germany\'s Deutscher Zukunftspreis in 2017.',
+    popCulture: "The white arm appears in many robot-learning papers and demos. Franka counts nearly 1,720 research papers using its FR3 in 2025 alone.",
+    teamBehind: "Franka Emika was founded in Munich by Sami Haddadin and colleagues and won the Deutscher Zukunftspreis in 2017. It ran into insolvency in 2023, was bought by Agile Robots in November 2023, and is now called Franka Robotics.",
     description:
-      'Franka Research 3 is the current version of the arm that Franka Emika of Munich announced in late 2016 and shipped in 2017 as Panda. Founder Sami Haddadin, mentored by DLR\'s Gerd Hirzinger, set out to make a sensitive, torque-controlled arm cheap enough for every lab, opening pre-orders at €9,900 (about US$10,500). The arm has seven axes, a 3 kg rated payload, 855 mm reach, repeatability within ±0.1 mm and weighs about 18.3 kg, with a 7 kg control unit. Link-side torque sensors on every joint give it a guiding sensitivity of about 2.5 N and let users dial stiffness from 10 to 3,000 N/m. Its defining feature is the Franka Control Interface, a 1 kHz Ethernet link that lets external code command the arm directly, alongside ROS support, Modbus/TCP and OPC UA. That openness made the Panda the de facto hardware of modern robot-learning research. In early production the robot built about 80 percent of itself.',
+      'Franka Research 3 is the current version of the arm that Franka Emika of Munich announced in late 2016 and shipped in 2017 as Panda. Founder Sami Haddadin, mentored by DLR\'s Gerd Hirzinger, set out to make a sensitive, torque-controlled arm cheap enough for every lab, opening pre-orders at €9,900 (about US$10,500). The arm has seven axes, a 3 kg rated payload, 855 mm reach, repeatability within ±0.1 mm and weighs about 18.3 kg, with a 7 kg control unit. Link-side torque sensors on every joint give it a guiding sensitivity of about 2.5 N and let users dial stiffness from 10 to 3,000 N/m. Its defining feature is the Franka Control Interface, a 1 kHz Ethernet link that lets external code command the arm directly, alongside ROS support, Modbus/TCP and OPC UA. That openness made it very common in robot-learning research. Agile Robots bought the company in 2023, and the 1,000th FR3 was built in February 2025.',
     specs: { weight: 'About 18.3 kg (arm)', speed: 'Up to 2 m/s at the tool', payload: '3 kg', reach: '855 mm', dof: '7 axes' },
     capabilities: [
       'Torque control at 1 kHz',
@@ -3357,9 +3368,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Research gripper and tool options',
     ],
     funFacts: [
-      'Joints 1 to 4 can apply ±87 N·m; the wrist joints ±12 N·m.',
-      'Franka arms assembled about 80 percent of the early production units themselves.',
-      'The control unit draws only about 80 W, less than many desktop computers.',
+      "In early production the arms did about 80 percent of the work of building new ones.",
+      "The 1,000th Franka Research 3 was built in February 2025.",
+      "The control unit draws only about 80 W.",
     ],
     imageAlt: 'Franka Research 3 white seven-axis robot arm on a lab bench',
     metaTitle: 'Franka Research 3 — Specs, Price & How It Works',
@@ -3374,8 +3385,10 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Franka Robotics — Franka Research 3 datasheet (PDF)', url: 'https://franka.de/hubfs/Datasheet_FrankaResearch3_R02212_2.4.pdf?hsLang=en' },
       { name: 'IEEE Spectrum — Franka: a robot arm that\'s safe, low cost, and can replicate itself (29 Dec 2016)', url: 'https://spectrum.ieee.org/franka-a-robot-arm-thats-safe-low-cost-and-can-replicate-itself' },
+      { name: "Franka Robotics: 1,000th FR3 (Feb 2025)", url: "https://franka.de/news/franka-robotics-celebrates-production-of-1000th-fr3-robot" },
+      { name: "The Robot Report: Agile Robots acquires Franka Emika (2023)", url: "https://www.therobotreport.com/agile-robots-acquires-franka-emika/" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'fanuc-m-2000ia',
@@ -3398,9 +3411,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'The FANUC M-2000iA/2300 is a six-axis industrial robot that lifts 2,300 kg, enough to carry a finished car body or a truck chassis around a factory.',
     wowFactors: [
-      'Its 2,300 kg payload lets it lift and hold an entire car from the side.',
-      'It weighs 11,000 kg, about the mass of two adult elephants, and reaches 3.73 m.',
-      'FANUC calls its wrist the strongest in the world.',
+      "Its 2,300 kg payload lets it lift and hold an entire car.",
+      "It weighs 11,000 kg and reaches 3.73 m.",
+      "FANUC described its wrist as the strongest in the world.",
     ],
     howItWorksSteps: [
       'A FANUC R-30iB Plus controller plans a path for six servo-driven axes.',
@@ -3409,8 +3422,8 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Joint speeds are slow by robot standards, 14 to 40 degrees per second, because the loads are enormous.',
       'Encoders on every axis feed back position so the robot repeats a placement within ±0.3 mm.',
     ],
-    popCulture: 'The M-2000iA is the robot in viral clips of a yellow arm lifting whole cars at trade shows, and the usual answer to "what is the strongest robot arm?"',
-    teamBehind: 'FANUC Corporation of Oshino, Yamanashi, Japan, the world\'s largest maker of industrial robots and CNC controls, known for painting every robot FANUC yellow.',
+    popCulture: "The M-2000iA is the yellow arm in videos of a robot lifting a whole car at a trade show.",
+    teamBehind: "FANUC Corporation of Oshino, Yamanashi, Japan, one of the world's largest makers of industrial robots and machine controls, known for its yellow robots.",
     description:
       'The FANUC M-2000iA/2300 is the heaviest-lifting model in FANUC\'s M-2000 series, a line introduced at IMTS 2008 with 900 kg and 1,200 kg models that FANUC billed as the world\'s largest and strongest six-axis robot. It is a six-axis, floor-mounted articulated arm with a maximum payload of 2,300 kg and a horizontal reach of 3,734 mm, and the robot itself weighs 11,000 kg. FANUC says it will easily lift and position an entire car, or load bulky castings onto machine fixtures, and the company describes its wrist as the strongest in the world, with moments of 29,400 N·m on the J4 and J5 axes and 8,820 N·m on J6. Repeatability is ±0.3 mm per the datasheet. Because of the loads, axis speeds are modest, from 14 to 40 degrees per second. The wrist and J3 arm are sealed to IP67 and the body to IP54 or optionally IP56. It runs on FANUC\'s R-30iB Plus controller. Typical jobs are moving car bodies between assembly stations, handling truck frames and loading heavy castings.',
     specs: { weight: '11,000 kg', payload: '2,300 kg', reach: '3,734 mm', dof: '6 axes' },
@@ -3423,9 +3436,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Integration with FANUC vision and controllers',
     ],
     funFacts: [
-      'The wrist can resist a bending moment of 29,400 N·m on two of its axes.',
-      'Its fastest axis turns at only 40 degrees per second; its slowest at 14.',
-      'Every FANUC robot is painted the same yellow, a company tradition.',
+      "The wrist can resist a bending moment of 29,400 N·m on two of its axes.",
+      "Its fastest axis turns at only 40 degrees per second. Its slowest turns at 14.",
+      "The robot weighs 11 tonnes, nearly five times what it can lift.",
     ],
     imageAlt: 'FANUC M-2000iA yellow heavy-payload industrial robot lifting a car body',
     metaTitle: 'FANUC M-2000iA — Specs, Price & How It Works',
@@ -3476,7 +3489,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'An onboard Intel i7 runs Ubuntu and YARP middleware, with an interface to ROS, coordinating 53 actuated joints.',
       'Researchers write learning algorithms in C++ or Python that control the robot through YARP over Gigabit Ethernet.',
     ],
-    popCulture: 'iCub\'s wide-eyed face is a fixture of European robotics documentaries and the EU research scene, and it has appeared at exhibitions from Genoa to Tokyo.',
+    popCulture: "With its wide eyes, iCub is often shown in films and news about European robotics.",
     teamBehind: 'Designed by the RobotCub Consortium of European universities and built by the Istituto Italiano di Tecnologia (IIT) in Genoa, Italy, with funding from the European Union. Around thirty iCubs are in labs, mostly in Europe, with one in the United States.',
     description:
       'iCub is an open-source humanoid robot built by the Istituto Italiano di Tecnologia in Genoa, Italy, from a design by the EU-funded RobotCub Consortium. It is sized like a three-and-a-half-year-old child, about 105 cm tall and 30 kg (33 kg with its battery backpack), because its purpose is to study embodied cognition: how a body shapes the way a mind learns. The latest version has 53 actuated degrees of freedom, including 7 per arm, 9 per hand, 6 per leg and 3 each in the eyes, head and chest. Sensors include two cameras, stereo microphones, an IMU, eight force/torque sensors and a tactile skin with more than 3,000 capacitive taxels. An Intel i7 runs Ubuntu and the YARP middleware, with an interface to ROS, and the full source down to the microcontrollers is on GitHub. About thirty iCubs have been built for labs, most in Europe, at roughly €250,000 each. It remains the reference platform for research on robot learning in a child-like body.',
@@ -3542,7 +3555,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'For a backflip, a pre-planned trajectory launches the body and the legs tuck mid-air before landing.',
       'If it is knocked over, a righting routine folds the legs and rolls the body back onto its feet.',
     ],
-    popCulture: 'The March 2019 backflip video went viral, followed by clips of a soccer-playing pack of Mini Cheetahs on the MIT campus; the open design inspired many of today\'s low-cost quadrupeds.',
+    popCulture: "The backflip video from March 2019 went viral. Later clips showed a group of Mini Cheetahs playing on the MIT campus.",
     teamBehind: 'Built in the Biomimetic Robotics Laboratory at MIT under professor Sangbae Kim, with graduate students Benjamin Katz and Jared Di Carlo leading the design and control work. The design was presented at ICRA 2019.',
     description:
       'Mini Cheetah is a compact research quadruped developed in MIT\'s Biomimetic Robotics Laboratory and revealed in March 2019. It weighs about 20 lb (9 kg), the frame of a large house cat or small dog, and trots untethered at up to 2.45 m/s using a model-predictive controller. Its headline trick was a standing backflip, which MIT said made it the first four-legged robot to do one. The design priority was robustness and low cost: each leg uses three identical electric motors built from off-the-shelf parts that can be swapped quickly, so students could crash it, kick it and fix it the same afternoon. The robot keeps its balance when shoved and rights itself when knocked over. Professor Sangbae Kim and students Benjamin Katz and Jared Di Carlo presented the platform at ICRA 2019 and planned to lend units to other labs. The actuator design and the open controller shaped a wave of inexpensive research quadrupeds in the years that followed.',
@@ -3556,9 +3569,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Model-predictive locomotion control',
     ],
     funFacts: [
-      'The backflip was executed from a standing start on flat ground.',
-      'Its motors are low-cost and identical, so a broken leg can be rebuilt from spares.',
-      'At 9 kg it weighs about the same as a small bag of cement.',
+      "The backflip starts from standing still on flat ground.",
+      "Its motors are all the same, so a broken leg can be rebuilt from spares.",
+      "It can get back on its feet by itself after a fall.",
     ],
     imageAlt: 'MIT Mini Cheetah small quadruped robot mid-backflip',
     metaTitle: 'MIT Mini Cheetah — Specs, Backflip & How It Works',
@@ -3655,7 +3668,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'consumer',
     status: 'active',
     oneLiner: 'The palm-sized forklift robot with a Pixar-animated face that sold about two million units.',
-    hookLine: 'A toy the size of a mouse lost a game, sulked, flipped its cube in protest, and a whole generation fell for it.',
+    hookLine: "A toy the size of a mouse lost a game, sulked, and flipped its cube in protest.",
     statChips: [
       { icon: '📅', text: 'Released Oct 2016' },
       { icon: '💵', text: 'US$180' },
@@ -3664,9 +3677,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Cozmo is a tiny tracked robot with a forklift arm and an OLED face that recognizes you, plays games with light-up cubes and expresses emotions designed by a former Pixar animator.',
     wowFactors: [
-      'Its personality animations were led by Carlos Baena, who previously worked at Pixar.',
-      'Digital Dream Labs says around 2 million Cozmos were sold, making it one of the best-selling robots ever.',
-      'Its maker Anki raised US$182.5 million, sold more than 1.5 million robots, and still went bankrupt in 2019.',
+      "Its animations were led by Carlos Baena, who used to work at Pixar.",
+      "Digital Dream Labs says around 2 million Cozmos were sold.",
+      "Its maker Anki raised US$182.5 million, sold more than 1.5 million robots, and still shut down in 2019.",
     ],
     howItWorksSteps: [
       'A camera in Cozmo\'s face detects and remembers people\'s faces; night vision was added in a 2016 update.',
@@ -3675,7 +3688,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'An OLED screen shows animated eyes, and a speaker plays the emotion engine\'s chirps and grumbles.',
       'Code Lab, released in June 2017, lets kids program all of it with Scratch-style blocks.',
     ],
-    popCulture: 'Cozmo was one of the most reviewed toys of 2016 and 2017, the star of countless unboxing videos, and the robot that journalists compared to Wall-E.',
+    popCulture: "Cozmo was widely reviewed in 2016 and 2017, and journalists often compared it to Wall-E.",
     teamBehind: 'Anki was founded in 2010 in San Francisco by Carnegie Mellon Robotics Institute graduates Boris Sofman, Mark Palatucci and Hanns Tappeiner, and came out of stealth at Apple\'s 2013 WWDC keynote. Anki shut down in 2019; Pittsburgh ed-tech firm Digital Dream Labs, led by CEO Jacob Hanchar, bought its assets in December 2019 and relaunched the robots.',
     description:
       'Cozmo is a small consumer robot released in the United States on 16 October 2016 by Anki of San Francisco at about US$180. It is a tracked robot with a forklift-style arm, a cube-shaped head with an OLED face and a camera that recognizes faces; it ships with sensor-equipped light-up cubes for games. What set it apart was character: its animations were led by Carlos Baena, a former Pixar animator, so Cozmo pouted when it lost and celebrated when it won. In June 2017 Anki released Cozmo Code Lab, a Scratch-based programming tool that made it a classroom favorite. Anki was founded in 2010 by three Carnegie Mellon roboticists, raised US$182.5 million and sold more than 1.5 million robots by late 2018, but a financing round collapsed and the company shut down in April 2019. Digital Dream Labs of Pittsburgh acquired the assets in December 2019, saying about 2 million Cozmos had been sold, and relaunched the robot in 2021.',
@@ -3689,9 +3702,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Python SDK for education',
     ],
     funFacts: [
-      'Anki came out of stealth on stage at Apple\'s WWDC in 2013.',
-      'Cozmo\'s brain was mostly in your phone; the robot itself was a remote body.',
-      'The 2017 Code Lab update added "if statements" so kids could write real logic.',
+      "Anki first showed its work on stage at an Apple event in 2013.",
+      "Cozmo's brain was mostly in your phone. The robot needs the app to work, so check that before buying a used one.",
+      "The 2017 Code Lab update let children program it with blocks.",
     ],
     imageAlt: 'Anki Cozmo small tracked toy robot with lift arm and OLED face next to a light-up cube',
     metaTitle: 'Cozmo by Anki — Specs, Price & How It Works',
@@ -3742,7 +3755,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Tracks and a lift arm let it roam, nudge its cube and gesture.',
       'When its battery runs low it drives itself back to the charging dock.',
     ],
-    popCulture: 'Vector launched via Kickstarter in 2018, was pitched as "Alexa but cuter", and became a cult favorite kept alive by its fan community after Anki\'s closure.',
+    popCulture: "Vector was launched on Kickstarter in 2018. After Anki closed, its owners and fans helped keep it alive.",
     teamBehind: 'Anki of San Francisco, founded in 2010 by Carnegie Mellon Robotics Institute graduates Boris Sofman, Mark Palatucci and Hanns Tappeiner. After Anki\'s April 2019 shutdown, Digital Dream Labs of Pittsburgh, led by CEO Jacob Hanchar, acquired Vector and relaunched it with a subscription that now connects it to large language models.',
     description:
       'Vector is a small home robot released by Anki in October 2018 at about US$250. Where its predecessor Cozmo relied on a phone for its brain, Vector carries a Qualcomm quad-core APQ8009 processor and connects to Wi-Fi on its own, listening persistently for voice commands, recognizing faces by camera, answering questions such as the time or weather, and playing blackjack. Four infrared cliff sensors keep it from falling off desks, and it navigates back to its charger automatically. Anki, founded in 2010 by three Carnegie Mellon roboticists, had sold more than 1.5 million robots by late 2018 but shut down in April 2019 when a financing round fell through. Digital Dream Labs of Pittsburgh acquired the assets in December 2019, saying it was the only bidder willing to keep paying for the cloud servers Vector depends on, and that about 200,000 Vectors had been sold. The company later added a subscription that links Vector to ChatGPT or Claude for conversation.',
@@ -3756,9 +3769,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'LLM-connected conversation via subscription',
     ],
     funFacts: [
-      'Vector was the robot Digital Dream Labs promised to bring back "by Christmas" after buying Anki\'s assets.',
-      'It can play blackjack with you on its tiny screen.',
-      'Vector stores its data locally and uses the cloud only for updates and voice queries.',
+      "After buying it, Digital Dream Labs kept the servers running.",
+      "It can play blackjack with you on its tiny screen.",
+      "Voice commands need a server and a subscription, so check both before buying one.",
     ],
     imageAlt: 'Anki Vector small black desk robot with lift arm and animated eyes',
     metaTitle: 'Vector by Anki — Specs, Price & How It Works',
@@ -3788,7 +3801,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2024,
     type: 'consumer',
     status: 'active',
-    oneLiner: 'The flagship robot vacuum that maps with LiDAR, dodges 73 kinds of clutter and washes its own mop in hot water.',
+    oneLiner: "The 2024 top-model robot vacuum that maps with LiDAR, avoids 73 kinds of objects and washes its own mop in hot water.",
     hookLine: 'The vacuum finished the floor, drove home, emptied itself, washed its mop at 60 °C and dried it. You were at work.',
     statChips: [
       { icon: '📅', text: 'Launched 2024' },
@@ -3809,10 +3822,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'On carpet the mop lifts 2 cm; near edges the FlexiArm brush and side mop extend out of the body.',
       'Back at the dock, dust is emptied, pads are washed and dried, water and detergent are topped up, and the battery recharges.',
     ],
-    popCulture: 'The S8 MaxV Ultra was the 2024 benchmark unit in robot-vacuum reviews from TechRadar to Nextpit, usually cited as the point where robot vacuums became genuinely hands-off.',
+    popCulture: "The S8 MaxV Ultra was widely reviewed in 2024 as an example of how much a robot vacuum can do without help. Newer models have followed.",
     teamBehind: 'Roborock, a robot vacuum maker headquartered in Beijing, China, which rose to prominence building vacuums for Xiaomi before selling under its own brand worldwide.',
     description:
-      'The Roborock S8 MaxV Ultra is a flagship robot vacuum and mop launched in 2024 at a list price of US$1,799.99 (about €1,499 in Europe). It is 35 cm across and 10.3 cm tall, navigates with a LiDAR puck plus an RGB camera, 3D light sensors and a headlight, and recognizes 73 object types to avoid. Suction is 10,000 Pa, up from 6,000 Pa on the previous S8 Pro Ultra. Mopping uses two vibrating plates at 4,000 vibrations per minute that lift 2 cm over carpet, plus a spinning side mop that reaches within 1.68 mm of edges; an extending FlexiArm side brush cleans corners. The dock empties dust into a 2.5 L bag, washes pads with water up to 60 °C, dries them with hot air, dispenses detergent from a 580 ml tank and offers off-peak charging; a plumbed version connects to household water. Runtime is up to three hours. A "Hello Rocky" voice assistant works without a phone, though reviewers found it unreliable.',
+      'The Roborock S8 MaxV Ultra was the top robot vacuum and mop from Roborock when it launched in 2024 at a list price of US$1,799.99 (about €1,499 in Europe). It is 35 cm across and 10.3 cm tall, navigates with a LiDAR puck plus an RGB camera, 3D light sensors and a headlight, and recognizes 73 object types to avoid. Suction is 10,000 Pa, up from 6,000 Pa on the previous S8 Pro Ultra. Mopping uses two vibrating plates at 4,000 vibrations per minute that lift 2 cm over carpet, plus a spinning side mop that reaches within 1.68 mm of edges; an extending FlexiArm side brush cleans corners. The dock empties dust into a 2.5 L bag, washes pads with water up to 60 °C, dries them with hot air, dispenses detergent from a 580 ml tank and offers off-peak charging; a plumbed version connects to household water. Runtime is up to three hours. A "Hello Rocky" voice assistant works without a phone, though reviewers found it unreliable.',
     specs: { height: '10.3 cm (35 cm diameter)', battery: 'Up to 3 h' },
     capabilities: [
       'LiDAR mapping and multi-floor maps',
@@ -3823,9 +3836,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Offline voice control',
     ],
     funFacts: [
-      'The dock heats mop-washing water to 60 °C, hot enough to dissolve grease.',
-      'Its side mop reaches to within 1.68 mm of a wall, thinner than a credit card.',
-      'The S8 MaxV Ultra has roughly 67 percent more suction than the S8 Pro Ultra it replaced.',
+      "The dock washes the mop with water of up to 60 °C.",
+      "Its side mop reaches to within 1.68 mm of a wall.",
+      "It has about 67 percent more suction than the S8 Pro Ultra it replaced.",
     ],
     imageAlt: 'Roborock S8 MaxV Ultra robot vacuum docked at its self-cleaning station',
     metaTitle: 'Roborock S8 MaxV Ultra — Specs, Price & How It Works',
@@ -3864,9 +3877,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'Automower is a family of robotic lawn mowers that trim a little grass every day in a random pattern inside a buried boundary wire, or on newer models a satellite-defined virtual boundary, returning to a dock to charge.',
     wowFactors: [
-      'Husqvarna\'s 1995 Solar Mower was the world\'s first fully robotic lawn mower, and ran on sunlight alone.',
-      'The top-end 450X covers about 5,000 m², the size of a small football pitch, and handles slopes up to 70 percent.',
-      'Since 2019 the EPOS system uses satellite positioning to replace the boundary wire with virtual fences accurate to a few centimeters.',
+      "Husqvarna calls its 1995 Solar Mower the world's first fully robotic lawn mower. It ran on sunlight.",
+      "The large 450X covers about 5,000 m² and handles slopes of up to 70 percent.",
+      "Since 2019 some models use satellites instead of a buried wire.",
     ],
     howItWorksSteps: [
       'A low-voltage boundary wire buried around the lawn carries a signal that tells the mower where the edge is.',
@@ -3875,7 +3888,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'When the battery runs low it follows guide wires and radio signals back to the charging station, then resumes.',
       'On EPOS models a satellite receiver with a reference station defines the boundary virtually, with no wire at all.',
     ],
-    popCulture: 'Automowers are a familiar sight in European gardens, star in viral "robot mower vs hedgehog" debates, and Husqvarna found a 1995 unit still mowing after 30 years.',
+    popCulture: "Automowers are a common sight in European gardens. Many people run them only by day, because hedgehogs come out at night and can be hurt.",
     teamBehind: 'Husqvarna Group of Sweden, a maker of outdoor power equipment since 1689 that moved into robotics with the 1995 Solar Mower and has since built the largest robotic-mower installed base in the world.',
     description:
       'Husqvarna Automower is the longest-running line of robotic lawn mowers. The Swedish company launched the world\'s first fully robotic mower, the Solar Mower, in 1995, powered entirely by sunlight; battery-powered Automowers followed and sales grew steadily, reaching 100,000 units in August 2009 and one million in April 2017. The classic design uses a buried boundary wire to mark the lawn edge, mows in a random pattern with a cutting height of 20 to 60 mm, handles passages as narrow as 60 cm and slopes of up to 70 percent, and returns to its dock to recharge, covering the whole lawn within 24 hours. The top-end Automower 450X manages about 5,000 m². Blades stop if the mower is lifted and a PIN alarm protects against theft. In 2019 Husqvarna introduced EPOS, a satellite positioning system that replaces the wire with virtual boundaries, used by the CEORA professional mower for areas over 50,000 m² and, from 2025, the wire-free NERA for private gardens.',
@@ -3921,7 +3934,7 @@ const ROBOTS_UNSORTED: Robot[] = [
     type: 'service',
     status: 'active',
     oneLiner: 'The five-foot, 300 lb security robot that patrols car parks and malls, reads license plates, and rents by the hour.',
-    hookLine: 'A white cone the height of a person glides across the car park at night, filming everything, for less than a guard\'s wage.',
+    hookLine: "A white robot as tall as a person rolls across the car park at night, watching and recording.",
     statChips: [
       { icon: '📅', text: 'Unveiled 2014' },
       { icon: '📏', text: '5 ft, 300 lb' },
@@ -3930,9 +3943,9 @@ const ROBOTS_UNSORTED: Robot[] = [
     ],
     inOneSentence: 'K5 is an autonomous outdoor security robot that patrols set routes with 360-degree cameras, thermal imaging, license plate recognition and two-way audio, rented as a service rather than sold.',
     wowFactors: [
-      'Knightscope launched it at US$6.25 per hour, including maintenance and the monitoring software.',
-      'It patrols for 45 to 50 minutes, then rolls onto its charging pad for about 5 minutes and goes back out.',
-      'Knightscope says its robots have logged more than 4.4 million autonomous hours for 434 clients in 42 US states.',
+      "Knightscope launched it at US$6.25 per hour, including upkeep and the monitoring software.",
+      "It patrols for 45 to 50 minutes, then charges for about 5 minutes and goes out again.",
+      "Knightscope says its robots have logged more than 4.4 million hours on their own.",
     ],
     howItWorksSteps: [
       'GPS and LiDAR localize the robot on a map of the site and keep it on custom patrol paths.',
@@ -3941,8 +3954,8 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Alerts and video stream to a security operations center, where humans decide how to respond.',
       'Two-way audio lets an operator talk through the robot, and broadcast messages can play on a schedule.',
     ],
-    popCulture: 'K5 is the robot that tipped into a Washington, D.C. fountain in 2017 and the one the NYPD trialed in a subway station in 2023; it is often compared to a Dalek or R2-D2.',
-    teamBehind: 'Knightscope of Silicon Valley, co-founded by Stacy Stephens, now a public company that has spent, in its own words, 13 years building the foundation for autonomous security robots.',
+    popCulture: "K5 is the robot that fell into a fountain in Washington, D.C. in 2017, and the one the New York police tried in a subway station in 2023.",
+    teamBehind: "Knightscope of Silicon Valley, now a public company. It has since shown a newer robot, the K7.",
     description:
       'The Knightscope K5 is an autonomous security robot designed to patrol outdoor spaces such as parking lots, corporate campuses and shopping centers. When it was unveiled in November 2014 it stood about 5 ft tall, weighed around 300 lb, and was offered only in the Silicon Valley area at US$6.25 per hour per machine, a price that included operations, maintenance, the operations center software and the charging pad, with a minimum of two robots per site and deployments starting in 2015. It patrols for 45 to 50 minutes, then returns to its pad for a 5-minute charge. Sensors include 360-degree high-definition cameras with thermal imaging, license plate recognition, RFID badge reading, microphones for audio recording, and GPS and LiDAR for navigation. Knightscope describes the K5 as an operation you commission rather than a product you buy. The company reports 434 clients across 42 US states and more than 4.4 million autonomous hours across its fleet.',
     specs: { height: 'About 5 ft (1.5 m)', weight: 'About 300 lb (136 kg)', speed: 'Pedestrian speed', battery: '45 to 50 min patrols, 5 min top-up charges' },
@@ -3955,9 +3968,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Integration with security operations centers',
     ],
     funFacts: [
-      'The launch price of US$6.25 an hour was below the US minimum wage in most states.',
-      'A minimum order of two robots was required at launch.',
-      'Knightscope counts its fleet\'s experience in autonomous hours, now past 4.4 million.',
+      "You rent a K5 instead of buying it.",
+      "At launch you had to order at least two.",
+      "In 2017 one rolled down some steps into an office fountain.",
     ],
     imageAlt: 'Knightscope K5 white cone-shaped security robot patrolling a parking lot',
     metaTitle: 'Knightscope K5 — Specs, Price & How It Works',
@@ -3989,10 +4002,10 @@ const ROBOTS_UNSORTED: Robot[] = [
     oneLiner: 'The wearable robot that let a paralyzed woman finish the London Marathon and became the first exoskeleton cleared for home use.',
     hookLine: 'Someone who has not stood in years leans forward, a tilt sensor notices, and motorized legs take the first step.',
     statChips: [
-      { icon: '📅', text: 'FDA home use 2014' },
-      { icon: '⚖️', text: '23.3 kg system' },
-      { icon: '🏃', text: 'London Marathon 2012' },
-      { icon: '💵', text: 'About US$70,000 to 85,000' },
+      { icon: "📅", text: "FDA home use 2014" },
+      { icon: "⚖️", text: "About 23 kg" },
+      { icon: "🏃", text: "London Marathon 2012" },
+      { icon: "🆕", text: "ReWalk 7 in 2025" },
     ],
     inOneSentence: 'ReWalk is a motorized exoskeleton strapped to the legs and torso that lets people with spinal cord injuries stand, walk and sit, triggered by shifting their body weight.',
     wowFactors: [
@@ -4007,10 +4020,10 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Motors at the hips and knees swing each leg through a natural gait while the crutches provide support.',
       'A backpack computer and battery drive the motors; the whole system weighs about 23 kg.',
     ],
-    popCulture: 'ReWalk\'s London Marathon finish in 2012 made global headlines, and the device has featured in news coverage every time an insurer or Medicare agreed to pay for an exoskeleton.',
-    teamBehind: 'Invented by Israeli engineer Amit Goffer, himself paralyzed since 1997, and developed in Yokneam, Israel by Argo Medical Technologies, later ReWalk Robotics and now Lifeward Ltd., with US offices in Marlborough, Massachusetts. Larry Jasinski has served as CEO.',
+    popCulture: "ReWalk made headlines when Claire Lomas finished the London Marathon in it in 2012.",
+    teamBehind: "Invented by the Israeli engineer Amit Goffer, himself paralyzed since 1997, and developed in Yokneam, Israel. The company was Argo Medical Technologies, then ReWalk Robotics, and is now Lifeward.",
     description:
-      'ReWalk is a powered exoskeleton for people paralyzed by spinal cord injury, invented by Amit Goffer, an Israeli engineer who was himself paralyzed in 1997. The device is a motorized leg brace with motors at the hips and knees, a tilt sensor and a backpack holding the computer and battery; the user steers it by leaning, with crutches for balance and a wrist remote to choose sitting, standing or walking. Clinical trials began at MossRehab in Philadelphia in 2009, a rehabilitation version was cleared in the US in 2011, and in June 2014 the ReWalk Personal System became the first wearable motorized exoskeleton cleared by the FDA for personal use at home, having been on sale in Europe since 2012. The total system weighs about 23.3 kg. In May 2012 Claire Lomas completed the London Marathon in a ReWalk over 17 days and later became the first person to take one home. Prices have been reported between about US$70,000 and US$85,000, and Medicare now covers the device in the US.',
+      'ReWalk is a powered exoskeleton for people paralyzed by spinal cord injury, invented by Amit Goffer, an Israeli engineer who was himself paralyzed in 1997. The device is a motorized leg brace with motors at the hips and knees, a tilt sensor and a backpack holding the computer and battery; the user steers it by leaning, with crutches for balance and a wrist remote to choose sitting, standing or walking. Clinical trials began at MossRehab in Philadelphia in 2009, a rehabilitation version was cleared in the US in 2011, and in June 2014 the ReWalk Personal System became the first wearable motorized exoskeleton cleared by the FDA for personal use at home, having been on sale in Europe since 2012. The total system weighs about 23.3 kg. In May 2012 Claire Lomas completed the London Marathon in a ReWalk over 17 days and later became the first person to take one home. Prices have been reported between about US$70,000 and US$85,000, and US Medicare set up a way to pay for it in 2024. The newest version, ReWalk 7, was cleared by the FDA in March 2025.',
     specs: { weight: 'About 23.3 kg (2.3 kg backpack)' },
     capabilities: [
       'Standing from a seated position',
@@ -4038,8 +4051,10 @@ const ROBOTS_UNSORTED: Robot[] = [
     sources: [
       { name: 'Wikipedia — ReWalk', url: 'https://en.wikipedia.org/wiki/ReWalk' },
       { name: 'MD+DI — An exoskeleton first: FDA clears ReWalk (27 Jun 2014)', url: 'https://www.mddionline.com/regulatory-quality/an-exoskeleton-first-fda-clears-rewalk' },
+      { name: "Lifeward: ReWalk 7 US launch (2025)", url: "https://golifeward.com/?p=3206" },
+      { name: "Nasdaq: Medicare Advantage payment for ReWalk 7 (2025)", url: "https://www.nasdaq.com/press-release/first-commercial-medicare-advantage-plan-provides-payment-rewalk-7-personal" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'temi',
@@ -4052,8 +4067,8 @@ const ROBOTS_UNSORTED: Robot[] = [
     year: 2019,
     type: 'service',
     status: 'active',
-    oneLiner: 'The meter-tall tablet-on-wheels that follows you around for video calls and now greets guests in hotels and clinics.',
-    hookLine: 'Grandma\'s video call does not sit on a shelf anymore. It rolls into the kitchen, finds her face, and follows her to the sofa.',
+    oneLiner: "The meter-tall screen on wheels that follows you for video calls and now greets guests in hotels and clinics.",
+    hookLine: "A video call that does not sit on a shelf. It rolls into the kitchen, finds a face and follows it to the sofa.",
     statChips: [
       { icon: '📅', text: 'Shipped 2019' },
       { icon: '📏', text: '100 cm, 12 kg' },
@@ -4074,7 +4089,7 @@ const ROBOTS_UNSORTED: Robot[] = [
       'When told "go to the kitchen", it drives itself to a saved location at up to 1 m/s.',
     ],
     popCulture: 'temi appeared in TIME\'s Best Inventions of 2019 and in pandemic-era news as a telepresence robot for hospitals and care homes.',
-    teamBehind: 'temi Global Ltd., known as Robotemi, headquartered in Tel Aviv, Israel, co-founded by Yossi Wolf. The company first showed temi in 2018 and began shipping in 2019.',
+    teamBehind: "temi began in Israel, co-founded by Yossi Wolf. It was first shown in 2018 and shipped in 2019. The company now lists its headquarters in Hong Kong.",
     description:
       'temi is a personal robot built around a tablet. It stands 100 cm tall, weighs 12 kg and carries a 13.3-inch 1080p touchscreen as its head, with a tray behind it that holds up to 3 kg. Navigation comes from a 360-degree LiDAR, two depth cameras, an RGB camera, an IMU and six time-of-flight sensors, giving 2D mapping, 3D localization and obstacle avoidance to a stated accuracy of about 5 cm at speeds up to 1 m/s. Two processors split the work: one for navigation, one running Android for the screen, calls and voice assistant. Robotemi of Tel Aviv, co-founded by Yossi Wolf, opened pre-orders at US$1,499 in January 2019 and shipped later that year at US$1,999; TIME named it one of the best inventions of 2019 for the way it keeps people connected by following them during video calls. The battery lasts up to eight hours. Newer V3 versions add 4G and 5G options and are sold mainly to businesses for reception, telehealth and concierge roles.',
     specs: { height: '100 cm', weight: '12 kg', speed: 'Up to 1 m/s', payload: '3 kg tray', battery: 'Up to 8 h' },
@@ -4087,9 +4102,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       'Reception and concierge roles in business',
     ],
     funFacts: [
-      'temi cannot open doors or climb stairs, so it lives on one floor.',
-      'TIME listed it among the best inventions of 2019.',
-      'Its tray can hold a 3 kg load, about three cans of soup, and on the V2 it wirelessly charges a phone.',
+      "temi cannot open doors or climb stairs, so it lives on one floor.",
+      "TIME listed it among the best inventions of 2019.",
+      "It is now sold mostly to hotels, clinics and offices.",
     ],
     imageAlt: 'temi personal robot with a tablet screen head standing in a living room',
     metaTitle: 'temi by Robotemi — Specs, Price & How It Works',
@@ -4105,8 +4120,9 @@ const ROBOTS_UNSORTED: Robot[] = [
       { name: 'Robotemi — temi technical specifications', url: 'https://robotemi.com/specs' },
       { name: 'Engadget — temi robot to gain Alexa (7 Jan 2019)', url: 'https://www.engadget.com/2019/01/07/temi-robot-amazon-alexa-echo-show/' },
       { name: 'TIME — Best Inventions 2019: temi', url: 'https://time.com/collection/best-inventions-2019/5733106/temi' },
+      { name: "temi V3 product page", url: "https://www.robotemi.com/product/temi-sales-contact/" },
     ],
-    lastVerified: '2026-11-09',
+    lastVerified: '2027-01-02',
   },
   {
     slug: 'turtlebot-4',

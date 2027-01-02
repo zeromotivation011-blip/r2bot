@@ -102,7 +102,7 @@ export default function LevelClient() {
             <span key={p + i} className={`lvl-dot ${i < idx ? 'done' : i === idx ? 'now' : ''}`} />
           ))}
         </div>
-        <span className="lvl-name">{level.title}</span>
+        <h1 className="lvl-name" style={{ margin: 0 }}>{level.title}</h1>
       </header>
 
       <main className="lvl-stage">
@@ -205,7 +205,7 @@ function ConceptPanel({ level, zone, onAdvance }: { level: Level; zone: Zone; on
       </div>
       <div className="panel-concept-body">
         <div className="panel-concept-emoji" aria-hidden>{level.emoji}</div>
-        <h1 className="panel-concept-title">{level.conceptName}</h1>
+        <h2 className="panel-concept-title">{level.conceptName}</h2>
         <p className="panel-concept-explain">{level.laymanExplanation}</p>
         <div className="panel-concept-analogy">
           <p className="panel-concept-analogy-label">💡 Just like…</p>

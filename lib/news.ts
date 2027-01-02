@@ -49,8 +49,12 @@ async function applyCuration(articles: EnrichedArticle[]): Promise<EnrichedArtic
 }
 
 interface RawFeed { name: string; url: string; onlyRobotics?: boolean }
-const WEAPON_RE = /\b(weapons?|missiles?|cannons?|machine guns?|bombs?|bomb-carrying|warheads?|munitions?|kamikaze|strike drones?|attack drones?|anti-drone|lethal|battlefield|artillery|explosives?|kill(s|ed|er)?|warfare|air strikes?|fighter jets?|torpedo(es)?|warships?)\b/i
+const WEAPON_RE = /\b(weapons?|missiles?|cannons?|machine guns?|bombs?|bomb-carrying|warheads?|munitions?|kamikaze|strike drones?|attack drones?|anti-drone|lethal|battlefield|artillery|explosives?|kill(s|ed|er)?|warfare|air ?strikes?|drone (strikes?|attacks?)|military strikes?|wars?|wartime|troops|soldiers?|invasion|ceasefire|casualties|death toll|dead|deadly|shooting|gunfire|hostages?|terror(ism|ists?)?|fighter jets?|torpedo(es)?|warships?)\b/i
 const ROBOT_RE = /robot|humanoid|automation|autonomous|drone|unitree|embodied|exoskeleton|self-driving/i
+
+/** General tech sites: a passing mention in the text is not enough, the headline must be about robots. */
+const aboutRobots = (i: { title: string; description: string }) =>
+  ROBOT_RE.test(i.title) || (/robot|humanoid/i.test(i.description) && !/\b(iran|israel|ukraine|russia|gaza|trump|election|tariffs?)\b/i.test(i.title))
 
 const FEEDS: RawFeed[] = [
   { name: 'IEEE Spectrum',     url: 'https://spectrum.ieee.org/feeds/topic/robotics.rss' },
@@ -274,7 +278,7 @@ async function fetchFeed(f: RawFeed): Promise<RSSItem[]> {
     const items = parseFeed(f.name, xml)
     // Students and children read this page, and the app carries it. Weapons are not lessons.
     const kept = items.filter((i) => !WEAPON_RE.test(i.title + ' ' + i.description))
-    return f.onlyRobotics ? kept.filter((i) => ROBOT_RE.test(i.title + ' ' + i.description)) : kept
+    return f.onlyRobotics ? kept.filter(aboutRobots) : kept
   } catch {
     return []
   }
