@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/BucketHeatmap.tsx
 // Mastery coverage per bucket. Click a row → fires onBucketSelect(slug).
 
@@ -64,7 +66,7 @@ export function BucketHeatmap({
               onClick={() => onBucketSelect?.(r.slug)}
               className="bh-row"
             >
-              <span className="bh-emoji" aria-hidden>{r.emoji}</span>
+              <span className="bh-emoji" aria-hidden><Flat t={r.emoji} /></span>
               <span className="bh-label">{r.label}</span>
               <span className="bh-bar">
                 <span className="bh-bar-fill" style={{ width: `${r.pct * 100}%`, background: t.color }} />

@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { CopilotBubble } from '@/components/CopilotBubble';
@@ -103,7 +104,7 @@ export default async function ShowcasePage() {
               margin: '0 0 14px',
             }}
           >
-            Project Showcase 🚀
+            Project Showcase <Flat t="🚀" />
           </h1>
           <p
             style={{

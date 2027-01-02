@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/academy/LessonComplete.tsx
 // Full-screen celebration overlay after a lesson, module, or course completes.
 // Animates XP roll-up, sprays confetti, surfaces next-lesson action.
@@ -101,9 +103,9 @@ export function LessonComplete({
 
         {rewardPart && variant === 'module' && (
           <section className="lc-reward">
-            <p className="lc-reward-label">🔧 Robot part unlocked</p>
+            <p className="lc-reward-label"><Flat t="🔧" /> Robot part unlocked</p>
             <div className="lc-reward-card">
-              <span className="lc-reward-emoji">{rewardPart.emoji ?? '🤖'}</span>
+              <span className="lc-reward-emoji"><Flat t={rewardPart.emoji ?? '🤖'} size={40} live /></span>
               <span className="lc-reward-name">{rewardPart.name}</span>
             </div>
           </section>
@@ -111,7 +113,7 @@ export function LessonComplete({
 
         {certCode && variant === 'course' && (
           <section className="lc-cert">
-            <p className="lc-cert-label">🏆 Certificate issued</p>
+            <p className="lc-cert-label"><Flat t="🏆" /> Certificate issued</p>
             <p className="lc-cert-code">{certCode}</p>
             <Link href={`/certificates/${certCode}`} className="lc-cert-link">
               View certificate →

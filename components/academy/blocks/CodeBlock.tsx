@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // CodeBlock — Monaco editor + Pyodide (Python in browser). For non-Python
 // languages we only check output against expected (no execution).
 
@@ -159,7 +161,7 @@ export function CodeBlock({ block, isCompleted, onComplete }: Props) {
             onClick={() => setRevealedHints(n => n + 1)}
             className="cb-hint-btn"
           >
-            💡 Hint ({revealedHints + 1} of {data.hints.length})
+            <Flat t="💡" /> Hint ({revealedHints + 1} of {data.hints.length})
           </button>
         )}
         {data.solution && (passed || revealedHints >= data.hints.length) && !solutionShown && (
@@ -168,7 +170,7 @@ export function CodeBlock({ block, isCompleted, onComplete }: Props) {
             onClick={() => setSolutionShown(true)}
             className="cb-solution-btn"
           >
-            👀 Show solution
+            <Flat t="👀" /> Show solution
           </button>
         )}
       </div>
@@ -176,7 +178,7 @@ export function CodeBlock({ block, isCompleted, onComplete }: Props) {
       {revealedHints > 0 && (
         <div className="cb-hints">
           {data.hints.slice(0, revealedHints).map((h, i) => (
-            <p key={i} className="cb-hint">💡 {h}</p>
+            <p key={i} className="cb-hint"><Flat t="💡" /> {h}</p>
           ))}
         </div>
       )}

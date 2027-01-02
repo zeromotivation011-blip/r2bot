@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -265,7 +267,7 @@ export function CopilotPageClient() {
       {/* Header */}
       <header className="mb-6 text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-amber-300">
-          🤖 R2 Co-pilot · v2
+          <Flat t="🤖" /> R2 Co-pilot · v2
         </span>
         <h1 className="mt-3 text-4xl font-black text-white sm:text-5xl">
           Your AI Robotics{' '}
@@ -298,7 +300,7 @@ export function CopilotPageClient() {
                   : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/30'
               }`}
             >
-              <span aria-hidden>{m.emoji}</span>
+              <span aria-hidden><Flat t={m.emoji} /></span>
               <span>{m.label}</span>
             </button>
           );
@@ -369,7 +371,7 @@ export function CopilotPageClient() {
           className="rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
           title="Save chat to .txt"
         >
-          💾 Save
+          <Flat t="💾" /> Save
         </button>
       </form>
 
@@ -449,7 +451,7 @@ function AssistantBubble({ msg, onRate }: { msg: Message; onRate: (m: Message, r
                   : 'border-white/10 bg-white/[0.03] hover:border-white/30'
               }`}
             >
-              👍 Helpful
+              <Flat t="👍" /> Helpful
             </button>
             <button
               type="button"
@@ -461,21 +463,21 @@ function AssistantBubble({ msg, onRate }: { msg: Message; onRate: (m: Message, r
                   : 'border-white/10 bg-white/[0.03] hover:border-white/30'
               }`}
             >
-              👎 Not really
+              <Flat t="👎" /> Not really
             </button>
             <button
               type="button"
               onClick={onShare}
               className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 transition-colors hover:border-white/30"
             >
-              🔗 Share
+              <Flat t="🔗" /> Share
             </button>
             {related ? (
               <a
                 href={related.href}
                 className="ml-auto rounded-md border border-white/15 bg-white/[0.04] px-2 py-1 text-gray-300 hover:bg-amber-500/20"
               >
-                📚 Want to go deeper? → {related.label}
+                <Flat t="📚" /> Want to go deeper? → {related.label}
               </a>
             ) : null}
           </div>

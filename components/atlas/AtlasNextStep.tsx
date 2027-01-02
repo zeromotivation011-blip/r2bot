@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import Link from 'next/link'
 
 /**
@@ -58,7 +59,7 @@ export function AtlasNextStep({ topic, lesson, academy }: AtlasNextStepProps) {
     <section className="my-10 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] p-6">
       <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-amber-400">{step.eyebrow}</p>
       <div className="mt-3 flex items-start gap-4">
-        <span className="text-3xl leading-none" aria-hidden>{step.icon}</span>
+        <span className="text-3xl leading-none" aria-hidden><Flat t={step.icon} /></span>
         <div className="min-w-0 flex-1">
           <h2 className="text-xl font-bold leading-snug text-white">{step.title}</h2>
           <p className="mt-1 text-sm text-gray-300">{step.body}</p>

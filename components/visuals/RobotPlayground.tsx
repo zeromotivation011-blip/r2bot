@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { WhenVisible } from './WhenVisible';
@@ -447,7 +449,7 @@ export function RobotPlayground() {
             fontFamily: 'inherit',
           }}
         >
-          🔗 Share code
+          <Flat t="🔗" /> Share code
         </button>
       </div>
 

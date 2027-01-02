@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/ConceptCard.tsx
 // New Atlas concept card: hover flip, mastery ring, difficulty stars, locked state.
 
@@ -65,7 +67,7 @@ export function ConceptCard({
           <header className="cc-front-head">
             <MasteryRing rounds={masteryRounds} mastered={isMastered} />
             <span className="cc-bucket">
-              {node.bucketEmoji && <span aria-hidden>{node.bucketEmoji} </span>}
+              {node.bucketEmoji && <span aria-hidden><Flat t={node.bucketEmoji} /> </span>}
               {node.bucket.replace(/-/g, ' ')}
             </span>
           </header>
@@ -73,14 +75,14 @@ export function ConceptCard({
             <img src={node.conceptImage} alt="" className="cc-image" />
           ) : (
             <div className="cc-image cc-image-placeholder" aria-hidden>
-              {node.bucketEmoji ?? '🤖'}
+              <Flat t={node.bucketEmoji ?? '🤖'} />
             </div>
           )}
           <h3 className="cc-title">{node.title}</h3>
           <footer className="cc-foot">
             <Difficulty value={difficulty} />
             {isLocked && (
-              <span className="cc-lock" title={`Master ${missingPrereqs[0]} first`}>🔒</span>
+              <span className="cc-lock" title={`Master ${missingPrereqs[0]} first`}><Flat t="🔒" /></span>
             )}
           </footer>
         </div>

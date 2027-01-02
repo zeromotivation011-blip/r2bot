@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { useToast } from '@/components/Toast';
@@ -328,7 +330,7 @@ export function LabThread({
           className="display"
           style={{ fontSize: 22, margin: 0, color: 'var(--mist)', display: 'flex', alignItems: 'center', gap: 10 }}
         >
-          <span aria-hidden="true">💬</span> Community discussion
+          <span aria-hidden="true"><Flat t="💬" /></span> Community discussion
         </h2>
         <span
           style={{

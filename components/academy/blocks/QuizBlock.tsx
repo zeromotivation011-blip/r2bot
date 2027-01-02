@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // QuizBlock — single-question MCQ (or multi-select). Shows explanation per
 // option after answering. Score: 100 if correct, 0 otherwise. Lesson-level
 // mastery gating is handled by the player based on aggregate scores.
@@ -105,7 +107,7 @@ export function QuizBlock({ block, isCompleted, onComplete }: Props) {
       {data.hint && !submitted && (
         <div className="qb-hint-row">
           <button type="button" onClick={() => setShowHint(s => !s)} className="qb-hint-btn">
-            💡 {showHint ? 'Hide hint' : 'Need a hint?'}
+            <Flat t="💡" /> {showHint ? 'Hide hint' : 'Need a hint?'}
           </button>
           {showHint && <p className="qb-hint">{data.hint}</p>}
         </div>
@@ -123,7 +125,7 @@ export function QuizBlock({ block, isCompleted, onComplete }: Props) {
       ) : (
         <div className="qb-result">
           <p className={`qb-result-text ${isCorrect ? 'is-good' : 'is-warn'}`}>
-            {isCorrect ? '🎉 Correct!' : 'Not quite. Read the explanations above.'}
+            <Flat t={isCorrect ? '🎉 Correct!' : 'Not quite. Read the explanations above.'} />
           </p>
           {!isCorrect && (
             <button type="button" onClick={retry} className="qb-retry">

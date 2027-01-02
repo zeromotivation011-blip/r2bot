@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
@@ -95,7 +96,7 @@ export default function AcademyPage() {
           {tracks.map(({ track, lessons, minutes }, i) => (
             <li key={track} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-2xl" aria-hidden>{TRACK_EMOJI[track]}</span>
+                <span className="text-2xl" aria-hidden><Flat t={TRACK_EMOJI[track]} size={40} live /></span>
                 <h2 className="text-xl font-black text-white">
                   <Link href={`/academy/${track}`} className="hover:text-amber-300">
                     {i + 1}. {trackLabel(track)}

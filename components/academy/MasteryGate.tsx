@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/academy/MasteryGate.tsx
 // Two modes:
 //   - 'upsell': learner is not enrolled and has hit the preview limit
@@ -30,7 +32,7 @@ export function MasteryGate(props: MasteryGateProps) {
 function Upsell({ courseTitle, enrollHref, priceInr }: MasteryGateProps) {
   return (
     <div className="mg-wrap mg-upsell">
-      <span className="mg-icon" aria-hidden>🔒</span>
+      <span className="mg-icon" aria-hidden><Flat t="🔒" /></span>
       <h3 className="mg-title">Preview ends here</h3>
       <p className="mg-text">
         {courseTitle ? <>Keep going with <strong>{courseTitle}</strong> on R2BOT Pro. </> : 'Keep going on R2BOT Pro. '}
@@ -59,7 +61,7 @@ function Retry({ passingScore = 75, bestScore = 0, attempts = 1, onRetry }: Mast
   const delta = Math.max(0, passingScore - bestScore)
   return (
     <div className="mg-wrap mg-retry">
-      <span className="mg-icon" aria-hidden>🎯</span>
+      <span className="mg-icon" aria-hidden><Flat t="🎯" /></span>
       <h3 className="mg-title">Almost there</h3>
       <p className="mg-text">
         Score <strong>{passingScore}%</strong> to unlock the next lesson.

@@ -1,4 +1,6 @@
 'use client'
+
+import { Flat } from '@/components/icons/Icon'
 import { useMemo, useState } from 'react'
 import { btn, note, panel, title, ORANGE, BLUE, rng } from './ui'
 
@@ -38,7 +40,7 @@ export default function AStarDemo() {
   return (
     <div style={panel}>
       <div style={title}>Try it live: plan a route around obstacles</div>
-      <p style={note}>The robot (🤖) must reach the flag (🏁). Click squares to add or remove walls. The planner (A*) re-plans instantly. Orange is the route it chose.</p>
+      <p style={note}>The robot (<Flat t="🤖" />) must reach the flag (<Flat t="🏁" />). Click squares to add or remove walls. The planner (A*) re-plans instantly. Orange is the route it chose.</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
         <button style={btn()} onClick={() => setWalls(new Set())}>Clear walls</button>
         <button style={btn()} onClick={() => { const r = rng(Date.now()); const n = new Set<number>(); for (let i = 0; i < W * H; i++) if (i !== START && i !== GOAL && r() < 0.27) n.add(i); setWalls(n) }}>Random walls</button>
@@ -47,7 +49,7 @@ export default function AStarDemo() {
         {Array.from({ length: W * H }, (_, i) => (
           <button key={i} onClick={() => toggle(i)} aria-label={`square ${i}`} style={{ aspectRatio: '1', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 16, padding: 0,
             background: walls.has(i) ? '#475569' : onPath.has(i) ? ORANGE : 'rgba(255,255,255,0.07)', color: '#fff' }}>
-            {i === START ? '🤖' : i === GOAL ? '🏁' : ''}
+            <Flat t={i === START ? '🤖' : i === GOAL ? '🏁' : ''} />
           </button>
         ))}
       </div>

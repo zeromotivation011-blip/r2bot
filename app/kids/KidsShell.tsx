@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -50,15 +52,15 @@ function KidsShellInner({ children }: { children: React.ReactNode }) {
       {!isEntry && (
         <header className="kids-nav">
           <Link href="/kids/world" className="kids-nav-brand">
-            <span className="kids-nav-brand-emoji" aria-hidden>🌟</span>
+            <span className="kids-nav-brand-emoji" aria-hidden><Flat t="🌟" /></span>
             <span className="kids-nav-brand-text">Robot World</span>
           </Link>
           <nav className="kids-nav-links">
-            <Link href="/kids/world" className="kids-nav-link">🗺️ World</Link>
-            <Link href="/kids/my-robot" className="kids-nav-link">🤖 My Robot</Link>
-            <Link href="/kids/parents" className="kids-nav-link kids-nav-link-quiet">👪 Parents</Link>
+            <Link href="/kids/world" className="kids-nav-link"><Flat t="🗺️" /> World</Link>
+            <Link href="/kids/my-robot" className="kids-nav-link"><Flat t="🤖" /> My Robot</Link>
+            <Link href="/kids/parents" className="kids-nav-link kids-nav-link-quiet"><Flat t="👪" /> Parents</Link>
           </nav>
-          <div className="kids-nav-stars">⭐ {stars}</div>
+          <div className="kids-nav-stars"><Flat t="⭐" /> {stars}</div>
         </header>
       )}
 
@@ -74,7 +76,7 @@ function KidsShellInner({ children }: { children: React.ReactNode }) {
         aria-pressed={voiceOn}
         className="kids-voice-toggle"
       >
-        <span aria-hidden>{voiceOn ? '🔊' : '🔇'}</span>
+        <span aria-hidden><Flat t={voiceOn ? '🔊' : '🔇'} /></span>
       </button>
 
       <style jsx global>{`

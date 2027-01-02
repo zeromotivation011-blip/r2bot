@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // DiscussionBlock — open-ended response. Enforces min_words. Peer responses
 // shown after the learner submits, when peer_visible is true.
 
@@ -145,7 +147,7 @@ export function DiscussionBlock({ block, isCompleted, onComplete }: Props) {
                   <li key={p.id}>
                     <div className="db-peer-head">
                       <span className="db-peer-name">{p.display_name ?? 'Learner'}</span>
-                      <span className="db-peer-up">👍 {p.upvotes}</span>
+                      <span className="db-peer-up"><Flat t="👍" /> {p.upvotes}</span>
                     </div>
                     <p>{p.content}</p>
                   </li>

@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { COPILOT_ENABLED } from '@/lib/features';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -16,7 +18,7 @@ export function LessonPdfButton() {
       className="rounded-md border border-white/15 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:border-white/30 hover:text-white"
       title="Print or save as PDF"
     >
-      📄 Download PDF
+      <Flat t="📄" /> Download PDF
     </button>
   );
 }
@@ -104,7 +106,7 @@ export function LessonBookmarkButton({ track, slug, title }: { track: string; sl
           : 'border-white/15 bg-white/[0.04] text-zinc-200 hover:border-white/30'
       } disabled:cursor-not-allowed`}
     >
-      {marked ? '🔖 Bookmarked' : '🔖 Bookmark'}
+      <Flat t={marked ? '🔖 Bookmarked' : '🔖 Bookmark'} />
     </button>
   );
 }
@@ -150,7 +152,7 @@ export function LessonScrollResume({ track, slug }: { track: string; slug: strin
 
   return (
     <div className="not-prose sticky top-20 z-20 my-4 flex items-center gap-3 rounded-xl border border-white/15 bg-[var(--surface-2)]/95 px-4 py-2 backdrop-blur">
-      <span className="text-xl" aria-hidden>📍</span>
+      <span className="text-xl" aria-hidden><Flat t="📍" /></span>
       <span className="text-sm text-gray-200">
         You were reading here last time.{' '}
         <button type="button" onClick={resume} className="font-bold underline">

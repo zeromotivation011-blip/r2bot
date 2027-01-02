@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ROBOT_PARTS, KIDS_ZONES } from '@/lib/kids-world-data'
@@ -115,8 +117,8 @@ export default function MyRobotClient() {
     <div className="mr">
       <header className="mr-head">
         <Link href="/kids/world" className="back">← World map</Link>
-        <h1>🤖 My Robot</h1>
-        <div className="stars">⭐ {progress.totalStars}</div>
+        <h1><Flat t="🤖" /> My Robot</h1>
+        <div className="stars"><Flat t="⭐" /> {progress.totalStars}</div>
       </header>
 
       <div className="mr-grid">
@@ -129,7 +131,7 @@ export default function MyRobotClient() {
             earned={earned}
           />
           <p className="robot-name">{name || 'My Robot'}</p>
-          <p className="parts-count">🔧 {progress.earnedParts.length} / {ROBOT_PARTS.length} parts</p>
+          <p className="parts-count"><Flat t="🔧" /> {progress.earnedParts.length} / {ROBOT_PARTS.length} parts</p>
         </div>
 
         {/* Customise panel */}
@@ -225,8 +227,8 @@ export default function MyRobotClient() {
       </section>
 
       <div className="cta-row">
-        <button onClick={downloadCard} className="cta">📤 Share My Robot (PNG)</button>
-        <Link href="/kids/world" className="cta secondary">🗺️ Keep exploring →</Link>
+        <button onClick={downloadCard} className="cta"><Flat t="📤" /> Share My Robot (PNG)</button>
+        <Link href="/kids/world" className="cta secondary"><Flat t="🗺️" /> Keep exploring →</Link>
       </div>
 
       <canvas ref={canvasRef} style={{ display: 'none' }} />

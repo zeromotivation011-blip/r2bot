@@ -1,3 +1,5 @@
+import { GLYPHS } from '@/components/icons/glyphs'
+import { iconFor } from '@/components/icons/Icon'
 import type { CSSProperties } from 'react'
 
 /**
@@ -39,6 +41,7 @@ export function CourseCover({
   style?: CSSProperties
 }) {
   const a = COURSE_ACCENT[slug] ?? FALLBACK
+  const glyph = iconFor(icon)
   const gid = `cc-${slug}`
 
   return (
@@ -84,9 +87,12 @@ export function CourseCover({
       >
         COURSE {index}
       </text>
-      <text x="232" y="128" fontSize="76" textAnchor="middle" dominantBaseline="middle">
-        {icon}
-      </text>
+      {glyph ? (
+        <>
+          <circle cx="238" cy="96" r="58" fill="#050D1A" fillOpacity="0.88" />
+          <svg x="200" y="58" width="76" height="76" viewBox="0 0 48 48">{GLYPHS[glyph]}</svg>
+        </>
+      ) : <text x="232" y="128" fontSize="76" textAnchor="middle" dominantBaseline="middle">{icon}</text>}
       <text
         x="24"
         y="150"

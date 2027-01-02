@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Nav } from '@/components/Nav'
@@ -52,7 +53,7 @@ export default function PathsIndexPage() {
                 transition: 'transform .15s, box-shadow .15s',
               }}
             >
-              <div style={{ fontSize: 38, lineHeight: 1, marginBottom: 10 }}>{p.emoji}</div>
+              <div style={{ fontSize: 38, lineHeight: 1, marginBottom: 10 }}><Flat t={p.emoji} /></div>
               <span
                 style={{
                   display: 'inline-block',
@@ -74,8 +75,8 @@ export default function PathsIndexPage() {
                 {p.description}
               </p>
               <div style={{ display: 'flex', gap: 12, fontSize: 12, color: 'var(--text-2)', fontWeight: 700 }}>
-                <span>📚 {p.concepts.length} concepts</span>
-                <span>⏱ ~{p.estimatedMinutes} min</span>
+                <span><Flat t="📚" /> {p.concepts.length} concepts</span>
+                <span><Flat t="⏱" /> ~{p.estimatedMinutes} min</span>
               </div>
             </Link>
           ))}

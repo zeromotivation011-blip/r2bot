@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Tap to find the robots hiding in a scene. Found ones glow.
 // Hint appears (subtle sparkle near a missing robot) when showHint is true.
 
@@ -72,7 +74,7 @@ export function SpotTheRobot({
             >
               <span className="str-tile-label">{item}</span>
               {isRight && <span className="str-tile-check" aria-hidden>✓</span>}
-              {isHint && <span className="str-tile-sparkle" aria-hidden>✨</span>}
+              {isHint && <span className="str-tile-sparkle" aria-hidden><Flat t="✨" /></span>}
             </button>
           )
         })}

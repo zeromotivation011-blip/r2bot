@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import { LineFollowerVisual } from '@/components/visuals/LineFollowerVisual'
 import { HindiSimulatorText } from '@/components/visualizer/HindiSimulatorText'
+import { IconTile } from '@/components/icons/Icon'
+import { SurpriseMe } from '@/components/play/SurpriseMe'
+import { simIcon } from '@/lib/topic-icons'
 import { HashToSimulator } from '@/components/visualizer/HashToSimulator'
 import { SIMULATORS, getSimulator, type SimulatorId } from '@/lib/simulators'
 import { SIMULATORS_HI } from '@/lib/simulators-hi'
@@ -25,6 +28,7 @@ export function SimulatorHub({ lang }: { lang: 'en' | 'hi' }) {
       <div className="r2-wrap">
         <h1 className="r2-h1">{t.h1}</h1>
         <p className="r2-lede">{t.lede}</p>
+        <div className="pt-4"><SurpriseMe label={lang === 'hi' ? 'कोई भी एक खोलिए' : 'Surprise me'} hrefs={SIMULATORS.map((s) => `${base}/${s.id}`)} /></div>
         <h2 className="r2-h2 pb-4 pt-10">{t.try}</h2>
         <div className="max-w-3xl">{lang === 'hi' ? <HindiSimulatorText><LineFollowerVisual /></HindiSimulatorText> : <LineFollowerVisual />}</div>
         {[EASY, NEXT, HARD].map((ids, n) => (
@@ -36,9 +40,12 @@ export function SimulatorHub({ lang }: { lang: 'en' | 'hi' }) {
                 const s = lang === 'hi' ? SIMULATORS_HI[id] : getSimulator(id)
                 return s ? (
                   <li key={id}>
-                    <Link href={`${base}/${id}`} className="r2-card r2-card--interactive block h-full">
+                    <Link href={`${base}/${id}`} className="r2-card r2-card--interactive flex h-full gap-4">
+                      <IconTile name={simIcon(id)} />
+                      <span>
                       <span className="block text-lg font-semibold text-slate-100">{s.title}</span>
                       <span className="mt-1 block text-base text-slate-400">{s.blurb}</span>
+                      </span>
                     </Link>
                   </li>
                 ) : null

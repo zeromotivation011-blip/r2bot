@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/XPBar.tsx
 // Shows the learner's Atlas XP + level + progress to next level.
 
@@ -20,7 +22,7 @@ export function XPBar({ refreshKey = 0 }: { refreshKey?: number }) {
   return (
     <div className="xpbar" role="status" aria-label={`${info.level} level, ${info.current} XP`}>
       <div className="xpbar-row">
-        <span className="xpbar-emoji" aria-hidden>{info.emoji}</span>
+        <span className="xpbar-emoji" aria-hidden><Flat t={info.emoji} /></span>
         <div className="xpbar-text">
           <p className="xpbar-level">{info.level}</p>
           <p className="xpbar-xp">

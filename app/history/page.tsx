@@ -1,3 +1,4 @@
+import { IconTile } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteChrome } from '@/components/SiteChrome'
@@ -28,6 +29,7 @@ export default function HistoryPage() {
         <ol className="r2-time">
           {MOMENTS.map((m) => (
             <li key={m.year} className="r2-flow text-slate-300">
+              <IconTile name={m.icon} />
               <p className="r2-time__year">{m.year}{m.india ? ' · India' : ''}</p>
               <h2 className="r2-h2">{m.title}</h2>
               <p>{m.what}</p>

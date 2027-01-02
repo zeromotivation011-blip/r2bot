@@ -1,4 +1,6 @@
 'use client'
+
+import { Flat } from '@/components/icons/Icon'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import CourseWaitlist from '@/components/CourseWaitlist'
@@ -88,11 +90,11 @@ export default function CourseOverviewClient(p: Props) {
           {p.tagline && <p className="text-lg text-gray-300 mt-2">{p.tagline}</p>}
           <p className="text-gray-400 mt-3">{p.description}</p>
           <ul className="mt-4 grid gap-2 text-sm text-gray-300">
-            <li>🎬 {p.lessons.length} video lessons · about {p.minutes} minutes</li>
-            <li>✅ A quick quiz after every lesson</li>
-            {p.finalActivity && <li>📝 A final activity you write yourself</li>}
-            <li>🎓 A certificate you can verify and share</li>
-            {p.presenters?.length ? <li>🎙️ With {p.presenters.join(', ')}</li> : null}
+            <li><Flat t="🎬" /> {p.lessons.length} video lessons · about {p.minutes} minutes</li>
+            <li><Flat t="✅" /> A quick quiz after every lesson</li>
+            {p.finalActivity && <li><Flat t="📝" /> A final activity you write yourself</li>}
+            <li><Flat t="🎓" /> A certificate you can verify and share</li>
+            {p.presenters?.length ? <li><Flat t="🎙️" /> With {p.presenters.join(', ')}</li> : null}
           </ul>
         </div>
       </div>
@@ -113,7 +115,7 @@ export default function CourseOverviewClient(p: Props) {
             <span>{pct}%</span>
           </div>
           <div className="h-2 rounded bg-white/10 mt-2 overflow-hidden"><div className="h-full bg-amber-500" style={{ width: `${pct}%` }} /></div>
-          {prog.certificateId && <Link href={`/verify/${prog.certificateId}`} className="r2-link mt-3">🎓 View your certificate →</Link>}
+          {prog.certificateId && <Link href={`/verify/${prog.certificateId}`} className="r2-link mt-3"><Flat t="🎓" /> View your certificate →</Link>}
         </div>
       )}
       {readyCount > 0 && (

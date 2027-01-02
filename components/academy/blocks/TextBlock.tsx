@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // TextBlock — renders MDX-ish markdown content. Completes after the learner
 // has scrolled most of the way through, or clicks the explicit "Got it" button.
 
@@ -50,7 +52,7 @@ export function TextBlock({ block, isCompleted, onComplete }: Props) {
   return (
     <div className="tb">
       <div className="tb-meta">
-        <span>📖 ~{data.estimated_read_minutes} min read</span>
+        <span><Flat t="📖" /> ~{data.estimated_read_minutes} min read</span>
         {hasHindi && (
           <button type="button" onClick={() => setHindi(h => !h)} className="tb-lang">
             {hindi ? 'English' : 'हिन्दी'}

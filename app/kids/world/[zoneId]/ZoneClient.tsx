@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
@@ -32,8 +34,8 @@ export default function ZoneClient() {
   if (!unlocked) {
     return (
       <div className="p-10 text-center">
-        <h1 className="text-3xl font-black text-amber-300">🔒 Locked</h1>
-        <p className="mt-3 text-purple-200">You need ⭐ {ZONE_UNLOCK_STARS[zoneId]} to unlock {zone.name}.</p>
+        <h1 className="text-3xl font-black text-amber-300"><Flat t="🔒" /> Locked</h1>
+        <p className="mt-3 text-purple-200">You need <Flat t="⭐" /> {ZONE_UNLOCK_STARS[zoneId]} to unlock {zone.name}.</p>
         <Link href="/kids/world" className="mt-6 inline-block px-5 py-3 rounded-2xl bg-amber-500 text-black font-black">← Back to world</Link>
       </div>
     )
@@ -52,12 +54,12 @@ export default function ZoneClient() {
         </Link>
 
         <header className="zone-header">
-          <span className="zone-banner-emoji">{zone.emoji}</span>
+          <span className="zone-banner-emoji"><Flat t={zone.emoji} /></span>
           <h1>{zone.name}</h1>
           <p className="tagline">{zone.tagline}</p>
           <p className="zone-meta">Zone {zoneIdx + 1} of {KIDS_ZONES.length} · Ages {zone.ageRange}</p>
           <div className="zone-progress">
-            <span>⭐ {collectedStars} / {maxStars}</span>
+            <span><Flat t="⭐" /> {collectedStars} / {maxStars}</span>
           </div>
         </header>
 
@@ -69,14 +71,14 @@ export default function ZoneClient() {
             const isCurrent = !done && (i === 0 || progress.completedLevels.includes(`${zone.id}/${zone.levels[i - 1].id}`))
             return (
               <li key={l.id} className={`level-card ${done ? 'done' : isCurrent ? 'current' : 'next'}`}>
-                <div className="level-emoji">{l.emoji}</div>
+                <div className="level-emoji"><Flat t={l.emoji} /></div>
                 <div className="level-info">
                   <h3>{l.title}</h3>
                   <p>{l.storyHook}</p>
                   <div className="meta">
-                    <span className="chip">⏱ {l.duration}</span>
-                    <span className="chip">⭐ {l.starReward}</span>
-                    {done && <span className="chip chip-done">✓ Done {stars > 0 ? `· ⭐ ${stars}` : ''}</span>}
+                    <span className="chip"><Flat t="⏱" /> {l.duration}</span>
+                    <span className="chip"><Flat t="⭐" /> {l.starReward}</span>
+                    {done && <span className="chip chip-done">✓ Done <Flat t={stars > 0 ? `· ⭐ ${stars}` : ''} /></span>}
                   </div>
                 </div>
                 <Link
@@ -93,7 +95,7 @@ export default function ZoneClient() {
 
         {/* Boss challenge */}
         <div className={`boss-card ${bossUnlocked ? 'unlocked' : 'locked'}`}>
-          <div className="boss-badge">⚡ BOSS CHALLENGE</div>
+          <div className="boss-badge"><Flat t="⚡" /> BOSS CHALLENGE</div>
           <h2>{zone.bossChallenge.title}</h2>
           <p className="story">{zone.bossChallenge.story}</p>
           <p className="challenge">{zone.bossChallenge.challenge}</p>
@@ -101,7 +103,7 @@ export default function ZoneClient() {
             <div className="bar-track">
               <div className="bar-fill" style={{ width: `${Math.min(100, (progress.totalStars / zone.bossChallenge.starsToUnlock) * 100)}%` }} />
             </div>
-            <span>⭐ {progress.totalStars} / {zone.bossChallenge.starsToUnlock}</span>
+            <span><Flat t="⭐" /> {progress.totalStars} / {zone.bossChallenge.starsToUnlock}</span>
           </div>
           {bossUnlocked ? (
             <button
@@ -111,7 +113,7 @@ export default function ZoneClient() {
               Start Boss Challenge →
             </button>
           ) : (
-            <p className="boss-lock">Earn ⭐ {zone.bossChallenge.starsToUnlock - progress.totalStars} more to unlock</p>
+            <p className="boss-lock">Earn <Flat t="⭐" /> {zone.bossChallenge.starsToUnlock - progress.totalStars} more to unlock</p>
           )}
         </div>
       </div>

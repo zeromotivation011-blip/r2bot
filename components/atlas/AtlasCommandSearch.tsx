@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/AtlasCommandSearch.tsx
 // Command-palette style search for the Atlas. Opens as a full-screen overlay.
 // Keyboard shortcuts: Cmd+K / Ctrl+K to open, ESC to close, ↑↓ to move, Enter to open.
@@ -209,7 +211,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
             transition: 'border-color 0.15s, color 0.15s',
           }}
         >
-          <span aria-hidden>🔍</span>
+          <span aria-hidden><Flat t="🔍" /></span>
           <span style={{ color: 'var(--text-2)', flex: 1, textAlign: 'left' }}>Search concepts…</span>
           <span style={{
             fontSize: 11, fontWeight: 800, color: 'var(--amber-bright)',
@@ -261,7 +263,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
               padding: '14px 16px',
               borderBottom: '1px solid rgba(255,255,255,0.08)',
             }}>
-              <span aria-hidden style={{ fontSize: 18, color: 'var(--text-2)' }}>🔍</span>
+              <span aria-hidden style={{ fontSize: 18, color: 'var(--text-2)' }}><Flat t="🔍" /></span>
               <input
                 ref={inputRef}
                 type="text"
@@ -310,7 +312,7 @@ export function AtlasCommandSearch({ nodes: baseNodes, buckets = [], showTrigger
                       active={bucketFilter === b.id}
                       onClick={() => setBucketFilter(prev => prev === b.id ? null : b.id)}
                     >
-                      {b.emoji && <span aria-hidden style={{ marginRight: 4 }}>{b.emoji}</span>}
+                      {b.emoji && <span aria-hidden style={{ marginRight: 4 }}><Flat t={b.emoji} /></span>}
                       {b.label}
                     </ChipButton>
                   ))}
@@ -495,7 +497,7 @@ function ResultRow({ node, isActive, onPick, onHover, idx }: {
           background: 'rgba(124,58,237,0.18)',
           padding: '2px 8px', borderRadius: 999,
           fontWeight: 700, whiteSpace: 'nowrap',
-        }}>{node.bucketEmoji} {node.bucketLabel}</span>
+        }}><Flat t={node.bucketEmoji} /> {node.bucketLabel}</span>
       )}
     </button>
   )

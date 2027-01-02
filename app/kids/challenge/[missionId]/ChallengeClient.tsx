@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
@@ -187,20 +189,20 @@ export default function ChallengeClient() {
         <Link href={`/kids/world/${zone.id}`} className="back">← {zone.name}</Link>
 
         <header className="ch-head">
-          <p className="badge">⚡ BOSS CHALLENGE ⚡</p>
+          <p className="badge"><Flat t="⚡" /> BOSS CHALLENGE <Flat t="⚡" /></p>
           <h1>{mission.title}</h1>
         </header>
 
         {phase === 'intro' && content && content.kind === 'sequence' && (
           <button className="intro-bubble" onClick={advanceStory}>
-            <span className="emoji">🤖</span>
+            <span className="emoji"><Flat t="🤖" /></span>
             <p>{content.story[storyIdx]}</p>
             <p className="tap">Tap to continue →</p>
           </button>
         )}
         {phase === 'intro' && (!content || content.kind === 'logic' || minigame) && (
           <button className="intro-bubble" onClick={() => setPhase('challenge')}>
-            <span className="emoji">🤖</span>
+            <span className="emoji"><Flat t="🤖" /></span>
             <p>{mission.story}</p>
             <p className="tap">Tap to begin →</p>
           </button>
@@ -208,7 +210,7 @@ export default function ChallengeClient() {
 
         {phase === 'challenge' && minigame === 'garden-bot' && (
           <>
-            <p className="lives-row">❤️ Lives: {lives}</p>
+            <p className="lives-row"><Flat t="❤️" /> Lives: {lives}</p>
             <GardenBotGame
               onWin={(attempts) => {
                 const stars = attempts <= 1 ? 3 : attempts === 2 ? 2 : 1
@@ -220,7 +222,7 @@ export default function ChallengeClient() {
         )}
         {phase === 'challenge' && minigame === 'conveyor-bug' && (
           <>
-            <p className="lives-row">❤️ Lives: {lives}</p>
+            <p className="lives-row"><Flat t="❤️" /> Lives: {lives}</p>
             <ConveyorBugGame
               onWin={() => onChallengeDone(3)}
               onFail={minigameFail}
@@ -229,7 +231,7 @@ export default function ChallengeClient() {
         )}
         {phase === 'challenge' && minigame === 'waypoint' && (
           <>
-            <p className="lives-row">❤️ Lives: {lives}</p>
+            <p className="lives-row"><Flat t="❤️" /> Lives: {lives}</p>
             <WaypointGame
               onWin={(attempts) => {
                 const stars = attempts <= 1 ? 3 : attempts === 2 ? 2 : 1
@@ -371,7 +373,7 @@ function SequenceBoss({ steps, onComplete }: { steps: string[]; onComplete: (sta
       </div>
 
       <button className="check" onClick={check} disabled={!allFilled}>✓ Check sequence</button>
-      {tries > 0 && <p className="retry">Not quite — try a different order! ({3 - Math.min(tries, 2)} ⭐ still possible)</p>}
+      {tries > 0 && <p className="retry">Not quite — try a different order! ({3 - Math.min(tries, 2)} <Flat t="⭐" /> still possible)</p>}
 
       <style jsx>{`
         .sb { display: flex; flex-direction: column; gap: 14px; }
@@ -508,13 +510,13 @@ function Result({ stars, partAwarded, zone, onBack }: {
   const part = partAwarded ? ROBOT_PARTS.find(p => p.id === partAwarded) : null
   return (
     <div className="res">
-      <p className="title">🏆 BOSS DEFEATED!</p>
+      <p className="title"><Flat t="🏆" /> BOSS DEFEATED!</p>
       <p className="stars">{'⭐'.repeat(stars)}</p>
       <p className="zone">{zone.name} — Complete!</p>
 
       {part && (
         <div className="part">
-          <span className="p-emoji">{part.emoji}</span>
+          <span className="p-emoji"><Flat t={part.emoji} /></span>
           <p className="p-name">NEW PART UNLOCKED!</p>
           <p className="p-label">{part.name}</p>
           <p className="p-desc">{part.description}</p>
@@ -522,8 +524,8 @@ function Result({ stars, partAwarded, zone, onBack }: {
       )}
 
       <div className="btns">
-        <Link href="/kids/my-robot" className="btn link">🤖 See my robot</Link>
-        <button onClick={onBack} className="btn back">🗺️ Back to world map</button>
+        <Link href="/kids/my-robot" className="btn link"><Flat t="🤖" /> See my robot</Link>
+        <button onClick={onBack} className="btn back"><Flat t="🗺️" /> Back to world map</button>
       </div>
 
       <style jsx>{`

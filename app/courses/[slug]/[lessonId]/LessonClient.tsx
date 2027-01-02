@@ -1,4 +1,6 @@
 'use client'
+
+import { Flat } from '@/components/icons/Icon'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { trackEvent } from '@/components/SiteViewCounter'
@@ -126,7 +128,7 @@ export default function LessonClient({ courseSlug, courseTitle, lesson, index, t
       <div className="mt-6 rounded-xl overflow-hidden border border-white/10 bg-black" style={{ aspectRatio: '16 / 9' }}>
         {placeholder
           ? <div className="h-full flex flex-col items-center justify-center text-center p-6 gap-3">
-              <span className="text-4xl" aria-hidden>🎬</span>
+              <span className="text-4xl" aria-hidden><Flat t="🎬" /></span>
               <p className="text-white font-bold">This lesson is not recorded yet</p>
               <p className="text-gray-400 text-sm max-w-sm">You have read what it covers. Keep going with a lesson that is ready — nothing here needs to wait for this one.</p>
               <div className="flex flex-wrap justify-center gap-2">
@@ -177,7 +179,7 @@ export default function LessonClient({ courseSlug, courseTitle, lesson, index, t
           {result.error && <p className="text-red-400">{result.error}</p>}
           {!result.error && <p className={result.passed ? 'text-green-400 font-bold' : 'text-amber-400 font-bold'}>{result.passed ? 'Passed' : 'Not quite'} — {Math.round(result.score * 100)}%{result.passed ? '' : '. You need 70%. Review the video and try again.'}</p>}
           {result.review.map((r, i) => r.why && <p key={i} className="text-sm text-gray-400 mt-2">{i + 1}. {r.ok ? '✓' : '✗'} {r.why}</p>)}
-          {result.courseComplete && result.certificateId && <Link href={`/verify/${result.certificateId}`} className="inline-block mt-3 text-amber-500 underline font-semibold">🎓 Course complete — view your certificate →</Link>}
+          {result.courseComplete && result.certificateId && <Link href={`/verify/${result.certificateId}`} className="inline-block mt-3 text-amber-500 underline font-semibold"><Flat t="🎓" /> Course complete — view your certificate →</Link>}
           {result.courseComplete && !result.certificateId && result.needsAssignment && <Link href={`/courses/${courseSlug}#final-activity`} className="inline-block mt-3 text-amber-500 underline font-semibold">All lessons done — complete the final activity to get your certificate →</Link>}
           {result.courseComplete && !result.certificateId && !result.needsAssignment && <p className="text-sm text-gray-400 mt-2">Course complete. Your certificate will appear on the course page shortly.</p>}
         </section>

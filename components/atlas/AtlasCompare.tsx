@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useAtlasIndex } from '@/components/atlas/useAtlasIndex';
@@ -48,7 +50,7 @@ export function AtlasCompare({
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-500/20"
       >
-        ⚖ Compare with another term
+        <Flat t="⚖" /> Compare with another term
       </button>
     );
   }

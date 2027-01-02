@@ -1,4 +1,6 @@
 'use client'
+
+import { Flat } from '@/components/icons/Icon'
 import { useRef, useState } from 'react'
 import { btn, note, panel, title, ORANGE, rng } from './ui'
 
@@ -46,7 +48,7 @@ export default function GridRlDemo() {
   return (
     <div style={panel}>
       <div style={title}>Try it live: a robot learns by trial and error</div>
-      <p style={note}>The robot starts top-left (🤖) and wants the flag (🏁). Red squares are holes. It is never told the route. It only gets a score: +10 for the flag, -10 for a hole, a tiny penalty per step. Press train and watch the arrows appear.</p>
+      <p style={note}>The robot starts top-left (<Flat t="🤖" />) and wants the flag (<Flat t="🏁" />). Red squares are holes. It is never told the route. It only gets a score: +10 for the flag, -10 for a hole, a tiny penalty per step. Press train and watch the arrows appear.</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
         <button style={btn()} onClick={() => run(1)}>Train 1 try</button>
         <button style={btn()} onClick={() => run(10)}>Train 10</button>

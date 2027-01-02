@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -130,7 +132,7 @@ export default function ProfileClient() {
           </div>
 
           {(profile?.streak_days ?? 0) > 0 && (
-            <p className="mt-3 text-center text-sm text-orange-300 font-bold">🔥 {profile?.streak_days} day streak</p>
+            <p className="mt-3 text-center text-sm text-orange-300 font-bold"><Flat t="🔥" /> {profile?.streak_days} day streak</p>
           )}
 
           <label className="mt-5 flex items-center justify-between text-xs text-zinc-300">
@@ -143,7 +145,7 @@ export default function ProfileClient() {
             />
           </label>
 
-          <Link href="/profile/settings" className="mt-3 block text-center text-xs font-bold text-blue-400 hover:text-blue-300">⚙️ Settings →</Link>
+          <Link href="/profile/settings" className="mt-3 block text-center text-xs font-bold text-blue-400 hover:text-blue-300"><Flat t="⚙️" /> Settings →</Link>
         </aside>
 
         {/* Main */}
@@ -203,7 +205,7 @@ function OverviewTab({ progress, mastered, kids }: {
           {progress.length === 0 && <li className="text-sm text-zinc-500">No synced progress yet — keep learning, this fills up automatically.</li>}
           {progress.slice(0, 5).map(p => (
             <li key={p.progress_key} className="flex items-center justify-between text-sm">
-              <span className="text-zinc-200">📦 {p.progress_key.replace(/^r2bot_/, '').replace(/_/g, ' ')}</span>
+              <span className="text-zinc-200"><Flat t="📦" /> {p.progress_key.replace(/^r2bot_/, '').replace(/_/g, ' ')}</span>
               <span className="text-xs text-zinc-500">{new Date(p.synced_at).toLocaleString()}</span>
             </li>
           ))}
@@ -248,7 +250,7 @@ function AtlasTab({ mastered }: { mastered: string[] }) {
         {mastered.length === 0 ? (
           <p className="text-sm text-zinc-500">You haven\'t mastered any terms yet. Open the Atlas and tap "Mark mastered" on any term.</p>
         ) : mastered.map(slug => (
-          <Link key={slug} href={`/atlas/concept/${slug}`} className="text-xs bg-[var(--void)] border border-white/10 text-zinc-200 px-2.5 py-1 rounded-full hover:border-amber-400/40">📚 {slug}</Link>
+          <Link key={slug} href={`/atlas/concept/${slug}`} className="text-xs bg-[var(--void)] border border-white/10 text-zinc-200 px-2.5 py-1 rounded-full hover:border-amber-400/40"><Flat t="📚" /> {slug}</Link>
         ))}
       </div>
       <Link href="/atlas" className="mt-5 inline-block rounded-xl bg-blue-500 text-white px-4 py-2 text-sm font-bold">Keep learning →</Link>
@@ -264,15 +266,15 @@ function RobotTab({ kids }: {
   return (
     <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
       <p className="text-xs uppercase tracking-widest text-purple-300 font-bold">{kids.robotName || 'My Robot'}</p>
-      <p className="mt-1 text-2xl font-black text-white">⭐ {kids.totalStars ?? 0} stars</p>
-      <p className="text-sm text-zinc-400">🔧 {(kids.earnedParts ?? []).length} / 6 robot parts collected</p>
+      <p className="mt-1 text-2xl font-black text-white"><Flat t="⭐" /> {kids.totalStars ?? 0} stars</p>
+      <p className="text-sm text-zinc-400"><Flat t="🔧" /> {(kids.earnedParts ?? []).length} / 6 robot parts collected</p>
 
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2">
         {ROBOT_PARTS.map(p => {
           const owned = earned.has(p.id)
           return (
             <div key={p.id} className={`rounded-xl border p-3 text-center ${owned ? 'border-amber-500/40 bg-amber-500/10' : 'border-white/10 bg-[var(--void)]'}`}>
-              <span className={`text-2xl ${owned ? '' : 'opacity-40 grayscale'}`}>{p.emoji}</span>
+              <span className={`text-2xl ${owned ? '' : 'opacity-40 grayscale'}`}><Flat t={p.emoji} /></span>
               <p className="mt-1 text-xs font-bold text-white">{p.name}</p>
               {!owned && <p className="text-[10px] text-zinc-500 mt-0.5">Locked</p>}
             </div>

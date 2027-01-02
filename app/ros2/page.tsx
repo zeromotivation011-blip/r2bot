@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { CopilotBubble } from '@/components/CopilotBubble';
@@ -89,7 +90,7 @@ export default function ROS2Page() {
                   color: '#C8D0DC',
                 }}
               >
-                {f}
+                <Flat t={f} />
               </span>
             ))}
           </div>

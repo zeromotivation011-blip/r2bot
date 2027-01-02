@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { CopilotBubble } from '@/components/CopilotBubble';
@@ -95,7 +96,7 @@ export default function ChallengePage() {
                 marginBottom: 8,
               }}
             >
-              🏆 Streak leaderboard
+              <Flat t="🏆" /> Streak leaderboard
             </div>
             <p style={{ margin: 0, color: '#B0B8C5', fontSize: 14, lineHeight: 1.55 }}>
               Coming soon — climb the global streak board, compete with R2BOT learners across

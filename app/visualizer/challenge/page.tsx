@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { CopilotProvider } from '@/components/CopilotProvider';
@@ -19,7 +20,7 @@ export default function PIDChallengePage() {
         <div className="mx-auto max-w-3xl px-4">
           <header className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-gray-300">
-              🎯 PID Challenge
+              <Flat t="🎯" /> PID Challenge
             </span>
             <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl">
               Tune the controller. Beat the target.

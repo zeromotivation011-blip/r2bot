@@ -2,6 +2,7 @@
 // published entry in DAILY_LIFE_ARTICLES. Bodies are MDX on disk, read by
 // lib/daily-life-articles/loader.ts; unwritten stubs have no page (404) and
 // are not in the sitemap, so nothing advertised here is empty.
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -97,7 +98,7 @@ export default async function DailyLifeArticlePage({ params }: { params: Promise
   ]);
 
   return (
-    <StaticPage eyebrow={`Robotics in Daily Life · ${CATEGORY_EMOJI[a.category]} ${CATEGORY_LABEL[a.category]}`} title={a.title} lede={a.excerpt} maxWidth={820}>
+    <StaticPage eyebrow={`Robotics in Daily Life · ${CATEGORY_LABEL[a.category]}`} title={a.title} lede={a.excerpt} maxWidth={820}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(breadcrumbs) }} />
 
@@ -145,7 +146,7 @@ export default async function DailyLifeArticlePage({ params }: { params: Promise
           {more.map((s) => (
             <li key={s.slug}>
               <Link href={`/daily-life/${s.slug}`} className="block min-h-[44px] rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-amber-400/40">
-                <span className="block text-[10px] uppercase tracking-widest text-gray-500">{CATEGORY_EMOJI[s.category]} {CATEGORY_LABEL[s.category]}</span>
+                <span className="block text-[10px] uppercase tracking-widest text-gray-500"><Flat t={CATEGORY_EMOJI[s.category]} /> {CATEGORY_LABEL[s.category]}</span>
                 <span className="mt-1 block text-sm font-bold text-white">{s.title}</span>
                 <span className="mt-1 block text-xs text-gray-500">{s.readTime}</span>
               </Link>

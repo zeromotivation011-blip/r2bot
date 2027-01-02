@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Drag-to-place robot parts. No right/wrong; every placement is celebrated.
 
 import { useState } from 'react'
@@ -125,7 +127,7 @@ export function BuildABot({ onComplete }: { onComplete?: () => void }) {
       </div>
 
       <p className="bb-instructions">
-        {allDone ? '🎉 Your robot is ALIVE!' : 'Pick a part to add it to your robot!'}
+        <Flat t={allDone ? '🎉 Your robot is ALIVE!' : 'Pick a part to add it to your robot!'} />
       </p>
 
       <div className="bb-parts">
@@ -140,7 +142,7 @@ export function BuildABot({ onComplete }: { onComplete?: () => void }) {
               className={`bb-part ${done ? 'is-done' : ''}`}
               aria-pressed={done}
             >
-              <span className="bb-emoji">{p.emoji}</span>
+              <span className="bb-emoji"><Flat t={p.emoji} /></span>
               <span className="bb-label">{p.label}</span>
             </button>
           )

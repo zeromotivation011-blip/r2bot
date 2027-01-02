@@ -1,3 +1,5 @@
+import { IconTile } from '@/components/icons/Icon'
+import { aiIcon } from '@/lib/topic-icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AI_TOPICS } from '@/lib/ai-robotics'
@@ -42,6 +44,7 @@ export default function AiRoboticsHub() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(290px,1fr))', gap: 14 }}>
         {AI_TOPICS.map((t) => (
           <Link key={t.slug} href={`/ai-robotics/${t.slug}`} style={{ ...card, textDecoration: 'none', display: 'block' }}>
+            <IconTile name={aiIcon(t.slug)} className="mb-3" />
             <div style={{ color: '#FC6818', fontSize: 12, fontWeight: 800 }}>{t.level.toUpperCase()} · {t.minutes} MIN</div>
             <div style={{ color: '#fff', fontWeight: 800, fontSize: 17, margin: '6px 0' }}>{t.title}</div>
             <div style={{ color: 'var(--text-2)', fontSize: 14, lineHeight: 1.5 }}>{t.short}</div>

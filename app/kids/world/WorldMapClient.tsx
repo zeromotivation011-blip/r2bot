@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // app/kids/world/WorldMapClient.tsx
 // Illustrated SVG storybook map. Each zone is a place on a fantasy island.
 // Pure SVG + CSS animations. Responsive; pan/zoom on mobile via touch.
@@ -86,7 +88,7 @@ export default function WorldMapClient() {
       <header className="wm-header">
         <Link href="/kids" className="wm-back" aria-label="Back to home">‹ Back</Link>
         <h1 className="wm-title">Robot World</h1>
-        <div className="wm-stars" aria-label={`${stars} stars`}>⭐ {stars}</div>
+        <div className="wm-stars" aria-label={`${stars} stars`}><Flat t="⭐" /> {stars}</div>
       </header>
 
       <div className="wm-canvas-wrap">
@@ -202,7 +204,7 @@ export default function WorldMapClient() {
           return (
             <li key={z.id}>
               <button type="button" onClick={() => handleZoneTap(z.id)} className={need > 0 ? 'is-locked' : ''} style={{ borderColor: z.color }}>
-                <span className="wm-list-emoji" aria-hidden="true">{z.emoji}</span>
+                <span className="wm-list-emoji" aria-hidden="true"><Flat t={z.emoji} /></span>
                 <span><strong>{z.name}</strong><small>{need > 0 ? `🔒 ${need} more ⭐ to open` : done ? '✓ Finished. Play again?' : z.tagline}</small></span>
               </button>
             </li>
@@ -222,7 +224,7 @@ export default function WorldMapClient() {
           )
         })}
         <Link href="/kids/my-robot" className="wm-myrobot">
-          🤖 {robotName}
+          <Flat t="🤖" /> {robotName}
         </Link>
       </div>
 
@@ -447,14 +449,14 @@ function ZoneModal({ zoneId, onClose }: { zoneId: string; onClose: () => void })
       >
         <button className="wm-modal-close" onClick={onClose} aria-label="Close">×</button>
         <div className="wm-modal-banner">
-          <span style={{ fontSize: 56 }}>{zone.emoji}</span>
+          <span style={{ fontSize: 56 }}><Flat t={zone.emoji} /></span>
           <h2>{zone.name}</h2>
           <p>{zone.tagline}</p>
           <p className="wm-modal-age">Ages {zone.ageRange}</p>
         </div>
 
         <p className="wm-modal-levels-h">
-          {zone.levels.length} levels · ⭐ {earned} / {max}
+          {zone.levels.length} levels · <Flat t="⭐" /> {earned} / {max}
         </p>
         <div className="wm-modal-levels">
           {zone.levels.map((l) => {
@@ -463,21 +465,21 @@ function ZoneModal({ zoneId, onClose }: { zoneId: string; onClose: () => void })
             const lvlStars = progress.starsByLevel[key] || 0
             return (
               <div key={l.id} className="wm-modal-level">
-                <span style={{ fontSize: 22 }}>{l.emoji}</span>
+                <span style={{ fontSize: 22 }}><Flat t={l.emoji} /></span>
                 <div className="wm-modal-level-body">
                   <p>{l.title}</p>
-                  <small>{l.duration} · ⭐ {l.starReward}</small>
+                  <small>{l.duration} · <Flat t="⭐" /> {l.starReward}</small>
                 </div>
-                {done && <span className="wm-modal-stars-earned">⭐{lvlStars}</span>}
+                {done && <span className="wm-modal-stars-earned"><Flat t="⭐" />{lvlStars}</span>}
               </div>
             )
           })}
         </div>
 
         <div className="wm-modal-boss">
-          <p className="wm-modal-boss-label">⚡ Boss challenge</p>
+          <p className="wm-modal-boss-label"><Flat t="⚡" /> Boss challenge</p>
           <p className="wm-modal-boss-title">{zone.bossChallenge.title}</p>
-          <small>Needs ⭐ {zone.bossChallenge.starsToUnlock} total</small>
+          <small>Needs <Flat t="⭐" /> {zone.bossChallenge.starsToUnlock} total</small>
         </div>
 
         {unlocked ? (
@@ -490,7 +492,7 @@ function ZoneModal({ zoneId, onClose }: { zoneId: string; onClose: () => void })
           </Link>
         ) : (
           <p className="wm-modal-locked">
-            Earn ⭐ {ZONE_UNLOCK_STARS[zone.id]} to unlock this place
+            Earn <Flat t="⭐" /> {ZONE_UNLOCK_STARS[zone.id]} to unlock this place
           </p>
         )}
       </div>

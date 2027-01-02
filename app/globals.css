@@ -1501,3 +1501,61 @@ html.js .r2-reveal:not(.is-shown) {
   main a.rounded-full:not(:has(p, div, h3)), main a.rounded-xl:not(:has(p, div, h3)) { min-height: 44px; display: inline-flex; align-items: center; }
   main label:has(> input[type='checkbox']) { min-height: 44px; display: flex; align-items: center; }
 }
+
+/* ── Flat icons ──────────────────────────────────────────────────────────
+   One moving part each. content-visibility stops the work for icons that are
+   off screen. Everything holds still when the device asks for less motion. */
+.r2-i { display: inline-block; flex: none; vertical-align: -0.28em; line-height: 0; }
+.r2-i svg { display: block; overflow: visible; }
+.r2-i--live { content-visibility: auto; }
+.r2-tile { display: inline-grid; place-items: center; flex: none; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); transition: transform 180ms var(--ease), border-color 180ms var(--ease); }
+a:hover > .r2-tile, .r2-card--interactive:hover .r2-tile { transform: translateY(-2px) scale(1.05); border-color: var(--border-2); }
+.r2-i [class*='i-'] { transform-box: fill-box; transform-origin: center; animation: 4s var(--ease) infinite paused; }
+.r2-i--live [class*='i-'], a:hover .r2-i [class*='i-'], button:hover .r2-i [class*='i-'], a:focus-visible .r2-i [class*='i-'], button:focus-visible .r2-i [class*='i-'], a:active .r2-i [class*='i-'], button:active .r2-i [class*='i-'] { animation-play-state: running; }
+.r2-i .i-spin { animation-name: i-spin; animation-duration: 9s; animation-timing-function: linear; }
+.r2-i .i-swing { animation-name: i-swing; } .r2-i .i-tilt { animation-name: i-tilt; } .r2-i .i-sway { animation-name: i-tilt; transform-origin: 50% 100%; }
+.r2-i .i-pulse { animation-name: i-pulse; animation-duration: 2.600s; } .r2-i .i-glow { animation-name: i-glow; } .r2-i .i-blink { animation-name: i-blink; }
+.r2-i .i-bob { animation-name: i-bob; animation-duration: 3.200s; } .r2-i .i-pop { animation-name: i-pop; } .r2-i .i-slide { animation-name: i-slide; } .r2-i .i-look { animation-name: i-look; animation-duration: 5s; }
+.r2-i .i-rise { animation-name: i-rise; animation-duration: 3s; } .r2-i .i-rise-s { animation-name: i-rise-s; animation-duration: 5s; } .r2-i .i-fall { animation-name: i-fall; animation-duration: 2.400s; animation-timing-function: linear; }
+.r2-i .i-fill { animation-name: i-fill; transform-origin: 0 50%; } .r2-i .i-grow { animation-name: i-grow; transform-origin: 50% 100%; } .r2-i .i-flip { animation-name: i-flip; } .r2-i .i-roll { animation-name: i-roll; }
+.r2-i .i-flame { animation-name: i-flame; animation-duration: 0.900s; transform-origin: 50% 0; } .r2-i .i-up { transform-origin: 50% 100%; animation-duration: 1.800s; } .r2-i .i-blade { animation-name: i-blade; animation-duration: 0.350s; animation-timing-function: linear; }
+.r2-i .i-dart { animation-name: i-dart; } .r2-i .i-gl { animation-name: i-gl; } .r2-i .i-gr { animation-name: i-gr; }
+.r2-i .i-d2 { animation-delay: 0.350s; } .r2-i .i-d3 { animation-delay: 0.700s; }
+@keyframes i-spin { to { transform: rotate(360deg); } }
+@keyframes i-swing { 0%, 50%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(8deg); } }
+@keyframes i-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes i-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.350; } }
+@keyframes i-glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.350); } }
+@keyframes i-blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.100); } }
+@keyframes i-bob { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-2.500px); } }
+@keyframes i-pop { 0%, 70%, 100% { transform: scale(1); } 82% { transform: scale(1.180); } 92% { transform: scale(0.960); } }
+@keyframes i-slide { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(4px); } }
+@keyframes i-look { 0%, 40%, 100% { transform: translateX(0); } 55%, 68% { transform: translateX(4px); } 80%, 92% { transform: translateX(-4px); } }
+@keyframes i-rise { 0% { transform: translateY(2px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-7px); opacity: 0; } }
+@keyframes i-rise-s { 0%, 15%, 100% { transform: translateY(2px); } 50%, 65% { transform: translateY(-13px); } }
+@keyframes i-fall { 0% { transform: translateY(-5px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+@keyframes i-fill { 0% { transform: scaleX(0.200); } 70%, 100% { transform: scaleX(1); } }
+@keyframes i-grow { 0% { transform: scaleY(0.450); } 35%, 100% { transform: scaleY(1); } }
+@keyframes i-flip { 0%, 60%, 100% { transform: scaleX(1); } 80% { transform: scaleX(0.080); } }
+@keyframes i-roll { 0%, 60%, 100% { transform: rotate(0); } 80% { transform: rotate(90deg); } }
+@keyframes i-flame { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.820); } }
+@keyframes i-blade { 0%, 100% { opacity: 1; } 50% { opacity: 0.250; } }
+@keyframes i-dart { 0% { transform: translate(5px, -5px); opacity: 0; } 20%, 100% { transform: none; opacity: 1; } }
+@keyframes i-gl { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+@keyframes i-gr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .r2-i [class*='i-'] { animation: none !important; } }
+
+/* Things you can play with on the front page. */
+.r2-part { cursor: pointer; transition: opacity 180ms var(--ease), filter 180ms var(--ease); }
+.r2-part:hover { filter: brightness(1.12); }
+.r2-part--on { filter: drop-shadow(0 0 7px rgba(41, 199, 224, 0.95)); }
+.r2-wheel { transform-box: fill-box; transform-origin: center; }
+.r2-part--on .r2-wheel { animation: i-spin 2.500s linear infinite; }
+.r2-meter { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.r2-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--cyan); transition: width 500ms var(--ease); }
+.r2-card--next { border-color: var(--cyan); }
+@keyframes r2-right { 0% { transform: scale(1); } 40% { transform: scale(1.025); } 100% { transform: scale(1); } }
+@keyframes r2-wrong { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.r2-option--right { animation: r2-right 320ms var(--ease); }
+.r2-option--wrong { animation: r2-wrong 240ms var(--ease); }
+@media (prefers-reduced-motion: reduce) { .r2-part--on .r2-wheel, .r2-option--right, .r2-option--wrong { animation: none; } }

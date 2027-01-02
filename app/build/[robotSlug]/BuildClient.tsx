@@ -1,4 +1,6 @@
 'use client'
+
+import { Flat } from '@/components/icons/Icon'
 // app/build/[robotSlug]/BuildClient.tsx — adaptive build engine
 
 import Link from 'next/link'
@@ -462,7 +464,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
             ← All builds
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-            <span style={{ fontSize: 22 }}>{meta.icon}</span>
+            <span style={{ fontSize: 22 }}><Flat t={meta.icon} /></span>
             <span
               style={{
                 fontSize: 14,
@@ -519,7 +521,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               gap: 6,
             }}
           >
-            ⚡ {displayedXp.toLocaleString()} XP
+            <Flat t="⚡" /> {displayedXp.toLocaleString()} XP
           </div>
         </div>
       </div>
@@ -543,7 +545,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
           }}
         >
           <span>
-            👀 Reviewing a previous step (read-only). You already answered this one.
+            <Flat t="👀" /> Reviewing a previous step (read-only). You already answered this one.
           </span>
           <button
             onClick={() => setHistoryIndex(history.length - 1)}
@@ -669,7 +671,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
               userSelect: 'none',
             }}
           >
-            📦 Parts you'll need ({meta.components.length})
+            <Flat t="📦" /> Parts you'll need ({meta.components.length})
           </summary>
           <ul style={{ margin: '12px 0 0', padding: '0 0 0 18px', color: '#9ca3af', fontSize: 13 }}>
             {meta.components.map((c) => (
@@ -703,7 +705,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
                 lineHeight: 1.55,
               }}
             >
-              💡 This project is simulation-only — no physical hardware required.
+              <Flat t="💡" /> This project is simulation-only — no physical hardware required.
             </p>
           )}
         </details>
@@ -721,7 +723,7 @@ export function BuildClient({ meta, tree }: BuildClientProps) {
           cursor: 'pointer', boxShadow: '0 12px 28px rgba(255,138,76,0.4)',
         }}
       >
-        📸 Share your build →
+        <Flat t="📸" /> Share your build →
       </button>
       <SubmitBuildModal
         open={showSubmit}
@@ -1062,7 +1064,7 @@ function QuestionBlock({
             disabled={disabled}
             style={booleanCardStyle('#10b981', disabled)}
           >
-            <span style={{ fontSize: 28 }}>👍</span>
+            <span style={{ fontSize: 28 }}><Flat t="👍" /></span>
             <span style={{ fontSize: 16, fontWeight: 700 }}>YES / TRUE</span>
           </button>
           <button
@@ -1070,7 +1072,7 @@ function QuestionBlock({
             disabled={disabled}
             style={booleanCardStyle('#f87171', disabled)}
           >
-            <span style={{ fontSize: 28 }}>👎</span>
+            <span style={{ fontSize: 28 }}><Flat t="👎" /></span>
             <span style={{ fontSize: 16, fontWeight: 700 }}>NO / FALSE</span>
           </button>
         </div>
@@ -1202,7 +1204,7 @@ function HintCard({
           letterSpacing: 0.6,
         }}
       >
-        💡 {label}
+        <Flat t="💡" /> {label}
       </p>
       <p style={{ margin: '6px 0 0', color: '#e5e7eb', fontSize: 14, lineHeight: 1.55 }}>
         {body}
@@ -1287,7 +1289,7 @@ function CompleteCelebration({ node, accent }: { node: TreeNode; accent: string 
           marginBottom: 18,
         }}
       >
-        🏆
+        <Flat t="🏆" />
       </div>
       <p style={{ margin: '0 0 22px', color: '#9ca3af', fontSize: 14 }}>
         Project complete. +{node.xp} XP awarded.

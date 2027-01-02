@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -539,7 +541,7 @@ export function URDFViewer() {
               fontFamily: 'inherit',
             }}
           >
-            <span style={{ marginRight: 6 }}>{r.emoji}</span>
+            <span style={{ marginRight: 6 }}><Flat t={r.emoji} /></span>
             {r.name.split(' ')[0]}
           </button>
         ))}
@@ -557,7 +559,7 @@ export function URDFViewer() {
               fontFamily: 'inherit',
             }}
           >
-            📸 Screenshot
+            <Flat t="📸" /> Screenshot
           </button>
           <button
             onClick={share}
@@ -572,7 +574,7 @@ export function URDFViewer() {
               fontFamily: 'inherit',
             }}
           >
-            🔗 Share
+            <Flat t="🔗" /> Share
           </button>
         </div>
       </div>
@@ -697,7 +699,7 @@ export function URDFViewer() {
           alignItems: 'center',
         }}
       >
-        <div style={{ fontSize: 28 }}>{current.emoji}</div>
+        <div style={{ fontSize: 28 }}><Flat t={current.emoji} /></div>
         <div style={{ flex: '1 1 240px' }}>
           <div style={{ fontSize: 15, color: 'var(--mist)', fontWeight: 600 }}>{current.name}</div>
           <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>

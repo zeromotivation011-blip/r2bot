@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const COLS = 22;
@@ -281,7 +283,7 @@ export function AStarVisual() {
           🚩 Set Start
         </button>
         <button onClick={() => setMode('goal')} style={btn(mode === 'goal')} disabled={running}>
-          🎯 Set Goal
+          <Flat t="🎯" /> Set Goal
         </button>
         <button
           onClick={runAStar}
@@ -291,7 +293,7 @@ export function AStarVisual() {
           ▶ Find Path
         </button>
         <button onClick={reset} style={btn(false)} disabled={running}>
-          🔄 Reset
+          <Flat t="🔄" /> Reset
         </button>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#94A3B8' }}>
           Speed:

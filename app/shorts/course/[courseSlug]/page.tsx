@@ -1,3 +1,5 @@
+import { IconTile } from '@/components/icons/Icon'
+import { lessonIcon } from '@/lib/topic-icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -159,12 +161,10 @@ export default async function ShortCoursePage({
               href={`/shorts/${l.slug}`}
               className="flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-amber-500/60"
             >
-              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold text-gray-300">
-                {i + 1}
-              </span>
+              <IconTile name={lessonIcon(l.slug)} size={48} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-white">
-                  {l.title.split(':')[0]} <Tick slug={l.slug} />
+                  {i + 1}. {l.title.split(':')[0]} <Tick slug={l.slug} />
                 </span>
                 <span className="mt-0.5 block text-sm text-gray-400">{l.summary}</span>
               </span>

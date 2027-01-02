@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SHORTS, SHORT_COURSES, shortsInCourse, liveShorts } from '@/lib/shorts'
@@ -136,7 +137,7 @@ export default function ShortsHub() {
         <section key={c.slug} className="mt-8">
           <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-gray-400">
             <Link href={`/shorts/course/${c.slug}`} className="hover:text-amber-400">
-              {c.icon} {c.title}
+              <Flat t={c.icon} /> {c.title}
             </Link>
           </h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

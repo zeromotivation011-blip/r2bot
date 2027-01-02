@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import { COPILOT_ENABLED } from '@/lib/features';
 import { SEO_OVERRIDES } from '@/lib/seo-overrides';
 import { jsonldScript } from '@/lib/seo/jsonld';
@@ -550,7 +551,7 @@ export default async function AtlasEntryPage(
                 href={`/copilot?q=${encodeURIComponent(`Teach me ${entry.title} in simple terms`)}`}
                 className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/20"
               >
-                🤖 Ask R2 to teach me {entry.title} →
+                <Flat t="🤖" /> Ask R2 to teach me {entry.title} →
               </a>
             )}
           </div>
@@ -843,7 +844,7 @@ function AtlasEnrichmentHero({ entry }: { entry: import('@/lib/atlas').AtlasEntr
           borderRadius: 12, padding: 12,
         }}>
           <p style={{ fontSize: 11, color: '#FF8A4C', fontWeight: 900, letterSpacing: 1, textTransform: 'uppercase' }}>
-            💡 Think of it like…
+            <Flat t="💡" /> Think of it like…
           </p>
           <p style={{ fontSize: 14, color: '#FFC9A8', marginTop: 4, lineHeight: 1.5 }}>{analogy}</p>
         </div>
@@ -857,7 +858,7 @@ function AtlasEnrichmentHero({ entry }: { entry: import('@/lib/atlas').AtlasEntr
           borderRadius: 12, padding: 12,
         }}>
           <p style={{ fontSize: 11, color: '#FF8A4C', fontWeight: 900, letterSpacing: 1, textTransform: 'uppercase' }}>
-            🌍 In the real world
+            <Flat t="🌍" /> In the real world
           </p>
           <p style={{ fontSize: 14, color: '#FFC9A8', marginTop: 4, lineHeight: 1.5 }}>{indianExample}</p>
         </div>
@@ -914,7 +915,7 @@ function AtlasEnrichmentHero({ entry }: { entry: import('@/lib/atlas').AtlasEntr
           fontStyle: 'italic', lineHeight: 1.5,
           background: 'rgba(124,58,237,.1)', border: '1px solid rgba(124,58,237,.3)',
           padding: 12, borderRadius: 12,
-        }}>🤯 {mindBlowingFact}</p>
+        }}><Flat t="🤯" /> {mindBlowingFact}</p>
       )}
     </section>
   );

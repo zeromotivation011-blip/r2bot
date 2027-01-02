@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // HandsOnBlock — checklist with hardware list, step-by-step, and photo upload.
 
 import { useState } from 'react'
@@ -104,7 +106,7 @@ export function HandsOnBlock({ block, isCompleted, onComplete }: Props) {
                   {step.video_url && (
                     <video src={step.video_url} controls playsInline className="ho-step-video" />
                   )}
-                  <p className="ho-checkpoint">🔎 Check: {step.checkpoint}</p>
+                  <p className="ho-checkpoint"><Flat t="🔎" /> Check: {step.checkpoint}</p>
                 </div>
               </label>
             </li>

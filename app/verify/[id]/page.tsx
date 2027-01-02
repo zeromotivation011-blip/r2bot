@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { CopilotProvider } from '@/components/CopilotProvider';
@@ -61,7 +62,7 @@ export default async function VerifyPage({ params }: { params: Params }) {
           {valid ? (
             <>
               <h1 className="display" style={{ fontSize: 'clamp(34px, 5vw, 52px)', margin: '8px 0 14px', color: 'var(--mist)' }}>
-                ✅ Valid Certificate
+                <Flat t="✅" /> Valid Certificate
               </h1>
               <p style={{ fontSize: 16, color: '#B0B8C5', marginBottom: 28 }}>
                 This certificate was issued by R2BOT and is verified as authentic.
@@ -136,7 +137,7 @@ export default async function VerifyPage({ params }: { params: Params }) {
           ) : (
             <>
               <h1 className="display" style={{ fontSize: 'clamp(34px, 5vw, 52px)', margin: '8px 0 14px', color: 'var(--mist)' }}>
-                ❌ Certificate not found
+                <Flat t="❌" /> Certificate not found
               </h1>
               <p style={{ fontSize: 16, color: '#B0B8C5', marginBottom: 24 }}>
                 This certificate ID is invalid or was never issued. If you believe this is an error, check the link or contact us.

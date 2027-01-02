@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { getProgress, resetProgress, type KidsProgress } from '@/lib/kids-progress'
@@ -65,9 +67,9 @@ export default function ParentsClient() {
     <div className="parents">
       <header className="head">
         <Link href="/kids" className="back">← Robot World</Link>
-        <h1>👪 For Parents</h1>
+        <h1><Flat t="👪" /> For Parents</h1>
         <Link href="/kids/activities" className="back">Screen-free activities →</Link>
-        <button onClick={() => window.print()} className="print">🖨 Print this page</button>
+        <button onClick={() => window.print()} className="print"><Flat t="🖨" /> Print this page</button>
       </header>
 
       {/* Section 1 — what they learned today */}

@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/CuriousButton.tsx
 // "I'm feeling curious" — picks a random unvisited concept with a slot-machine
 // reveal, then navigates to its detail page.
@@ -55,7 +57,7 @@ export function CuriousButton({ nodes }: { nodes: AtlasNodeLite[] }) {
       className="cb"
       aria-label="Pick a random Atlas concept to explore"
     >
-      <span className="cb-icon" aria-hidden>🎲</span>
+      <span className="cb-icon" aria-hidden><Flat t="🎲" /></span>
       <span className="cb-body">
         <span className="cb-title">I&apos;m feeling curious</span>
         <span className="cb-sub">

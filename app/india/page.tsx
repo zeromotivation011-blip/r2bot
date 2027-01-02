@@ -1,3 +1,4 @@
+import { IconTile, type GlyphName } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { COMPANIES, MARKETS, MILESTONES, PROGRAMMES, STAGES } from '@/lib/india'
@@ -10,6 +11,11 @@ export const metadata: Metadata = {
   description: 'A free guide to robotics in India: ISRO milestones, Indian robotics companies, school and college programmes, where to buy parts, and a learning path by stage.',
   alternates: { canonical: `${BASE}/india` },
 }
+// In the same order as the lists in lib/india.ts.
+const MILESTONE_ICON: GlyphName[] = ['mars', 'robot', 'rocket', 'satellite']
+const STAGE_ICON: GlyphName[] = ['cap', 'flask', 'laptop', 'case']
+const PROGRAMME_ICON: GlyphName[] = ['tools', 'trophy', 'brain']
+const COMPANY_ICON: GlyphName[] = ['box', 'factory', 'building', 'eye', 'car']
 const card = { padding: 18, borderRadius: 14, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' } as const
 const h2 = { color: '#fff', fontSize: 24, fontWeight: 800, margin: '36px 0 14px' } as const
 
@@ -30,7 +36,7 @@ export default function IndiaHub() {
 
       <h2 style={h2}>Milestones from Indian space robotics</h2>
       <div style={{ display: 'grid', gap: 12 }}>
-        {MILESTONES.map((m) => <div key={m.title} style={card}><div style={{ color: '#FC6818', fontWeight: 800, fontSize: 12 }}>{m.year}</div><div style={{ color: '#fff', fontWeight: 800, fontSize: 17, margin: '4px 0' }}>{m.title}</div><p style={{ color: 'var(--text-2)', margin: 0, lineHeight: 1.6 }}>{m.text}</p></div>)}
+        {MILESTONES.map((m, i) => <div key={m.title} style={card}><IconTile name={MILESTONE_ICON[i] ?? 'rocket'} className="mb-3" /><div style={{ color: '#FC6818', fontWeight: 800, fontSize: 12 }}>{m.year}</div><div style={{ color: '#fff', fontWeight: 800, fontSize: 17, margin: '4px 0' }}>{m.title}</div><p style={{ color: 'var(--text-2)', margin: 0, lineHeight: 1.6 }}>{m.text}</p></div>)}
       </div>
       <p style={{ color: 'var(--text-2)', marginTop: 12 }}>More robots from India: <Link href="/robots/vyommitra" style={{ color: '#FC6818' }}>Vyommitra</Link>, <Link href="/robots/drdo-daksh" style={{ color: '#FC6818' }}>DRDO Daksh</Link>, <Link href="/robots/grey-orange-butler" style={{ color: '#FC6818' }}>GreyOrange Butler</Link>, <Link href="/robots/mitra" style={{ color: '#FC6818' }}>Mitra</Link>. See the <Link href="/robots/directory" style={{ color: '#FC6818' }}>robot directory</Link>.</p>
 
@@ -39,18 +45,18 @@ export default function IndiaHub() {
 
       <h2 style={h2}>Your path, by stage</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 12 }}>
-        {STAGES.map((s) => <div key={s.stage} style={card}><div style={{ color: '#FC6818', fontWeight: 800, fontSize: 13 }}>{s.stage.toUpperCase()}</div><ul style={{ color: '#e2e8f0', lineHeight: 1.65, paddingLeft: 18, margin: '8px 0 0' }}>{s.steps.map((x) => <li key={x}>{x}</li>)}</ul></div>)}
+        {STAGES.map((s, i) => <div key={s.stage} style={card}><IconTile name={STAGE_ICON[i] ?? 'cap'} className="mb-3" /><div style={{ color: '#FC6818', fontWeight: 800, fontSize: 13 }}>{s.stage.toUpperCase()}</div><ul style={{ color: '#e2e8f0', lineHeight: 1.65, paddingLeft: 18, margin: '8px 0 0' }}>{s.steps.map((x) => <li key={x}>{x}</li>)}</ul></div>)}
       </div>
       <p style={{ color: 'var(--text-2)', marginTop: 12 }}>Start here: <Link href="/courses" style={{ color: '#FC6818' }}>free course path</Link>, <Link href="/build" style={{ color: '#FC6818' }}>guided projects</Link>, <Link href="/careers" style={{ color: '#FC6818' }}>career paths</Link>.</p>
 
       <h2 style={h2}>Programmes and places to look</h2>
       <div style={{ display: 'grid', gap: 12 }}>
-        {PROGRAMMES.map((p) => <div key={p.name} style={card}><div style={{ color: '#fff', fontWeight: 800 }}>{p.name}</div><p style={{ color: 'var(--text-2)', margin: '4px 0 0', lineHeight: 1.6 }}>{p.text}</p></div>)}
+        {PROGRAMMES.map((p, i) => <div key={p.name} style={card}><IconTile name={PROGRAMME_ICON[i] ?? 'building'} className="mb-3" /><div style={{ color: '#fff', fontWeight: 800 }}>{p.name}</div><p style={{ color: 'var(--text-2)', margin: '4px 0 0', lineHeight: 1.6 }}>{p.text}</p></div>)}
       </div>
 
       <h2 style={h2}>Companies building robots in India</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 12 }}>
-        {COMPANIES.map((c) => <div key={c.name} style={card}><div style={{ color: '#fff', fontWeight: 800 }}>{c.name}</div><p style={{ color: 'var(--text-2)', margin: '4px 0 0', lineHeight: 1.55 }}>{c.what}</p></div>)}
+        {COMPANIES.map((c, i) => <div key={c.name} style={card}><IconTile name={COMPANY_ICON[i] ?? 'building'} className="mb-3" /><div style={{ color: '#fff', fontWeight: 800 }}>{c.name}</div><p style={{ color: 'var(--text-2)', margin: '4px 0 0', lineHeight: 1.55 }}>{c.what}</p></div>)}
       </div>
       <p style={{ color: 'var(--text-2)', fontSize: 13, marginTop: 8 }}>This is a starting list, not a ranking. Check each company's own site for current work.</p>
 

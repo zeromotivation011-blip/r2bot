@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useState } from 'react';
 
 export type QuizQuestion = {
@@ -13,7 +15,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
   return (
     <div className="not-prose my-8 rounded-2xl border border-amber-400/30 bg-amber-500/[0.04] p-6">
       <div className="mb-4 flex items-center gap-2">
-        <span className="text-2xl" aria-hidden>🧠</span>
+        <span className="text-2xl" aria-hidden><Flat t="🧠" /></span>
         <h3 className="m-0 text-lg font-bold text-white">Quick Quiz</h3>
         <span className="ml-auto rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
           {questions.length} questions

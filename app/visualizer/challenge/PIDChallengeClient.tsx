@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 type Sample = { t: number; value: number };
@@ -120,7 +122,7 @@ export function PIDChallengeClient() {
           onClick={onTry}
           className="rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-2.5 text-sm font-extrabold text-[#1a0f00] hover:scale-[1.03]"
         >
-          🎯 Try
+          <Flat t="🎯" /> Try
         </button>
         {bestScore !== null ? (
           <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-xs font-bold text-gray-200">
@@ -138,17 +140,17 @@ export function PIDChallengeClient() {
           }`}
         >
           <p className="font-bold text-base">
-            {result.passes ? '✅ You passed!' : 'Not yet — tune again.'} Score: {result.score}/100
+            <Flat t={result.passes ? '✅ You passed!' : 'Not yet — tune again.'} /> Score: {result.score}/100
           </p>
           <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
             <li>
               Overshoot: <strong>{result.overshootPct.toFixed(1)}%</strong>{' '}
-              {result.overshootPct <= TARGET_OVERSHOOT_PCT ? '✅' : '❌'} (target ≤ {TARGET_OVERSHOOT_PCT}%)
+              <Flat t={result.overshootPct <= TARGET_OVERSHOOT_PCT ? '✅' : '❌'} /> (target ≤ {TARGET_OVERSHOOT_PCT}%)
             </li>
             <li>
               Time to settle:{' '}
               <strong>{result.settleSec !== null ? `${result.settleSec.toFixed(1)}s` : 'did not settle'}</strong>{' '}
-              {result.settleSec !== null && result.settleSec <= TARGET_SETTLE_SEC ? '✅' : '❌'} (target ≤ {TARGET_SETTLE_SEC}s)
+              <Flat t={result.settleSec !== null && result.settleSec <= TARGET_SETTLE_SEC ? '✅' : '❌'} /> (target ≤ {TARGET_SETTLE_SEC}s)
             </li>
           </ul>
         </div>

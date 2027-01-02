@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
@@ -27,7 +28,7 @@ export default function ChallengesPage() {
         <div className="mx-auto max-w-4xl px-4">
           <header className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/10 px-4 py-1.5 text-sm font-semibold text-amber-300">
-              🎯 Weekly Challenges · {week}
+              <Flat t="🎯" /> Weekly Challenges · {week}
             </span>
             <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl">
               Three challenges.{' '}
@@ -46,7 +47,7 @@ export default function ChallengesPage() {
                 key={c.id}
                 className="flex flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-amber-400/40"
               >
-                <span className="text-4xl" aria-hidden>{c.emoji}</span>
+                <span className="text-4xl" aria-hidden><Flat t={c.emoji} /></span>
                 <h3 className="mt-3 text-xl font-extrabold leading-tight text-white">{c.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">{c.description}</p>
                 <div className="mt-4 flex items-center justify-between">

@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -131,7 +132,7 @@ export default async function RobotProfilePage({
 
             <div className="mt-6 flex items-start gap-6">
               <span className="text-7xl sm:text-8xl" aria-hidden>
-                {robot.emoji}
+                <Flat t={robot.emoji} />
               </span>
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -163,7 +164,7 @@ export default async function RobotProfilePage({
                   key={c.text}
                   className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-zinc-200"
                 >
-                  <span aria-hidden>{c.icon}</span>
+                  <span aria-hidden><Flat t={c.icon} /></span>
                   <span>{c.text}</span>
                 </span>
               ))}
@@ -387,7 +388,7 @@ export default async function RobotProfilePage({
                     className="group rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-amber-400/40"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-4xl" aria-hidden>{r.emoji}</span>
+                      <span className="text-4xl" aria-hidden><Flat t={r.emoji} /></span>
                       <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                         #{r.fameRank}
                       </span>
@@ -522,23 +523,23 @@ function DocumentaryNarrative({ slug, robotName }: { slug: string; robotName: st
           <div className="mt-3 flex flex-wrap gap-1.5">
             {d.atlasLinks.map(a => (
               <a key={a} href={`/atlas/concept/${a}`} className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-gray-200 hover:bg-amber-500/20">
-                📚 {a}
+                <Flat t="📚" /> {a}
               </a>
             ))}
             {d.robotFamily.map(a => (
               <a key={a} href={`/robots/${a}`} className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-400/40">
-                🤖 {a}
+                <Flat t="🤖" /> {a}
               </a>
             ))}
             {d.competitorRobots.map(a => (
               <a key={a} href={`/robots/${a}`} className="rounded-full border border-rose-500/30 bg-rose-500/5 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/15">
-                ⚔️ Rival: {a}
+                <Flat t="⚔️" /> Rival: {a}
               </a>
             ))}
           </div>
           <div className="mt-5">
             <a href={`/robots/compare?a=${slug}`} className="inline-block rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-bold text-gray-200 hover:bg-amber-500/20">
-              ⚖️ Compare {robotName} with another robot →
+              <Flat t="⚖️" /> Compare {robotName} with another robot →
             </a>
           </div>
         </div>

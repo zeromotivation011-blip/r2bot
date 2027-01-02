@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import Link from 'next/link';
 import type { AtlasEntry } from '@/lib/atlas';
 
@@ -19,7 +20,7 @@ export function AtlasTermOfTheDay({ entries }: { entries: AtlasEntry[] }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-amber-400/60 bg-amber-500/20 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-100">
-          🌅 Term of the day
+          <Flat t="🌅" /> Term of the day
         </span>
         <span className="font-mono text-xs text-zinc-400">{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
       </div>

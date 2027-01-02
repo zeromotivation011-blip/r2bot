@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import type { ReadingPath } from '@/lib/atlas-reading-paths'
@@ -62,7 +64,7 @@ export function ReadingPathClient({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <div style={{ fontSize: 48, lineHeight: 1 }}>{path.emoji}</div>
+          <div style={{ fontSize: 48, lineHeight: 1 }}><Flat t={path.emoji} /></div>
           <div style={{ flex: 1, minWidth: 260 }}>
             <span
               style={{
@@ -84,7 +86,7 @@ export function ReadingPathClient({
             </h1>
             <p style={{ color: '#c4b5fd', fontSize: 15, margin: 0 }}>{path.description}</p>
             <p style={{ color: 'var(--text-2)', fontSize: 12, fontWeight: 700, marginTop: 8 }}>
-              📚 {total} concepts · ⏱ ~{path.estimatedMinutes} min
+              <Flat t="📚" /> {total} concepts · <Flat t="⏱" /> ~{path.estimatedMinutes} min
             </p>
           </div>
         </div>
@@ -134,7 +136,7 @@ export function ReadingPathClient({
               color: '#d1fae5',
             }}
           >
-            🏆 <strong>Path complete!</strong> Certificate available below.
+            <Flat t="🏆" /> <strong>Path complete!</strong> Certificate available below.
           </div>
         )}
       </header>
@@ -250,7 +252,7 @@ export function ReadingPathClient({
             textAlign: 'center',
           }}
         >
-          <p style={{ fontSize: 36, margin: 0 }}>🏆</p>
+          <p style={{ fontSize: 36, margin: 0 }}><Flat t="🏆" /></p>
           <h2 style={{ fontSize: 22, fontWeight: 900, color: '#fde047', margin: '8px 0 6px' }}>
             Path Complete — {path.title}
           </h2>
@@ -277,7 +279,7 @@ export function ReadingPathClient({
               cursor: 'pointer',
             }}
           >
-            📤 Share my completion
+            <Flat t="📤" /> Share my completion
           </button>
         </section>
       )}

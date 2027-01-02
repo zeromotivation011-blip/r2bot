@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useState } from 'react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
@@ -99,7 +101,7 @@ export function RobotVote({ slug }: { slug: string }) {
           } disabled:cursor-not-allowed`}
         >
           <span className="flex items-center gap-3">
-            <span className="text-3xl" aria-hidden>😎</span>
+            <span className="text-3xl" aria-hidden><Flat t="😎" /></span>
             <span>
               <span className="block text-base font-bold">Coolest</span>
               <span className="block text-xs text-zinc-400">
@@ -121,7 +123,7 @@ export function RobotVote({ slug }: { slug: string }) {
           } disabled:cursor-not-allowed`}
         >
           <span className="flex items-center gap-3">
-            <span className="text-3xl" aria-hidden>😱</span>
+            <span className="text-3xl" aria-hidden><Flat t="😱" /></span>
             <span>
               <span className="block text-base font-bold">Creepiest</span>
               <span className="block text-xs text-zinc-400">

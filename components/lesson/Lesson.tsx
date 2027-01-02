@@ -3,6 +3,8 @@ import { DroneHover } from '@/components/journey/DroneHover'
 import { COMPONENTS } from '@/components/visualizer/simulator-components'
 import { HindiSimulatorText } from '@/components/visualizer/HindiSimulatorText'
 import { LESSONS, lessonPath, type LessonData } from '@/lib/lessons'
+import { IconTile } from '@/components/icons/Icon'
+import { PATH_ICON } from '@/lib/topic-icons'
 import { jsonldScript } from '@/lib/seo/jsonld'
 import { CommandGame } from './CommandGame'
 import { Quiz } from './Quiz'
@@ -41,7 +43,7 @@ export function Lesson({ lesson, lang }: { lesson: LessonData; lang: 'en' | 'hi'
           </ol>
           <Link href={lessonPath(lesson.slug, otherLang)} className="r2-link" lang={otherLang}>{l.other}</Link>
         </div>
-        <h1 className="r2-h1">{t.title}</h1>
+        <div className="flex items-center gap-5"><IconTile name={PATH_ICON[lesson.step - 1]} size={72} /><h1 className="r2-h1">{t.title}</h1></div>
         <p className="text-xl text-slate-100">{t.answer}</p>
         <h2 className={h}>{l.life}</h2>
         <p>{t.example}</p>
@@ -56,7 +58,7 @@ export function Lesson({ lesson, lang }: { lesson: LessonData; lang: 'en' | 'hi'
         <p className="text-emerald-300">{t.withIt}</p>
         <p className="text-amber-300">{t.without}</p>
         <h2 className={h}>{l.check}</h2>
-        <Quiz quiz={t.quiz} />
+        <Quiz quiz={t.quiz} pathStep={lesson.slug} />
         <p><Link href={t.nextHref} className="r2-btn r2-btn--primary">{t.next}</Link></p>
         <h2 className={h}>{l.more}</h2>
         <ul className="pl-5">{t.more.map(([label, href]) => <li key={href}><Link href={href} className="r2-link">{label}</Link></li>)}</ul>

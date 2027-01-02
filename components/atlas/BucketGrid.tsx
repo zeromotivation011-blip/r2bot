@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/BucketGrid.tsx
 // 20-bucket visual grid. Each card shows emoji + name + count + mastery bar.
 
@@ -70,11 +72,11 @@ export function BucketGrid({
           const inner = (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                <span style={{ fontSize: 26, lineHeight: 1 }}>{b.emoji}</span>
+                <span style={{ fontSize: 26, lineHeight: 1 }}><Flat t={b.emoji} /></span>
                 <span style={{ fontWeight: 900, color: '#fff', fontSize: 15 }}>{b.name}</span>
                 {completed && (
                   <span style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 800, color: '#FF8A4C' }}>
-                    ⭐ done
+                    <Flat t="⭐" /> done
                   </span>
                 )}
               </div>

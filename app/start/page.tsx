@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ResumeStrip } from '@/components/ResumeStrip'
@@ -96,7 +97,7 @@ export default function StartPage() {
                 : 'rounded-2xl border border-white/10 bg-white/[0.02] p-6'
             }
           >
-            <div className="text-3xl">{p.emoji}</div>
+            <div className="text-3xl"><Flat t={p.emoji} /></div>
             {p.primary && (
               <p className="mt-2 text-xs font-bold uppercase tracking-widest text-amber-400">
                 Start here

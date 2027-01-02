@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { SPARK_TIPS } from '@/lib/kids-world-data'
 import { playSound, primeAudio } from '@/lib/kids-audio'
@@ -108,7 +110,7 @@ export function SparkGuide() {
         aria-label="Spark guide — tap for a tip"
       >
         <SparkSvg state={state} />
-        <span className="spark-stars">⭐ {stars}</span>
+        <span className="spark-stars"><Flat t="⭐" /> {stars}</span>
       </button>
 
       <style jsx>{`

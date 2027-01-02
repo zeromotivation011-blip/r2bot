@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/GalaxyMap.tsx
 // Force-directed SVG graph: each Atlas concept is a star, sized by difficulty,
 // coloured by bucket, edges drawn for prerequisite relationships. Mastered nodes
@@ -199,7 +201,7 @@ export function GalaxyMap({
   return (
     <div className="gm" ref={containerRef}>
       <div className="gm-toolbar">
-        <span className="gm-title">🌌 Galaxy of Robotics</span>
+        <span className="gm-title"><Flat t="🌌" /> Galaxy of Robotics</span>
         <button type="button" onClick={resetZoom} className="gm-btn">Reset view</button>
       </div>
       <svg

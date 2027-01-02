@@ -1,3 +1,5 @@
+import { IconTile } from '@/components/icons/Icon'
+import { aiIcon } from '@/lib/topic-icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import InlineSignup from '@/components/InlineSignup'
@@ -21,6 +23,7 @@ export default function HiAiHub() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(290px,1fr))', gap: 14, margin: '24px 0' }}>
         {HI_TOPICS.map((t) => (
           <Link key={t.slug} href={`/hi/ai-robotics/${t.slug}`} style={card}>
+            <IconTile name={aiIcon(t.slug)} className="mb-3" />
             <div style={{ color: '#FC6818', fontSize: 12, fontWeight: 800 }}>{t.level} · {t.minutes} मिनट</div>
             <div style={{ color: '#fff', fontWeight: 800, fontSize: 17, margin: '6px 0' }}>{t.title}</div>
             <div style={{ color: 'var(--text-2)', fontSize: 14, lineHeight: 1.8 }}>{t.short}</div>

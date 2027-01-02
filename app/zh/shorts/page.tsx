@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SHORTS, SHORT_COURSES, shortsInCourse, liveShorts } from '@/lib/shorts'
@@ -29,7 +30,7 @@ export default function ZhShortsHub() {
       <ProgressBar slugs={liveShorts().filter((s) => SHORTS_ZH[s.slug]).map((s) => s.slug)} lang="zh" />
       {SHORT_COURSES.map((c) => (
         <section key={c.slug} style={{ margin: '32px 0' }}>
-          <h2 style={{ color: '#fff', fontSize: 24, margin: 0 }}>{c.icon} {ZH_COURSE[c.slug].t}</h2>
+          <h2 style={{ color: '#fff', fontSize: 24, margin: 0 }}><Flat t={c.icon} /> {ZH_COURSE[c.slug].t}</h2>
           <p style={{ color: 'var(--text-2)', margin: '4px 0 14px' }}>{ZH_COURSE[c.slug].b}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 12 }}>
             {shortsInCourse(c.slug).filter((s) => SHORTS_ZH[s.slug]).map((s) => (

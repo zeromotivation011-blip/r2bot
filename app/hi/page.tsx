@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { HomePage } from '@/components/home/HomePage'
+import { dayQuestions } from '@/lib/day-questions'
 import { HREFLANG_HOME } from '@/lib/hreflang'
 
 const BASE = 'https://www.r2bot.in'
@@ -10,5 +11,5 @@ export const metadata: Metadata = {
 }
 
 export default function HiHome() {
-  return <HomePage lang="hi" />
+  return <HomePage lang="hi" questions={dayQuestions('hi')} />
 }

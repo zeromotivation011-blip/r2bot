@@ -1,3 +1,4 @@
+import { dayQuestions } from '@/lib/day-questions'
 import type { Metadata } from 'next'
 import { Nav } from '@/components/Nav'
 import { CopilotProvider } from '@/components/CopilotProvider'
@@ -87,7 +88,7 @@ export default function HomePage() {
     <CopilotProvider>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript([websiteJsonLd, organizationJsonLd]) }} />
       <Nav />
-      <Home lang="en" liveLessons={liveLessons} />
+      <Home lang="en" liveLessons={liveLessons} questions={dayQuestions('en')} />
       <CopilotBubble />
       <CopilotDrawer />
     </CopilotProvider>

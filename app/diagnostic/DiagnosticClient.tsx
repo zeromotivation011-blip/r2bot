@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // app/diagnostic/DiagnosticClient.tsx — Find My Level v3
 // 10 questions, Q7 conditional on Q1, multi-select on Q4, card-based UI.
 // Result → one of Spark / Wire / Forge / Edge → saved to profile + localStorage.
@@ -344,7 +346,7 @@ export function DiagnosticClient() {
                     onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#FC6818' }}
                     onMouseLeave={(e) => { e.currentTarget.style.borderColor = isSelected ? '#FC6818' : 'var(--border-2)' }}
                   >
-                    {opt.emoji && <span style={{ fontSize: 26, lineHeight: 1 }} aria-hidden>{opt.emoji}</span>}
+                    {opt.emoji && <span style={{ fontSize: 26, lineHeight: 1 }} aria-hidden><Flat t={opt.emoji} /></span>}
                     <span style={{ flex: 1 }}>{opt.label}</span>
                     {current.multiSelect && (
                       <span style={{
@@ -395,7 +397,7 @@ export function DiagnosticClient() {
 
         {isDone && finalTrack && (
           <section className="diagnostic-fade" style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 64, lineHeight: 1, marginBottom: 14 }}>{TRACK_META[finalTrack].icon}</div>
+            <div style={{ fontSize: 64, lineHeight: 1, marginBottom: 14 }}><Flat t={TRACK_META[finalTrack].icon} /></div>
             <p style={{ fontSize: 11, letterSpacing: '3px', textTransform: 'uppercase', color: '#FF8A4C', fontWeight: 900, margin: '0 0 8px' }}>
               You are a {TRACK_META[finalTrack].name} learner
             </p>

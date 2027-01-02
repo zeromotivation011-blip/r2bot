@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/NextTopicBar.tsx
 // Sticky bottom bar shown on concept detail pages.
 // 2-3 recommendations + "Surprise me" button.
@@ -178,7 +180,7 @@ export function NextTopicBar({
             }}
             aria-label="Surprise me with a random concept"
           >
-            <span className="ntb-card-arrow" aria-hidden>🎲</span>
+            <span className="ntb-card-arrow" aria-hidden><Flat t="🎲" /></span>
             <span className="ntb-card-body">
               <span className="ntb-card-title">Surprise me!</span>
               <span className="ntb-card-sub">Random unvisited concept</span>

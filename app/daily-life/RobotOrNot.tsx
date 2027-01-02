@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { IconTile } from '@/components/icons/Icon'
+import { DAY_ICON } from '@/lib/topic-icons'
 import { DAY_THINGS, VERDICT_LABEL, type DayThing } from '@/lib/daily-life-data'
 
 function Thing({ t, guess, onGuess }: { t: DayThing; guess?: boolean; onGuess: (isRobot: boolean) => void }) {
@@ -9,8 +11,13 @@ function Thing({ t, guess, onGuess }: { t: DayThing; guess?: boolean; onGuess: (
   const right = guess === (t.verdict === 'robot')
   return (
     <li className="r2-card">
-      <p className="r2-meta m-0">{t.time}</p>
-      <h3 className="r2-h3">{t.name}</h3>
+      <div className="flex items-center gap-4">
+        <IconTile name={DAY_ICON[t.id] ?? 'robot'} />
+        <div>
+          <p className="r2-meta m-0">{t.time}</p>
+          <h3 className="r2-h3">{t.name}</h3>
+        </div>
+      </div>
       {!done && (
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`Is this a robot? ${t.name}`}>
           <button type="button" className="r2-pick" onClick={() => onGuess(true)}>Robot</button>

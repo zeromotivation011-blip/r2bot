@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { LEARNING_PATHS } from '@/lib/atlas-paths'
@@ -347,7 +349,7 @@ function ExploreMode({
         {/* Term of the Day */}
         {termOfDay && (
           <div className="tod-card" onClick={() => onSelect(termOfDay.slug)}>
-            <p className="tod-eyebrow">⭐ Term of the day</p>
+            <p className="tod-eyebrow"><Flat t="⭐" /> Term of the day</p>
             <p className="tod-title">{termOfDay.title}</p>
             {termOfDayHint && <p className="tod-sub">{termOfDayHint}…</p>}
           </div>
@@ -360,7 +362,7 @@ function ExploreMode({
             onSelect(pick.slug)
           }}
           className="random-btn"
-        >🎲 Random Term</button>
+        ><Flat t="🎲" /> Random Term</button>
 
         {/* Difficulty slider */}
         <div className="diff-control">
@@ -379,7 +381,7 @@ function ExploreMode({
           <button
             onClick={() => setBucketFilter(null)}
             className={`bucket-pill ${!bucketFilter ? 'on' : ''}`}
-          >🌐 All <span className="ct">{allNodes.length}</span></button>
+          ><Flat t="🌐" /> All <span className="ct">{allNodes.length}</span></button>
           {buckets.filter(b => b.count > 0).map(b => (
             <button
               key={b.slug}
@@ -390,7 +392,7 @@ function ExploreMode({
                 background: bucketFilter === b.slug ? colorFor(b.slug, buckets) + '20' : undefined,
               }}
             >
-              <span>{b.emoji}</span> {b.label} <span className="ct">{b.count}</span>
+              <span><Flat t={b.emoji} /></span> {b.label} <span className="ct">{b.count}</span>
             </button>
           ))}
         </div>
@@ -710,7 +712,7 @@ function MobileBucketGrid({ nodes, buckets, onSelect }: {
                 borderRadius: 16, color: '#fff', cursor: 'pointer',
               }}
             >
-              <div style={{ fontSize: 28 }}>{b.emoji}</div>
+              <div style={{ fontSize: 28 }}><Flat t={b.emoji} /></div>
               <div style={{ fontSize: 14, fontWeight: 900, marginTop: 4 }}>{b.label}</div>
               <div style={{ fontSize: 11, color: '#d1d5db' }}>{b.count} concepts</div>
             </button>
@@ -764,7 +766,7 @@ function TermDrawer({
           <div className="head-meta">
             <span className="badge">D{term.difficultyLevel} · {difficultyLabel}</span>
             <button onClick={onMaster} className={`master ${isMastered ? 'on' : ''}`}>
-              {isMastered ? '✅ Mastered' : '○ Mark mastered'}
+              <Flat t={isMastered ? '✅ Mastered' : '○ Mark mastered'} />
             </button>
           </div>
         </div>
@@ -787,13 +789,13 @@ function TermDrawer({
               <p className="prose">{detail.laymanExplanation || detail.summary || 'No simple explanation yet — open the full page for the full text.'}</p>
               {detail.analogy && (
                 <div className="amber-box">
-                  <p className="amber-h">💡 Think of it like…</p>
+                  <p className="amber-h"><Flat t="💡" /> Think of it like…</p>
                   <p>{detail.analogy}</p>
                 </div>
               )}
               {detail.indianExample && (
                 <div className="india-box">
-                  <p className="amber-h">🌍 In the real world</p>
+                  <p className="amber-h"><Flat t="🌍" /> In the real world</p>
                   <p>{detail.indianExample}</p>
                 </div>
               )}
@@ -848,7 +850,7 @@ function TermDrawer({
               </div>
               {picked !== null && (
                 <p style={{ marginTop: 12, color: picked === quizQuestion.answer ? '#6ee7b7' : '#fda4af', fontWeight: 700 }}>
-                  {picked === quizQuestion.answer ? '✅ ' : '❌ '}{quizQuestion.explanation}
+                  <Flat t={picked === quizQuestion.answer ? '✅ ' : '❌ '} />{quizQuestion.explanation}
                 </p>
               )}
             </>
@@ -872,7 +874,7 @@ function TermDrawer({
 
         {detail?.mindBlowingFact && (
           <div className="fact-box">
-            <p>🤯 {detail.mindBlowingFact}</p>
+            <p><Flat t="🤯" /> {detail.mindBlowingFact}</p>
           </div>
         )}
 

@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Share row for an individual simulator page.
 //
 // Deliberately includes Reddit and Hacker News alongside the usual X/LinkedIn:
@@ -51,7 +53,7 @@ export function SimulatorShare({ id, title, url }: Props) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
       <button type="button" onClick={() => copy(url, 'link')} style={primaryBtn}>
-        {copied === 'link' ? '✓ Link copied' : '🔗 Copy link'}
+        <Flat t={copied === 'link' ? '✓ Link copied' : '🔗 Copy link'} />
       </button>
 
       {targets.map((t) => (

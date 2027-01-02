@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
@@ -629,7 +630,7 @@ async function BookmarksStrip({ userId }: { userId: string }) {
     >
       {items.length === 0 ? (
         <p style={{ color: 'var(--muted)', fontSize: 14 }}>
-          No bookmarks yet — ⭐ any Atlas term to save it here.
+          No bookmarks yet — <Flat t="⭐" /> any Atlas term to save it here.
         </p>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
@@ -650,7 +651,7 @@ async function BookmarksStrip({ userId }: { userId: string }) {
               }}
             >
               <span aria-hidden="true" style={{ fontSize: 18 }}>
-                {b.content_type === 'atlas' ? '📚' : b.content_type === 'academy' ? '🎓' : '📰'}
+                <Flat t={b.content_type === 'atlas' ? '📚' : b.content_type === 'academy' ? '🎓' : '📰'} />
               </span>
               <span>{b.content_title}</span>
             </a>
@@ -745,7 +746,7 @@ async function JobsForLevel({ track }: { track: Track | null }) {
               <div style={{ fontSize: 15, lineHeight: 1.4, fontWeight: 600 }}>{j.title}</div>
               <div style={{ fontSize: 13, color: '#C8D0DC' }}>{j.company}</div>
               <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
-                📍 {j.location} · 💰 {formatSalary(j)}
+                <Flat t="📍" /> {j.location} · <Flat t="💰" /> {formatSalary(j)}
               </div>
               <div style={{ marginTop: 'auto', paddingTop: 4 }}>
                 <a

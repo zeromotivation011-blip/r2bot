@@ -1,3 +1,4 @@
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -224,7 +225,7 @@ export default async function NewsArticlePage({
                       border: '1px solid rgba(0,229,255,0.3)', background: 'rgba(0,229,255,0.08)', color: '#7Fe9f7',
                     }}
                   >
-                    📚 {t.replace(/-/g, ' ')}
+                    <Flat t="📚" /> {t.replace(/-/g, ' ')}
                   </Link>
                 ))}
                 {a.relatedLessons.map((l) => (
@@ -236,7 +237,7 @@ export default async function NewsArticlePage({
                       border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.08)', color: '#6ee7b7',
                     }}
                   >
-                    🎓 {l.replace(/-/g, ' ')}
+                    <Flat t="🎓" /> {l.replace(/-/g, ' ')}
                   </Link>
                 ))}
               </div>

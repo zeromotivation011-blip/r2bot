@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
@@ -148,8 +150,8 @@ export default function BlogPostClient({ post, related, url }: { post: BlogPostF
             <div className="mt-12 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 flex items-center justify-between flex-wrap gap-3">
               <p className="text-sm font-bold text-white">Was this article helpful?</p>
               <div className="flex gap-2">
-                <button onClick={() => vote('up')}   className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'up'   ? 'bg-emerald-500 text-white border-emerald-500' : 'border-white/15 text-zinc-200 hover:border-emerald-500/50'}`}>👍 Yes</button>
-                <button onClick={() => vote('down')} className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'down' ? 'bg-red-500 text-white border-red-500'           : 'border-white/15 text-zinc-200 hover:border-red-500/50'}`}>👎 Could be better</button>
+                <button onClick={() => vote('up')}   className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'up'   ? 'bg-emerald-500 text-white border-emerald-500' : 'border-white/15 text-zinc-200 hover:border-emerald-500/50'}`}><Flat t="👍" /> Yes</button>
+                <button onClick={() => vote('down')} className={`px-4 py-2 rounded-xl text-sm font-bold border ${helpfulVote === 'down' ? 'bg-red-500 text-white border-red-500'           : 'border-white/15 text-zinc-200 hover:border-red-500/50'}`}><Flat t="👎" /> Could be better</button>
               </div>
             </div>
 
@@ -210,7 +212,7 @@ export default function BlogPostClient({ post, related, url }: { post: BlogPostF
             <div className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4">
               <p className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Share</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button onClick={copy}     className="text-xs rounded-lg bg-white/[0.05] border border-white/15 text-zinc-200 px-3 py-1.5 hover:border-blue-500/40">{copied ? '✓ Copied' : '🔗 Copy link'}</button>
+                <button onClick={copy}     className="text-xs rounded-lg bg-white/[0.05] border border-white/15 text-zinc-200 px-3 py-1.5 hover:border-blue-500/40"><Flat t={copied ? '✓ Copied' : '🔗 Copy link'} /></button>
                 <button onClick={tweet}    className="text-xs rounded-lg bg-white/[0.05] border border-white/15 text-zinc-200 px-3 py-1.5 hover:border-blue-500/40">𝕏 Twitter</button>
                 <button onClick={whatsapp} className="text-xs rounded-lg bg-white/[0.05] border border-white/15 text-zinc-200 px-3 py-1.5 hover:border-emerald-500/40">WhatsApp</button>
               </div>

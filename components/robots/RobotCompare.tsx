@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ROBOTS, type Robot } from '@/lib/robots-data';
 
@@ -94,7 +96,7 @@ export function CompareButton({ slug }: { slug: string }) {
           : 'border-white/15 bg-black/40 text-zinc-200 hover:border-emerald-400/50'
       }`}
     >
-      {active ? '✓ In compare' : '⚖ Compare'}
+      <Flat t={active ? '✓ In compare' : '⚖ Compare'} />
     </button>
   );
 }
@@ -142,7 +144,7 @@ export function CompareDrawer() {
       <div className="mx-auto max-w-6xl px-4 py-4">
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <span className="font-mono text-xs uppercase tracking-wider text-gray-300">
-            ⚖ Compare
+            <Flat t="⚖" /> Compare
           </span>
           <span className="text-sm text-zinc-300">
             {robots.length}/2 robots selected
@@ -176,7 +178,7 @@ export function CompareDrawer() {
                   </th>
                   {robots.map((r) => (
                     <th key={r.slug} className="px-3 py-2 text-base font-bold text-white">
-                      <span className="text-2xl" aria-hidden>{r.emoji}</span> {r.name}
+                      <span className="text-2xl" aria-hidden><Flat t={r.emoji} /></span> {r.name}
                       <span className="ml-2 text-xs font-normal text-zinc-400">{r.countryFlag}</span>
                     </th>
                   ))}

@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/ConceptLayers.tsx
 // Layered content blocks for the Atlas concept page:
 //   - KeyTakeaways  (always open)
@@ -39,7 +41,7 @@ export function KeyTakeaways({ items }: { items?: string[] }) {
           margin: '0 0 10px',
         }}
       >
-        ✅ Key takeaways
+        <Flat t="✅" /> Key takeaways
       </p>
       <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
         {items.map((t, i) => (
@@ -94,7 +96,7 @@ export function DeepDive(props: {
           alignItems: 'center',
         }}
       >
-        <span>🔬 Deep dive — full technical story</span>
+        <span><Flat t="🔬" /> Deep dive — full technical story</span>
         <span style={{ color: 'var(--text-2)' }}>{open ? '▲' : '▼'}</span>
       </button>
       {open && (
@@ -161,7 +163,7 @@ export function DeepDive(props: {
                   margin: 0,
                 }}
               >
-                ⚠️ Common mistakes
+                <Flat t="⚠️" /> Common mistakes
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
                 {commonMistakes.map((m, i) => (
@@ -192,7 +194,7 @@ export function DeepDive(props: {
                   margin: 0,
                 }}
               >
-                💜 Pro tip
+                <Flat t="💜" /> Pro tip
               </p>
               <p style={{ color: '#ddd6fe', fontSize: 14, margin: '6px 0 0', lineHeight: 1.5 }}>{proTip}</p>
             </div>
@@ -241,13 +243,13 @@ export function RealWorldStrip({
           margin: '0 0 10px',
         }}
       >
-        🌍 Where you&apos;ve already seen this
+        <Flat t="🌍" /> Where you&apos;ve already seen this
       </p>
       {usedIn && usedIn.length > 0 && (
         <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px' }}>
           {usedIn.map((u, i) => (
             <li key={i} style={{ color: '#c8d0dc', fontSize: 14, marginBottom: 4, display: 'flex', gap: 8 }}>
-              <span>🔹</span>
+              <span><Flat t="🔹" /></span>
               <span>{u}</span>
             </li>
           ))}
@@ -356,7 +358,7 @@ export function QuickChallenge({
           margin: 0,
         }}
       >
-        🎯 Quick challenge
+        <Flat t="🎯" /> Quick challenge
       </p>
       <p style={{ fontSize: 16, color: '#fff', lineHeight: 1.55, margin: '8px 0 14px' }}>{questionText}</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -409,12 +411,12 @@ export function QuickChallenge({
 
       {isCorrect && (
         <p style={{ marginTop: 14, color: '#10b981', fontWeight: 800, fontSize: 14 }}>
-          ✅ Correct! +5 XP bonus.
+          <Flat t="✅" /> Correct! +5 XP bonus.
         </p>
       )}
       {isWrong && (
         <p style={{ marginTop: 14, color: '#fb923c', fontWeight: 800, fontSize: 14 }}>
-          ❌ The answer is: {options[correct]}.
+          <Flat t="❌" /> The answer is: {options[correct]}.
           {defaultExplanation ? ` ${defaultExplanation}` : ''}
         </p>
       )}
@@ -466,9 +468,9 @@ function MasterButton({
         cursor: mastered ? 'default' : 'pointer',
       }}
     >
-      {mastered
+      <Flat t={mastered
         ? '✅ Mastered!'
-        : `✓ Mark as Mastered (+${xpValue ?? 10} XP)`}
+        : `✓ Mark as Mastered (+${xpValue ?? 10} XP)`} />
     </button>
   )
 }
@@ -548,7 +550,7 @@ function ShareButton({ entry }: { entry: AtlasEntry }) {
           cursor: 'pointer',
         }}
       >
-        📤 Share on WhatsApp
+        <Flat t="📤" /> Share on WhatsApp
       </button>
     </div>
   )

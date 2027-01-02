@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import type { EnrichedArticle } from '@/lib/news'
@@ -32,14 +34,6 @@ const TOPIC_LABELS: Record<string, string> = {
   india: '🇮🇳 India',
   policy: '⚖️ Policy',
   general: '📰 General',
-}
-
-const SENTIMENT_EMOJI: Record<string, string> = {
-  breakthrough: '🚀',
-  concern: '⚠️',
-  business: '💼',
-  research: '🔬',
-  neutral: '📰',
 }
 
 const WATCHLIST_TOPICS = ['ai', 'medical', 'space', 'industrial', 'india', 'consumer', 'business', 'research']
@@ -179,7 +173,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
             <div className="mb-4 flex gap-2 flex-wrap">
               <button onClick={() => setFilter('all')} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === 'all' ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}>All</button>
               {Object.entries(TOPIC_LABELS).map(([k, label]) => (
-                <button key={k} onClick={() => setFilter(k)} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === k ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}>{label}</button>
+                <button key={k} onClick={() => setFilter(k)} className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === k ? 'bg-amber-500 text-black border-amber-500' : 'border-white/15 bg-white/[0.04] text-zinc-200'}`}><Flat t={label} /></button>
               ))}
             </div>
 
@@ -227,7 +221,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {data.weeklyStats.topTopics.slice(0, 5).map(t => (
-                    <span key={t} className="text-[10px] bg-amber-500/10 border border-white/15 text-gray-200 rounded-full px-2 py-0.5">{TOPIC_LABELS[t] || t}</span>
+                    <span key={t} className="text-[10px] bg-amber-500/10 border border-white/15 text-gray-200 rounded-full px-2 py-0.5"><Flat t={TOPIC_LABELS[t] || t} /></span>
                   ))}
                 </div>
               </div>
@@ -240,7 +234,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
                 {WATCHLIST_TOPICS.map(t => (
                   <label key={t} className="flex items-center gap-2 text-sm text-zinc-200">
                     <input type="checkbox" checked={watch.includes(t)} onChange={() => toggleWatch(t)} className="accent-amber-500" />
-                    {TOPIC_LABELS[t] || t}
+                    <Flat t={TOPIC_LABELS[t] || t} />
                   </label>
                 ))}
               </div>
@@ -300,7 +294,7 @@ function FeaturedCard({ article: a, styles, onSave, saved }: {
         <p className="mt-1 text-xs text-zinc-200">{a.whyItMatters}</p>
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <button onClick={() => onSave(a)} className="inline-flex min-h-[44px] items-center text-xs text-zinc-300 hover:text-gray-300">{saved ? '🔖 Saved' : '🔖 Save'}</button>
+        <button onClick={() => onSave(a)} className="inline-flex min-h-[44px] items-center text-xs text-zinc-300 hover:text-gray-300"><Flat t={saved ? '🔖 Saved' : '🔖 Save'} /></button>
         <a href={a.url} target="_blank" rel="noopener" className="ml-auto inline-flex min-h-[44px] items-center text-xs font-bold text-gray-300 hover:text-gray-200">Open →</a>
       </div>
     </article>
@@ -323,8 +317,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
         <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-white" style={{ background: s.color }}>{s.short}</span>
         <span className="text-zinc-400">{a.source}</span>
         <span className="text-[10px] text-zinc-500">·</span>
-        <span className="text-[10px] text-gray-300 font-bold">{TOPIC_LABELS[a.topic] || a.topic}</span>
-        <span title="sentiment" className="text-base">{SENTIMENT_EMOJI[a.sentiment]}</span>
+        <span className="text-[10px] text-gray-300 font-bold"><Flat t={TOPIC_LABELS[a.topic] || a.topic} /></span>
         <span className="ml-auto text-[10px] text-zinc-500" suppressHydrationWarning>{timeAgo(a.publishedAt)} · {a.readingTime} min</span>
       </div>
 
@@ -338,7 +331,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
         <button onClick={onToggle} className="inline-flex min-h-[44px] items-center text-gray-300 hover:text-gray-200 font-bold">
           {expanded ? '✕ Hide context' : 'R2BOT context →'}
         </button>
-        <button onClick={() => onSave(a)} className="inline-flex min-h-[44px] items-center text-zinc-300 hover:text-gray-300">{saved ? '🔖 Saved' : '🔖 Save'}</button>
+        <button onClick={() => onSave(a)} className="inline-flex min-h-[44px] items-center text-zinc-300 hover:text-gray-300"><Flat t={saved ? '🔖 Saved' : '🔖 Save'} /></button>
         <a href={a.url} target="_blank" rel="noopener" className="ml-auto inline-flex min-h-[44px] items-center text-zinc-200 hover:text-gray-300">Open →</a>
       </div>
 
@@ -353,7 +346,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
               <p className="text-[10px] uppercase tracking-widest font-bold text-zinc-400">Learn more</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {a.relatedAtlasTerms.map(t => (
-                  <Link key={t} href={`/atlas/concept/${t}`} className="text-xs bg-amber-500/15 border border-white/15 text-gray-200 rounded-full px-2 py-0.5">📚 {t}</Link>
+                  <Link key={t} href={`/atlas/concept/${t}`} className="text-xs bg-amber-500/15 border border-white/15 text-gray-200 rounded-full px-2 py-0.5"><Flat t="📚" /> {t}</Link>
                 ))}
               </div>
             </div>
@@ -363,7 +356,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
               <p className="text-[10px] uppercase tracking-widest font-bold text-zinc-400">Related lesson</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {a.relatedLessons.map(l => (
-                  <Link key={l} href={`/academy`} className="text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-200 rounded-full px-2 py-0.5">🎓 {l}</Link>
+                  <Link key={l} href={`/academy`} className="text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-200 rounded-full px-2 py-0.5"><Flat t="🎓" /> {l}</Link>
                 ))}
               </div>
             </div>

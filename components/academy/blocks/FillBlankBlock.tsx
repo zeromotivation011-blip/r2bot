@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // FillBlankBlock — typed answers, fuzzy-matched (lowercase + trim).
 // Template uses tokens like __0__, __1__ matching `blanks[i].id`.
 
@@ -96,7 +98,7 @@ export function FillBlankBlock({ block, isCompleted, onComplete }: Props) {
 
       {showHint && (
         <p className="fb-hint">
-          💡 {data.blanks.find(b => b.id === showHint)?.hint}
+          <Flat t="💡" /> {data.blanks.find(b => b.id === showHint)?.hint}
         </p>
       )}
 

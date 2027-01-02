@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Tap-to-select then tap-to-place sorting (mobile-friendly).
 // Drag on desktop is also supported. Wrong drops shake the card and bounce back.
 
@@ -50,7 +52,7 @@ export function DragSort({
     <div className="ds">
       <div className="ds-pool" aria-label="Items to sort">
         {remaining.length === 0 ? (
-          <p className="ds-empty">All sorted! ✨</p>
+          <p className="ds-empty">All sorted! <Flat t="✨" /></p>
         ) : (
           remaining.map(item => {
             const isPicked = picked === item
@@ -86,7 +88,7 @@ export function DragSort({
               onDrop={() => { if (picked) handleDrop(cat, picked) }}
               onClick={() => { if (picked) handleDrop(cat, picked) }}
             >
-              <p className="ds-cat-label">📦 {cat}</p>
+              <p className="ds-cat-label"><Flat t="📦" /> {cat}</p>
               <div className="ds-cat-items">
                 {placedHere.map(i => (
                   <span key={i} className="ds-placed">{i}</span>

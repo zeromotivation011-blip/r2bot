@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // app/kids/world/[zoneId]/[levelId]/LevelClient.tsx
 // Storybook-style level: full-screen panels, no in-level scrolling.
 // Panel sequence: STORY → CONCEPT → ACTIVITY 1 → FUN FACT → ACTIVITY 2 → CELEBRATION
@@ -173,7 +175,7 @@ function StoryPanel({ level, zone, onAdvance }: { level: Level; zone: Zone; onAd
 
   return (
     <div className="panel panel-story" onClick={onAdvance} role="button" tabIndex={0}>
-      <div className="panel-bg-emoji" aria-hidden>{zone.emoji}</div>
+      <div className="panel-bg-emoji" aria-hidden><Flat t={zone.emoji} /></div>
       <div className="panel-story-content">
         <SparkCharacter mood="surprised" size={150} />
         <p className="panel-story-text">{level.storyHook}</p>
@@ -204,14 +206,14 @@ function ConceptPanel({ level, zone, onAdvance }: { level: Level; zone: Zone; on
         <SparkCharacter mood={mood} speaking={speaking} size={140} />
       </div>
       <div className="panel-concept-body">
-        <div className="panel-concept-emoji" aria-hidden>{level.emoji}</div>
+        <div className="panel-concept-emoji" aria-hidden><Flat t={level.emoji} /></div>
         <h2 className="panel-concept-title">{level.conceptName}</h2>
         <p className="panel-concept-explain">{level.laymanExplanation}</p>
         <div className="panel-concept-analogy">
-          <p className="panel-concept-analogy-label">💡 Just like…</p>
+          <p className="panel-concept-analogy-label"><Flat t="💡" /> Just like…</p>
           <p>{level.analogy}</p>
         </div>
-        <p className="panel-concept-real">🌍 {level.realRobotExample}</p>
+        <p className="panel-concept-real"><Flat t="🌍" /> {level.realRobotExample}</p>
         <button
           type="button"
           className="panel-cta"
@@ -305,7 +307,7 @@ function ActivityPanel({
             aria-label="Hear it again"
             className="panel-voicehelp"
           >
-            🔊
+            <Flat t="🔊" />
           </button>
         </div>
         {position === 'harder' && (
@@ -321,7 +323,7 @@ function ActivityPanel({
 
         {showHint && (
           <div className="panel-activity-hint" role="status">
-            💡 Spark says: {activity.tryAgainMessage ?? 'Look closely — what fits best here?'}
+            <Flat t="💡" /> Spark says: {activity.tryAgainMessage ?? 'Look closely — what fits best here?'}
           </div>
         )}
       </div>
@@ -341,7 +343,7 @@ function FunFactPanel({ level, onAdvance }: { level: Level; onAdvance: () => voi
   return (
     <div className="panel panel-funfact">
       <SparkCharacter mood="surprised" size={150} />
-      <p className="panel-funfact-eyebrow">🤯 Did you know?</p>
+      <p className="panel-funfact-eyebrow"><Flat t="🤯" /> Did you know?</p>
       <p className="panel-funfact-body">{level.funFact}</p>
       <button
         type="button"
@@ -399,19 +401,19 @@ function CelebrationPanel({
       <h1 className="panel-celebration-h1">AMAZING!</h1>
       <p className="panel-celebration-stars" aria-label={`${stars} stars earned`}>
         {Array.from({ length: stars }).map((_, i) => (
-          <span key={i} className="panel-celebration-star" style={{ opacity: i < displayStars ? 1 : 0.3 }}>⭐</span>
+          <span key={i} className="panel-celebration-star" style={{ opacity: i < displayStars ? 1 : 0.3 }}><Flat t="⭐" /></span>
         ))}
       </p>
       <p className="panel-celebration-sub">{stars} {stars === 1 ? 'star' : 'stars'} added to your collection</p>
 
       {partAwarded && (
         <div className="panel-celebration-part">
-          🔧 You earned a new robot part — view it in <Link href="/kids/my-robot">My Robot</Link>!
+          <Flat t="🔧" /> You earned a new robot part — view it in <Link href="/kids/my-robot">My Robot</Link>!
         </div>
       )}
       {zoneJustDone && (
         <div className="panel-celebration-zone">
-          🎉 You finished {zone.name}! New zones may have unlocked.
+          <Flat t="🎉" /> You finished {zone.name}! New zones may have unlocked.
         </div>
       )}
 

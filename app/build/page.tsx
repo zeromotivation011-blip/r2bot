@@ -1,4 +1,5 @@
 // app/build/page.tsx — Build hub (server component)
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Nav } from '@/components/Nav'
@@ -126,7 +127,7 @@ function RobotCard({ p }: { p: ProjectMeta }) {
             flexShrink: 0,
           }}
         >
-          {p.icon}
+          <Flat t={p.icon} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h3
@@ -189,7 +190,7 @@ function RobotCard({ p }: { p: ProjectMeta }) {
           color: '#9ca3af',
         }}
       >
-        <span>⏱️ {p.duration_hours}h · ⚡ {p.total_xp.toLocaleString()} XP</span>
+        <span><Flat t="⏱️" /> {p.duration_hours}h · <Flat t="⚡" /> {p.total_xp.toLocaleString()} XP</span>
         <span style={{ color: p.color, fontWeight: 600 }}>Start building →</span>
       </div>
     </Link>
@@ -289,7 +290,7 @@ export default function BuildHubPage() {
               marginBottom: 22,
             }}
           >
-            <span>🛠️</span>
+            <span><Flat t="🛠️" /></span>
             <span>The Build Section</span>
           </div>
           <h1
@@ -363,7 +364,7 @@ export default function BuildHubPage() {
                     flexShrink: 0,
                   }}
                 >
-                  {p.icon}
+                  <Flat t={p.icon} />
                 </div>
                 <div>
                   <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#ffffff' }}>

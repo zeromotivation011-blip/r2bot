@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Zone 2-ish boss: "Factory Line Bug"
 // A conveyor belt animates items left to right. Some are "bugs" (wrong shape/colour).
 // Tap them before they fall off the end. 30-second timer. 3 bugs needed.
@@ -119,13 +121,13 @@ export function ConveyorBugGame({ onWin, onFail }: {
     <div className="cb">
       <div className="cb-stats">
         <div className="cb-stat" aria-label={`Bugs caught: ${bugsCaught}`}>
-          🐞 {bugsCaught} / {BUGS_NEEDED}
+          <Flat t="🐞" /> {bugsCaught} / {BUGS_NEEDED}
         </div>
         <div className="cb-stat" aria-label={`Time left: ${timeLeft} seconds`}>
-          ⏱ {timeLeft}s
+          <Flat t="⏱" /> {timeLeft}s
         </div>
         <div className="cb-stat" aria-label={`Missed: ${missed}`}>
-          ❌ {missed}
+          <Flat t="❌" /> {missed}
         </div>
       </div>
 
@@ -155,7 +157,7 @@ export function ConveyorBugGame({ onWin, onFail }: {
       </div>
 
       <p className="cb-rule">
-        ✅ Good = blue circle. ❌ Anything else is a bug. Tap fast!
+        <Flat t="✅" /> Good = blue circle. <Flat t="❌" /> Anything else is a bug. Tap fast!
       </p>
 
       <style jsx>{`

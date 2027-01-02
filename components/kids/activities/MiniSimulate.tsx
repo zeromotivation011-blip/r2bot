@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Grid simulation. Pick action blocks → run → robot walks tile by tile.
 // Visual: grass tiles, robot sprite, house goal. Bumps walls instead of teleporting.
 
@@ -115,10 +117,10 @@ export function MiniSimulate({
               <div key={idx} className={`ms-cell ${isStart ? 'is-start' : ''} ${isGoal ? 'is-goal' : ''} ${isObstacle ? 'is-obstacle' : ''}`}>
                 {isBot && (
                   <span className="ms-bot" style={{ transform: `rotate(${pos.heading + 90}deg)` }}>
-                    🤖
+                    <Flat t="🤖" />
                   </span>
                 )}
-                {!isBot && isGoal && <span className="ms-goal">🏠</span>}
+                {!isBot && isGoal && <span className="ms-goal"><Flat t="🏠" /></span>}
                 {isObstacle && <span className="ms-obstacle">🪨</span>}
               </div>
             )
@@ -152,10 +154,10 @@ export function MiniSimulate({
         onClick={run}
         disabled={running || blocks.length === 0}
       >
-        {running ? '⏳ Running…' : '▶ Run my plan'}
+        <Flat t={running ? '⏳ Running…' : '▶ Run my plan'} />
       </button>
 
-      {showHint && hint && <p className="ms-hint">💡 {hint}</p>}
+      {showHint && hint && <p className="ms-hint"><Flat t="💡" /> {hint}</p>}
 
       <style jsx>{`
         .ms { display: flex; flex-direction: column; gap: 12px; }

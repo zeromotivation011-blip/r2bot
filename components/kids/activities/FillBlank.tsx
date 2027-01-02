@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Pick the right answer to fill the blank.
 
 import { useState } from 'react'
@@ -52,7 +54,7 @@ export function FillBlank({
           )
         })}
       </div>
-      {content.hint && <p className="fb-hint">💡 {content.hint}</p>}
+      {content.hint && <p className="fb-hint"><Flat t="💡" /> {content.hint}</p>}
 
       <style jsx>{`
         .fb { display: flex; flex-direction: column; gap: 12px; }

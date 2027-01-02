@@ -1,5 +1,6 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 
@@ -85,7 +86,7 @@ export default function BlogIndexClient({ posts, tags }: { posts: PostLite[]; ta
             <article className="relative rounded-3xl border border-white/15 bg-gradient-to-br from-amber-500/10 via-transparent to-blue-500/10 p-7 md:p-10 hover:border-amber-400/60 transition-colors">
               <span className="text-xs font-black uppercase tracking-widest text-gray-300">Featured</span>
               <div className="mt-3 flex items-start gap-5">
-                <span className="text-6xl md:text-7xl">{featured.coverEmoji}</span>
+                <span className="text-6xl md:text-7xl"><Flat t={featured.coverEmoji} live /></span>
                 <div className="min-w-0">
                   <h2 className="text-2xl md:text-4xl font-black leading-tight text-white">{featured.title}</h2>
                   <p className="mt-2 text-zinc-300 line-clamp-2">{featured.description}</p>
@@ -126,7 +127,7 @@ export default function BlogIndexClient({ posts, tags }: { posts: PostLite[]; ta
         {filtered.map(p => (
           <Link key={p.slug} href={`/blog/${p.slug}`} className="block group">
             <article className="h-full rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5 transition-all group-hover:-translate-y-1 group-hover:border-blue-500/40 group-hover:shadow-[0_18px_50px_rgba(59,130,246,.15)]">
-              <div className="text-4xl">{p.coverEmoji}</div>
+              <div className="text-4xl"><Flat t={p.coverEmoji} /></div>
               <div className="mt-3 flex flex-wrap gap-1">
                 {p.tags.slice(0, 3).map(t => (
                   <span key={t} className={`text-[10px] font-bold uppercase tracking-wider border rounded-full px-2 py-0.5 ${tagClass(t)}`}>{t}</span>
@@ -160,7 +161,7 @@ export default function BlogIndexClient({ posts, tags }: { posts: PostLite[]; ta
                   href={`/blog/${p.slug}`}
                   className="flex min-h-[44px] flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 hover:bg-white/[0.03]"
                 >
-                  <span className="text-lg" aria-hidden>{p.coverEmoji}</span>
+                  <span className="text-lg" aria-hidden><Flat t={p.coverEmoji} /></span>
                   <span className="flex-1 font-semibold text-zinc-100">{p.title}</span>
                   <time dateTime={p.date} className="text-xs text-zinc-500">{fmtDate(p.date)}</time>
                 </Link>

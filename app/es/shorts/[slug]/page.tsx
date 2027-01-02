@@ -1,3 +1,5 @@
+import { IconTile } from '@/components/icons/Icon'
+import { lessonIcon } from '@/lib/topic-icons'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -44,7 +46,7 @@ export default async function EsShort({ params }: { params: Promise<{ slug: stri
     <main style={{ maxWidth: 820, margin: '0 auto', padding: '110px 20px 80px' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(ld) }} />
       <Link href="/es/shorts" style={{ color: 'var(--text-2)', fontSize: 13 }}>← Lecciones rápidas</Link>
-      <h1 className="r2-h1">{z.title}</h1>
+      <div className="mt-3 flex items-center gap-5"><IconTile name={lessonIcon(slug)} size={72} /><h1 className="r2-h1">{z.title}</h1></div>
       <p className="r2-lede">{z.summary}</p>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', margin: '18px 0' }}>
         {liveVideoIds(s).slice(0, 1).map((id, i) => <ShortEmbed key={id} id={id} title={`${z.title} (${i + 1})`} />)}

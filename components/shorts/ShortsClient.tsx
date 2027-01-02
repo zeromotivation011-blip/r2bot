@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/icons/Icon'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import InlineSignup from '@/components/InlineSignup'
@@ -67,7 +68,7 @@ export function LessonQuiz({ slug, quiz, nextHref, nextTitle, lang = 'en' }: { s
       </div>
       {pick !== null && (
         <div style={{ marginTop: 14 }}>
-          <p style={{ color: correct ? '#4ade80' : '#fbbf24', fontWeight: 800, margin: 0 }}>{correct ? L.ok : L.no}</p>
+          <p style={{ color: correct ? '#4ade80' : '#fbbf24', fontWeight: 800, margin: 0 }}>{correct && <Icon name="check" size="1.5em" live />} {correct ? L.ok : L.no}</p>
           <p style={{ color: '#e2e8f0', margin: '4px 0 12px', lineHeight: 1.6 }}>{quiz.why}</p>
           {correct ? (
             <>

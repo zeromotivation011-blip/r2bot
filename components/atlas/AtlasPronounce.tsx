@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useState } from 'react';
 
 export function AtlasPronounce({ term }: { term: string }) {
@@ -37,7 +39,7 @@ export function AtlasPronounce({ term }: { term: string }) {
           : 'border-white/15 bg-white/[0.04] text-zinc-200 hover:border-amber-400/40 hover:bg-amber-500/10'
       }`}
     >
-      <span aria-hidden className="text-lg">🔊</span>
+      <span aria-hidden className="text-lg"><Flat t="🔊" /></span>
     </button>
   );
 }

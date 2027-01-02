@@ -1,4 +1,6 @@
 'use client'
+
+import { Flat } from '@/components/icons/Icon'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { CourseArt } from '@/components/courses/CourseArt'
@@ -57,7 +59,7 @@ export default function JourneyClient({ courses }: { courses: JourneyCourse[] })
                     <span className="text-[11px] rounded-full border border-green-500/40 text-green-300 px-2 py-0.5">All {c.lessons} videos live</span>
                   )}
                   {prog?.signedIn && done > 0 && <span className="text-[11px] text-green-400">{done}/{c.lessons} done ({pct}%)</span>}
-                  {cert && <span className="text-[11px] text-green-400">🎓 Certificate earned</span>}
+                  {cert && <span className="text-[11px] text-green-400"><Flat t="🎓" /> Certificate earned</span>}
                 </div>
                 </div>
               </Link>

@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // components/atlas/ConceptHero.tsx
 // Layer 1 of the new concept detail page: hook line + hero image + YouTube
 // embed shown ABOVE the fold so learners actually see the video.
@@ -39,7 +41,7 @@ export function ConceptHero({
               ))}
             </span>
           )}
-          {estimatedReadTime && <span className="ch-badge">⏱ {estimatedReadTime} min</span>}
+          {estimatedReadTime && <span className="ch-badge"><Flat t="⏱" /> {estimatedReadTime} min</span>}
           {typeof xpValue === 'number' && <span className="ch-badge ch-badge-xp">+{xpValue} XP</span>}
         </div>
       )}
@@ -63,7 +65,7 @@ export function ConceptHero({
                   loading="lazy"
                 />
                 <span className="ch-play" aria-hidden>▶</span>
-                <span className="ch-video-label">📹 Watch · 1 video</span>
+                <span className="ch-video-label"><Flat t="📹" /> Watch · 1 video</span>
               </button>
             ) : (
               <iframe

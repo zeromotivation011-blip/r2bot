@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Zone 1 boss: "Fix Spark's Garden Robot"
 // Block-code style. 5 colour-coded blocks (Forward, Left, Right, Sense, Wait).
 // Drag blocks into a program, hit Run, robot walks the garden grid to a plant.
@@ -153,7 +155,7 @@ export function GardenBotGame({ onWin, onFail, onSpark }: {
               <div key={idx} className={`gb-cell ${isStart ? 'is-start' : ''} ${isPlant ? 'is-plant' : ''} ${isRock ? 'is-rock' : ''}`}>
                 {isBot && (
                   <span className="gb-bot" style={{ transform: `rotate(${pos.heading + 90}deg)` }}>
-                    🤖
+                    <Flat t="🤖" />
                   </span>
                 )}
                 {!isBot && isPlant && <span className="gb-plant">🪴</span>}
@@ -174,7 +176,7 @@ export function GardenBotGame({ onWin, onFail, onSpark }: {
             className="gb-pal-btn"
             style={{ background: BLOCK_INFO[b].color }}
           >
-            <span className="gb-pal-icon">{BLOCK_INFO[b].icon}</span>
+            <span className="gb-pal-icon"><Flat t={BLOCK_INFO[b].icon} /></span>
             <span className="gb-pal-label">{BLOCK_INFO[b].label}</span>
           </button>
         ))}
@@ -186,7 +188,7 @@ export function GardenBotGame({ onWin, onFail, onSpark }: {
         ) : (
           blocks.map((b, i) => (
             <li key={i} onClick={() => removeAt(i)} style={{ background: BLOCK_INFO[b].color + '33', borderColor: BLOCK_INFO[b].color }}>
-              {i + 1}. {BLOCK_INFO[b].icon} {BLOCK_INFO[b].label}
+              {i + 1}. <Flat t={BLOCK_INFO[b].icon} /> {BLOCK_INFO[b].label}
             </li>
           ))
         )}

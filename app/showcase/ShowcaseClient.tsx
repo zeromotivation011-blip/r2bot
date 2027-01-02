@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ProjectCard } from '@/components/ProjectCard';
 import { SubmitProjectForm } from '@/components/SubmitProjectForm';
@@ -132,7 +134,7 @@ export function ShowcaseClient({
               color: 'var(--mist)',
             }}
           >
-            ⭐ Featured
+            <Flat t="⭐" /> Featured
           </h2>
           <div
             style={{

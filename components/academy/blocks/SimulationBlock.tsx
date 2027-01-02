@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // SimulationBlock — iframe wrapper for /visualizer/* routes.
 // Listens for postMessage { type: 'TASK_COMPLETE', score } from the child.
 
@@ -56,7 +58,7 @@ export function SimulationBlock({ block, isCompleted, onComplete }: Props) {
   return (
     <div className={`sb ${expanded ? 'is-expanded' : ''}`}>
       <header className="sb-head">
-        <p className="sb-task">🎯 {data.task_description}</p>
+        <p className="sb-task"><Flat t="🎯" /> {data.task_description}</p>
         <button
           type="button"
           onClick={() => setExpanded(e => !e)}

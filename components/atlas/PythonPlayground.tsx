@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useEffect, useRef, useState } from 'react';
 
 declare global {
@@ -103,7 +105,7 @@ export function PythonPlayground({ initialCode = DEFAULT_CODE }: { initialCode?:
   return (
     <div className="not-prose my-6 overflow-hidden rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.04]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-        <p className="m-0 font-mono text-xs uppercase tracking-wider text-emerald-200">🐍 Python Playground · runs in your browser</p>
+        <p className="m-0 font-mono text-xs uppercase tracking-wider text-emerald-200"><Flat t="🐍" /> Python Playground · runs in your browser</p>
         <button
           type="button"
           onClick={run}

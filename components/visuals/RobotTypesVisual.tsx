@@ -1,5 +1,7 @@
 'use client';
 
+import { Flat } from '@/components/icons/Icon'
+
 import { useState } from 'react';
 
 type Card = {
@@ -138,7 +140,7 @@ export function RobotTypesVisual() {
                 }}
               >
                 <div style={{ fontSize: 44 }} aria-hidden="true">
-                  {c.emoji}
+                  <Flat t={c.emoji} />
                 </div>
                 <div
                   className="display"

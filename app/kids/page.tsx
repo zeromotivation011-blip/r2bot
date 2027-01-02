@@ -1,4 +1,5 @@
 // app/kids/page.tsx — Robot World entry (server component)
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import KidsEntryClient from './KidsEntryClient'
 import Link from 'next/link'
@@ -74,7 +75,7 @@ export default function KidsEntryPage() {
           {KIDS_ZONES.map((z, i) => (
             <li key={z.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <div className="flex items-center gap-3">
-                <span className="text-2xl" aria-hidden>{z.emoji}</span>
+                <span className="text-2xl" aria-hidden><Flat t={z.emoji} /></span>
                 <div>
                   <h3 className="font-bold text-white">
                     <Link href={`/kids/world/${z.id}`} className="hover:underline">{i + 1}. {z.name}</Link>
@@ -89,11 +90,11 @@ export default function KidsEntryPage() {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           <Link href="/kids/activities" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/20">
-            <h3 className="font-bold text-white">🖨️ Printable activities</h3>
+            <h3 className="font-bold text-white"><Flat t="🖨️" /> Printable activities</h3>
             <p className="mt-1 text-sm text-gray-400">Build-at-home projects and worksheets that need nothing but paper, scissors and a kitchen drawer.</p>
           </Link>
           <Link href="/kids/parents" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/20">
-            <h3 className="font-bold text-white">👪 For parents and teachers</h3>
+            <h3 className="font-bold text-white"><Flat t="👪" /> For parents and teachers</h3>
             <p className="mt-1 text-sm text-gray-400">What each world teaches, how long it takes, and how to follow along without a screen.</p>
           </Link>
         </div>

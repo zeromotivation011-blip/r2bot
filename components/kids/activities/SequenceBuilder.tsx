@@ -1,5 +1,7 @@
 'use client'
 
+import { Flat } from '@/components/icons/Icon'
+
 // Order the steps. Tap pool items to slot them in. Tap a slot to remove.
 // Check button validates order — show a "playback" animation either way.
 
@@ -66,7 +68,7 @@ export function SequenceBuilder({
 
   return (
     <div className="seq">
-      <p className="seq-situation">📍 {content.situation}</p>
+      <p className="seq-situation"><Flat t="📍" /> {content.situation}</p>
 
       <ol className="seq-slots">
         {placed.map((p, i) => {

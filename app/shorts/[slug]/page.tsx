@@ -1,3 +1,6 @@
+import { IconTile } from '@/components/icons/Icon'
+import { lessonIcon } from '@/lib/topic-icons'
+import { Flat } from '@/components/icons/Icon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -56,11 +59,11 @@ export default async function ShortPage({ params }: { params: Promise<{ slug: st
       <nav style={{ fontSize: 13, color: 'var(--text-2)' }}>
         <Link href="/shorts" style={{ color: 'var(--text-2)' }}>Quick Lessons</Link>
         {' / '}
-        <Link href={`/shorts/course/${course.slug}`} style={{ color: 'var(--text-2)' }}>{course.icon} {course.title}</Link>
+        <Link href={`/shorts/course/${course.slug}`} style={{ color: 'var(--text-2)' }}><Flat t={course.icon} /> {course.title}</Link>
         {' · '}
         <span>Lesson {siblings.findIndex((x) => x.slug === s.slug) + 1} of {siblings.length}</span>
       </nav>
-      <h1 className="r2-h1">{s.title}</h1>
+      <div className="mt-3 flex items-center gap-5"><IconTile name={lessonIcon(s.slug)} size={72} /><h1 className="r2-h1">{s.title}</h1></div>
       <p className="r2-lede">{s.summary}</p>
 
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', margin: '18px 0' }}>

@@ -3,6 +3,11 @@ import ContinueStrip from '@/components/landing/ContinueStrip'
 import { DroneHover } from '@/components/journey/DroneHover'
 import { Door } from './Door'
 import type { ArtName } from './Art'
+import { IconTile } from '@/components/icons/Icon'
+import { PathSteps } from '@/components/play/PathSteps'
+import { QuestionOfDay, type DayQuestion } from '@/components/play/QuestionOfDay'
+import { RobotParts } from '@/components/play/RobotParts'
+import { simIcon } from '@/lib/topic-icons'
 import { NewsletterForm } from './NewsletterForm'
 import { SIMULATORS } from '@/lib/simulators'
 import { SIMULATORS_HI } from '@/lib/simulators-hi'
@@ -33,6 +38,8 @@ const T = {
       ['How does it decide?', 'Like picking the shortest way through a crowded market.', '/learn/how-a-robot-finds-its-way'],
       ['Write your own commands', 'Tell a robot what to do, line by line, and watch it follow.', '/learn/how-to-program-a-robot'],
     ] as Step[],
+    parts: 'What is inside a robot?', partsSub: 'Tap a part to see what it does.',
+    question: 'Question of the day', questionSub: 'A new one every day. Try as many times as you like.',
     play: 'Play now', playSub: 'Nothing to install. Works on your phone.', all: 'See all simulators', simBase: '/visualizer',
     brief: 'This week in robotics', read: 'Read the brief', briefNote: '',
     mail: 'Get the brief every Friday',
@@ -58,13 +65,15 @@ const T = {
       ['वह फ़ैसला कैसे करता है?', 'जैसे भीड़ भरे बाज़ार में सबसे छोटा रास्ता चुनना।', '/hi/learn/how-a-robot-finds-its-way'],
       ['अपनी कमांड लिखिए', 'रोबोट को एक-एक लाइन में काम बताइए और उसे चलते देखिए।', '/hi/learn/how-to-program-a-robot'],
     ] as Step[],
+    parts: 'रोबोट के अंदर क्या होता है?', partsSub: 'किसी हिस्से को छूकर देखिए कि वह क्या करता है।',
+    question: 'आज का सवाल', questionSub: 'हर दिन एक नया सवाल। जितनी बार चाहें कोशिश कीजिए।',
     play: 'अभी खेलिए', playSub: 'कुछ इंस्टॉल नहीं करना। फ़ोन पर भी चलता है।', all: 'सभी सिम्युलेटर देखिए', simBase: '/hi/visualizer',
     brief: 'इस हफ़्ते रोबोटिक्स में', read: 'खबरें पढ़िए', briefNote: 'अभी अंग्रेज़ी में',
     mail: 'हर शुक्रवार खबरें ईमेल पर',
   },
 }
 
-export function HomePage({ lang, liveLessons = [] }: { lang: 'en' | 'hi'; liveLessons?: { slug: string; title: string }[] }) {
+export function HomePage({ lang, liveLessons = [], questions = [] }: { lang: 'en' | 'hi'; liveLessons?: { slug: string; title: string }[]; questions?: DayQuestion[] }) {
   const t = T[lang]
   const brief = WEEKLY[0]
   return (
@@ -93,19 +102,13 @@ export function HomePage({ lang, liveLessons = [] }: { lang: 'en' | 'hi'; liveLe
       <section id="path" className="r2-wrap r2-wrap--narrow r2-section scroll-mt-24">
         <h2 className="r2-h2 m-0">{t.path}</h2>
         <p className="r2-body mt-2">{t.pathSub}</p>
-        <ol className="m-0 mt-6 list-none space-y-3 p-0">
-          {t.steps.map(([name, example, href], n) => (
-            <li key={href}>
-              <Link href={href} className="r2-card r2-card--interactive flex gap-4 p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-400 text-cyan-300">{n + 1}</span>
-                <span>
-                  <span className="block text-lg font-semibold">{name}</span>
-                  <span className="block text-slate-400">{example}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <PathSteps steps={t.steps} lang={lang} />
+      </section>
+
+      <section className="r2-wrap r2-section">
+        <h2 className="r2-h2 m-0">{t.parts}</h2>
+        <p className="r2-body mb-8 mt-2">{t.partsSub}</p>
+        <RobotParts lang={lang} />
       </section>
 
       <section className="r2-wrap r2-section">
@@ -116,6 +119,7 @@ export function HomePage({ lang, liveLessons = [] }: { lang: 'en' | 'hi'; liveLe
             const s = lang === 'hi' ? SIMULATORS_HI[id] : SIMULATORS.find((x) => x.id === id)!
             return (
               <Link key={id} href={`${t.simBase}/${id}`} className="r2-card r2-card--interactive block p-5">
+                <IconTile name={simIcon(id)} className="mb-4" />
                 <span className="block text-lg font-semibold">{s.title}</span>
                 <span className="mt-1 block text-sm text-slate-400">{s.blurb}</span>
               </Link>
@@ -124,6 +128,14 @@ export function HomePage({ lang, liveLessons = [] }: { lang: 'en' | 'hi'; liveLe
         </div>
         <Link href={t.simBase} className="r2-link mt-5 inline-flex min-h-[44px] items-center">{t.all} ({SIMULATORS.length})</Link>
       </section>
+
+      {questions.length > 0 && (
+        <section className="r2-wrap r2-wrap--narrow r2-section">
+          <h2 className="r2-h2 m-0">{t.question}</h2>
+          <p className="r2-body mb-5 mt-2">{t.questionSub}</p>
+          <QuestionOfDay items={questions} lang={lang} />
+        </section>
+      )}
 
       <section className="r2-wrap r2-section grid gap-8 lg:grid-cols-2">
         <div>
