@@ -279,7 +279,7 @@ function FeaturedCard({ article: a, styles, onSave, saved }: {
   return (
     <article className="rounded-2xl border border-white/15 bg-gradient-to-br from-amber-500/8 to-orange-500/4 p-4">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-paper" style={{ background: s.color }}>{s.short}</span>
+        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-paper" style={{ background: `color-mix(in srgb, ${s.color} 62%, #12171E)` }}>{s.short}</span>
         <span className="text-[9px] font-bold uppercase tracking-widest text-gray-300 bg-amber-500/15 border border-amber-500/40 rounded-full px-2 py-0.5">
           🇮🇳 HIGH IMPACT · {a.indiaImpactScore}/10
         </span>
@@ -314,7 +314,7 @@ function ArticleRow({ article: a, styles, expanded, onToggle, onSave, saved }: {
   return (
     <article className="rounded-2xl border border-white/10 bg-[var(--surface-1)] p-4 hover:border-white/15 transition-colors">
       <div className="flex flex-wrap items-center gap-2 mb-2 text-xs">
-        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-paper" style={{ background: s.color }}>{s.short}</span>
+        <span className="text-[9px] font-bold uppercase tracking-widest rounded px-1.5 py-0.5 text-paper" style={{ background: `color-mix(in srgb, ${s.color} 62%, #12171E)` }}>{s.short}</span>
         <span className="text-zinc-400">{a.source}</span>
         <span className="text-[10px] text-zinc-500">·</span>
         <span className="text-[10px] text-gray-300 font-bold"><Flat t={TOPIC_LABELS[a.topic] || a.topic} /></span>

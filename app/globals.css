@@ -19,8 +19,8 @@
  *   4. Elevation is neutral shadow, never coloured glow.
  */
 :root {
-  --font-body: var(--font-latin), var(--font-hindi);
-  --font-display: var(--font-latin), var(--font-hindi);
+  --font-body: var(--font-latin);
+  --font-display: var(--font-latin);
   /* Light (2 January 2027, Ravi: "premium"). Porcelain, graphite, and one
    * signal orange used only for what matters. Filled buttons are graphite.
    * Links are deep teal. Everything is lifted by a soft shadow, not by colour. */
@@ -1706,3 +1706,6 @@ a:hover > .r2-tile, .r2-card--interactive:hover .r2-tile { transform: translateY
 
 :lang(hi) .r2-display, .r2-display:lang(hi), .r2-h1:lang(hi), .r2-h2:lang(hi), .tp-title:lang(hi) { letter-spacing: 0; line-height: 1.3; }
 .dark-zone .r2-pick--on { background: #EEF2F8; color: #12171E; }
+
+/* The Hindi font is fetched only by pages written in Hindi, not by a single Hindi link on an English page. */
+main:lang(hi) { --font-body: var(--font-latin), var(--font-hindi); --font-display: var(--font-latin), var(--font-hindi); font-family: var(--font-body), system-ui, sans-serif; }

@@ -21,7 +21,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 // One family for words, one that matches it for Hindi, and one for code.
 const inter = Instrument_Sans({ subsets: ['latin'], variable: '--font-latin', display: 'swap' });
-const display = Anek_Devanagari({ subsets: ['devanagari'], variable: '--font-hindi', display: 'swap', preload: false });
+const display = Anek_Devanagari({ subsets: ['devanagari'], weight: ['400', '600'], variable: '--font-hindi', display: 'swap', preload: false });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
