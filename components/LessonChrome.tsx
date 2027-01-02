@@ -9,30 +9,20 @@ import { BookmarkButton } from './BookmarkButton';
 import { PageViewTracker } from './PageViewTracker';
 import { LessonComplete } from './LessonComplete';
 import { LessonCertificate } from './LessonCertificate';
-import { LabThread } from './lab/LabThread';
+import { trackLabel, type AcademyTrack } from '@/lib/academy';
 
 // Guarded so lesson share URLs never point at the *.vercel.app preview domain.
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes('vercel.app') ? process.env.NEXT_PUBLIC_SITE_URL : 'https://www.r2bot.in');
-
-const KEY_CONCEPTS: Record<string, string[]> = {
-  '01': ['sense-think-act-loop', 'robot', 'autonomy'],
-  '02': ['dc-motor', 'servo-motor', 'stepper-motor'],
-  '03': ['camera-vision', 'lidar', 'encoder', 'imu', 'sensor-fusion'],
-  '04': ['microcontroller', 'single-board-computer', 'ros'],
-  '05': ['graceful-degradation', 'redundancy', 'embedded-system'],
-  '06': ['reinforcement-learning', 'embodied-ai'],
-};
 
 export function LessonHeader({
   track,
   lessonSlug,
   lessonTitle,
 }: {
-  track: 'spark';
+  track: AcademyTrack;
   lessonSlug: string;
   lessonTitle: string;
 }) {
-  const concepts = KEY_CONCEPTS[lessonSlug] ?? [];
   const contentSlug = `${track}/${lessonSlug}`;
   return (
     <>
@@ -45,72 +35,29 @@ export function LessonHeader({
       <Breadcrumbs
         trail={[
           { label: 'Academy', href: '/academy' },
-          { label: track === 'spark' ? 'Spark' : track, href: `/academy/${track}/01` },
-          { label: `Lesson ${lessonSlug}` },
+          { label: trackLabel(track), href: `/academy/${track}` },
+          { label: `Lesson ${Number(lessonSlug)}` },
         ]}
       />
-      {concepts.length > 0 && (
-        <div style={{ margin: '0 0 24px' }}>
-          <div
-            style={{
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: 11,
-              letterSpacing: '.2em',
-              color: 'var(--muted)',
-              textTransform: 'uppercase',
-              marginBottom: 8,
-            }}
-          >
-            In this lesson
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {concepts.map((slug) => (
-              <a
-                key={slug}
-                href={`/atlas/concept/${slug}`}
-                style={{
-                  padding: '5px 12px',
-                  borderRadius: 999,
-                  border: '1px solid var(--border-2)',
-                  background: 'rgba(0, 184, 212, 0.08)',
-                  color: 'var(--cyan)',
-                  fontSize: 13,
-                }}
-              >
-                {slug.replace(/-/g, ' ')}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
     </>
   );
 }
-
-const NEXT_SLUG_AFTER: Record<string, string | null> = {
-  '01': '02',
-  '02': '03',
-  '03': '04',
-  '04': '05',
-  '05': '06',
-  '06': null,
-};
 
 export function LessonFooter({
   lessonTitle,
   lessonSlug,
   track,
   xp,
+  nextHref,
 }: {
   lessonTitle: string;
   lessonSlug: string;
-  track: 'spark';
+  track: AcademyTrack;
   xp?: number;
+  nextHref?: string;
 }) {
   const url = `${BASE_URL}/academy/${track}/${lessonSlug}`;
   const contentSlug = `${track}/${lessonSlug}`;
-  const nextSlug = NEXT_SLUG_AFTER[lessonSlug];
-  const nextHref = nextSlug ? `/academy/${track}/${nextSlug}` : undefined;
 
   return (
     <>
@@ -130,8 +77,6 @@ export function LessonFooter({
         <ConfusedButton lessonTitle={lessonTitle} />
       </div>
 
-      {/* Community Lab thread for this lesson */}
-      <LabThread contentType="academy" contentSlug={`${track}/${lessonSlug}`} />
       <p style={{ marginTop: 32, fontSize: 13, color: 'var(--muted)', textAlign: 'center' }}>
         Spotted something off?{' '}
         <a
@@ -140,7 +85,7 @@ export function LessonFooter({
           )}&body=${encodeURIComponent(`Page: ${url}\nIssue: `)}`}
           style={{ color: 'var(--cyan)', borderBottom: '1px dashed var(--border-2)' }}
         >
-          Report an error →
+          Tell us about a mistake
         </a>
       </p>
       <BackToTop />

@@ -4,19 +4,19 @@ hindi_name: ROS2
 phonetic: ros-two
 category: hardware
 summary: >-
-  Robot Operating System 2 — the DDS-based middleware that runs nearly every
-  modern research and commercial robot. Successor to ROS1.
+  Robot Operating System 2 — free tools that let the many programs inside a
+  robot talk to each other. The successor to ROS1.
 seeAlso:
   - ros
   - lidar
   - slam
   - computer-vision
 sources:
-  - title: ROS 2 documentation (docs.ros.org)
-    url: 'https://docs.ros.org/en/humble/'
-  - title: ROS 2 design rationale
+  - title: 'ROS 2 documentation: distributions and end-of-life dates'
+    url: 'https://docs.ros.org/en/humble/Releases.html'
+  - title: 'ROS 2 design: ROS on DDS'
     url: 'https://design.ros2.org/articles/ros_on_dds.html'
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - software
   - intermediate
@@ -25,8 +25,8 @@ laymanExplanation: >-
   ROS2 is the successor to [[ros]]. Where ROS1 had a single master node and a
   custom transport, ROS2 is built on **DDS** (Data Distribution Service) — an
   industrial-grade pub/sub middleware used in aerospace and defence for two
-  decades. No master, real-time support, security built in, and multi-robot is
-  native.
+  decades. No master, better real-time support, optional security, and several
+  robots can share a network.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -41,13 +41,13 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Robot Operating System 2 — the DDS-based middleware that runs nearly every
-  modern research and commercial robot. Successor to ROS1.
+  Robot Operating System 2 — free tools that let the many programs inside a
+  robot talk to each other. The successor to ROS1.
 slug: ros2
 bucket: concept
 ---
 
-ROS2 is the successor to [[ros]]. Where ROS1 had a single master node and a custom transport, ROS2 is built on **DDS** (Data Distribution Service) — an industrial-grade pub/sub middleware used in aerospace and defence for two decades. No master, real-time support, security built in, and multi-robot is native.
+ROS2 is the successor to [[ros]]. Where ROS1 had a single master node and a custom transport, ROS2 is built on **DDS** (Data Distribution Service) — an industrial-grade pub/sub middleware used in aerospace and defence for two decades. No master, better real-time support, optional security, and several robots can share one network.
 
 ## The four communication patterns
 
@@ -62,11 +62,11 @@ ROS2 is the successor to [[ros]]. Where ROS1 had a single master node and a cust
 | --- | --- | --- |
 | Discovery | Central master | Peer-to-peer via DDS |
 | Real-time | No | Yes (with right DDS) |
-| Security | Hacked-on | DDS-Security built in |
+| Security | None built in | Optional, through DDS-Security |
 | Multi-robot | Manual | Native (domain ID) |
 | Lifecycle | None | Managed nodes |
 | Build system | catkin | colcon |
-| Current status (2026) | EOL | Active LTS = Humble, Iron, Jazzy |
+| Status, January 2027 | Ended in May 2025 | Supported: Humble (until May 2027), Jazzy (May 2029), Lyrical (May 2031) |
 
 ## Lifecycle nodes
 
@@ -89,7 +89,9 @@ Rule of thumb: match your subscriber's QoS to the publisher's, and use the built
 
 ## Who builds on ROS2
 
-ROS2 is the default across the world's robotics industry. Open-source stacks like **Nav2** (navigation) and **MoveIt 2** (manipulation) are built on it; **NVIDIA Isaac ROS**, **Apex.AI** (automotive-grade ROS2), and countless AMR, drone, and humanoid companies ship it in production. Space and defence programs choose it for DDS's real-time and security guarantees. It's equally the industry standard in India — **GreyOrange**, **Ati Motors**, **Asimov Robotics**, **ideaForge**, and university programs (IIT Madras, IIT Bombay, IIIT-H) all build on ROS2 Humble/Jazzy — one strong region among many worldwide.
+Two of the best-known open-source robot packages are built on it: **Nav2**, which drives a robot to a place, and **MoveIt 2**, which plans the movements of an arm. NVIDIA publishes its robot vision tools for it as **Isaac ROS**. iRobot's teaching robot, the **Create 3**, speaks ROS2 out of the box, so you can learn on a real machine.
+
+**With ROS2:** you take a ready-made camera driver and a ready-made navigation package, and spend your time on what is new. **Without it:** you write all of that yourself, and it fits only your robot.
 
 ## See it in action
 

@@ -18,7 +18,7 @@ sources:
   - title: Trinamic / Analog Devices — Stepper Motor Basics
     url: >-
       https://www.analog.com/en/resources/technical-articles/stepper-motor-fundamentals.html
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - actuators
   - motors
@@ -65,12 +65,12 @@ The trade-off is torque at speed. Stepper motors have excellent holding torque (
 
 ## Real-world example
 
-The 3D printer on a school workbench almost certainly uses stepper motors. The Prusa i3 MK4, one of the most widely used desktop printers in the world, uses four NEMA 17 stepper motors — two for the Y-axis bed, one for the X-axis print head, and one for the extruder. Each layer of a print is a precise sequence of hundreds of thousands of pulses. The printer needs no encoders because it trusts the steps.
+The 3D printer on a school workbench almost certainly uses stepper motors. Separate motors move the print head, the bed and the plastic. Each layer is a long list of steps, and a basic printer never checks them. It trusts the count. That is also why a print suddenly shifts sideways when the head hits something: the motor missed some steps and the printer did not notice.
 
 ## Why it matters
 
-Stepper motors brought precision positioning into low-cost hardware. CNC machines, laser cutters, plotters, [camera](/atlas/concept/camera-vision) sliders, telescope mounts, and automated lab equipment all rely on steppers to move to a known position repeatably. They are the reason consumer 3D printing is affordable — a servo-based equivalent system would cost ten times as much. When a [robot](/atlas/concept/robot) task needs exact, repeatable positioning without demanding high speed, the stepper motor is almost always the first choice.
+Stepper motors brought precision positioning into low-cost hardware. CNC machines, laser cutters, plotters, [camera](/atlas/concept/camera-vision) sliders, telescope mounts, and automated lab equipment all rely on steppers to move to a known position repeatably. They need no position sensor, which keeps simple machines cheap. When a [robot](/atlas/concept/robot) task needs exact, repeatable positioning without demanding high speed, the stepper motor is almost always the first choice.
 
 ---
 
-*The same open-loop logic that makes a stepper easy to control is also its weakness — research teams are now adding tiny encoders directly to stepper shafts to catch lost steps before they ruin a delicate operation.*
+*You can buy steppers with a small encoder on the back. They notice a missed step and correct it. They are called closed-loop steppers.*

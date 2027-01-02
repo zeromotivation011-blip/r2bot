@@ -35,13 +35,13 @@ cv_image = bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
 ros_image = bridge.cv2_to_imgmsg(cv_image, encoding='bgr8')
 ```
 
-Install: `sudo apt install ros-humble-cv-bridge ros-humble-vision-opencv`. Use `bgr8` for color (OpenCV's default), `mono8` for grayscale, `32FC1` for depth.
+Install: `sudo apt install ros-jazzy-cv-bridge ros-jazzy-vision-opencv`. Use `bgr8` for color (OpenCV's default), `mono8` for grayscale, `32FC1` for depth.
 
 ## HSV — why it beats RGB for color detection
 
 RGB is sensitive to brightness. A red ball in shadow has RGB ~ (80, 0, 0). The same ball in bright light is (255, 30, 30). Same color, completely different RGB.
 
-**HSV** (Hue, Saturation, Value) separates color (Hue) from intensity (Value). The hue of red stays ~0° (or ~180° — red wraps around) whether the ball is in shadow or bright light. That's what you want.
+**HSV** (Hue, Saturation, Value) separates color (Hue) from intensity (Value). The hue of red stays near 0 (or near the top of the scale, because red wraps around) whether the ball is in shadow or bright light. That's what you want.
 
 OpenCV's HSV is awkward: H is 0–179 (not 360), S and V are 0–255.
 
@@ -135,7 +135,7 @@ if __name__ == '__main__':
 
 Run it. Hold a red object in front of the camera. The robot turns to follow.
 
-This is a **proportional controller** in image space — error is "pixels off-centre," output is angular velocity. The same pattern, with a real PID, drives lane-keeping in self-driving cars.
+This is a **proportional controller** in image space — error is "pixels off-centre," output is angular velocity. Lane-keeping works on the same idea: measure how far off centre you are, and steer to make it smaller.
 
 ## What CV doesn't solve
 
@@ -149,26 +149,13 @@ This tracker fails in five obvious ways. Spot them before you read on:
 
 This is why production CV moves to **YOLO / neural networks** + **stereo depth / LiDAR**. We cover that in **Forge 03**. But — every YOLO-on-Jetson stack still uses the same ROS2 image plumbing you learned today.
 
-> **Try this in the visualizer:** open [/visualizer](/visualizer) and watch the Sense → Think → Act loop. Your CV node *is* the Sense; your control logic *is* the Think; `/cmd_vel` *is* the Act.
-
-## Test Your Understanding
+## Think it through
 
 **1.** Your ball tracker works in a bright room but fails outdoors at noon. Walk through three specific things you'd change before reaching for a neural network.
 
 **2.** A team-mate suggests using RGB thresholding instead of HSV "because it's simpler and avoids the hue-wrap problem." Construct one concrete scenario where their approach will fail badly and yours will keep working.
 
 **3.** You want to extend this to track **two balls of different colors** and follow the closer one. Without depth, can you estimate which ball is closer from a single 2D image? What single OpenCV measurement gives you a reasonable proxy?
-
-## India Opportunity
-
-- **Computer Vision Engineer · CynLr, Bangalore** — vision-based robotic picking.
-- **Perception Engineer · Niqo Robotics, Bangalore** — agriculture-spraying drones, ROS2 + OpenCV + ML.
-- **Vision Engineer · GreyOrange, Gurgaon** — barcode + pallet recognition in warehouse robots.
-- **Computer Vision Intern · Skylark Drones, Bangalore** — aerial imagery analysis.
-
-## Next Step
-
-→ Continue to **[Wire 06 · Capstone — Autonomous Navigator](/academy/wire/06)** — combine everything into one obstacle-avoiding robot.
 
 ## Go deeper in the Atlas
 

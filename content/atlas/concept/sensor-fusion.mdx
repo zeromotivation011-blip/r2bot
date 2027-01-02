@@ -8,11 +8,11 @@ summary: >-
 seeAlso:
   - complementary-filter
 sources:
-  - title: 'Thrun, Burgard, Fox — Probabilistic Robotics (MIT Press)'
+  - title: 'Thrun, Burgard, Fox: Probabilistic Robotics (MIT Press)'
     url: 'https://mitpress.mit.edu/9780262201629/probabilistic-robotics/'
-  - title: IEEE Sensors Journal — Sensor Fusion in Autonomous Vehicles (2022)
-    url: 'https://ieeexplore.ieee.org/document/9756468'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'NASA: Math invented for Moon landing helps your flight arrive on time'
+    url: 'https://www.nasa.gov/aeronautics/math-invented-for-moon-landing-helps-your-flight-arrive-on-time/'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - perception
   - sensors
@@ -62,11 +62,11 @@ Sensor fusion lets each sensor cover the blind spots of the others.
 
 ## How fusion works
 
-The most famous fusion algorithm is the **Kalman filter**, developed in 1960 and still used in almost every [autonomous vehicle](/atlas/concept/autonomous-vehicle) on the road. It maintains a probabilistic estimate of the robot's state (position, velocity, orientation) and updates that estimate every time a new sensor reading arrives, weighting each reading by how trustworthy the sensor is in the current conditions.
+The most famous fusion algorithm is the **Kalman filter**, published by Rudolf Kalman in 1960 and still widely used in aircraft, phones and [autonomous vehicles](/atlas/concept/autonomous-vehicle). It maintains a probabilistic estimate of the robot's state (position, velocity, orientation) and updates that estimate every time a new sensor reading arrives, weighting each reading by how trustworthy the sensor is in the current conditions.
 
 ## A real example
 
-A self-driving car approaching a busy junction uses sensor fusion to handle a scenario no single sensor could manage: a pedestrian in a dark raincoat stepping off the kerb at night. The [camera](/atlas/concept/camera-vision) sees almost nothing. The lidar sees a shape but the rain creates noise. The radar sees a moving object clearly but cannot tell it is human. Fused together, the system correctly identifies a pedestrian and brakes.
+Picture a self-driving car at a busy junction at night, and a pedestrian in a dark raincoat stepping off the kerb. The [camera](/atlas/concept/camera-vision) sees almost nothing. The lidar sees a shape but the rain creates noise. The radar sees a moving object clearly but cannot tell it is human. Put together, the three clues are enough: something person-shaped is moving into the road. The car brakes.
 
 ## Why robots cannot skip it
 
@@ -74,4 +74,4 @@ A robot acting on a single sensor is brittle. Sensor fusion is what turns indivi
 
 ---
 
-*The Kalman filter was originally developed for NASA's Apollo navigation computer in the 1960s — the same algorithm now helps electric scooters know where they are on city streets.*
+*One of the first uses of the Kalman filter was working out how to navigate to the Moon. Stanley Schmidt's team at NASA Ames adapted it in the early 1960s, and it helped the Apollo missions get there.*

@@ -13,7 +13,7 @@ sources:
       https://learn.sparkfun.com/tutorials/ultrasonic-distance-sensor-hookup-guide
   - title: IEEE — Ultrasonic Sensors in Robotics (survey)
     url: 'https://ieeexplore.ieee.org/document/8964597'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - sensors
   - distance
@@ -27,7 +27,7 @@ laymanExplanation: >-
   how far away something is.
 realRobotsThatUseThis:
   - Car parking sensors
-  - Roomba (older models)
+  - Small learning robots
   - DIY obstacle-avoiders
 indianExample: ''
 relatedTerms: []
@@ -72,17 +72,17 @@ The sensor has two components: a **transmitter** (a small piezoelectric speaker 
 
 ## How precise is it?
 
-In still air at room temperature, sound travels at about 343 metres per second. A budget ultrasonic module like the **HC-SR04** — the most widely used teaching sensor in the world, found in millions of Arduino kits — can measure distances from about 2 cm to 400 cm with roughly ±3 mm accuracy. That is more than good enough to detect walls, furniture, or a person's leg.
+In still air at room temperature, sound travels at about 343 metres per second. A budget ultrasonic module like the **HC-SR04** — found in very many Arduino kits — can measure distances from about 2 cm to 400 cm with roughly ±3 mm accuracy. That is more than good enough to detect walls, furniture, or a person's leg.
 
 The catch is that accuracy drifts with temperature, because sound travels faster in warm air. Professional systems compensate with a thermometer reading; hobby projects usually ignore it.
 
 ## Where robots use them
 
-The iRobot Roomba's earliest models used ultrasonic sensors to detect walls and furniture. Industrial AGVs (Automated Guided Vehicles) — the flat trolleys that ferry parts around a factory floor — use rings of ultrasonic sensors to stop before hitting anything. Parking-assist systems in cars are almost always ultrasonic, which is why you hear a gentle beep as you reverse toward a bollard.
+Small learning robots use one on the front to stop before a wall. Some industrial AGVs (Automated Guided Vehicles) — the flat trolleys that ferry parts around a factory floor — use rings of ultrasonic sensors to stop before hitting anything. Parking-assist systems in cars are usually ultrasonic, which is why you hear a gentle beep as you reverse toward a bollard.
 
 ## What they cannot do
 
-Ultrasonic sensors are essentially blind to soft, sound-absorbing materials like carpets and thick curtains, which absorb the pulse rather than reflecting it cleanly. They also struggle with very narrow objects (a thin wire reflects almost no energy) and with angled surfaces that deflect the echo sideways. For fine detail or long range, [lidar](/atlas/concept/lidar) or cameras take over. But for close-range, low-cost obstacle detection, nothing else in robotics is as simple or as reliable.
+Ultrasonic sensors are essentially blind to soft, sound-absorbing materials like carpets and thick curtains, which absorb the pulse rather than reflecting it cleanly. They also struggle with very narrow objects (a thin wire reflects almost no energy) and with angled surfaces that deflect the echo sideways. For fine detail or long range, [lidar](/atlas/concept/lidar) or cameras take over. But for close-range, low-cost obstacle detection, it is hard to find anything simpler.
 
 ---
 

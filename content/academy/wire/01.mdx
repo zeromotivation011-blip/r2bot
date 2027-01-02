@@ -11,7 +11,7 @@ estimated_minutes: 25
 atlas_links: [ros, ros2, computer-vision, feedback-loop]
 sources:
   - name: "ROS 2 Documentation — docs.ros.org"
-    url: "https://docs.ros.org/en/humble/index.html"
+    url: "https://docs.ros.org/en/jazzy/index.html"
   - name: "Open Robotics — ROS 2 architecture overview"
     url: "https://design.ros2.org/articles/ros_on_dds.html"
 ---
@@ -24,13 +24,11 @@ That's not a toy. It's the literal shape of every ROS2 robot — different node,
 
 ## Why ROS2 (and not ROS1)
 
-ROS1 had a single point of failure: the **ROS master**. If the master died, every node disconnected. Real-time was poor. Security was an afterthought. Multi-robot setups were a hack.
+ROS1 had a single point of failure: the **ROS master**. If the master died, nodes could no longer find each other. Real-time was poor. Security was an afterthought. Multi-robot setups were a hack.
 
-ROS2 throws all of that out. It's built on **DDS (Data Distribution Service)** — an industrial pub/sub middleware used in aerospace and defence since the early 2000s. No master. Real-time guarantees. Built-in security via DDS-Security. Lifecycle nodes that can be started/stopped/reset cleanly. Multi-robot is native — every node has a domain ID.
+ROS2 throws all of that out. It's built on **DDS (Data Distribution Service)** — an industrial pub/sub middleware used in aerospace and defence since the early 2000s. No master. Better support for real-time work. Optional security through DDS-Security. Lifecycle nodes that can be started, stopped and reset cleanly. A domain ID lets several robots share one network without hearing each other.
 
-In India, this matters concretely. **AgniKul Cosmos** in Chennai launches semi-cryogenic rockets — their telemetry stacks need real-time guarantees that ROS1 couldn't provide. **Ideaforge** drones in Mumbai use ROS2 because DDS works over unreliable wireless links. **ISRO's** robotic arms for satellite servicing run ROS2 because the lifecycle node model maps cleanly to mission phases.
-
-If you're applying for a robotics job in India in 2026, the answer to "ROS1 or ROS2?" is always ROS2. ROS1 is end-of-life.
+If you are starting today, learn ROS2. ROS1 reached its end of life in May 2025 and gets no more updates.
 
 ## The four communication patterns
 
@@ -133,15 +131,8 @@ When the talker calls `create_publisher`, rclpy registers the publication with t
 
 This is why ROS2 works across robots without configuration. Plug a Raspberry Pi-based robot into the same wifi as your laptop and they discover each other automatically (assuming the same `ROS_DOMAIN_ID`).
 
-## Try it: explore in the Visualizer
 
-The Sense → Think → Act loop maps directly to ROS2: your sensor node publishes, your planner node subscribes and publishes commands, your motor controller subscribes to the commands and acts. Play with the visualizer to feel the rhythm.
-
-<!-- Embed the Sense-Think-Act visual: import { SenseThinkActVisual } from '@/components/visuals/SenseThinkActVisual' -->
-
-> **Try this in the visualizer:** open [/visualizer](/visualizer) and watch the Sense → Think → Act loop. Each block is conceptually a ROS2 node; each arrow is a topic.
-
-## Test Your Understanding
+## Think it through
 
 These aren't multiple choice. Write your answers in your own words before checking.
 
@@ -150,22 +141,6 @@ These aren't multiple choice. Write your answers in your own words before checki
 **2.** You need to control a robot arm to "pick up the red cube." Topics, services, or actions? Defend your choice — what specifically about the task pushes you toward that pattern?
 
 **3.** Your team is building a 4-robot warehouse fleet. You're using `ROS_DOMAIN_ID=0` (the default) on all four robots and noticing weird cross-talk: robot A's `/cmd_vel` is sometimes affecting robot B. Explain what's happening at the DDS level and propose a fix.
-
-## India Opportunity
-
-Roles in 2026 that hire on ROS2 fundamentals — Wire-track skills are the *minimum* bar to apply:
-
-- **Junior Robotics Engineer · Ideaforge Technology, Mumbai/Bangalore** — drone telemetry stack on ROS2, open to fresh grads with one ROS2 project.
-- **Robotics Software Engineer · Systemantics, Bangalore** — collaborative robot arm controllers in ROS2.
-- **Robotics Software Engineer (Trainee) · ISRO's Vikram Sarabhai Space Centre, Trivandrum** — robotic servicing systems for space, ROS2 + lifecycle nodes.
-- **ROS2 Developer · GreyOrange, Gurgaon** — warehouse-robot fleet, multi-robot ROS2.
-- **Robotics Intern · AgniKul Cosmos, Chennai** — ground systems telemetry, internship with a path to full-time.
-
-Browse live openings in our [/jobs](/jobs) feed — filter by "Wire" to see roles that match this level.
-
-## Next Step
-
-→ Continue to **[Wire 02 · Sensor Integration](/academy/wire/02)** — read a LiDAR scan in ROS2 and log the nearest obstacle.
 
 ## Go deeper in the Atlas
 

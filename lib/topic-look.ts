@@ -27,8 +27,16 @@ const SIMS: [RegExp, SimulatorId][] = [
   [/swarm|formation/, 'robot-swarm'], [/sense-think|^robot$|^robotics$|^autonomy$/, 'sense-think-act'], [/humanoid|quadruped-robot|industrial-robot|service-robot/, 'robot-types'],
 ]
 const FILMS: Record<string, StoryId> = {
+  'slam': 'how-a-robot-draws-a-map', 'mapping': 'how-a-robot-draws-a-map', 'lidar-slam': 'how-a-robot-draws-a-map', 'visual-slam': 'how-a-robot-draws-a-map', 'ekf-slam': 'how-a-robot-draws-a-map', 'localisation': 'how-a-robot-draws-a-map', 'occupancy-grid': 'how-a-robot-draws-a-map',
+  'pid-controller': 'how-a-robot-stays-on-target', 'gain-scheduling': 'how-a-robot-stays-on-target', 'cascade-control': 'how-a-robot-stays-on-target',
+  'servo-motor': 'how-a-servo-finds-its-angle', 'encoder': 'how-a-servo-finds-its-angle',
+  'gear-ratio': 'how-gears-trade-speed', 'gear-train': 'how-gears-trade-speed', 'planetary-gearbox': 'how-gears-trade-speed', 'torque': 'how-gears-trade-speed',
+  'lidar': 'how-lidar-sees', 'time-of-flight-sensor': 'how-lidar-sees', 'point-cloud': 'how-lidar-sees',
+  'computer-vision': 'how-a-robot-sees-a-picture', 'camera-vision': 'how-a-robot-sees-a-picture', 'convolutional-neural-network': 'how-a-robot-sees-a-picture', 'object-detection': 'how-a-robot-sees-a-picture',
+  'inverse-kinematics': 'how-a-robot-arm-reaches', 'kinematics': 'how-a-robot-arm-reaches', 'robot-arm': 'how-a-robot-arm-reaches',
+  'machine-learning': 'how-a-robot-learns', 'neural-network': 'how-a-robot-learns', 'deep-learning': 'how-a-robot-learns',
   robot: 'what-makes-a-robot', 'sense-think-act-loop': 'what-makes-a-robot', robotics: 'what-makes-a-robot', drone: 'how-a-drone-hovers', 'drone-uav': 'how-a-drone-hovers', 'quadrotor-dynamics': 'how-a-drone-hovers', 'feedback-loop': 'how-a-drone-hovers',
-  'ultrasonic-sensor': 'how-a-robot-measures-distance', 'time-of-flight-sensor': 'how-a-robot-measures-distance', 'path-planning': 'how-a-robot-finds-its-way', 'a-star-algorithm': 'how-a-robot-finds-its-way', 'robot-programming-basics': 'how-to-program-a-robot',
+  'ultrasonic-sensor': 'how-a-robot-measures-distance', 'path-planning': 'how-a-robot-finds-its-way', 'a-star-algorithm': 'how-a-robot-finds-its-way', 'robot-programming-basics': 'how-to-program-a-robot',
 }
 const BY_TYPE: Record<string, GlyphName> = { company: 'building', person: 'people', robot: 'robot' }
 const pick = <T,>(rules: [RegExp, T][], s: string) => rules.find(([r]) => r.test(s))?.[1]

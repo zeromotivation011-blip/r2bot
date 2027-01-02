@@ -15,7 +15,7 @@ sources:
     url: 'https://www.dji.com/'
   - title: ArduPilot — open-source autopilot
     url: 'https://ardupilot.org/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - robots
   - drones
@@ -63,7 +63,7 @@ Stop the flight controller for a fraction of a second and the drone falls out of
 - **Four motors and propellers** — brushless DC motors driven by ESCs (Electronic Speed Controllers) via [PWM](/atlas/concept/pwm-signal).
 - **Flight controller** — the brain. Common chips: STM32, F4/F7-class.
 - **[IMU](/atlas/concept/imu)** — gyroscope + accelerometer, the inner ear.
-- **Battery** — usually a lithium-polymer pack, good for 15-45 minutes.
+- **Battery** — usually a lithium-polymer pack. Many small drones fly for about 20 to 45 minutes.
 - **Optional: [GPS](/atlas/concept/gps-gnss), [camera](/atlas/concept/camera-vision), gimbal, [lidar](/atlas/concept/lidar), downward sensors for indoor stabilisation.**
 
 The most popular open-source autopilot is **ArduPilot** (and its sibling, PX4). Most consumer drones (DJI, Autel, Skydio) run proprietary firmware.
@@ -71,15 +71,12 @@ The most popular open-source autopilot is **ArduPilot** (and its sibling, PX4). 
 ## Where drones matter today
 
 - **Photography and cinema** — the biggest consumer market, dominated by DJI.
-- **Agriculture** — spraying, [mapping](/atlas/concept/mapping), plant health monitoring. Huge in India, where the government has aggressively promoted "Kisan drones."
-- **Delivery** — pilot programmes by Amazon Prime Air, Wing, Zipline. Zipline delivers medical supplies in Rwanda, Ghana, and now parts of India.
-- **Defence and surveillance** — the largest category by spending.
+- **Agriculture** — spraying, [mapping](/atlas/concept/mapping), plant health monitoring. One drone can spray a field without anyone walking through the crop.
+- **Delivery** — pilot programmes by Amazon Prime Air, Wing, Zipline. Zipline has delivered medical supplies in Rwanda since 2016, and later in Ghana.
+- **Defence and rescue** — looking at places that are too dangerous to walk into.
 - **Inspection** — cell towers, wind turbines, pipelines.
 
-## Where India is
-
-India's drone manufacturing ecosystem has grown sharply since the 2021 Drone Rules. Indian-built drones now serve agriculture, defence, and infrastructure inspection. Garuda Aerospace, ideaForge, ASTERIA Aerospace, and AAVE are the most-visible Indian drone companies as of 2026.
 
 ---
 
-*Curious how the gimbal that keeps drone shots steady actually works? Read [The DJI drone gimbal in slow-motion](/lens/dji-drone-gimbal-stabilization).*
+*How does it know which way is up? Read about the [IMU](/atlas/concept/imu), its sense of balance.*

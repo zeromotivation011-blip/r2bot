@@ -12,11 +12,11 @@ seeAlso:
   - optimus
   - boston-dynamics
 sources:
-  - title: Velodyne — How lidar works
-    url: 'https://velodynelidar.com/what-is-lidar/'
-  - title: NASA — Lidar history and applications
+  - title: 'NASA: What is lidar?'
     url: 'https://www.nasa.gov/missions/icesat-2/what-is-lidar'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'The Next Web: Waymo in 2026, sensors and fleet'
+    url: 'https://thenextweb.com/news/waymo-7000-robotaxis-15-us-cities-2026-review'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - sensors
   - intermediate
@@ -27,7 +27,7 @@ laymanExplanation: >-
   the dark.
 realRobotsThatUseThis:
   - Waymo self-driving car
-  - Perseverance Rover
+  - Many robot vacuums
   - Boston Dynamics Spot
 indianExample: ''
 relatedTerms: []
@@ -66,7 +66,7 @@ The name is a portmanteau: **Li**ght **D**etection **A**nd **R**anging. If you'v
 
 ## How a single laser pulse becomes a measurement
 
-A lidar fires a tiny pulse of laser light. The pulse travels outward at roughly the speed of light (300,000 km/s), hits something, and reflects back. A sensor inside the lidar catches the returning photon and records the exact time of flight.
+A lidar fires a tiny pulse of laser light. The pulse travels outward at roughly the speed of light (300,000 km/s), hits something, and reflects back. A sensor inside the lidar catches the light that comes back and records how long it was away.
 
 Distance = speed × time ÷ 2 (divided by 2 because the light made a round trip).
 
@@ -84,9 +84,9 @@ If you've seen a self-driving car with a spinning cylinder on top — that's a 3
 
 **It gives geometry directly.** A [camera](/atlas/concept/camera-vision) sees pixels and has to figure out depth. A lidar sees depth straight away.
 
-**It's accurate.** Good lidars measure to within a centimetre at 100 metres.
+**It's accurate.** Good lidars are right to within a few centimetres, even far away.
 
-**It's fast.** Modern solid-state lidars can update 10-30 times per second — fast enough for a car moving at 100 km/h.
+**It's fast.** Car lidars redraw the whole scene many times a second.
 
 ## Why some teams skip lidar
 
@@ -96,11 +96,11 @@ If you've seen a self-driving car with a spinning cylinder on top — that's a 3
 
 **It can't read colour or text.** A robot using only lidar can't tell the difference between a stop sign and a yield sign.
 
-[Tesla](/atlas/company/tesla) famously decided cameras + AI alone are enough for self-driving — no lidar. Waymo, Cruise, and most Chinese self-driving companies bet the opposite way. The argument is still alive.
+[Tesla](/atlas/company/tesla) famously relies on cameras alone for self-driving. Waymo went the other way: its newest robotaxi carries 13 cameras, four lidars and six radars. At the end of 2026 Waymo had more than 7,000 driverless taxis in 15 US cities. The argument is still alive.
 
 ## Lidar in everyday life
 
-You've probably already used a lidar without knowing it. The iPhone Pro (since the 12 Pro) has a tiny lidar near the camera. It's why your portrait-mode photos have such accurate edge detection, and why AR apps can place virtual furniture exactly on your floor. Vacuum robots like the Roborock series use lidar to map your home. The iRobot Roomba j7+ does too.
+You've probably already used a lidar without knowing it. The iPhone Pro (since the 12 Pro) has a tiny lidar near the camera. It helps the camera focus in the dark, and it lets apps place virtual furniture exactly on your floor. Many robot vacuums map your home with a small spinning lidar: it is the round bump on top. Others, such as the Roomba j7, use a camera instead.
 
 ---
 

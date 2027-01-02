@@ -16,11 +16,11 @@ seeAlso:
   - optimus
   - atlas
 sources:
-  - title: 'Cadena et al. — Past, Present, and Future of SLAM'
+  - title: 'Cadena et al.: Past, Present, and Future of SLAM'
     url: 'https://arxiv.org/abs/1606.05830'
-  - title: ROS — Nav2 documentation
-    url: 'https://docs.nav2.org/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'SLAM Toolbox, the 2D SLAM used with Nav2'
+    url: 'https://github.com/SteveMacenski/slam_toolbox'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - navigation
   - intermediate
@@ -75,9 +75,9 @@ This is harder than it sounds, because if your steps are even slightly off (say 
 
 Real robots use sensors instead of flashlights. The three most common ones for SLAM are:
 
-**[Lidar](/atlas/concept/lidar)** — a laser that spins around 360°, measuring distance to every wall and object up to 30+ metres away. Very accurate. Used by most self-driving cars, vacuum robots, and warehouse robots.
+**[Lidar](/atlas/concept/lidar)** — a laser that spins around 360°, measuring distance to every wall and object up to 30+ metres away. Very accurate. Used by many self-driving cars, robot vacuums and warehouse robots.
 
-**Cameras** — using one or two cameras and tracking visual features (a corner of a doorway, a unique pattern on a wall). Cheaper, but harder to compute. [Tesla](/atlas/company/tesla) famously uses cameras only.
+**Cameras** — using one or two cameras and tracking visual features (a corner of a doorway, a unique pattern on a wall). Cheaper, but harder to compute.
 
 **Depth cameras** — like Microsoft's Kinect or Intel's RealSense. They give you a 3D [point cloud](/atlas/concept/point-cloud) directly, which makes SLAM easier than with regular cameras.
 
@@ -89,7 +89,7 @@ The biggest moment in any SLAM run is **loop closure** — when the robot recogn
 
 ## Where SLAM matters
 
-Anywhere a robot needs to move around a place it doesn't already have a perfect map of. Your Roomba runs SLAM every time it cleans. A Mars rover uses SLAM because there's no [GPS](/atlas/concept/gps-gnss) on Mars. A [surgical robot](/atlas/concept/surgical-robot) uses a kind of SLAM inside the body. Even some AR headsets (Apple Vision Pro, Meta Quest) run SLAM continuously, because they need to know exactly where you are in your room to overlay digital objects.
+Anywhere a robot needs to move around a place it doesn't already have a perfect map of. A robot vacuum that shows you a map of your home in its app is running SLAM. So is a warehouse robot on its first day in a new building, and a drone that flies indoors, where there is no [GPS](/atlas/concept/gps-gnss). Mixed-reality headsets use the same idea to keep a virtual object fixed to your table while you walk around it.
 
 ## What's hard about it
 
@@ -104,7 +104,7 @@ The **front-end** turns raw sensor data into geometric constraints. It extracts 
 The **back-end** takes those constraints and finds the poses and landmark positions that best fit all of them at once. This is where the real estimation lives, and there are two dominant families:
 
 - **Filtering (EKF-SLAM, FastSLAM).** Keep one running estimate of the state — the robot pose plus every landmark — and update it with each measurement. The classic problem: a full [Kalman filter](/atlas/concept/kalman-filter) over *N* landmarks costs O(N²) per step, so it doesn't scale to large maps. FastSLAM uses a [particle filter](/atlas/concept/particle-filter) to sidestep this.
-- **Graph-based / smoothing (pose-graph optimization, factor graphs).** Treat every pose and landmark as a node and every measurement as an edge (a constraint) in a graph, then solve one big nonlinear least-squares problem: minimize the total mismatch across all edges. This is what essentially all production systems use today, because it's more accurate and handles loop closures cleanly.
+- **Graph-based / smoothing (pose-graph optimization, factor graphs).** Treat every pose and landmark as a node and every measurement as an edge (a constraint) in a graph, then solve one big nonlinear least-squares problem: minimize the total mismatch across all edges. This is what most modern systems use, because it is accurate and handles loop closures cleanly.
 
 ## The math, in one line
 
@@ -115,7 +115,7 @@ X* = argmin  Σ ‖ f(xᵢ, xⱼ) ⊖ zᵢⱼ ‖²_Σ
         X    i,j
 ```
 
-`xᵢ` are the unknown poses/landmarks, `zᵢⱼ` is a measured relative transform between them, `f(·)` predicts that measurement from the current estimate, and `Σ` weights each constraint by its uncertainty. Solvers (Gauss-Newton, Levenberg-Marquardt) exploit the fact that this matrix is **sparse** — each pose only touches a few others — which is why a graph with 100,000 poses can still be optimized in real time. Libraries: **g2o**, **GTSAM**, **Ceres**.
+`xᵢ` are the unknown poses/landmarks, `zᵢⱼ` is a measured relative transform between them, `f(·)` predicts that measurement from the current estimate, and `Σ` weights each constraint by its uncertainty. Solvers (Gauss-Newton, Levenberg-Marquardt) exploit the fact that this matrix is **sparse** — each pose only touches a few others — which is why even very large maps can be solved on an ordinary computer. Libraries: **g2o**, **GTSAM**, **Ceres**.
 
 ## Loop closure, more precisely
 

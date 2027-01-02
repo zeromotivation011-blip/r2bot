@@ -4,8 +4,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { StaticPage } from '@/components/StaticPage';
-import { COMPARISONS, getComparison, type Comparison, type Verdict } from '@/lib/compare';
+import { Nav } from '@/components/Nav';
+import { CopilotBubble } from '@/components/CopilotBubble';
+import { CopilotDrawer } from '@/components/CopilotDrawer';
+import { CopilotProvider } from '@/components/CopilotProvider';
+import { Icon, type GlyphName } from '@/components/icons/Icon';
+import { Chooser } from '@/components/compare/ChooserClient';
+import { COMPARISONS, getComparison, type Comparison } from '@/lib/compare';
 import { jsonldScript } from '@/lib/seo/jsonld';
 import { authorRef } from '@/lib/author';
 import InlineSignup from '@/components/InlineSignup';
@@ -54,40 +59,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-const VERDICT_STYLE: Record<Verdict, string> = {
-  a: 'bg-amber-500/15 text-amber-200',
-  b: 'bg-sky-500/15 text-sky-200',
-  c: 'bg-emerald-500/15 text-emerald-200',
-  tie: 'bg-white/10 text-gray-300',
-};
-
-function verdictLabel(c: Comparison, v: Verdict): string {
-  if (v === 'tie') return 'Even';
-  const name = v === 'a' ? c.a : v === 'b' ? c.b : (c.c ?? '');
-  return name.split(' ')[0];
-}
-
-function ChooseCard({ title, items, tone }: { title: string; items: string[]; tone: 'a' | 'b' | 'c' }) {
-  const border = tone === 'a' ? 'border-amber-400/30' : tone === 'b' ? 'border-sky-400/30' : 'border-emerald-400/30';
-  const text = tone === 'a' ? 'text-amber-200' : tone === 'b' ? 'text-sky-200' : 'text-emerald-200';
-  return (
-    <section className={`rounded-2xl border ${border} bg-[var(--surface-1)] p-5`}>
-      <h2 className={`text-lg font-black ${text}`}>Choose {title} when…</h2>
-      <ul className="mt-3 space-y-2 text-sm text-gray-300">
-        {items.map((x) => (
-          <li key={x} className="flex gap-2"><span aria-hidden>→</span><span>{x}</span></li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+const LOOK: Record<string, GlyphName> = { 'lidar-vs-camera-slam': 'map', 'arduino-vs-esp32-vs-raspberry-pi': 'brain', 'spot-vs-unitree-go2-vs-anymal': 'dog' };
 
 export default async function ComparePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const c = getComparison(slug);
   if (!c) notFound();
 
-  const three = Boolean(c.c);
   const url = `${BASE}/compare/${c.slug}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -103,76 +81,66 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
     citation: c.sources.map((s) => s.url),
   };
 
+  const names = [c.a, c.b, ...(c.c ? [c.c] : [])];
+  const sides = [{ name: c.a, reasons: c.chooseA }, { name: c.b, reasons: c.chooseB }, ...(c.c && c.chooseC ? [{ name: c.c, reasons: c.chooseC }] : [])];
+
   return (
-    <StaticPage eyebrow="Compare" title={c.title} lede={c.question} maxWidth={three ? 1100 : 960}>
+    <CopilotProvider>
+      <Nav />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonldScript(jsonLd) }} />
+      <main id="main-content" className="r2-wrap pb-12 pt-24 sm:pt-28">
+        <p className="m-0"><Link href="/compare" className="r2-link">All comparisons</Link></p>
+        <header className="tp-top">
+          <div>
+            <h1 className="tp-title">{c.title}</h1>
+            <p className="tp-lede">{c.question}</p>
+            <a href="#choose" className="r2-btn r2-btn--primary mt-6">Help me choose</a>
+          </div>
+          <div className="tp-stage dark-zone" aria-hidden="true"><Icon name={LOOK[c.slug] ?? 'versus'} size="62%" live /></div>
+        </header>
 
-      <div className="not-prose rounded-2xl border border-amber-400/30 bg-amber-500/10 p-5">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300">The short answer</p>
-        <p className="mt-2 text-lg leading-relaxed text-white">{c.oneLineAnswer}</p>
-      </div>
-
-      <p className="mt-6 text-gray-300">{c.summary}</p>
-
-      <div className="not-prose mt-8 overflow-x-auto rounded-2xl border border-white/10">
-        <table className={`w-full border-collapse text-sm ${three ? 'min-w-[820px]' : 'min-w-[640px]'}`}>
-          <thead className="bg-white/[0.04] text-left text-xs uppercase tracking-wider text-gray-400">
-            <tr>
-              <th className="px-4 py-3 font-semibold">Aspect</th>
-              <th className="px-4 py-3 font-semibold text-amber-200">{c.a}</th>
-              <th className="px-4 py-3 font-semibold text-sky-200">{c.b}</th>
-              {three && <th className="px-4 py-3 font-semibold text-emerald-200">{c.c}</th>}
-              <th className="px-4 py-3 font-semibold">Edge</th>
-            </tr>
-          </thead>
-          <tbody>
-            {c.rows.map((r) => (
-              <tr key={r.aspect} className="border-t border-white/10 align-top">
-                <th scope="row" className="px-4 py-3 text-left font-semibold text-white">{r.aspect}</th>
-                <td className="px-4 py-3 text-gray-300">{r.a}</td>
-                <td className="px-4 py-3 text-gray-300">{r.b}</td>
-                {three && <td className="px-4 py-3 text-gray-300">{r.c ?? 'not published'}</td>}
-                <td className="px-4 py-3">
-                  {r.verdict && (
-                    <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${VERDICT_STYLE[r.verdict]}`}>
-                      {verdictLabel(c, r.verdict)}
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className={`not-prose mt-8 grid gap-4 ${three ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-        <ChooseCard title={c.a} items={c.chooseA} tone="a" />
-        <ChooseCard title={c.b} items={c.chooseB} tone="b" />
-        {c.c && c.chooseC && <ChooseCard title={c.c} items={c.chooseC} tone="c" />}
-      </div>
-
-      {c.slug === 'lidar-vs-camera-slam' && (
-        <section className="not-prose mt-8 rounded-2xl border border-white/10 bg-[var(--surface-1)] p-5">
-          <h2 className="text-lg font-black text-white">What most real robots do</h2>
-          <p className="mt-2 text-sm text-gray-300">
-            Robot vacuums show the split at consumer scale: Roborock, Dreame and most Xiaomi models carry a small spinning lidar in the turret; iRobot&apos;s Roomba j-series uses a front camera instead. Above that price point the argument mostly disappears — Spot, warehouse AMRs and self-driving cars run lidar <em>and</em> cameras <em>and</em> an IMU through a <Link href="/atlas/concept/sensor-fusion" className="text-amber-300 underline">sensor-fusion</Link> stack, because each sensor covers the other&apos;s blind spot.
-          </p>
+        <section className="pt-9 sm:pt-14">
+          <h2 className="h-head !mb-4">The short answer</h2>
+          <p className="r2-lede max-w-3xl !text-white">{c.oneLineAnswer}</p>
         </section>
-      )}
 
-      <InlineSignup />
+        <section id="choose" className="scroll-mt-24 pt-9 sm:pt-14">
+          <h2 className="h-head !mb-5">Which one is for you?</h2>
+          <Chooser sides={sides} />
+        </section>
 
-      <section className="not-prose mt-8 grid gap-6 md:grid-cols-2">
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-widest text-gray-400">Read next</h2>
-          <ul className="mt-2 space-y-1 text-sm">{c.related.map((r) => <li key={r.href}><Link href={r.href} className="text-amber-300 hover:underline">{r.label}</Link></li>)}</ul>
-        </div>
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-widest text-gray-400">Sources</h2>
-          <ol className="mt-2 space-y-1 text-sm text-gray-400">{c.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">{s.name}</a></li>)}</ol>
-          <p className="mt-3 text-xs text-gray-500">Updated {c.updated} · <Link href="/compare" className="underline">All comparisons</Link></p>
-        </div>
-      </section>
-    </StaticPage>
+        <section className="pt-9 sm:pt-14">
+          <h2 className="h-head !mb-2">What is different</h2>
+          <p className="r2-lede !mb-5">The stronger side is marked. Tap a line for the details.</p>
+          {c.rows.map((r, n) => {
+            const win = r.verdict === 'a' ? 0 : r.verdict === 'b' ? 1 : r.verdict === 'c' ? 2 : -1;
+            return (
+              <details key={r.aspect} className="tp-step cmp-row" open={n === 0 || undefined}>
+                <summary><h3>{r.aspect}</h3><span className="cmp-win">{win < 0 ? 'Even' : names[win]}</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                <dl className={`m-0 grid gap-3 pb-6 ${names.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+                  {[r.a, r.b, ...(c.c ? [r.c ?? 'Not published'] : [])].map((v, k) => <div key={names[k]} className={`cmp-cell ${k === win ? 'is-win' : ''}`}><dt className="font-semibold text-white">{names[k]}</dt><dd className="m-0 mt-1 text-slate-300">{v}</dd></div>)}
+                </dl>
+              </details>
+            );
+          })}
+        </section>
+
+        <section className="pt-9 sm:pt-14">
+          <h2 className="h-head !mb-4">In a little more detail</h2>
+          <p className="max-w-3xl text-lg text-slate-300">{c.summary}</p>
+          {c.slug === 'lidar-vs-camera-slam' && <p className="max-w-3xl text-lg text-slate-300">Many larger robots do not choose. They carry lidar, cameras and an IMU, and mix them with <Link href="/atlas/concept/sensor-fusion" className="r2-link">sensor fusion</Link>, so that each one covers what another misses.</p>}
+          <ul className="m-0 mt-6 flex list-none flex-wrap gap-2.5 p-0">{c.related.map((r) => <li key={r.href}><Link href={r.href} className="r2-btn r2-btn--ghost">{r.label}</Link></li>)}</ul>
+        </section>
+
+        <div className="pt-6 sm:pt-14"><InlineSignup /></div>
+        <footer className="pt-10 text-sm text-slate-400">
+          <h2 className="m-0 text-base font-semibold text-white">Where this comes from</h2>
+          <ul className="mb-4 mt-2 list-none space-y-1 p-0">{c.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.name}</a></li>)}</ul>
+          <p className="m-0">Facts last checked {c.updated}. Prices change, so look at the maker’s page before you buy.</p>
+        </footer>
+      </main>
+      <CopilotBubble />
+      <CopilotDrawer />
+    </CopilotProvider>
   );
 }

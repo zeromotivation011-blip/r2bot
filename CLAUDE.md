@@ -188,6 +188,10 @@ Replaces the four-link menu of 30 Dec 2026. Do not add menu items without his ap
 - Front page: `components/home/story/` is a 3D robot built in code (three.js, loaded only there, after the words). Stills in `public/images/home/` are rendered from it; the tiles and course covers use them. Check 390, 768, 1280, 1440 wide.
 - Phones first (Ravi, 2 Jan 2027). In the home story the words never scroll over the robot: robot on top, words in one fixed place below, `.rs-*` in `app/globals.css`. Long stacks become `.m-row` (swipe sideways), `.m-tiles` (two across) or `.m-chips`; the footer folds. Check 390x720 and 360x600 before calling a page done.
 - Topic pages: `components/topic/TopicView.tsx`: picture, one sentence, something to try, short parts opened one at a time, a question. Which icon, simulator and film a topic gets: `lib/topic-look.ts`. Never show the same sentence twice.
+- Bottom bar (Ravi, 2 Jan 2027): on phones the website shows the same five menu items at the bottom, as the app does (`AppShell`, `--tabs`). Anything fixed to the bottom must sit above `var(--tabs, 0px)`.
+- Written lessons: `components/AcademyLessonView.tsx` looks like a topic page. Picture, film, simulator and questions per lesson: `lib/academy-look.ts`. Never add job listings or "company X uses this" without a source you opened: 13 lessons had invented ones, removed 2 Jan 2027.
+- Careers: `lib/robot-jobs.ts`, tasks from O*NET, no pay figures. Comparisons: the "which one is for you" chooser uses each page's own `chooseA/B/C`.
+- Explainers: a topic gets its film in `FILMS` in `lib/topic-look.ts`; drawings in `components/motion/scenes.tsx` and `scenes2.tsx`.
 - Robot words: `components/words/` (a picture game and a wall of pictures) on `/glossary` and both `/ai-robotics/glossary` pages. Never bring back a long A to Z list of definitions.
 - Write for someone who will not read: show it, let them move it, then name it in a few words.
 - Motion explainers: `components/motion/` with words in `lib/motion-stories.ts`.

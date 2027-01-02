@@ -1,6 +1,6 @@
 ---
 title: "Building a Mobile Robot"
-description: "Differential drive kinematics, URDF basics, Gazebo simulation. Write your first robot description and spawn it in sim."
+description: "The maths of two wheels, and your first robot description, shown on screen in RViz."
 track: wire
 lesson: 4
 duration: "40 min read"
@@ -18,7 +18,7 @@ sources:
 
 ## What you'll build
 
-A complete **URDF for a 2-wheel differential drive robot**, spawned in Gazebo, driven via `/cmd_vel`. By the end you'll see the robot move in simulation when you publish a Twist — and you'll understand exactly which equations are doing the work.
+A complete **URDF for a 2-wheel differential drive robot**, shown in RViz, and a node that turns `/cmd_vel` into two wheel speeds. You will know exactly which equations do the work. To drive it in Gazebo you add a simulator plugin; the Gazebo docs under Sources show how.
 
 ## Differential drive math
 
@@ -43,7 +43,7 @@ Inverse — given a desired (v, ω), solve for wheel speeds:
 ω_L = (v - ω·L/2) / r
 ```
 
-That's it. Every differential-drive robot in the world — TurtleBot, Ati Sherpa, Roomba — uses these four equations. Memorise them.
+That's it. Every two-wheel robot you will ever drive uses these equations. Try them in the simulator at the top.
 
 ## URDF — your robot's body, written in XML
 
@@ -131,7 +131,7 @@ Save as `r2bot_mini.urdf`. Test by:
 ros2 launch urdf_tutorial display.launch.py model:=r2bot_mini.urdf
 ```
 
-You'll see your robot in RViz. **This is the moment most learners realise robotics is a hands-on craft, not just code.**
+You'll see your robot in RViz. Move the sliders in the small window and the wheels turn.
 
 ## The differential drive controller node
 
@@ -174,36 +174,13 @@ Wheel encoders measure how far each wheel turned. Differentiate to get wheel vel
 
 Odometry drifts (encoder slip, uneven floors), which is why you also need [SLAM](/atlas/concept/slam) for any non-trivial navigation. We'll cover SLAM properly in **Wire 06** and **Forge 01**.
 
-> **Try this in the visualizer:** open [/visualizer/slam](/visualizer/slam) and watch a robot build a map of an unknown environment using a simulated LiDAR. The robot in your URDF would do exactly this with the right plugin.
-
-## In India: who builds mobile robots
-
-**Ati Motors** in Bangalore makes the Sherpa — an autonomous tow-tug for factories. Their stack is differential drive + LiDAR + ROS2.
-
-**Genrobotics** in Trivandrum makes the Bandicoot sewer robot — wheeled with a swappable manipulator. Their core navigation is straight from this lesson, scaled up.
-
-**Asimov Robotics** in Cochin makes restaurant-server robots — same fundamentals, different chassis.
-
-If you can build a working differential-drive robot in Gazebo, you have a portfolio piece that gets you interviews at any of these companies.
-
-## Test Your Understanding
+## Think it through
 
 **1.** Your URDF robot drives perfectly straight when you publish `linear.x=0.5, angular.z=0`, but veers right by ~5° per metre. Walk through three possible causes — *physical, electrical, software* — and how you'd isolate each.
 
 **2.** A friend says: "The wheel encoders read 100 ticks per second on the left and 100 ticks per second on the right. So the robot is moving straight." Are they correct? What's missing from their reasoning?
 
 **3.** You need to extend the differential drive equations to a **4-wheel skid-steer** robot (Mars rover style — all 4 wheels can drive, no steering). What changes, what stays the same, and what new failure mode appears?
-
-## India Opportunity
-
-- **AGV Software Engineer · Ati Motors, Bangalore** — differential-drive Sherpa, full nav stack.
-- **Robotics Engineer · Asimov Robotics, Kochi** — service robots, URDF + Gazebo + Nav2.
-- **Field Robotics Engineer · TechEagle (BVLOS drones), Gurgaon** — wheeled ground-support robots.
-- **Robot Build Intern · Robotics Lab IIT Madras / IIT Delhi** — research mobile robots.
-
-## Next Step
-
-→ Continue to **[Wire 05 · Computer Vision for Robots](/academy/wire/05)** — OpenCV in ROS2, color tracking, a real ball-following node.
 
 ## Go deeper in the Atlas
 

@@ -1,6 +1,6 @@
 ---
 title: "Edge Capstone — Research Robot"
-description: "Design a novel swarm-robotics system for Indian precision agriculture. Full architecture document, ROS2 sketch, deployment plan."
+description: "Design a team of small, low-cost robots that checks a small farm every day. There is no answer key: you choose, and you explain why."
 track: edge
 lesson: 3
 duration: "120 min read"
@@ -10,126 +10,81 @@ xp: 800
 estimated_minutes: 120
 atlas_links: [ros2, mobile-robot, slam, neural-network, edge-computing]
 sources:
-  - name: "Indian Council of Agricultural Research — Precision Agriculture"
-    url: "https://icar.org.in/"
-  - name: "Niqo Robotics — Spot spraying"
-    url: "https://www.niqo.in/"
-  - name: "Khanna et al. — Swarm robotics for agriculture (review)"
-    url: "https://doi.org/10.3390/agriculture12010119"
+  - name: "FAO: Small family farmers produce a third of the world's food (2021)"
+    url: "https://www.fao.org/newsroom/detail/small-family-farmers-produce-a-third-of-the-world-s-food/en"
+  - name: "ROS 2 documentation"
+    url: "https://docs.ros.org/en/jazzy/index.html"
+  - name: "micro-ROS: supported hardware"
+    url: "https://micro.ros.org/docs/overview/hardware"
 ---
 
-## What you'll build
-
-A **complete system design** for a swarm of low-cost ground robots that monitor an Indian smallholder farm — soil moisture, pest activity, crop health — and produce a daily report for the farmer. You'll deliver: a 3-page architecture document, a ROS2 implementation sketch, deployment considerations specific to rural India, and an honest risks-and-tradeoffs analysis.
-
-This is the lesson where there's no answer key. You're designing, not following. The artefact is the deliverable — and a strong version of it is what a research PI at IIT Bombay or a senior engineer at Niqo Robotics would expect from a PhD applicant.
+Every lesson so far had a right answer. This one does not. You get a real problem, and you make the choices.
 
 ## The problem
 
-Indian agriculture is dominated by smallholders — average farm size is 1.08 hectares (vs ~50 hectares in the US). Existing precision-agriculture tools (John Deere monitors, Niqo's tractor-mounted sprayers) assume scale and capital that smallholders don't have. The market for low-cost monitoring solutions is open — and barely served.
+The United Nations food agency counts five of every six farms in the world as smaller than two hectares. Most farm machines are built for fields far bigger than that, and cost far more than such a farm can pay.
 
-A swarm of 5–10 small ground robots that together cover a 1-hectare field daily could give a farmer:
-- Soil moisture maps (drive sensors into the ground at sample points)
-- Pest scout images (cheap cameras flag visible damage)
-- Crop-height differential (where is growth lagging?)
-- A morning WhatsApp summary
+Imagine five to ten small robots that cross one hectare each day and tell the farmer three things: where the soil is dry, where leaves look damaged, and where plants grow slowly.
 
-It's a real research question. **TiHAN at IIT Hyderabad** is funding work in this space. **Niqo Robotics** is interested in the ground-truth data. **ICAR-CIAE** (Central Institute of Agricultural Engineering) in Bhopal would partner.
+Your job is to design that team on paper.
 
-## What to deliver
+## Part 1: who is it for?
 
-**Section A: Problem framing (~500 words)**
-- Who is the user? (smallholder, district co-op, agritech startup, govt research)
-- What do they pay for today, and what would they pay for this?
-- What does "good enough" look like in v1?
+Write half a page.
 
-**Section B: System architecture (1–2 pages, sketches OK)**
-- Individual robot — sensors, compute, motors, power, battery, cost target
-- Fleet — how do they coordinate? Centralised farmer's-phone hub or peer-to-peer?
-- Communication — 4G, LoRaWAN, or wifi from a portable router?
-- Data pipeline — on-robot processing vs cloud sync vs local edge gateway
+- Who pays: one farmer, a village group, or a company that rents the robots out?
+- What do they do about this problem today, and what does it cost them?
+- What is the smallest version that would still be useful?
 
-**Section C: ROS2 implementation sketch (~1 page)**
-- Top-level node graph (which nodes run on robot vs on hub)
-- Topics, services, actions — what flows between them
-- ROS2 vs micro-ROS choice (likely a mix — micro-ROS on the robot, ROS2 on the hub)
-- Multi-robot namespacing scheme (revisit Edge 01)
+**With this page:** every later choice has something to be measured against. **Without it:** you design a clever robot that nobody asked for.
 
-**Section D: Deployment realities (~400 words)**
-- Rural connectivity — what works at 4G/LTE-NB-IoT/ no signal?
-- Power — solar charging stations, swappable batteries, both?
-- Weather — monsoon, dust, 45°C heat
-- Failure modes — what happens when one robot loses GPS or rolls into a ditch?
-- Support — who fixes a broken robot in a village 200km from Bangalore?
+## Part 2: the robots
 
-**Section E: Risks & honest tradeoffs (~300 words)**
-- Why might this fail commercially even if the tech works?
-- What's the biggest technical risk?
-- Three things you'd test in a 30-day pilot before scaling
+One page and a sketch.
 
-## A starter ROS2 sketch
+- **One robot:** wheels or tracks, sensors, computer, battery, and a target cost.
+- **The team:** does one hub give out the work, or do the robots agree among themselves? Look back at Multi-Robot Systems.
+- **Talking:** LoRa radio reaches far but carries very little, so it suits soil numbers and positions. Pictures need Wi-Fi, so they wait until the robot is home.
 
-Per robot:
-
-```
-┌─ Sensors ─┐   ┌─ Perception ─┐   ┌─ Behavior ─┐   ┌─ Comms ─┐
-│ /camera   │──▶│ /detections  │──▶│ /next_goal │──▶│ /upload │
-│ /soil     │──▶│ /soil_signal │──▶│            │   └─────────┘
-│ /gps      │──▶│ /pose        │──▶│            │
-└───────────┘   └──────────────┘   └────────────┘
-                                          │
-                                          ▼
-                                       Nav2 (cut-down)
+```text
+robot:  camera + soil probe + GPS  ->  spot a problem  ->  store it
+                                                            |
+                              LoRa: position, soil, battery  |  Wi-Fi at the dock: pictures
+                                                            v
+hub:    collect  ->  make one map  ->  send one short message to the farmer
 ```
 
-Hub (the farmer's Android phone + cheap raspberry-pi gateway):
+## Part 3: the software
 
-```
-┌─ /upload (all robots) ─┐   ┌─ /reports ─┐   ┌─ WhatsApp ─┐
-│                        │──▶│ aggregate  │──▶│ send daily │
-└────────────────────────┘   └────────────┘   └────────────┘
-            │
-            ▼
-        Plot map / dashboard
-```
+One page.
 
-Communication: LoRaWAN (free, long range, low bandwidth — perfect for soil readings + GPS + status) for telemetry, then sync image data over wifi when robots return to a charging station.
+- Which ROS2 nodes run on the robot and which on the hub?
+- Does each robot need all of Nav2? That is a lot of computing for a cheap machine. Following GPS points and stopping for obstacles may be enough.
+- Would micro-ROS on a small chip do the job?
 
-## Why this matters in 2026
+## Part 4: mud, rain and no signal
 
-In 2025, India launched the **National Mission on Agricultural Robotics** under the Ministry of Agriculture, allocating public funding for precision-ag R&D. Universities and startups are bidding for grants. A research-quality system design for smallholder swarms is fundable work right now.
+This is where most designs fail. Answer each one in a sentence or two.
 
-If your design is rigorous, the next step is talking to:
-- **TiHAN-IIT Hyderabad** (autonomy fellowships)
-- **ICAR-CIAE Bhopal** (agri partnerships)
-- **Niqo Robotics, EFKON, Tractors and Farm Equipment Ltd (TAFE)** — companies that want to license tech
+- A week of heavy rain.
+- 45 °C in the afternoon.
+- No phone signal.
+- A robot on its side in a ditch.
+- A broken wheel, and the nearest workshop is hours away.
 
-## Test Your Understanding
+## Part 5: be honest
 
-This time it's not 3 questions — it's the design document. Below are the *only* three rubric items:
+- Why might this fail even if the robots work?
+- Which single technical risk worries you most?
+- What three things would you test in the first 30 days, with just one robot?
 
-**1.** A technical reviewer (PI at IIT Madras) reads your design and says: "I see how it works. But why won't this fail in the monsoon?" — How do you respond? Be specific about ingress protection, electronics, and fallback modes.
+## How to judge your own design
 
-**2.** A business mentor asks: "Show me three measurable outcomes the farmer will care about after one season." — Each outcome should be (a) numerically defined, (b) measurable by the system, (c) tied to a rupee benefit the farmer can describe to their family.
+Give it to someone who was not there when you wrote it. It is good if they can answer these without asking you:
 
-**3.** A senior robotics engineer reads your ROS2 sketch and asks: "Why does each robot run Nav2? That's a lot of compute for a cheap robot." — Defend your choice or propose an alternative. There's no single right answer — be specific.
-
-## India Opportunity
-
-If you deliver a serious version of this capstone, you're hireable / fundable for:
-
-- **PhD candidate (Agri-Robotics) · IIT Bombay / IIT Madras / IIT Kharagpur** — full stipend, 5 years.
-- **Research Engineer · TiHAN-IIT Hyderabad** — fellowship-funded research projects, fellowship stipend.
-- **Founding Engineer · agritech startup pre-seed (YC India, Antler, Sequoia Surge)** — equity plus salary.
-- **Senior Research Engineer · Niqo Robotics, Bharat Electronics** — applied ag-robotics research.
-
-## You finished the Edge track
-
-There's no more lesson after this one. Add the design document to your portfolio. Submit it to the [/showcase](/showcase) page on R2BOT — we feature strong work. Apply for research positions and grants. Email it to PIs at IITs.
-
-Robotics in India is being built right now. Your name should be on it.
-
-→ Or revisit: **[Edge 01 · Multi-Robot Systems](/academy/edge/01)** · **[Edge 02 · SLAM from Scratch](/academy/edge/02)**.
+1. What happens when it rains?
+2. Which three numbers will be better for the farmer after one season, and how do you measure them?
+3. Which part did you leave out on purpose, and why?
 
 ## Go deeper in the Atlas
 

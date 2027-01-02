@@ -24,11 +24,9 @@ This isn't a wrapper around SLAM Toolbox. This is the algorithm.
 
 ## Why build SLAM from scratch
 
-Because you can't really *use* SLAM until you understand its failure modes — drift, divergence, bad data association. Production SLAM (Cartographer, ORB-SLAM3, SLAM Toolbox) hides the math; that's great for shipping, terrible for diagnosis. After this lesson you can read a Cartographer log and know *why* it failed.
+Because you can't really *use* SLAM until you understand its failure modes — drift, divergence, bad data association. Production SLAM (Cartographer, ORB-SLAM3, SLAM Toolbox) hides the math; that's great for shipping, terrible for diagnosis. After this lesson those failures will make sense to you.
 
-ISRO's lunar rover team, Mahindra's autonomous farming research at IIT Bombay's Innov8 lab, and DRDO's robotic platforms all have people who can derive EKF-SLAM on a whiteboard. That's the level we're climbing to.
-
-## EKF-SLAM in three equations
+## EKF-SLAM in a few equations
 
 The state vector — robot pose + all landmark positions:
 
@@ -57,7 +55,7 @@ P = (I - K H) P                 # covariance update
 
 where `h(x)` is the predicted observation, `H = ∂h/∂x` is the observation Jacobian, `R` is sensor noise, `z` is the actual measurement.
 
-If those four formulas feel dense, that's OK. The code below is what they *do*.
+If those formulas feel dense, that's OK. The code below is what they *do*.
 
 ## A working 2D EKF-SLAM
 
@@ -174,17 +172,28 @@ class EKFSlam:
         return theta
 ```
 
-Drive it:
+Drive it past one real landmark, so the answer can be checked:
 
 ```python
 slam = EKFSlam()
+true = np.array([0.0, 0.0, 0.0])      # where the robot really is
+landmark = np.array([3.0, 1.0])       # where the landmark really is
+rng = np.random.default_rng(1)
+
 for t in range(100):
-    slam.predict(v=0.2, omega=0.05, dt=0.1)
-    # Simulated observation of landmark 0
-    slam.observe(landmark_id=0, range_m=3.5, bearing_rad=0.1)
-    if t % 10 == 0:
-        print(f't={t} robot=({slam.mu[0]:.2f}, {slam.mu[1]:.2f}, {slam.mu[2]:.2f})')
+    v, omega, dt = 0.2, 0.05, 0.1
+    true += [v * dt * math.cos(true[2]), v * dt * math.sin(true[2]), omega * dt]
+    slam.predict(v, omega, dt)
+
+    d = landmark - true[:2]
+    slam.observe(0, math.hypot(*d) + rng.normal(0, 0.05),
+                 math.atan2(d[1], d[0]) - true[2] + rng.normal(0, 0.02))
+
+print('robot   ', slam.mu[:3].round(2), 'really', true.round(2))
+print('landmark', slam.mu[3:].round(2), 'really', landmark)
 ```
+
+With only one landmark the answer is close, not perfect. Add two more landmarks and watch it improve.
 
 ## Data association — the hard part
 
@@ -198,26 +207,13 @@ Bad data association is the #1 reason EKF-SLAM diverges. Production systems use 
 
 Loop closure happens when the robot re-observes a landmark it saw at the start of a long trajectory. The covariance suddenly collapses across the whole map. In EKF-SLAM you get this *for free* — the math just works. In particle filters and graph-SLAM you need explicit loop-closure detection (often via deep learning these days — NetVLAD, etc.).
 
-> **Try this in the visualizer:** open [/visualizer/slam](/visualizer/slam) and watch the live map grow. Imagine each cyan dot is a landmark; the robot's covariance shrinks around dots it re-observes. That's loop closure in action.
-
-## Test Your Understanding
+## Think it through
 
 **1.** Your EKF-SLAM diverges after ~200 timesteps — the estimated pose drifts wildly. Walk through *three distinct causes* (motion model, observation model, data association) and how you'd diagnose each from the covariance matrix alone.
 
 **2.** You add a second sensor (a magnetometer giving heading). Where in the math does it slot in — predict step, observe step, or both? What new failure mode does it introduce?
 
 **3.** Why does EKF-SLAM get *worse* as the number of landmarks grows (cubic complexity), and what does FastSLAM do differently to escape that?
-
-## India Opportunity
-
-- **SLAM Engineer · Swaayatt Robots, Bhopal** — autonomous driving SLAM for India roads.
-- **Senior Robotics Research Engineer · TCS Innovation Labs, Pune** — production SLAM.
-- **Research Scientist · ISRO Vikram Sarabhai Space Centre, Trivandrum** — robotic servicing + SLAM, government scale.
-- **PhD Position · IIIT-H TiHAN, Hyderabad** — autonomous mobility research, research stipend.
-
-## Next Step
-
-→ Continue to **[Edge 03 · Edge Capstone — Research Robot](/academy/edge/03)**.
 
 ## Go deeper in the Atlas
 

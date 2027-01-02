@@ -12,7 +12,7 @@ sources:
   - title: MIT Technology Review — Neural networks explained
     url: >-
       https://www.technologyreview.com/2017/04/14/3066/the-dark-secret-at-the-heart-of-ai/
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - ai
   - machine-learning
@@ -66,15 +66,15 @@ That system is called a **neural network** — a collection of mathematical func
 
 Each layer of a neural network is a set of **neurons** (also called nodes or units). A neuron does one thing: it takes several numbers in, multiplies each by a weight, adds them up, and passes the result through a simple squishing function. That is it. The power comes from stacking thousands of such neurons across dozens of layers.
 
-During training, the network sees labelled examples. It makes a guess, compares it to the correct answer, measures how wrong it was, and nudges every weight slightly to make the next guess a little better. This process — called **backpropagation** — repeats millions of times until the network is reliably right.
+During training, the network sees labelled examples. It makes a guess, compares it to the correct answer, measures how wrong it was, and nudges every weight slightly to make the next guess a little better. This process — called **backpropagation** — repeats a great many times until the network is usually right.
 
 ## A real example
 
-The face unlock on a modern smartphone runs a neural network. It compares the infrared image of your face against a compressed mathematical signature it learned when you set up the device. The network was trained on millions of faces so it generalises — it still recognises you with a new haircut, in dim light, or wearing glasses.
+Face unlock on many phones uses a neural network. It turns the picture of your face into a list of numbers and compares it with the list it saved when you set up the phone. The network has seen a great many faces, so a new haircut or glasses usually do not fool it.
 
 ## Why it matters for [robotics](/atlas/concept/robotics)
 
-A [robot](/atlas/concept/robot)'s sensors — cameras, microphones, [lidar](/atlas/concept/lidar) — produce raw streams of numbers that mean nothing on their own. Neural networks are the layer that turns those numbers into understanding: "this blob of pixels is a person," "this vibration pattern means the [joint](/atlas/concept/joint) is slipping," "this voice command means pick up the red block." Without them, a robot is blind and deaf to meaning.
+A [robot](/atlas/concept/robot)'s sensors — cameras, microphones, [lidar](/atlas/concept/lidar) — produce raw streams of numbers that mean nothing on their own. Neural networks are the layer that turns those numbers into understanding: "this blob of pixels is a person," "this vibration pattern means the [joint](/atlas/concept/joint) is slipping," "this voice command means pick up the red block." Without them, somebody would have to write a rule for every possible picture.
 
 ---
 

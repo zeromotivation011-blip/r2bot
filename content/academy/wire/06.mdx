@@ -11,14 +11,14 @@ estimated_minutes: 45
 atlas_links: [slam, pid-controller, ros, ros2, mobile-robot, lidar]
 sources:
   - name: "Nav2 documentation"
-    url: "https://docs.nav2.org/"
+    url: "https://github.com/ros-navigation/navigation2"
   - name: "Reactive vs. deliberative robot architectures — Brooks 1986"
     url: "https://people.csail.mit.edu/brooks/papers/AIM-864.pdf"
 ---
 
 ## What you'll build
 
-A **complete obstacle-avoiding robot** in simulation. A state machine drives the behaviour — FORWARD → AVOID → ROTATE → FORWARD — using your Wire-track skills: ROS2 nodes, sensor QoS, a PID velocity controller, differential drive kinematics, and reactive logic. Your graduation piece. After this lesson you can credibly claim "I can build a working ROS2 robot."
+A **complete obstacle-avoiding robot** in simulation. A state machine drives the behaviour — FORWARD → AVOID → ROTATE → FORWARD — using your Wire-track skills: ROS2 nodes, sensor QoS, a PID velocity controller, differential drive kinematics, and reactive logic. It is the piece that joins the whole track together.
 
 ## Architecture
 
@@ -52,7 +52,7 @@ One LiDAR driver node. One navigator node holding the FSM. One PID-velocity cont
    └────────────┘
 ```
 
-This is Brooks' **subsumption architecture** at its simplest: reactive, no planning. It scales surprisingly far — Roomba's classic vacuum and AgniKul's rocket-recovery rover both use variants of it.
+This is a **reactive** robot: it answers what it sees right now and does not plan. Rodney Brooks at MIT argued in 1986 that layers of simple behaviours like this can go a long way. His paper is under Sources.
 
 ## The navigator node
 
@@ -149,7 +149,7 @@ if __name__ == '__main__':
     main()
 ```
 
-Run it alongside the PID controller from Wire 03 and the diff-drive controller from Wire 04, with any 2D LiDAR driver providing `/scan`. The robot will wander, avoid walls, and not get stuck.
+Run it alongside the PID controller from Wire 03 and the diff-drive controller from Wire 04, with any 2D LiDAR driver providing `/scan`. The robot will wander and avoid walls. It can still get stuck in a corner; the next part explains why.
 
 ## Where this breaks (and where Forge picks up)
 
@@ -161,32 +161,13 @@ Reactive FSMs are simple and robust for **small spaces**. They fail when:
 
 For all three, you need **planning** — A*, Dijkstra, RRT — running on top of a SLAM-built map. That's what Nav2 gives you. We cover Nav2 properly in **Forge 01**.
 
-> **Try this in the visualizer:** open [/visualizer/astar](/visualizer/astar) — draw a wall maze and watch A* find the shortest path. The capstone you just wrote is the reactive layer; A* is the deliberative layer that production robots add on top.
-
-## In India: who runs this exact stack
-
-**Ati Motors** Sherpa AGVs use a reactive layer almost identical to your FSM as the **safety bottom layer** — even when Nav2 is in charge, if the reactive layer detects an imminent collision it overrides and stops. **Genrobotics**' Bandicoot has a similar architecture — it operates in sewers where map-based planning is unreliable, so the reactive layer does most of the work.
-
-If you understand both layers (reactive + deliberative), you can debug almost any mobile-robot problem in the field.
-
-## Test Your Understanding
+## Think it through
 
 **1.** Your capstone robot gets stuck in a corner — it rotates left, sees obstacle, rotates right, sees obstacle, oscillates forever. Walk through *two distinct fixes* — one at the FSM level, one at the control level — and explain which is more robust.
 
 **2.** You demo the robot to a friend; it works perfectly. They place a clear glass panel in front of it. The robot crashes. What sensor would prevent this, and where would it fit in your state machine?
 
 **3.** Your manager asks you to extend the capstone so the robot patrols a known route between three points. You realise the FSM doesn't have a notion of "where it is." Sketch the minimum changes needed — what new state, what new sensor data, what new node.
-
-## India Opportunity
-
-A working Wire capstone in your portfolio is enough to get interviews for:
-
-- **Junior Robotics Engineer** at any of: Ati Motors, Asimov Robotics, Systemantics, Ideaforge, Genrobotics, Niqo Robotics.
-- **AGV Engineer** at warehouse-automation companies — GreyOrange, Addverb Technologies, Locus Robotics India.
-- **Robotics Trainee** at TCS Innovation Labs, Tata Elxsi, L&T Technology Services.
-- **Robotics Researcher (RA)** at IIT Madras CFI, IIT Delhi Robotics, IIIT-H TiHAN.
-
-Check current listings in your country for entry-level pay.
 
 ## What's next: Forge
 

@@ -41,7 +41,7 @@ const LS_WATCH = 'r2bot_pulse_watchlist'
 const LS_SAVED = 'r2bot_pulse_saved'
 
 export function NewsPageClient({ initialData, children }: NewsPageClientProps = {}) {
-  const [shown, setShown] = useState(15)
+  const [shown, setShown] = useState(8)
   const [data, setData] = useState<ApiResponse | null>(initialData ?? null)
   const [filter, setFilter] = useState<string>('all')   // 'all' | topic | 'india'
   const [sourceFilter, setSourceFilter] = useState<string>('all') // 'all' | source name
@@ -200,7 +200,7 @@ export function NewsPageClient({ initialData, children }: NewsPageClientProps = 
                 />
               ))}
               {data && !showSaved && filtered.length > shown && (
-                <button type="button" onClick={() => setShown((n) => n + 15)} className="r2-btn r2-btn--ghost">Show more news</button>
+                <button type="button" onClick={() => setShown((n) => n + 10)} className="r2-btn r2-btn--ghost">Show more news</button>
               )}
               {data && filtered.length === 0 && (
                 <p className="text-zinc-500 text-center py-10">No articles match this filter.</p>

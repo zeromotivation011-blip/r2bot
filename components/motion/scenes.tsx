@@ -3,17 +3,12 @@
 // Every scene is finished after five seconds, and its last picture makes sense alone.
 import type { ReactNode } from 'react'
 import type { StoryId } from '@/lib/motion-stories'
+import { SCENES_2 } from './scenes2'
+import { Arrow, At, C, Floor, G, K, L, N, O, P, R, Top, Y } from './parts'
 
-const C = '#29C7E0', O = '#FC6818', P = '#DCE6F2', L = '#7F93AF', K = '#0A1120', Y = '#F0C028', G = '#22C55E', R = '#EF4444', N = '#22314D'
 
-/** Appears at a moment. */
-const At = ({ t, children }: { t: number; children: ReactNode }) => <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin={`${t}s`} dur="0.35s" fill="freeze" />{children}</g>
-const Floor = ({ y = 290 }: { y?: number }) => <path d={`M40 ${y}h560`} stroke={N} strokeWidth="6" strokeLinecap="round" />
-const Arrow = ({ d, head, color }: { d: string; head: string; color: string }) => <g fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"><path d={d} /><path d={head} /></g>
 /** Robot vacuum from the side, standing on y = 0. */
 const Vac = () => <g><path d="M-52-10a52 34 0 0 1 104 0Z" fill={P} /><path d="M-52-12h104v6a6 6 0 0 1-6 6h-92a6 6 0 0 1-6-6Z" fill={C} /><circle cx="0" cy="-36" r="9" fill={O} /></g>
-/** Robot from above, facing right. */
-const Top = ({ s = 1 }: { s?: number }) => <g transform={`scale(${s})`}><rect x="-14" y="-25" width="22" height="9" rx="4" fill={L} /><rect x="-14" y="16" width="22" height="9" rx="4" fill={L} /><circle r="20" fill={C} /><circle cx="8" cy="-7" r="4.500" fill={K} /><circle cx="8" cy="7" r="4.500" fill={K} /></g>
 const Flag = ({ x, y }: { x: number; y: number }) => <g><path d={`M${x} ${y + 20}v-42`} stroke={P} strokeWidth="5" strokeLinecap="round" /><path d={`M${x + 2} ${y - 22}l26 10-26 11Z`} fill={O} /></g>
 const Waves = ({ x, y, dir = 1, color = C, delay = 0 }: { x: number; y: number; dir?: 1 | -1; color?: string; delay?: number }) => <g fill="none" stroke={color} strokeWidth="6" strokeLinecap="round">{[0, 1, 2].map((i) => <path key={i} opacity="0" d={`M${x} ${y - 14 - i * 9}a${20 + i * 12} ${20 + i * 12} 0 0 ${dir === 1 ? 1 : 0} 0 ${28 + i * 18}`} transform={`translate(${dir * i * 15} 0)`}><animate attributeName="opacity" values="0;1;1;0" dur="1.5s" begin={`${delay + i * 0.2}s`} repeatCount="3" /></path>)}</g>
 const Drone = ({ fast = false }: { fast?: boolean }) => <g><path d="M-70-14H70" stroke={L} strokeWidth="9" strokeLinecap="round" /><path d="M-64-14v-16m128 16v-16M-26 22l-10 22m62-22 10 22" stroke={L} strokeWidth="7" strokeLinecap="round" /><rect x="-32" y="-28" width="64" height="48" rx="16" fill={O} /><circle r="9" cy="-4" fill={K} /><circle r="4" cy="-4" fill={C} />{[-64, 64].map((x) => <ellipse key={x} cx={x} cy="-32" rx="38" ry="6" fill={C}><animate attributeName="rx" values="38;9;38" dur={fast ? '0.16s' : '0.32s'} repeatCount="indefinite" /></ellipse>)}</g>
@@ -57,6 +52,7 @@ const Room = () => <g><rect x="220" y="46" width="372" height="270" rx="16" fill
 const dot = (path: string, dur: string) => <circle r="11" fill={Y} opacity="0"><set attributeName="opacity" to="1" begin="0.05s" fill="freeze" /><animateMotion path={path} begin="0.05s" dur={dur} repeatCount="indefinite" /></circle>
 
 export const SCENES: Record<StoryId, [() => ReactNode, () => ReactNode, () => ReactNode, () => ReactNode]> = {
+  ...SCENES_2,
   'what-makes-a-robot': [
     () => <g><Floor /><rect x="470" y="90" width="26" height="198" rx="6" fill={O} /><rect x="400" y="74" width="170" height="24" rx="8" fill="#B94A0E" /><g><animateTransform attributeName="transform" type="translate" values="130 288;270 288" dur="2.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.3 1" /><Vac /></g><Waves x={340} y={262} delay={1.6} /></g>,
     () => <g><rect x="240" y="100" width="160" height="160" rx="26" fill={C} /><path d="M276 84v16m44-16v16m44-16v16M276 260v16m44-16v16m44-16v16M224 136h16m-16 44h16m-16 44h16M400 136h16m-16 44h16m-16 44h16" stroke={L} strokeWidth="11" strokeLinecap="round" /><rect x="280" y="140" width="80" height="80" rx="14" fill={K} /><circle cx="320" cy="180" r="15" fill={Y}><animate attributeName="r" values="10;20;10" dur="1.1s" repeatCount="5" /></circle><At t={1.2}><Arrow d="M80 250V120" head="M58 144l22-26 22 26" color={L} /><path d="M58 64l44 40m0-40-44 40" stroke={R} strokeWidth="11" strokeLinecap="round" /></At><At t={2.6}><Arrow d="M520 250v-50a40 40 0 0 1 40-40h20" head="M560 138l24 22-24 22" color={P} /><path d="M506 84l20 20 38-42" fill="none" stroke={G} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" /></At></g>,

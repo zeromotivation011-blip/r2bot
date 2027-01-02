@@ -1,60 +1,58 @@
 ---
 title: "The brain inside a robot"
-description: "A Roomba and a self-driving car are both robots. The biggest difference between them isn't sensors or wheels — it's what happens in the middle."
+description: "From a chip that costs less than lunch to a computer that reads a busy street: how much brain does a robot need?"
 track: spark
 lesson: 4
 duration: "5 min read"
 xp: 80
 estimated_minutes: 5
 sources:
-  - name: "Quigley et al. — Programming Robots with ROS"
-    url: "https://www.oreilly.com/library/view/programming-robots-with/9781449325480/"
-  - name: "Arduino Documentation"
+  - name: "Arduino documentation"
     url: "https://docs.arduino.cc"
+  - name: "ROS 2 documentation"
+    url: "https://docs.ros.org/en/jazzy/index.html"
 ---
 
-A Roomba costs around £200. A self-driving car costs, depending on the sensors and compute, somewhere between £50,000 and £200,000. The wheels are different. The sensors are definitely different. But the biggest difference is what happens between sensing and acting — the **Think** step.
+A robot vacuum and a self-driving car both have wheels and sensors. The biggest difference is in the middle: how much thinking happens between sensing and moving.
 
-The Think step is code, running on hardware. Let's look at both.
+## Small brain or big brain?
 
-## The hardware — from tiny to enormous
+**Microcontroller.** A tiny computer on one chip. It runs one program, again and again, always on time. An Arduino board has one. Good for motors, buttons and simple sensors.
 
-**Microcontrollers** are small, cheap chips that run a single program, repeatedly, very fast. They have no operating system. They don't multitask. They just run your code, read sensor inputs, and send outputs to actuators — thousands of times per second. An Arduino is a microcontroller board. A Roomba's brain is a microcontroller. They're perfect when the job is simple, predictable, and needs to happen in real time.
+**Single-board computer.** A full computer on a small board, such as a Raspberry Pi. It runs Linux and can handle a camera.
 
-**Single-board computers** like the Raspberry Pi are a step up. They run a full operating system (usually Linux), handle multiple tasks at once, and can run more complex software. They're the brain of choice for hobby robots, research platforms, and anything that needs to process images or run machine learning models at low cost.
+**Computer with a graphics chip (GPU).** It does thousands of small sums at once, which is what image recognition needs. Robots that must understand a busy street carry one.
 
-**PLCs** (Programmable Logic Controllers) are the unglamorous workhorses of industrial robotics. They're slow by computing standards, but extremely reliable — designed to run without failure for years in dusty, hot, electrically noisy factories. Most of the robots that actually build things in the world run on PLCs.
+Many robots use two: a big one to plan, and a small one to keep the motors steady.
 
-**GPU clusters** are what self-driving cars use. Processing camera, LiDAR, and radar feeds simultaneously, running neural networks for object detection, planning a safe path through traffic in real time — that takes serious computing power. Some autonomous vehicle platforms use more processing power than a mid-range server rack.
+## Bigger is not better
 
-## The software — what "programming a robot" means
+**Right size:** a line-following robot with a microcontroller runs for hours on a small battery.
 
-At its core, robot software does three things:
-1. **Read** sensor data (what's the distance? what does the camera see? where is the joint?)
-2. **Run logic** (given what I sense, what should I do?)
-3. **Send commands** to actuators (turn this motor at this speed, move that joint to this angle)
+**Too big:** the same robot with a graphics computer is heavy and hot, and its battery is soon empty. It does not follow the line any better.
 
-In a simple robot, this might be 50 lines of code. In a self-driving car, it's millions.
+## What a robot program looks like
 
-Most professional robotics software is built on **ROS** — the Robot Operating System. ROS isn't really an operating system; it's a framework for connecting different software components (sensor drivers, perception algorithms, planners, controllers) so they can pass data between each other. It's the lingua franca of research and industrial robotics. You'll encounter it in the Wire and Forge tracks.
+However large it is, it does three things:
 
-## More compute isn't always better
+1. **Read** the sensors.
+2. **Decide** what to do.
+3. **Send** commands to the motors.
 
-A Roomba doesn't need a GPU. Giving it one wouldn't make it clean your floor better — it would just make it expensive and hot. The engineering challenge is matching the compute to the task: powerful enough to handle the hardest case, cheap and efficient enough to actually ship.
+On a small robot that can be fifty lines. Here is the idea in plain words:
 
-This is why embedded systems engineers (the people who programme microcontrollers) are a completely different specialisation from AI researchers (the people who train neural networks for robot perception). Both are roboticists. Their day-to-day work looks nothing alike.
+```text
+repeat forever:
+    distance = read the sensor
+    if distance is less than 20 cm:
+        turn
+    else:
+        go forward
+```
 
----
+## What is ROS?
 
-## Check your understanding
-
-**1.** Why would you choose a microcontroller over a Raspberry Pi for a simple line-following robot?
-
-**2.** A robot needs to recognise faces in real time to unlock a door. Which type of compute would you reach for — microcontroller, single-board computer, or GPU? Why?
-
----
-
-*The Apollo Guidance Computer that took humans to the Moon in 1969 had 4 kilobytes of RAM and ran at 0.043 MHz. Your phone has roughly 6 billion times more memory and runs thousands of times faster. Could you land on the Moon with a smartphone — and if so, what would be the hardest part?*
+Larger robots have many programs running together: one for the camera, one for the map, one for the wheels. **ROS** is a free set of tools that lets them pass messages to each other. The name says "operating system", but it is not one. It usually runs on top of Linux.
 
 ## Go deeper in the Atlas
 

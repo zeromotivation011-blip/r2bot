@@ -14,7 +14,7 @@ tags:
   - ai
   - ml
   - fundamentals
-lastReviewed: 2025-01-15T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'Machine learning'
     url: 'https://en.wikipedia.org/wiki/Machine_learning'
@@ -70,16 +70,24 @@ technicalDefinition: >-
 
 ## The three families
 
-- **Supervised learning** — you give the model labelled examples ("this is a cat", "this is a dog") and it learns the mapping. The bulk of modern ML, including image classifiers and spam filters.
+- **Supervised learning** — you give the model labelled examples ("this is a cat", "this is a dog") and it learns the mapping. Image recognition and spam filters work this way.
 - **Unsupervised learning** — no labels. The model finds structure on its own — clusters of customers, anomalies, latent topics in text.
 - **Reinforcement learning** — the model takes actions, sees a reward signal, and learns the strategy that maximises long-term reward. See [reinforcement learning](/atlas/concept/reinforcement-learning).
+
+## With it and without it
+
+**With it:** you show a robot a thousand pictures of ripe and unripe tomatoes, and it can sort ones it has never seen.
+
+**Without it:** you have to write a rule for "ripe". Red? How red? In sunlight or in shade? The rules never end.
+
+**What can go wrong:** if every ripe tomato in your pictures was photographed on a blue table, the robot may learn "blue table". It learns what is in the examples, not what you meant.
 
 ## ML inside robotics
 
 - Object detection in computer-vision pipelines
-- Speech recognition (Pepper, Mitra)
-- Anomaly detection (industrial fault prediction)
-- Manipulation policies (Tesla Optimus, DeepMind's robotic arm)
-- Path planning under uncertainty
+- Speech recognition, so that you can talk to a robot
+- Noticing that a motor sounds wrong before it breaks
+- Learning to pick things up by copying people
+- Choosing a path when the map is not certain
 
-ML is built on [neural networks](/atlas/concept/neural-network) — particularly deep neural networks (see [deep learning](/atlas/concept/deep-learning)) — for the most powerful applications. Image-focused work uses [computer vision](/atlas/concept/computer-vision) techniques.
+The strongest systems today use [neural networks](/atlas/concept/neural-network) with many layers (see [deep learning](/atlas/concept/deep-learning)). Older and simpler methods still do many useful jobs. Image-focused work uses [computer vision](/atlas/concept/computer-vision) techniques.

@@ -176,28 +176,9 @@ export function LessonComplete({
         </div>
       ) : (
         <button
+          type="button"
           onClick={onClick}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '10px 18px',
-            borderRadius: 999,
-            background: 'var(--cyan)',
-            color: '#001318',
-            border: 'none',
-            fontSize: 14,
-            fontWeight: 600,
-            fontFamily: 'inherit',
-            cursor: 'pointer',
-            transition: 'all .2s',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'var(--cyan-bright)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'var(--cyan)';
-          }}
+          className="r2-btn r2-btn--primary"
         >
           Mark complete
         </button>

@@ -15,11 +15,13 @@ seeAlso:
   - robot
   - optimus
 sources:
-  - title: OpenCV
+  - title: 'OpenCV'
     url: 'https://opencv.org/'
-  - title: PyTorch — Vision Models
+  - title: 'PyTorch: vision models'
     url: 'https://pytorch.org/vision/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'The Next Web: Waymo and Tesla robotaxis in 2026'
+    url: 'https://thenextweb.com/news/waymo-7000-robotaxis-15-us-cities-2026-review'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - ai
   - intermediate
@@ -29,9 +31,6 @@ laymanExplanation: >-
   flat grid of pixels into "there's a person 3 metres ahead, facing me, walking
   forward at 1 m/s." It's done a lot more of the heavy lifting in modern
   robotics than you'd guess.
-whyItMatters: >-
-  Without computer vision (for robots), many concept systems in robotics simply
-  couldn't work.
 realRobotsThatUseThis:
   - Perseverance Rover
   - Da Vinci Surgical
@@ -81,27 +80,27 @@ Computer vision is how a [robot](/atlas/concept/robot) makes sense of what its [
 
 **Tracking.** "Where is the same thing going?" — given a sequence of pictures, follow each object frame by frame.
 
-Most robot vision pipelines chain these together: detect objects → estimate their depth → track their motion → decide what to do.
+Many robots chain these together: detect objects → estimate their depth → track their motion → decide what to do.
 
 ## How it actually works today
 
-Until ~2012, computer vision was hand-engineered: humans wrote rules ("if the pixels here are dark and edge-aligned, it's probably a road"). It mostly didn't work.
+Until ~2012, computer vision was hand-engineered: humans wrote rules ("if the pixels here are dark and edge-aligned, it's probably a road"). It worked only in simple, tidy scenes.
 
 After 2012 (the AlexNet moment), the field switched to **convolutional neural networks** (CNNs). You feed millions of labelled pictures to a network. The network learns the features on its own.
 
 After 2021, **transformer-based vision models** (ViT, DINO, SAM) became state of the art. These can be trained on much larger, less-labelled datasets, and they generalise better.
 
-A modern robot like [Optimus](/atlas/robot/optimus) or Figure 03 has a single [neural network](/atlas/concept/neural-network) that does detection, segmentation, depth, and tracking in one pass — at 30 frames per second, running on a few-hundred-watt onboard computer.
+Newer robots often use one large [neural network](/atlas/concept/neural-network) for several of these jobs at once, because finding an object and judging its distance use many of the same clues.
 
 ## [Tesla](/atlas/company/tesla) vs. Waymo — the classic vision debate
 
-Tesla uses **vision-only** self-driving: just cameras, no [lidar](/atlas/concept/lidar), no radar.
+Tesla uses **vision-only** self-driving: cameras, and no [lidar](/atlas/concept/lidar).
 
 Waymo uses **[sensor fusion](/atlas/concept/sensor-fusion)**: cameras plus lidar plus radar.
 
 Tesla's argument: humans drive with just two cameras (eyes), so cars should be able to. Waymo's argument: cars don't need to be limited to human senses — give them lidar too and they're safer.
 
-Neither approach is finished. The argument is one of the biggest open questions in modern robotics.
+Both now carry passengers. At the end of 2026 Waymo ran more than 7,000 driverless taxis in 15 US cities, and Tesla about 3,000 cars in eight. Which way is better is still argued about.
 
 ## The models an engineer actually reaches for
 
@@ -128,4 +127,4 @@ A model that scores well on internet photos can fall apart on a robot because of
 
 ---
 
-*The first practical use of computer vision most people have touched is the Roomba's navigation cameras. Read [How a Roomba decides where to clean](/lens/roomba-how-it-cleans).*
+*Want to see what a robot sees? [Try finding the line in a camera picture yourself](/visualizer/line-detection).*

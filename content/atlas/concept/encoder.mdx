@@ -11,7 +11,7 @@ sources:
     url: 'https://www.usdigital.com/resources/encoder-fundamentals/'
   - title: 'MIT OpenCourseWare — 6.832 Underactuated Robotics: state estimation'
     url: 'https://underactuated.mit.edu/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - sensors
   - motion
@@ -73,15 +73,15 @@ A second type, the **absolute encoder**, encodes the actual angular position in 
 
 ## Why robots need them
 
-Without position [feedback](/atlas/concept/feedback-loop), a robot arm is essentially open-loop: you command the motor to spin for a certain time and hope the arm ends up where intended. Friction, load variation, and mechanical wear mean it almost certainly will not. An encoder closes the loop: the motor controller continuously compares where the encoder says the [joint](/atlas/concept/joint) is versus where it should be, and corrects the difference thousands of times per second. This is called **PID control** (Proportional-Integral-Derivative), and it is the workhorse algorithm of almost every motor-driven robot in existence.
+Without position [feedback](/atlas/concept/feedback-loop), a robot arm is essentially open-loop: you command the motor to spin for a certain time and hope the arm ends up where intended. Friction, load variation, and mechanical wear mean it almost certainly will not. An encoder closes the loop: the motor controller continuously compares where the encoder says the [joint](/atlas/concept/joint) is versus where it should be, and corrects the difference thousands of times per second. This is called **PID control** (Proportional-Integral-Derivative), and it is the most common way to control a motor in a robot.
 
 ## Encoders in action
 
-The FANUC robotic arms used on car assembly lines worldwide have absolute encoders in every joint. When the factory loses power and the robot is physically moved out of the way, it wakes up and immediately knows its exact configuration — no homing sequence required. Consumer 3D printers, by contrast, typically use cheaper stepper motors without encoders and rely on hard mechanical stops to find position at startup. This is one of the primary reasons industrial robots cost far more than desktop 3D printers.
+Industrial robot arms usually have absolute encoders in their joints. After a power cut the arm wakes up and already knows how it is standing. Consumer 3D printers, by contrast, typically use cheaper stepper motors without encoders and rely on hard mechanical stops to find position at startup. You can see it: the head drives to a corner before every print.
 
 ## The quiet authority behind every precise move
 
-Encoders are rarely discussed outside engineering circles because they have no glamour — they sit silently on shafts, counting. But every [surgical robot](/atlas/concept/surgical-robot), every CNC milling machine, every robotic telescope tracking a star across the sky depends on them. Without encoders, precision [robotics](/atlas/concept/robotics) collapses into guesswork.
+Encoders are rarely discussed outside engineering circles because they have no glamour — they sit silently on shafts, counting. But [surgical robots](/atlas/concept/surgical-robot), milling machines and telescopes that follow a star all depend on them. Without encoders, precise [robotics](/atlas/concept/robotics) turns into guesswork.
 
 ---
 

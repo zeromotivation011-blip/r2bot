@@ -32,7 +32,7 @@ ROS2 models all of this as **topics with the right message types**:
 - `/camera/image_raw` → `sensor_msgs/msg/Image`
 - `/ultrasonic` → `sensor_msgs/msg/Range`
 
-Every message type has a fixed schema. Learn 4–5 of them well; they map to 90% of sensor work.
+Every message type has a fixed schema. Learn four or five of them well and you can read most robots.
 
 ## QoS — the thing that breaks beginners
 
@@ -44,7 +44,7 @@ The convention for sensor data is:
 - **History: KEEP_LAST 5** — only the most recent matters.
 - **Durability: VOLATILE** — late subscribers don't get backfilled history.
 
-If you subscribe to a LiDAR with the default RELIABLE QoS, the publisher won't match you, and you'll see silence with no error. This is the single most common ROS2 newcomer bug.
+If the LiDAR driver publishes BEST_EFFORT and you subscribe with the default RELIABLE, the two are not compatible and no message arrives. ROS2 prints one warning about incompatible QoS, which is easy to miss. Check with `ros2 topic info /scan --verbose`.
 
 In Python:
 
@@ -92,7 +92,7 @@ class SafetyMonitor(Node):
 
     def on_scan(self, msg: LaserScan):
         # msg.ranges is a list of distances, one per ray.
-        # angle_min = leftmost ray angle, angle_increment = step between rays.
+        # angle_min = angle of the first ray, angle_increment = step between rays.
         # We care about the front 60° (±30° from straight ahead).
         ahead = []
         for i, r in enumerate(msg.ranges):
@@ -129,40 +129,17 @@ if __name__ == '__main__':
 
 The key beats: **the right QoS**, **filter invalid readings** (LaserScan defines `range_min`/`range_max` precisely so you can drop noise), and **respect the message frame** (`msg.header.frame_id` tells you which sensor coordinate frame the data is in — critical for multi-sensor fusion).
 
-## Indian sensors you'll meet in the wild
-
-Wire-track engineers in India usually start with these specific units because they're cheap, available, and have ROS2 drivers maintained on GitHub:
-
-- **RPLidar A1/A2 (Slamtec)** — 6m range, 8000 samples/s, low-cost. Default for hobby and university work.
-- **MPU6050** — 6-DOF IMU on every Arduino-based robot, very cheap. Pair with an ESP32 over micro-ROS.
-- **HC-SR04 ultrasonic** — very cheap. Slow and noisy but learners cut their teeth on it.
-- **Intel RealSense D435i / Orbbec Astra** — affordable depth cameras. **Ideaforge** uses RealSense on their drones for obstacle avoidance.
-- **Velodyne VLP-16** — proper 3D LiDAR, a premium sensor. **TCS Innovation Labs** and **TiHAN-IIT Hyderabad** use these for autonomous-vehicle research.
-
 ## Sensor fusion sneak peek
 
-LiDAR is accurate but slow. IMU is fast but drifts. Combine them and you get smooth, accurate state estimation — the basis of localization.
+LiDAR is accurate but slow. An IMU is fast but drifts. Combine them and you get a position that is both smooth and accurate. The simulator at the top shows the idea.
 
-> **Try this in the visualizer:** open [/visualizer/fusion](/visualizer/fusion) and watch GPS + IMU fuse into a stable position estimate. The same principle scales to LiDAR + odometry + IMU on real robots.
-
-## Test Your Understanding
+## Think it through
 
 **1.** You set up an RPLidar A1 driver node and write a subscriber. The driver clearly works (`ros2 topic hz /scan` shows ~10Hz), but your subscriber's callback never fires. List the *first three things* you'd check, with one sentence on each.
 
 **2.** Your robot's IMU reports a roll of 4.8° on flat ground. Is the IMU broken? Walk through three possible causes (sensor, mounting, software) and how you'd distinguish them.
 
 **3.** You're fusing LiDAR and wheel odometry to estimate position. The LiDAR says you've moved 0.5m forward; odometry says 0.6m. Which do you trust more, and *why*? What additional information would change your answer?
-
-## India Opportunity
-
-- **Sensor Integration Engineer · Ati Motors, Bangalore** — autonomous indoor logistics robots, ROS2 + RPLidar + RealSense.
-- **Perception Engineer · Swaayatt Robots, Bhopal** — autonomous driving for Indian road conditions, sensor fusion.
-- **Robotics Software Engineer · TCS Innovation Labs, Pune** — Velodyne + radar fusion for autonomous shuttles.
-- **Embedded Systems Intern · Genrobotics, Trivandrum** — sewer-robot sensor stacks.
-
-## Next Step
-
-→ Continue to **[Wire 03 · PID Control in Practice](/academy/wire/03)** — write a real PID velocity controller in ROS2.
 
 ## Go deeper in the Atlas
 

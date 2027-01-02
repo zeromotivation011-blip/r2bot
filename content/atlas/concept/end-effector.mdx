@@ -14,7 +14,7 @@ seeAlso:
 sources:
   - title: Robotiq — end-effector catalogue (industry reference)
     url: 'https://robotiq.com/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - hardware
   - beginner
@@ -84,13 +84,13 @@ This is why **dexterous manipulation** — the field of designing and controllin
 
 ## Quick-change systems
 
-Most industrial robots can swap end effectors automatically — drive to a tool rack, release the current tool, pick up a new one, lock it on. This is called a **tool changer**. It lets one expensive arm do many jobs without manual reconfiguration.
+Many industrial robots can swap end effectors by themselves — drive to a tool rack, release the current tool, pick up a new one, lock it on. This is called a **tool changer**. It lets one expensive arm do many jobs without manual reconfiguration.
 
-For cobots and small-batch work, the tool changer is what makes the economics work: a single arm + 5 end effectors can do 5 different jobs in a single day.
+For a small workshop this matters a lot: one arm with five tools can do five jobs in a day.
 
 ## A useful rule of thumb
 
-If you can name the specific object the robot will manipulate, design a custom end effector around it — you'll get better performance for 1/10 the cost of a general gripper. If you genuinely don't know what the robot will handle, accept the expense of a multi-finger hand and invest equally in the control software to drive it.
+If you can name the specific object the robot will manipulate, choose or design a simple gripper for exactly that object. It will work better and cost far less than a general hand. If you genuinely don't know what the robot will handle, accept the expense of a multi-finger hand and invest equally in the control software to drive it.
 
 ---
 

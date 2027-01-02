@@ -17,7 +17,7 @@ sources:
       https://www.isa.org/products/pid-controllers-theory-design-and-tuning-2nd-editi
   - title: MathWorks — Understanding PID Control
     url: 'https://www.mathworks.com/videos/series/understanding-pid-control.html'
-lastReviewed: 2026-05-19T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - control
   - feedback-loop
@@ -82,7 +82,7 @@ Together, the three terms are summed into a single output signal — a motor vol
 
 ## A real example: [drone](/atlas/concept/drone) altitude hold
 
-When a DJI Mavic Mini hovers at 5 metres, a PID controller runs dozens of times per second. The P term pushes the motors up if altitude drops. The I term corrects for persistent wind. The D term damps the oscillation so the [drone](/atlas/concept/drone) doesn't bob up and down like a cork. The result feels effortless, but underneath it's a tight control loop running at 100 Hz or faster.
+When a drone hovers at 5 metres, a PID controller checks its height many times a second. The P term pushes the motors up if altitude drops. The I term corrects for persistent wind. The D term damps the oscillation so the [drone](/atlas/concept/drone) doesn't bob up and down like a cork. The result looks effortless. Underneath, the drone is correcting itself all the time.
 
 ## Why it matters in [robotics](/atlas/concept/robotics)
 
@@ -135,4 +135,4 @@ PID assumes a roughly linear, single-input/single-output system. For strongly **
 
 ---
 
-*Despite being worked out in the 1920s for ship steering, the PID controller still runs inside almost every [servo motor](/atlas/concept/servo-motor) and drone you'll ever touch.*
+*The idea was worked out in the 1920s for steering ships. It still sits inside many a [servo motor](/atlas/concept/servo-motor) and drone today.*

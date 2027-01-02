@@ -20,17 +20,15 @@ sources:
 
 ## What you'll build
 
-A **ROS2 node that runs YOLOv8** on a live camera stream, detects objects, and publishes a `DetectedObject` array on a ROS topic. Optimised with TensorRT for ~30 FPS on a Jetson Orin Nano (8W power envelope). Production-grade edge perception in ~150 lines of Python.
+A **ROS2 node that runs YOLOv8** on a live camera stream, detects objects, and publishes the boxes on a ROS topic. It runs on the robot itself, on a small NVIDIA Jetson computer, and you will make it faster with TensorRT.
 
 ## Why edge AI, not cloud
 
-A robot can't wait 200ms to round-trip an image to AWS — by then the obstacle is already a crash. **Edge AI** = inference on-device. Three reasons it's now everywhere:
+A robot cannot wait for a picture to travel to a far-away server and back. The link can be slow, or gone, exactly when something steps in front of it. **Edge AI** means the thinking happens on the robot. Three things make it practical:
 
-1. **NVIDIA Jetson family** — Nano, Orin Nano, Xavier, AGX Orin. 8W to 60W envelopes, all run TensorRT.
-2. **Model distillation** — YOLOv8n is 6MB, runs 30+ FPS on Jetson, gets 37% mAP on COCO.
-3. **TensorRT** — NVIDIA's inference compiler. 2–10× speedup from FP32 → FP16 / INT8.
-
-In India, **Niqo Robotics** runs YOLOv8 on Jetson Xavier for spot-spray weeding (only spray actual weeds, save 80% pesticide). **CynLr** does vision-guided picking on Jetson Orin. **Ati Motors** uses Jetson for warehouse-aisle obstacle detection.
+1. **Small computers with a GPU.** NVIDIA's Jetson Orin family runs from a 7 W setting on the Orin Nano to 60 W on the AGX Orin.
+2. **Small models.** YOLOv8n, the smallest in its family, is a file of about 6 MB.
+3. **Compilers such as TensorRT.** They rewrite the model for one exact chip, and it runs faster.
 
 ## YOLOv8 in 5 lines (laptop, then port)
 
@@ -111,12 +109,13 @@ Convert `yolov8n.pt` → `yolov8n.engine` on the Jetson (do it on the deploy dev
 yolo export model=yolov8n.pt format=engine half=True device=0
 ```
 
-`half=True` uses FP16 — typically 2× speedup with negligible accuracy loss. INT8 is faster still but needs a calibration dataset.
+`half=True` uses FP16 — smaller numbers, so less work per picture, usually with very little lost accuracy. INT8 goes further but needs sample pictures to calibrate with.
 
-Benchmarks on Jetson Orin Nano (8W) at 640×640:
-- yolov8n.pt FP32 — 8 FPS
-- yolov8n.engine FP16 — 28 FPS
-- yolov8n.engine INT8 — 42 FPS
+Do not trust speed tables from the internet, ours included. Measure on your own board, with your own camera and image size:
+
+```bash
+yolo benchmark model=yolov8n.pt imgsz=640 device=0
+```
 
 ## Where you train the model
 
@@ -134,11 +133,11 @@ model.train(
 )
 ```
 
-Indian startups typically:
-- Collect 2-5k labelled images of their specific objects (CVAT for labelling)
-- Train on a workstation with an RTX 3090/4090 — ~3-6 hours
-- Export to TensorRT engine on the target Jetson
-- Deploy
+The usual steps:
+- Collect a few thousand labelled pictures of your own objects, in your own light
+- Train on a computer with a strong graphics card
+- Export to a TensorRT engine on the Jetson itself
+- Test on pictures the model has never seen
 
 ## ROS2 node performance tips
 
@@ -147,24 +146,13 @@ Indian startups typically:
 3. **Use a single executor and `MultiThreadedExecutor` only if needed** — most CV nodes are GIL-bound on the Python inference call.
 4. **Publish at native rate** of detection — downstream nodes use `qos_profile_sensor_data` and only care about the latest.
 
-## Test Your Understanding
+## Think it through
 
 **1.** Your YOLOv8 node hits 28 FPS on a test image but only 8 FPS on the live camera. Walk through three possible causes, in order of how cheaply you can test each.
 
 **2.** Your detector misses small objects in the corners of the frame even though they're clearly visible. Without retraining the model, what *two changes* might fix it?
 
 **3.** A team-mate proposes running YOLO at 30 FPS on a 10 FPS camera "for better tracking." Are they right or wrong, and why?
-
-## India Opportunity
-
-- **ML Engineer (Robotics) · Niqo Robotics, Bangalore** — Jetson + YOLO + ROS2 for weed detection.
-- **Edge AI Engineer · CynLr, Bangalore** — vision-guided picking on Orin.
-- **Computer Vision Engineer · Detect Technologies, Chennai** — industrial visual inspection on edge.
-- **Perception Lead · TCS Innovation Labs (Robotics), Pune** — multi-sensor + ML for AVs.
-
-## Next Step
-
-→ Continue to **[Forge 04 · Capstone — Warehouse Robot](/academy/forge/04)**.
 
 ## Go deeper in the Atlas
 

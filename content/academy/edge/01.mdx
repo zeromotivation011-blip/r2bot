@@ -20,7 +20,7 @@ sources:
 
 A **3-robot ROS2 simulation** with a **centralized task allocator node**. Tasks (pick up object at location X) stream in at random intervals. The allocator assigns each task to the best robot using a simple cost function (distance + current workload). Robots accept/reject, navigate, and report back.
 
-This is the architecture used at **GreyOrange's** central WMS, **Locus Robotics'** fleet manager, and **Amazon Robotics'** Robotic Drive Unit allocation system.
+A central allocator is the simplest design that works, which makes it the right one to build first.
 
 ## Namespacing — the boring foundation
 
@@ -35,14 +35,17 @@ Multi-robot ROS2 works because every node and topic can be prefixed with a robot
 ...
 ```
 
-You do this at launch with `--namespace`:
+With Nav2 you set it when you include its launch file, once per robot:
 
 ```python
-Node(
-    package='nav2_bringup',
-    executable='bringup',
-    namespace='robot_1',
-    parameters=[...],
+IncludeLaunchDescription(
+    PythonLaunchDescriptionSource(os.path.join(nav2_dir, 'launch', 'bringup_launch.py')),
+    launch_arguments={
+        'namespace': 'robot_1',
+        'use_namespace': 'true',
+        'map': map_file,
+        'params_file': robot_1_params,
+    }.items(),
 )
 ```
 
@@ -56,10 +59,10 @@ For early development, run each simulated robot in its own DDS domain to avoid c
 ROS_DOMAIN_ID=10 ros2 launch r2bot_robot robot.launch.py robot_id:=robot_1
 ROS_DOMAIN_ID=11 ros2 launch r2bot_robot robot.launch.py robot_id:=robot_2
 ROS_DOMAIN_ID=12 ros2 launch r2bot_robot robot.launch.py robot_id:=robot_3
-ROS_DOMAIN_ID=0  ros2 run r2bot_fleet allocator   # central manager sees all via DDS bridge
+ROS_DOMAIN_ID=0  ros2 run r2bot_fleet allocator
 ```
 
-In production you'd use **DDS-Security partitioning** instead — one domain, but cryptographic isolation between robots' control topics. The fleet manager subscribes via a discovery server.
+Robots in different domains cannot hear each other at all, and that includes the allocator in domain 0. To pass only the topics you want between domains, run the `domain_bridge` package. For protection against strangers on the network, a domain number is not enough: use SROS2, the ROS2 security tools.
 
 ## Task allocation — the auction pattern
 
@@ -71,7 +74,7 @@ for task in tasks:
     best.assign(task)
 ```
 
-**Centralised auction** is better — every robot bids on every task; the allocator picks the lowest-cost assignment across the whole batch. This is the **Hungarian algorithm** (Kuhn-Munkres) — runs in O(n³) for n × n matrices. For 800 robots × 1000 tasks it's not trivial; GreyOrange and Amazon use approximations.
+**Looking at the whole batch** is better. Every robot states its cost for every task, and the allocator picks the set of pairs with the lowest total. The **Hungarian algorithm** finds the best answer in O(n³) time. With hundreds of robots and new tasks every second, people often accept a good answer that arrives quickly.
 
 ## The allocator node (simplified greedy)
 
@@ -183,33 +186,15 @@ Each robot runs a separate node listening on `/robot_X/assignment`, navigating v
 
 ## Decentralised alternatives
 
-For research, look at **Consensus-Based Bundle Algorithm (CBBA)** — each robot bids on tasks and they negotiate via local messages. No central node, no single point of failure. Cool, hard, and what your PhD thesis could be about.
+For research, look at **Consensus-Based Bundle Algorithm (CBBA)** — each robot bids on tasks and they negotiate via local messages. No central node, no single point of failure. It is harder to build and to debug.
 
-## In India: who runs multi-robot fleets
-
-- **GreyOrange Butler** — 200–800 robots per warehouse, central WMS allocates tasks. Bangalore + Gurgaon offices.
-- **Addverb Veloce ASRS** — 50–200 robots per facility, hybrid centralized + local replanning. Noida.
-- **TCS Innovation Labs Robotics** (Pune) — research on swarm coordination for industrial assembly.
-- **IIT Madras Center for Innovation Robotics Group** — multi-robot agriculture research.
-
-## Test Your Understanding
+## Think it through
 
 **1.** Your 3-robot demo works at small scale. You try 30 robots; the allocator pegs the CPU and tasks pile up faster than they're assigned. Walk through *two architectural changes* you'd make, with the tradeoffs of each.
 
 **2.** A team member proposes "let each robot pick its own task from a shared queue — no central allocator." Identify two specific failure modes this introduces that the centralised approach avoids.
 
 **3.** You need to add a *priority* dimension to tasks (some are urgent). Where in the cost function does priority go, and why might naive multiplication of cost × priority break things at scale?
-
-## India Opportunity
-
-- **Fleet Software Engineer · GreyOrange, Gurgaon** — Butler allocation algorithms.
-- **Multi-Robot Research Engineer · Addverb, Noida** — Veloce fleet coordination.
-- **Senior Research Engineer · TCS Robotics Innovation, Pune** — swarm research.
-- **PhD Research Assistant · IIT Bombay / IIT Madras** — multi-robot coordination, research stipend + travel.
-
-## Next Step
-
-→ Continue to **[Edge 02 · SLAM from Scratch](/academy/edge/02)**.
 
 ## Go deeper in the Atlas
 

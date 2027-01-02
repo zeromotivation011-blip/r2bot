@@ -18,7 +18,7 @@ sources:
 
 ## What you'll build
 
-A **Python script using MoveIt2** that plans and executes a trajectory: move the end-effector from its current pose to a target pose (position + orientation), avoiding a virtual collision object you add to the scene. This is the literal core of every pick-and-place pipeline in production.
+A **Python script using MoveIt2** that plans and executes a trajectory: move the end-effector from its current pose to a target pose (position + orientation), avoiding a virtual collision object you add to the scene. Pick-and-place robots are built around this step.
 
 ## MoveIt2 in one paragraph
 
@@ -45,7 +45,6 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Pose
 from moveit.planning import MoveItPy
-from moveit.core.robot_state import RobotState
 from moveit_msgs.msg import CollisionObject
 from shape_msgs.msg import SolidPrimitive
 
@@ -125,37 +124,17 @@ if __name__ == '__main__':
 
 1. **Collision check** — Is the current state in collision with anything in the scene? If yes, fail early.
 2. **Sample IK** — Try to find joint angles that put `tool_link` at the target pose. There may be 0, 1, or many solutions (singularities and redundancy).
-3. **Plan** — Search joint-space for a smooth, collision-free trajectory from current angles to a valid IK solution. OMPL's default planner is RRT-Connect — fast, anytime, good defaults.
+3. **Plan** — Search joint-space for a smooth, collision-free trajectory from current angles to a valid IK solution. The usual starting planner is RRT-Connect from OMPL. It grows two trees, one from each end, and stops at the first path that joins them.
 4. **Smooth** — Run a time-parameterisation step (TOPP or iterative-parabolic) to respect joint velocity/acceleration limits.
 5. **Execute** — Send the trajectory to `ros2_control`, which actually moves the motors.
 
-> **Try this in the visualizer:** open [/visualizer/ik](/visualizer/ik) and drag the gripper. You'll see live IK on a 2-DOF planar arm. MoveIt does the same thing in 6+ DOF, in 3D, with collision avoidance. The math scales; the intuition is identical.
-
-## Indian arms you'll work on
-
-- **Systemantics SyMo / SyMo-S** (Bangalore) — 6-DOF collaborative arm, ROS2 + MoveIt2 native.
-- **Asimov Robotics** prototypes (Cochin) — research arms for restaurant service.
-- **CMR Surgical CMR-X** prototypes via India partners — surgical arms (MoveIt2 + custom planners for trocar constraints).
-- **IIT Bombay's Innov8** — research manipulators for assembly research.
-
-## Test Your Understanding
+## Think it through
 
 **1.** Your MoveIt plan succeeds in RViz but the arm crashes into a table when you execute on the real robot. Walk through three places (SRDF, planning scene, controller) where the bug could be.
 
 **2.** A user complains that the same goal pose works on Monday but fails Tuesday with "no IK solution." What environmental factor (not code) could cause this, and how would you confirm it?
 
 **3.** You need to add a *kinematic constraint* — "keep the end-effector orientation level while moving" (for carrying a tray of glasses). Without writing code, sketch what MoveIt feature you'd reach for and why.
-
-## India Opportunity
-
-- **Robotics Engineer · Systemantics, Bangalore** — collaborative-arm planning, MoveIt2.
-- **Manipulation Engineer · CynLr, Bangalore** — vision-guided picking, MoveIt2 + perception.
-- **Research Engineer · Bharat Forge KSSL, Pune** — industrial manipulation.
-- **MoveIt Engineer · Niqo Robotics, Bangalore** — spraying-arm motion planning.
-
-## Next Step
-
-→ Continue to **[Forge 03 · ML on Robots — Edge AI](/academy/forge/03)**.
 
 ## Go deeper in the Atlas
 
