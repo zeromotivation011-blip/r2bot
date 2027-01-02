@@ -5,10 +5,12 @@ summary: >-
   handling changing payloads, friction, or environments without manual
   re-tuning.
 category: control
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Adaptive control'
+  - title: 'Wikipedia: Adaptive control'
     url: 'https://en.wikipedia.org/wiki/Adaptive_control'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 tags:
   - control
   - adaptive
@@ -23,7 +25,7 @@ laymanExplanation: >-
   Adaptive control is a class of controllers that update their own gains or
   model parameters in real time, in response to changes in the system being
   controlled. Where classical PID requires a human to retune when conditions
-  change, adaptive control retunes itself.
+  change, adaptive control adjusts itself.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -49,7 +51,7 @@ bucket: concept
 
 ## What is it?
 
-Adaptive control is a class of controllers that update their own gains or model parameters in real time, in response to changes in the system being controlled. Where classical PID requires a human to retune when conditions change, adaptive control retunes itself.
+Adaptive control is a class of controllers that update their own gains or model parameters in real time, in response to changes in the system being controlled. Where classical PID requires a human to retune when conditions change, adaptive control adjusts itself.
 
 ## How it works
 
@@ -61,7 +63,9 @@ An aircraft gets lighter as it burns fuel, so the same control move has a bigger
 
 ## Why it matters for robotics
 
-Adaptive control is essential whenever conditions vary unpredictably.
+**With it**, an arm that picks up a full bucket and then an empty one moves well with both. **Without it**, settings that suit the full bucket make the arm jerk with the empty one.
+
+It needs care. While it is still learning, or when nothing moves and there is little to learn from, it can choose bad settings and become unstable. So engineers put limits on how far it may change. If the changes are known beforehand, it is simpler to store a few sets of settings and switch between them.
 
 ## See also
 

@@ -2,28 +2,28 @@
 title: Search-and-rescue robotics
 category: applications
 summary: >-
-  Search-and-rescue robotics is the use of ground, aerial, and aquatic robots to
-  locate and assist survivors in disaster zones — collapsed buildings, flooded
-  areas, or toxic environments — where conditions are too dangerous or
-  inaccessible for human rescuers to enter quickly.
+  Search-and-rescue robots go into collapsed buildings, flooded areas and
+  poisonous air, to look around before people go in.
 seeAlso: []
 sources:
-  - title: DARPA Robotics Challenge — Lessons from disaster response robotics
-    url: 'https://www.darpa.mil/program/darpa-robotics-challenge'
-  - title: Robin Murphy — Disaster Robotics (MIT Press)
-    url: 'https://mitpress.mit.edu/9780262027359/disaster-robotics/'
-lastReviewed: 2026-05-19T00:00:00.000Z
+  - title: 'IEEE Spectrum: robots enter the Fukushima reactors (2011)'
+    url: 'https://spectrum.ieee.org/robots-enter-fukushima-reactors-detect-high-radiation'
+  - title: 'IEEE Spectrum: a robot stranded inside Fukushima (2015)'
+    url: 'https://spectrum.ieee.org/robot-stranded-inside-fukushima-nuclear-reactor'
+  - title: 'Robin Murphy: rescue robots at the World Trade Center'
+    url: 'https://student.cs.uwaterloo.ca/~cs492/papers/trial.pdf'
+  - title: 'Robin Murphy: studying robots in real disasters (2024)'
+    url: 'https://par.nsf.gov/servlets/purl/10566670'
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - search-and-rescue
   - disaster-response
   - drones
 difficulty: 3
 laymanExplanation: >-
-  In the first seventy-two hours after an earthquake, the chance of finding
-  survivors under rubble drops dramatically with each passing hour. Human
-  rescuers are extraordinary — but they cannot fit through a gap the size of a
-  drainpipe, they cannot safely enter a building actively collapsing, and they
-  cannot be everywhere at once. A robot can be sent in first. 
+  After an earthquake or an explosion, some places are too small or too
+  dangerous for people. A small robot with a camera can go first and show what
+  is inside.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -38,32 +38,43 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Search-and-rescue robotics is the use of ground, aerial, and aquatic robots to
-  locate and assist survivors in disaster zones — collapsed buildings, flooded
-  areas, or toxic environments — where conditions are too dangerous or
-  inaccessible for human rescuers to enter quickly.
+  Search-and-rescue robots go into collapsed buildings, flooded areas and
+  poisonous air, to look around before people go in.
 slug: search-and-rescue-robotics
 bucket: concept
 ---
 
-In the first seventy-two hours after an earthquake, the chance of finding survivors under rubble drops dramatically with each passing hour. Human rescuers are extraordinary — but they cannot fit through a gap the size of a drainpipe, they cannot safely enter a building actively collapsing, and they cannot be everywhere at once. A [robot](/atlas/concept/robot) can be sent in first. That idea drives search-and-rescue (SAR) [robotics](/atlas/concept/robotics).
+After an earthquake, every hour counts. But rescuers cannot fit through a gap the size of a drainpipe, and they should not walk into a building that may still fall. A [robot](/atlas/concept/robot) can go in first.
 
-SAR robots operate in what researchers call *unstructured environments* — settings where nothing is where you expect it to be, the floor may give way, and the air may be full of dust, smoke, or chemical vapour. This makes SAR robotics one of the hardest problems in the field. A factory robot works in a world designed for it. A SAR robot works in a world that has just been violently unmade.
+## What they do
 
-## What the robots actually do
+- **Search.** Cameras, heat cameras and microphones look for signs of life.
+- **Look ahead.** The robot measures gas, radiation or heat, and shows whether the structure is safe to enter.
+- **Map.** Drones photograph a large area in minutes, so teams know where to start.
 
-SAR robots are deployed for three main tasks. *Search* involves [mapping](/atlas/concept/mapping) the interior of a collapsed structure — using cameras, thermal sensors, and acoustic detectors — to find signs of life before humans enter. *Reconnaissance* means characterising the hazard: measuring air quality, detecting radiation, or assessing structural integrity. *Access* involves physically reaching a survivor: passing through a narrow gap, descending a flooded shaft, or navigating rubble that would shift under a human's weight.
+On the ground most of them run on [tracks](/atlas/concept/tracked-robot), because tracks climb over rubble. Others fly or swim.
 
-Ground robots for SAR are typically tracked, like tiny tanks, because tracks handle rubble better than wheels. Aerial drones map disaster zones quickly from above, creating a picture that guides ground teams. Aquatic robots handle flood rescues and ship-wreck searches.
+Almost all are driven by a person who watches the camera picture. They are not searching on their own.
 
-## The Fukushima deployment
+## First real use: New York, 2001
 
-When the Fukushima Daiichi nuclear plant was damaged by the 2011 tsunami in Japan, radiation levels inside the reactor buildings were lethal to humans within minutes. iRobot's PackBot and Warrior robots — originally designed for military bomb disposal — were sent in to map radiation levels, inspect damage, and assist in the initial response. They operated in conditions where any human would have received a fatal dose in under an hour. The deployment demonstrated both the potential and the limitations of SAR robots: the machines provided irreplaceable data but required constant operator intervention and sometimes became stuck in debris.
+After the attack on the World Trade Center, a team led by the researcher John Blitch brought small robots, some the size of a shoebox. Robin Murphy, who has studied rescue robots ever since, was there too. The robots went into holes that were too small or too hot for people and dogs.
 
-## The honest challenges
+They did not find anyone alive. They did find remains, and they showed rescue teams what such machines can and cannot do.
 
-Robin Murphy, a leading SAR robotics researcher, has documented that in most real disaster deployments between 1995 and 2020, robots played a supporting rather than a decisive role. Communications break down inside rubble. Batteries die. Robots get stuck. Human rescuers, who can improvise and feel their way through ambiguity, are still more effective in many scenarios. The DARPA Robotics Challenge in 2015 was partly designed to push the field forward — and its results were humbling: robots took many minutes to open a door that a human does in two seconds. Progress since then has been steady, but SAR robotics is an area where the gap between laboratory performance and field performance remains large.
+## Fukushima, 2011
 
----
+A tsunami badly damaged a nuclear power station in Japan. Two tracked robots called PackBot, first built for bomb disposal, opened doors and drove inside. They measured up to 57 millisieverts an hour. In one hour that is about as much as a nuclear worker is normally allowed in a whole year.
 
-*The most important unsolved problem in search-and-rescue robotics is not finding survivors — it is communicating reliably through three metres of concrete rubble.*
+Later robots went deeper. In 2015 one of them got stuck after about five hours and was left there.
+
+## What is still hard
+
+- **Radio.** Signals do not pass well through concrete. Many robots pull a cable behind them, and the cable catches on things.
+- **Getting stuck.** Rubble moves, and nobody can go in to help the robot.
+- **Seeing.** Dust, darkness and a narrow camera view make it easy to miss a person.
+- **Time.** The robot has to be nearby, charged and ready, with someone trained to drive it.
+
+## With them and without them
+
+**With a robot**, a team can look into a dangerous room without sending a person. **Without one**, they must choose between waiting and risking a life. A robot is one more tool beside dogs, listening devices and trained people. It does not replace them.

@@ -4,24 +4,28 @@ hindi_name: एज कंप्यूटिंग
 phonetic: ej kom-pyoo-ting
 category: hardware
 summary: >-
-  Running computation near the data source — on the robot itself, not in the
-  cloud. Necessary for any decision that can't wait for a network round-trip.
+  Edge computing means the robot thinks on board, with its own computer, and
+  does not wait for an answer from the internet.
 seeAlso:
   - neural-network
   - computer-vision
   - ros2
   - embodied-ai
 sources:
-  - title: NVIDIA Jetson family
-    url: 'https://developer.nvidia.com/embedded-computing'
-  - title: TensorRT documentation
+  - title: 'NVIDIA: Jetson Orin Nano Super developer kit'
+    url: 'https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/?ref=cognativ.com'
+  - title: 'NVIDIA: how robot makers use Jetson Thor'
+    url: 'https://blogs.nvidia.com/blog/jetson-thor-physical-ai-edge/'
+  - title: 'NVIDIA: TensorRT documentation'
     url: 'https://docs.nvidia.com/deeplearning/tensorrt/'
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 tags:
   - hardware
   - intermediate
 difficulty: 3
-laymanExplanation: 'A typical perception → control loop in a mobile robot:'
+laymanExplanation: >-
+  A robot that must stop for a child cannot wait for a far-away computer to
+  answer. Edge computing puts the thinking inside the robot.
 realRobotsThatUseThis: []
 indianExample: ''
 relatedTerms: []
@@ -36,57 +40,52 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Running computation near the data source — on the robot itself, not in the
-  cloud. Necessary for any decision that can't wait for a network round-trip.
+  Edge computing means the robot thinks on board, with its own computer, and
+  does not wait for an answer from the internet.
 slug: edge-computing
 bucket: concept
 ---
 
-**Edge computing** = doing the work on the device instead of in the cloud. For robots, this isn't an architectural preference — it's a hard requirement. A self-driving car can't wait 200ms to round-trip an image to AWS. By the time the response arrives, the obstacle is already a crash.
+**Edge computing** means doing the work on the device itself, and not in the cloud. For a robot that moves near people, this is a safety question.
 
-## The latency budget
+## A simple sum
 
-A typical perception → control loop in a mobile robot:
+A delivery robot drives at 1.5 metres a second. Its camera sees a child.
 
-- Camera capture: 10–30ms
-- Image processing + neural net inference: 30–100ms
-- Path-planning / safety check: 10–50ms
-- Motor command: 1ms
+- If the robot thinks on board and needs a tenth of a second, it moves **15 cm** before it reacts.
+- If it sends the picture away and the answer takes half a second, it moves **75 cm**.
+- If the connection drops, the answer never comes.
 
-Total: ~50–180ms. Add a cellular network round-trip (50–200ms each way) and you're already in crash territory.
+**With its own computer**, the robot can stop even without internet. **Without one**, every dead spot in the network is a danger.
 
-## The hardware
+## What should stay on the robot, and what can go to the cloud?
 
-- **Raspberry Pi 4/5** — low cost. Good enough for ROS2 nodes and lightweight CV. No GPU.
-- **NVIDIA Jetson Nano** — low cost. 4-core ARM + small GPU. Older, but still common.
-- **NVIDIA Jetson Orin Nano** — mid-range. 6-core ARM + 1024-CUDA-core GPU. 8W envelope. Runs YOLOv8 at 30+ FPS.
-- **NVIDIA Jetson AGX Orin** — high-end. Production-grade autonomy compute.
-- **Google Coral** — low cost. TPU-only, very low power, good for inference-only.
-- **Intel NUC + RealSense** — Higher power, x86 compatibility. Used when you want to run desktop ROS2 stacks.
+| On the robot | In the cloud |
+|---|---|
+| Stopping, balance, steering | Training new AI models |
+| Seeing obstacles | Storing and comparing long recordings |
+| Anything that must work offline | Software updates, maps for a whole fleet |
 
-## TensorRT — the secret sauce
+Most real robots use both.
 
-NVIDIA's inference compiler. Takes a PyTorch / ONNX model and produces a device-specific optimized engine. Typical speedups:
+## Which computer?
 
-- FP32 → FP16: 2× faster, near-zero accuracy loss
-- FP16 → INT8 (with calibration): 1.5× faster, small accuracy hit
+- **A [microcontroller](/atlas/concept/microcontroller)** such as an Arduino or ESP32: for motors and simple sensors.
+- **A Raspberry Pi:** runs [ROS 2](/atlas/concept/ros2) and light camera work.
+- **A Jetson Orin Nano:** has a graphics chip, so it can recognise objects in live video. It uses between 7 and 25 watts.
+- **A Jetson Thor:** for large robots such as humanoids, with power for big AI models.
 
-A YOLOv8n on Jetson Orin Nano: 8 FPS in PyTorch → 28 FPS as a TensorRT FP16 engine → 42 FPS at INT8. That's the difference between unusable and shippable.
+More is not always better. A strong computer empties the battery, gets hot and needs cooling.
 
-## In India
+## Making a model fit
 
-- **CynLr** (Bangalore) — vision-guided picking, runs everything on Orin AGX.
-- **Niqo Robotics** (Bangalore) — Jetson Xavier on tractor-mounted sprayers.
-- **Ati Motors** (Bangalore) — Jetson for warehouse-aisle perception.
-- **Detect Technologies** (Chennai) — industrial visual inspection on the edge.
-- **Garuda Aerospace** (Chennai) — Jetson on agricultural and inspection drones.
+An AI model made on a big computer is often too slow for a small one. Two things help:
 
-Indian companies prefer Jetson over Coral because NVIDIA's CUDA ecosystem means you can train and deploy from the same codebase.
+- **Use a smaller model.** It is slightly less exact, but fast.
+- **Use simpler numbers.** Store them with 8 bits, not 32. Tools such as TensorRT do this for NVIDIA chips.
 
-## See it in action
+Always measure the speed on the robot itself, and test again that it still sees what it should.
 
-The [Forge 03 lesson](/academy/forge/03) walks through running YOLOv8 on a Jetson in a ROS2 node — including the TensorRT conversion step.
+## Try it
 
-## Related concepts
-
-[Neural network](/atlas/concept/neural-network) · [Computer vision](/atlas/concept/computer-vision) · [ROS 2](/atlas/concept/ros2) · [Embodied AI](/atlas/concept/embodied-ai)
+The lesson [Forge 03](/academy/forge/03) shows how to run an object detector on a small computer.

@@ -1,15 +1,18 @@
 ---
 title: Rehabilitation Robots
 summary: >-
-  Rehabilitation robots help patients regain motor function after stroke,
-  spinal-cord injury, or amputation. Growing rapidly across Indian hospitals.
+  A rehabilitation robot helps a person practise a movement again and again
+  after a stroke or an injury, while a therapist plans and watches the
+  training.
 category: applications
 bucket: robot-types
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Robot'
-    url: 'https://en.wikipedia.org/wiki/Robot'
+  - title: 'Cochrane review 2025: robotic walking training after stroke'
+    url: 'https://www.cochrane.org/CD006185'
+  - title: 'The same review in PubMed (101 studies, 4,224 people)'
+    url: 'https://pubmed.ncbi.nlm.nih.gov/40365867/'
 tags:
   - rehabilitation
   - medical
@@ -29,11 +32,9 @@ seeAlso:
   - capsule-endoscopy
 youtubeSearchQuery: rehabilitation robot stroke therapy
 laymanExplanation: >-
-  Rehabilitation robots are devices that physically assist or guide patients
-  through therapeutic exercises — for stroke recovery, spinal-cord injury rehab,
-  or post-surgery mobilisation. By delivering repeatable, high-volume, precisely
-  measured movements, they accelerate recovery beyond what manual therapy alone
-  can achieve.
+  After a stroke, a person may have to learn to walk or use a hand again. This
+  robot holds the arm or leg and helps with the movement, only as much as
+  needed.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -47,70 +48,46 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Rehabilitation robots help patients regain motor function after stroke,
-  spinal-cord injury, or amputation. Growing rapidly across Indian hospitals.
+  A rehabilitation robot helps a person practise a movement again and again
+  after a stroke or an injury, while a therapist plans and watches the
+  training.
 slug: rehabilitation-robot
 ---
 
-# Rehabilitation Robots
+## What is it?
 
-## What is Rehabilitation Robots?
+A rehabilitation robot is a machine for training, used in hospitals and clinics. After a stroke or an injury to the spine, a person may need to repeat one movement many hundreds of times. That is tiring for the patient, and for the therapist who has to support the weight of a leg each time.
 
-Rehabilitation robots are devices that physically assist or guide patients through therapeutic exercises — for stroke recovery, spinal-cord injury rehab, or post-surgery mobilisation. By delivering repeatable, high-volume, precisely measured movements, they accelerate recovery beyond what manual therapy alone can achieve.
+The robot holds the arm or leg and guides it.
 
-## How It Works
+## How it works
 
-Most rehab robots are admittance-controlled exoskeletons or end-effector machines. They strap onto the patient's arm or leg and either move it passively, assist active motion, or resist motion as the patient regains strength. Sensors record joint angles, forces, and EMG signals; software adapts difficulty in real time. Common platforms include the Lokomat (gait trainer), Armeo (upper-limb), and Indian-made HMI Tech's rehab arms.
+There are two main kinds:
 
-## A real example
+- **A frame around the leg or arm** that moves each joint. This is a kind of [exoskeleton](/atlas/concept/exoskeleton). It is often used over a treadmill, with a harness that carries part of the body's weight.
+- **A machine that holds only the hand or the foot** and moves it along a path.
 
-After a stroke, a person may need to repeat the same movement many hundreds of times to relearn it. A rehabilitation robot can support the arm or leg and give only as much help as is needed, while a therapist plans and watches the training.
+Sensors feel how much the person is doing. A good one gives **help only as needed**: the more the person can do, the less the robot does. If it did all the work, there would be nothing to learn.
 
+## Does it help?
 
+For walking after a stroke, a large review by Cochrane in 2025 looked at 101 studies with more than 4,200 people. It found that robot training **together with** normal physiotherapy probably helps more people walk on their own again. It may help most in the first three months.
+
+Two cautions. Many of the studies were small or not very well made. And it is an addition to a therapist, not a replacement.
+
+## With it and without it
+
+**With a robot**, a person can practise more steps in one session, and the machine records progress. **Without one**, the number of repeats depends on how long a therapist can hold the leg.
+
+The machines are large and expensive, so many clinics do not have one.
+
+*This page explains the machine. Which treatment is right for a person is a question for their doctor or physiotherapist.*
 
 ## Quick Quiz
 
 ```quiz
 [
-  {
-    "q": "Rehabilitation robots primarily help patients with:",
-    "options": [
-      "Image editing",
-      "Motor recovery after stroke or injury",
-      "Tax filing",
-      "Cooking"
-    ],
-    "answer": 1,
-    "explain": "They deliver repeatable, measured therapy for stroke, SCI, and post-surgery recovery."
-  },
-  {
-    "q": "A common rehabilitation-robot control mode is:",
-    "options": [
-      "Pure position control without feedback",
-      "Admittance / assist-as-needed",
-      "Open-loop torque",
-      "Random motion"
-    ],
-    "answer": 1,
-    "explain": "Admittance / assist-as-needed adapts to patient effort — fundamental to safe rehab."
-  },
-  {
-    "q": "An Indian company building rehab robots is:",
-    "options": [
-      "BeAble Health",
-      "Ola Cabs",
-      "Reliance Jio",
-      "Maruti Suzuki"
-    ],
-    "answer": 0,
-    "explain": "BeAble Health in Bengaluru is one of several Indian rehabilitation-robot startups."
-  }
+  {"q": "What does \"help only as needed\" mean?", "options": ["The robot does everything", "The robot helps less as the person can do more", "The robot works at night", "The robot never moves"], "answer": 1, "explain": "People learn by trying, so the robot gives only the help that is missing."},
+  {"q": "What did the 2025 Cochrane review say about walking after a stroke?", "options": ["Robots replace therapists", "Robot training plus physiotherapy probably helps more people walk on their own", "Robots never help", "Everybody is cured"], "answer": 1, "explain": "The word probably matters: many of the studies were small."}
 ]
 ```
-
-## Further Reading
-
-- [Surgical Robot](/atlas/concept/surgical-robot)
-- [Exoskeleton](/atlas/concept/exoskeleton)
-- [Prosthetic Limb](/atlas/concept/prosthetic-limb)
-- [Medical Robotics](/atlas/concept/medical-robotics)

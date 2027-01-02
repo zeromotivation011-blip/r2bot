@@ -1,15 +1,18 @@
 ---
 title: Precision Agriculture
 summary: >-
-  Precision agriculture uses sensors, GPS, and AI to apply seed, water,
-  fertiliser, and herbicide only where needed — maximising yield while cutting
-  cost.
+  Precision agriculture means giving each part of a field only what it needs:
+  water here, fertiliser there, and weed killer only where there are weeds.
 category: applications
 bucket: agricultural-robotics
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Precision agriculture'
+  - title: 'John Deere: See & Spray in 2025'
+    url: 'https://www.deere.com/en/news/all-news/see-spray-technology-across-5-million-acres/'
+  - title: 'NITI Aayog: how Niqo Robotics cuts pesticide use'
+    url: 'https://frontiertech.niti.gov.in/story/see-select-spray-how-niqo-robotics-is-cutting-pesticide-use-with-ai-powered-farming/'
+  - title: 'Wikipedia: Precision agriculture'
     url: 'https://en.wikipedia.org/wiki/Precision_agriculture'
 tags:
   - precision-ag
@@ -30,10 +33,9 @@ seeAlso:
   - drdo-robots
 youtubeSearchQuery: precision agriculture India tutorial
 laymanExplanation: >-
-  Precision agriculture (precision ag, smart farming) is a farming approach that
-  uses sensors, GPS, drones, and AI to deliver the exact right input (seed,
-  water, fertiliser, herbicide) at the exact right place and time on the field.
-  The goal: higher yield with less resource use.
+  A field is not the same everywhere. One corner is dry, another is full of
+  weeds. Precision farming measures the differences and treats each spot on
+  its own.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -47,74 +49,40 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Precision agriculture uses sensors, GPS, and AI to apply seed, water,
-  fertiliser, and herbicide only where needed — maximising yield while cutting
-  cost.
+  Precision agriculture means giving each part of a field only what it needs:
+  water here, fertiliser there, and weed killer only where there are weeds.
 slug: precision-agriculture
 ---
 
-# Precision Agriculture
+## What is it?
 
-## What is Precision Agriculture?
+Most farmers treat a whole field the same way. But one corner may be dry and another wet. Precision agriculture measures these differences and treats each part on its own.
 
-Precision agriculture (precision ag, smart farming) is a farming approach that uses sensors, GPS, drones, and AI to deliver the exact right input (seed, water, fertiliser, herbicide) at the exact right place and time on the field. The goal: higher yield with less resource use.
+## How it works
 
-## How It Works
+1. **Measure.** Sensors in the soil, cameras on a drone, or pictures from a satellite show where plants are doing badly.
+2. **Decide.** Software turns this into a map: more water here, less fertiliser there.
+3. **Act.** A tractor that knows its position by satellite follows the map. Some machines decide on the spot, with cameras that look for weeds.
+4. **Check.** The harvester records how much grew in each place, for next year.
 
-Field sensors (soil moisture, soil pH, leaf wetness) feed cloud platforms. Satellite NDVI and drone multispectral imagery map crop health. Variable-rate-application (VRA) machinery (planters, sprayers, irrigation) reads these maps and applies inputs cell by cell. Yield monitors on harvesters close the loop. AI platforms (Cropin, AgNext, John Deere Operations Center) integrate everything.
+## Real examples
 
-## A real example
+- **Steering by satellite.** The tractor keeps straight rows and does not cover the same strip twice. That saves fuel and seed.
+- **Spraying only weeds.** John Deere says that farmers using its camera sprayer in 2025 used nearly 50% less of one type of weed killer, on more than 5 million acres. In India, Niqo Robotics reports savings of 50 to 60%. Both are the companies' own numbers.
 
-Instead of spraying a whole field, a machine with cameras can spray only where it sees a weed. Tractors that steer by satellite keep their rows straight and overlap less, which saves fuel and seed.
+## With it and without it
 
-## Why It Matters for Robotics
+**With it**, less chemical ends up in the soil and the water, and the farmer pays for less. **Without it**, some plants get too much and others too little.
 
-Precision agriculture is the cheapest path to closing that gap. As climate change increases input costs, it becomes economically essential.
+## What is hard
 
+The machines are expensive, and a small farm may never earn the money back. Sharing or hiring them helps. Many fields have weak internet. And a map is only as good as the measurements: a wrong sensor gives wrong advice over the whole field.
 
 ## Quick Quiz
 
 ```quiz
 [
-  {
-    "q": "Precision agriculture aims to:",
-    "options": [
-      "Apply inputs exactly where and when needed",
-      "Use more fertiliser everywhere",
-      "Eliminate all farming",
-      "Replace water with oil"
-    ],
-    "answer": 0,
-    "explain": "Right input, right place, right time — the defining principle."
-  },
-  {
-    "q": "A major Indian precision-ag SaaS is:",
-    "options": [
-      "Cropin",
-      "IRCTC",
-      "BSNL",
-      "IndianOil"
-    ],
-    "answer": 0,
-    "explain": "Cropin serves 12M+ farmers with satellite/farm-data SaaS."
-  },
-  {
-    "q": "A key technology in precision ag is:",
-    "options": [
-      "GPS + variable-rate-application machinery",
-      "Postage stamps",
-      "CD-ROMs",
-      "Fax machines"
-    ],
-    "answer": 0,
-    "explain": "GPS-guided variable-rate equipment is the foundation of executing the precision-ag promise."
-  }
+  {"q": "What is the main idea of precision agriculture?", "options": ["Give each part of the field what it needs", "Use more fertiliser everywhere", "Stop farming", "Use only robots"], "answer": 0, "explain": "Fields differ from place to place, so the treatment should too."},
+  {"q": "How does steering by satellite save fuel?", "options": ["The tractor is lighter", "The tractor does not cover the same strip twice", "It drives at night", "It uses no engine"], "answer": 1, "explain": "Less overlap means less driving, less seed and less spray."}
 ]
 ```
-
-## Further Reading
-
-- [Agri Robot India](/atlas/concept/agri-robot-india)
-- [Agricultural Robot](/atlas/concept/agricultural-robot)
-- [Weeding Robot](/atlas/concept/weeding-robot)
-- [Gps Module](/atlas/concept/gps-module)

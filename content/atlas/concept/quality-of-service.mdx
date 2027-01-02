@@ -17,12 +17,10 @@ seeAlso:
   - dds-middleware
   - publish-subscribe
   - ros2
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ROS 2 — About Quality of Service settings'
-    url: 'https://docs.ros.org/en/humble/Concepts/About-Quality-of-Service-Settings.html'
-  - title: 'DDS QoS policies (OMG)'
-    url: 'https://en.wikipedia.org/wiki/Data_Distribution_Service'
+  - title: 'ROS 2: Quality of Service settings'
+    url: 'https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html'
 laymanExplanation: >-
   Quality of Service is a set of dials on each ROS 2 data stream that control how it's delivered —
   guaranteed like a TCP download, or fast-and-lossy like live video. If a publisher and subscriber
@@ -44,11 +42,11 @@ quizQuestion:
     connect them and no messages flow.
 ---
 
-Here's a ROS 2 mystery that stumps nearly every beginner: the publisher is running, the subscriber is running, `ros2 topic list` shows the topic — and no messages arrive. The culprit is almost always **Quality of Service**.
+Here's a ROS 2 mystery that stumps nearly every beginner: the publisher is running, the subscriber is running, `ros2 topic list` shows the topic — and no messages arrive. A very common reason is **Quality of Service**.
 
 ## What it is
 
-Because ROS 2 runs on [DDS](/atlas/concept/dds-middleware), every [topic](/atlas/concept/ros2-topics) has a **QoS profile** — a set of policies controlling *how* messages are delivered. A publisher and a subscriber only connect if their profiles are **compatible**. Mismatch them and DDS quietly refuses to link them, with no error and no data.
+Because ROS 2 runs on [DDS](/atlas/concept/dds-middleware), every [topic](/atlas/concept/ros2-topics) has a **QoS profile** — a set of policies controlling *how* messages are delivered. A publisher and a subscriber only connect if their profiles are **compatible**. Mismatch them and no data flows. Look at the terminal: ROS 2 often prints a warning about "incompatible QoS", but it is easy to miss.
 
 ```diagram
 { "type": "flow", "title": "Profiles must match to connect", "nodes": ["Publisher QoS", "Compatible?", "Subscriber QoS", "Messages flow only if yes"], "caption": "QoS is negotiated per connection. If reliability or durability don't line up, the link never forms — the silent failure that trips up newcomers." }
@@ -63,7 +61,7 @@ Because ROS 2 runs on [DDS](/atlas/concept/dds-middleware), every [topic](/atlas
 
 ## Doing it right
 
-The practical advice: don't hand-roll QoS. ROS 2 ships **presets** — `SensorDataQoS()` (best-effort, shallow queue) for high-rate sensor feeds, `SystemDefaultsQoS()` and reliable defaults for commands and services. Match a subscriber's QoS to the publisher it's reading. When debugging a dead topic, checking QoS compatibility should be the very first step.
+The practical advice: don't hand-roll QoS. ROS 2 ships **presets** — `SensorDataQoS()` (best-effort, shallow queue) for high-rate sensor feeds, `SystemDefaultsQoS()` and reliable defaults for commands and services. Match a subscriber's QoS to the publisher it's reading. When debugging a dead topic, run `ros2 topic info -v` on the topic. It shows the settings of both sides.
 
 ## Why it matters
 

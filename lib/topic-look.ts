@@ -5,6 +5,7 @@ import type { StoryId } from '@/lib/motion-stories'
 import type { SimulatorId } from '@/lib/simulators'
 
 const ICONS: [RegExp, GlyphName][] = [
+  [/carbon-fib/, 'drone'], [/search-and-rescue/, 'people'],
   [/swarm|formation/, 'swarm'], [/space|satellite|canadarm|iss-|isro/, 'satellite'], [/planetary|lander|rover/, 'mars'], [/drone|uav|quadrotor|vtol/, 'drone'], [/quadruped|legged|hexapod/, 'dog'],
   [/biped|humanoid|gait|capture-point|whole-body|exoskeleton|push-recovery|pattern-generator/, 'walker'], [/surg|medical|laparo|capsule|rehab|elder/, 'medical'], [/agri|harvest|weed|spray|farm/, 'leaf'],
   [/clean|vacuum-robot|lawn|window/, 'vacuum'], [/vacuum-gripper|suction|grip|grasp|hand|palletizing|pick-and-place|bin-picking|peg-in/, 'gripper'], [/arm|end-effector|manipul|kinematic|jacobian|denavit|joint|unimate|workspace|tool-center|screw-theory|singularity|parallel-robot/, 'arm'],

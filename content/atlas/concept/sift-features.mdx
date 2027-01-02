@@ -16,12 +16,12 @@ seeAlso:
   - feature-matching
   - epipolar-geometry
   - structure-from-motion
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Scale-invariant feature transform (Wikipedia)'
-    url: 'https://en.wikipedia.org/wiki/Scale-invariant_feature_transform'
-  - title: 'Lowe — Distinctive image features (2004)'
+  - title: 'Lowe: Distinctive image features from scale-invariant keypoints (2004)'
     url: 'https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf'
+  - title: 'OpenCV: official tutorials'
+    url: 'https://docs.opencv.org/4.x/d9/df8/tutorial_root.html'
 laymanExplanation: >-
   SIFT finds distinctive points in an image and describes them so well that they can be recognized even if
   the image is zoomed, rotated, or lit differently. It was a breakthrough that made reliable image
@@ -72,7 +72,7 @@ It became the *benchmark* feature — new methods are still compared against SIF
 ## The trade-offs, and what came after
 
 - **Slow** — computing SIFT is expensive, historically too slow for real-time on limited hardware.
-- **Formerly patented** — which pushed real-time robotics toward free alternatives like [ORB](/atlas/concept/orb-features) (fast, binary, unencumbered). (SIFT's patent has since expired.)
+- **Formerly patented** — which pushed real-time robotics toward free alternatives like [ORB](/atlas/concept/orb-features) (fast, binary, unencumbered). (SIFT's patent ran out in 2020, so it is free to use now.)
 - **Learned features** (SuperPoint, and detectors trained end-to-end) now often surpass SIFT in robustness, especially under extreme viewpoint or lighting change.
 
 So in practice: **SIFT for accuracy** when time allows, **ORB for real-time** robotics, and increasingly **learned features** at the cutting edge.

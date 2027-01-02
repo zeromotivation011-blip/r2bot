@@ -1,14 +1,16 @@
 ---
 title: LIDAR SLAM in Robotics
 summary: >-
-  LIDAR SLAM uses laser-scan data to map an environment and localise a robot.
-  The gold standard for accuracy in warehouse and outdoor AMRs.
+  Lidar SLAM uses laser distance readings to build a map and, at the same
+  time, work out where the robot is on it.
 category: ai-and-perception
 bucket: navigation-localization
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Simultaneous localization and mapping'
+  - title: 'SLAM Toolbox source code'
+    url: 'https://github.com/SteveMacenski/slam_toolbox'
+  - title: 'Wikipedia: Simultaneous localization and mapping'
     url: 'https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping'
 tags:
   - lidar-slam
@@ -48,8 +50,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  LIDAR SLAM uses laser-scan data to map an environment and localise a robot.
-  The gold standard for accuracy in warehouse and outdoor AMRs.
+  Lidar SLAM uses laser distance readings to build a map and, at the same
+  time, work out where the robot is on it.
 slug: lidar-slam
 ---
 
@@ -61,7 +63,7 @@ LIDAR SLAM uses laser range data to simultaneously map an environment and locali
 
 ## How It Works
 
-At each scan, the LIDAR returns thousands of distance measurements. A scan-matching algorithm (ICP or correlative) aligns the new scan with the running map to estimate the robot's pose. Maps are stored as 2D occupancy grids (planar LIDAR) or 3D point clouds / voxel grids (3D LIDAR). Modern systems like Google Cartographer build pose graphs and run loop closure plus bundle adjustment. ROS2 ships LIDAR-SLAM stacks via the SLAM Toolbox and Cartographer packages.
+At each scan, the LIDAR returns thousands of distance measurements. A scan-matching algorithm (ICP or correlative) aligns the new scan with the running map to estimate the robot's pose. Maps are stored as 2D occupancy grids (planar LIDAR) or 3D point clouds / voxel grids (3D LIDAR). Systems like Google Cartographer also notice when the robot is back in a place it has seen before (loop closure), and then correct the whole map. ROS2 ships LIDAR-SLAM stacks via the SLAM Toolbox and Cartographer packages.
 
 ## A real example
 
@@ -69,7 +71,9 @@ Waymo's cars carry lidar and compare what it sees with a detailed map. Indoors, 
 
 ## Why It Matters for Robotics
 
-LIDAR SLAM remains the standard for high-accuracy, all-weather localisation. Roboticists targeting warehouse, AMR, or autonomous-driving roles need to understand it intimately.
+**With lidar SLAM**, a robot can map a building in the dark and then find its way in it. **Without a map**, it can only react to what is in front of it.
+
+It has weak spots. Glass and mirrors confuse the laser. A long corridor looks the same everywhere. Heavy rain, fog and dust get in the way of the beam.
 
 
 ## Quick Quiz

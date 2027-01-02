@@ -17,7 +17,7 @@ seeAlso:
   - microcontroller
   - gps-gnss
   - pcb
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'UART (Wikipedia)'
     url: 'https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter'
@@ -76,7 +76,9 @@ UART's limitation is it's inherently **one-to-one** — connecting many devices 
 
 ## Why it matters
 
-UART is the most basic and universal serial link in electronics — the first tool for connecting two devices and the everyday channel for GPS, debugging, and module communication. Every robotics builder uses it constantly, especially the debug console that makes embedded development possible.
+UART is the most basic and universal serial link in electronics — the first tool for connecting two devices and the everyday channel for GPS, debugging, and module communication. Most robot builders meet it early, usually when they print their first message from a board.
+
+If nothing arrives, check three things. TX must go to RX, and RX to TX. Both sides need the same speed. And the two boards must share a ground wire. Strange symbols on the screen nearly always mean that the speeds are different. Check the voltage too: a 5 V signal can damage a 3.3 V board.
 
 ## Related
 

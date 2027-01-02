@@ -1,15 +1,19 @@
 ---
 title: Weeding Robots
 summary: >-
-  Weeding robots use computer vision to spot weeds and remove them mechanically
-  or with targeted spray. Cuts herbicide use 80-90% in field trials.
+  A weeding robot uses cameras to tell weeds from crops. It then hoes them
+  out, burns them with a laser, or sprays only the weed.
 category: applications
 bucket: agricultural-robotics
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Agricultural robot'
-    url: 'https://en.wikipedia.org/wiki/Agricultural_robot'
+  - title: 'John Deere: See & Spray in 2025'
+    url: 'https://www.deere.com/en/news/all-news/see-spray-technology-across-5-million-acres/'
+  - title: 'NITI Aayog: how Niqo Robotics cuts pesticide use'
+    url: 'https://frontiertech.niti.gov.in/story/see-select-spray-how-niqo-robotics-is-cutting-pesticide-use-with-ai-powered-farming/'
+  - title: 'Soil Practice: laser and robotic weeders in 2026'
+    url: 'https://soilpractice.com/guides/laser-robotic-weeders-2026-who-survived/'
 tags:
   - weeding
   - agriculture
@@ -29,10 +33,8 @@ seeAlso:
   - digital-twin
 youtubeSearchQuery: weeding robot agriculture tutorial
 laymanExplanation: >-
-  A weeding robot autonomously identifies weeds among crops and removes them —
-  either mechanically with hoes/lasers or chemically with micro-targeted
-  herbicide spray. By treating only weeds and not bare soil, it slashes
-  herbicide use by 80-90% while improving yield.
+  Pulling weeds by hand is slow and hard on the back. This robot drives along
+  the rows, looks at every plant, and removes only the weeds.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -46,73 +48,50 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Weeding robots use computer vision to spot weeds and remove them mechanically
-  or with targeted spray. Cuts herbicide use 80-90% in field trials.
+  A weeding robot uses cameras to tell weeds from crops. It then hoes them
+  out, burns them with a laser, or sprays only the weed.
 slug: weeding-robot
 ---
 
-# Weeding Robots
+## What is it?
 
-## What is Weeding Robots?
+Weeds take water, light and food from crops. A farmer can pull them out by hand, which is slow, or spray the whole field, which uses a lot of chemical. A weeding robot offers a third way: find each weed and deal with only that one.
 
-A weeding robot autonomously identifies weeds among crops and removes them — either mechanically with hoes/lasers or chemically with micro-targeted herbicide spray. By treating only weeds and not bare soil, it slashes herbicide use by 80-90% while improving yield.
+## How it works
 
-## How It Works
+1. Cameras look down at the ground while the machine drives.
+2. A trained program marks each plant: crop or weed.
+3. The machine acts within a fraction of a second:
+   - a **small blade** hoes the weed out,
+   - a **laser** burns it,
+   - or a **nozzle** sprays only that spot.
 
-The robot drives between crop rows on a tractor-mounted carriage or its own chassis. Downward-facing cameras feed a CNN that classifies each pixel as crop, weed, or soil. Detected weeds trigger one of three actions: a mechanical hoe arm, a laser pulse (weed-zapping technology by Carbon Robotics), or a single squirt of herbicide from a multi-nozzle spray bar. GPS/RTK and visual odometry keep the robot precisely between rows.
+Satellite positioning keeps the wheels between the rows.
 
-## A real example
+## Real machines
 
-Naïo Technologies in France builds robots that hoe between rows of vegetables. John Deere's See & Spray uses cameras to spray only the weeds, and Carbon Robotics in the USA kills them with lasers instead of chemicals.
+- **John Deere See & Spray** is a large sprayer with cameras. The company says it cut the use of one type of weed killer by nearly 50% on average in 2025.
+- **Carbon Robotics** in the USA burns weeds with lasers, without any chemical.
+- **Naïo** in France builds small electric robots that hoe between rows of vegetables.
+- **Niqo Robotics** in India builds a camera sprayer and reports 50 to 60% less chemical.
 
-## Why It Matters for Robotics
+The savings are the companies' own numbers. They change with the crop and with how many weeds there are: in a field full of weeds, the nozzle is open nearly all the time.
 
-Robotic weeding dramatically improves both economics and sustainability. As global pressure to reduce chemical use grows, this category will only expand.
+## A hard business
 
+Several weeding companies have run out of money. Small Robot Company in Britain closed in 2024. Naïo went through insolvency in 2025 and carries on under new owners. For a farmer this matters: **ask who will repair the machine in five years.**
+
+## With it and without it
+
+**With one**, there is less chemical on the field and less bending for workers. **Without one**, small farms still weed by hand, and large ones spray everything.
+
+The robot can be wrong. If it has never seen a certain weed, or the leaves are covered in mud, it may miss the weed or hit the crop.
 
 ## Quick Quiz
 
 ```quiz
 [
-  {
-    "q": "A typical weeding robot identifies weeds using:",
-    "options": [
-      "Computer vision (CNNs)",
-      "Smell only",
-      "Wi-Fi signal",
-      "Sound"
-    ],
-    "answer": 0,
-    "explain": "Onboard cameras and CNNs classify each image patch as crop, weed, or soil."
-  },
-  {
-    "q": "Weeding robots typically reduce herbicide use by:",
-    "options": [
-      "80-90%",
-      "5%",
-      "0%",
-      "200%"
-    ],
-    "answer": 0,
-    "explain": "Spot spraying only on weeds dramatically reduces total herbicide applied."
-  },
-  {
-    "q": "An Indian agri-weeding-tech company is:",
-    "options": [
-      "Niqo Robotics",
-      "Adobe",
-      "Spotify",
-      "Apple"
-    ],
-    "answer": 0,
-    "explain": "Niqo Robotics (Bengaluru) builds AI spot-sprayer technology for Indian farms."
-  }
+  {"q": "How does a weeding robot find weeds?", "options": ["With cameras and a trained program", "By smell", "By sound", "By phone"], "answer": 0, "explain": "The program has learned from many pictures which plants are crops and which are weeds."},
+  {"q": "When does a camera sprayer save the least?", "options": ["When there are few weeds", "When the field is full of weeds", "On Sundays", "When the tractor is new"], "answer": 1, "explain": "If weeds are everywhere, the nozzles are open almost all the time."}
 ]
 ```
-
-## Further Reading
-
-- [Agri Robot India](/atlas/concept/agri-robot-india)
-- [Agricultural Robot](/atlas/concept/agricultural-robot)
-- [Precision Agriculture](/atlas/concept/precision-agriculture)
-- [Computer Vision](/atlas/concept/computer-vision)

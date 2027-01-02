@@ -17,12 +17,12 @@ seeAlso:
   - tactile-sensor
   - reinforcement-learning
   - nonprehensile-manipulation
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'In-hand manipulation (research)'
-    url: 'https://en.wikipedia.org/wiki/Robotic_grasping'
-  - title: 'OpenAI — Solving Rubik''s Cube with a robot hand'
-    url: 'https://openai.com/research/solving-rubiks-cube'
+  - title: 'OpenAI: Solving Rubik''s Cube with a robot hand (2019)'
+    url: 'https://arxiv.org/abs/1910.07113'
+  - title: 'Bohg et al.: Data-driven grasp synthesis, a survey'
+    url: 'https://arxiv.org/abs/1309.2660'
 laymanExplanation: >-
   In-hand manipulation is a robot adjusting an object within its own hand — rotating it, shifting its
   grip — without setting it down. Like flipping a pen in your fingers to write, it's fine, tricky
@@ -63,7 +63,7 @@ Each keeps the object secure through the transition, which is the hard part: rel
 
 ## Why it's difficult
 
-It combines everything hard about manipulation at once: **shifting contacts**, **high-dimensional finger control**, **friction and slip** that are tough to model, and a strong need for **touch**. A tiny misjudgment and the object falls. This is exactly the kind of problem where [tactile sensing](/atlas/concept/tactile-sensor) and [reinforcement learning](/atlas/concept/reinforcement-learning) shine — OpenAI's hand famously reoriented and even solved a Rubik's cube through learned in-hand manipulation, a landmark result.
+It combines everything hard about manipulation at once: **shifting contacts**, **high-dimensional finger control**, **friction and slip** that are tough to model, and a strong need for **touch**. A tiny misjudgment and the object falls. This is exactly the kind of problem where [tactile sensing](/atlas/concept/tactile-sensor) and [reinforcement learning](/atlas/concept/reinforcement-learning) shine — In 2019 OpenAI showed one robot hand turning the faces of a Rubik's cube without putting it down. It learned the movements in simulation; a normal computer program worked out which turns to make. It often dropped the cube when the puzzle was very mixed up.
 
 ## Where it matters
 

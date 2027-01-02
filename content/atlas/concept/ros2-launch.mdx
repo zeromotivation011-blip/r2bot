@@ -1,12 +1,12 @@
 ---
 title: ROS2 Launch
 summary: >-
-  ROS2 launch files start, configure, and monitor multiple nodes from a single
-  command. The backbone of every real ROS2 deployment.
+  A ROS 2 launch file starts all the programs of a robot with one command,
+  each with the right settings.
 category: control
 bucket: programming-software
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
   - title: 'ROS 2 documentation: Launch'
     url: 'https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Launch-Main.html'
@@ -30,8 +30,7 @@ seeAlso:
   - colcon
 youtubeSearchQuery: ROS2 launch file tutorial
 laymanExplanation: >-
-  A ROS2 launch file describes which nodes to start, with which parameters, in
-  which order, and what to do when they exit. Real robots run dozens of nodes —
+  A ROS2 launch file describes which nodes to start, with which parameters, and what to do when one of them stops. Real robots run dozens of nodes —
   drivers, planners, controllers, recorders — and launch files orchestrate them
   with one command.
 realRobotsThatUseThis: []
@@ -47,8 +46,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  ROS2 launch files start, configure, and monitor multiple nodes from a single
-  command. The backbone of every real ROS2 deployment.
+  A ROS 2 launch file starts all the programs of a robot with one command,
+  each with the right settings.
 slug: ros2-launch
 ---
 
@@ -56,11 +55,11 @@ slug: ros2-launch
 
 ## What is ROS2 Launch?
 
-A ROS2 launch file describes which nodes to start, with which parameters, in which order, and what to do when they exit. Real robots run dozens of nodes — drivers, planners, controllers, recorders — and launch files orchestrate them with one command.
+A ROS2 launch file describes which nodes to start, with which parameters, and what to do when one of them stops. Real robots run dozens of nodes — drivers, planners, controllers, recorders — and launch files orchestrate them with one command.
 
 ## How It Works
 
-Launch files are written in Python (ROS2 supports XML and YAML too). You compose a `LaunchDescription` containing `Node()` actions, `IncludeLaunchDescription()` (to compose other launch files), `ExecuteProcess()` (to run shell commands), and event handlers (`OnProcessExit`, `OnShutdown`). The `ros2 launch` command runs the file, expands all variables, starts every action in the requested order, and tracks lifecycles. Arguments allow the same launch file to be reused across robots and environments.
+Launch files are written in Python (ROS2 supports XML and YAML too). You compose a `LaunchDescription` containing `Node()` actions, `IncludeLaunchDescription()` (to compose other launch files), `ExecuteProcess()` (to run shell commands), and event handlers (`OnProcessExit`, `OnShutdown`). The `ros2 launch` command runs the file, expands all variables, starts the actions and watches the programs while they run. Arguments allow the same launch file to be reused across robots and environments.
 
 ## A real example
 
@@ -68,7 +67,9 @@ Nav2 has a launch file that starts the map server, the planner, the controller a
 
 ## Why It Matters for Robotics
 
-If ROS2 nodes are the bricks of a robot, launch files are the blueprints that turn the bricks into a house.
+**With a launch file**, anyone in the team can start the whole robot with one command, always with the same settings. **Without one**, you open ten terminals and forget one of them.
+
+One thing to know: nodes do not wait for each other just because they stand in order in the file. If one needs another to be ready, say so with an event handler.
 
 
 ## Quick Quiz

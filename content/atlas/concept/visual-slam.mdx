@@ -1,14 +1,16 @@
 ---
 title: Visual SLAM in Robotics
 summary: >-
-  Visual SLAM uses only camera input to simultaneously map an environment and
-  localise the robot. Powers AR, drones, and budget AMRs.
+  Visual SLAM lets a robot build a map and find its place on it using cameras.
+  Headsets, drones and some home robots use it.
 category: ai-and-perception
 bucket: navigation-localization
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Simultaneous localization and mapping'
+  - title: 'Campos and others: ORB-SLAM3 (2020)'
+    url: 'https://arxiv.org/abs/2007.11898'
+  - title: 'Wikipedia: Simultaneous localization and mapping'
     url: 'https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping'
 tags:
   - visual-slam
@@ -48,8 +50,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Visual SLAM uses only camera input to simultaneously map an environment and
-  localise the robot. Powers AR, drones, and budget AMRs.
+  Visual SLAM lets a robot build a map and find its place on it using cameras.
+  Headsets, drones and some home robots use it.
 slug: visual-slam
 ---
 
@@ -69,7 +71,9 @@ Augmented-reality apps and some home robots use a camera to map a room and find 
 
 ## Why It Matters for Robotics
 
-vSLAM is the cheapest path to autonomous indoor navigation. Combined with the ubiquity of cameras and the rise of foundation models for vision, vSLAM is at the heart of the next decade of consumer and industrial mobile robots.
+**With visual SLAM**, a light drone or a headset can know where it is, using only small cameras. **With lidar instead**, it would be heavier and cost more, but it would also work in the dark.
+
+A single camera has one special problem: it cannot tell a small room from a big one. It needs a second camera or a motion sensor to get the real size.
 
 
 ## Quick Quiz

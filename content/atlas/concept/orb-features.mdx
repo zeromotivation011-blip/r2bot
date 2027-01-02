@@ -16,12 +16,12 @@ seeAlso:
   - sift-features
   - slam
   - visual-odometry
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ORB (Rublee et al., 2011)'
-    url: 'https://en.wikipedia.org/wiki/Oriented_FAST_and_rotated_BRIEF'
-  - title: 'OpenCV — ORB'
-    url: 'https://docs.opencv.org/'
+  - title: 'OpenCV: official tutorials'
+    url: 'https://docs.opencv.org/4.x/d9/df8/tutorial_root.html'
+  - title: 'Campos and others: ORB-SLAM3 (2020)'
+    url: 'https://arxiv.org/abs/2007.11898'
 laymanExplanation: >-
   ORB finds distinctive little spots in an image — corners and textured points — and gives each a compact
   fingerprint, very fast. Robots use it to recognize the same points across frames for tracking and
@@ -33,7 +33,7 @@ quizQuestion:
   q: ORB is favored for real-time robotics mainly because it is…
   options:
     - The most accurate feature ever
-    - Fast, efficient, and free of patents
+    - Fast and light enough for small computers
     - Only for color images
     - Unable to match points
   answer: 1
@@ -60,7 +60,7 @@ Because the descriptors are **binary**, comparing two of them is a lightning-fas
 ## Why robots love it
 
 - **Speed.** Fast enough for real-time [SLAM](/atlas/concept/slam) and tracking on limited onboard computers — a decisive advantage.
-- **Free.** Unlike the patented [SIFT](/atlas/concept/sift-features)/SURF, ORB is unencumbered, so it's used everywhere without licensing worries.
+- **Free.** It was made as a free choice at a time when [SIFT](/atlas/concept/sift-features) and SURF were patented. SIFT's patent ran out in 2020, so today speed is the main reason to pick ORB.
 - **Robust enough.** Handles rotation and scale reasonably well — good enough for many robotics tasks even if not as invariant as SIFT.
 
 This combination made ORB the feature behind **ORB-SLAM**, one of the most influential visual SLAM systems.

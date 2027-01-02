@@ -1,13 +1,15 @@
 ---
 title: Holonomic Drive in Robotics
 summary: >-
-  Holonomic drives allow a robot to translate in any direction without first
-  rotating. Used in omniwheel robots, mecanum platforms, and warehouse AMRs.
+  A holonomic drive lets a robot move in any direction, even sideways, without
+  turning first. It uses special wheels with small rollers on them.
 category: fundamentals
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Nonholonomic system'
-    url: 'https://en.wikipedia.org/wiki/Nonholonomic_system'
+  - title: 'Wikipedia: Mecanum wheel'
+    url: 'https://en.wikipedia.org/wiki/Mecanum_wheel'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 tags:
   - locomotion
   - omniwheel
@@ -35,8 +37,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Holonomic drives allow a robot to translate in any direction without first
-  rotating. Used in omniwheel robots, mecanum platforms, and warehouse AMRs.
+  A holonomic drive lets a robot move in any direction, even sideways, without
+  turning first. It uses special wheels with small rollers on them.
 slug: holonomic-drive
 bucket: concept
 ---
@@ -57,7 +59,9 @@ Robots in the RoboCup Small Size League usually have omnidirectional wheels, so 
 
 ## Why it matters for robotics
 
-Holonomic drives are more complex and expensive than differential drives but offer maneuverability that's impossible otherwise. Whenever a robot needs to manoeuvre in confined spaces, holonomic is the answer.
+**With one**, a robot can slide sideways up to a shelf without turning. **Without one**, it has to drive back and forth, like parking a car.
+
+It costs something. The wheels are dearer, they slip more, so the robot is less sure how far it has gone, and the small rollers do badly on carpet, gaps and dirt. If the robot has room to turn, two driven wheels are simpler.
 
 ## See also
 

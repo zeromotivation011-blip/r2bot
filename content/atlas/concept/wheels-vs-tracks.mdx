@@ -4,10 +4,12 @@ summary: >-
   When to use wheels, tracks, or legs on a mobile robot. Trade-offs in speed,
   terrain handling, energy efficiency, and cost.
 category: fundamentals
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Continuous track'
+  - title: 'Wikipedia: Continuous track'
     url: 'https://en.wikipedia.org/wiki/Continuous_track'
+  - title: 'Wikipedia: Curiosity (rover)'
+    url: 'https://en.wikipedia.org/wiki/Curiosity_(rover)'
 tags:
   - locomotion
   - mobile-robot
@@ -49,7 +51,7 @@ Wheels and tracks are the two most common locomotion methods for mobile robots. 
 
 ## How it works
 
-Wheels rely on point contact with the ground, which works perfectly on flat surfaces but struggles in sand, mud, or steps. Tracks have many small contact patches that distribute load over a larger area, allowing the robot to cross loose surfaces and small obstacles. Tracks have higher friction (good for grip, bad for energy).
+A wheel touches the ground in a small patch. That works very well on flat ground, but it sinks in sand and mud and has trouble with steps. Tracks have many small contact patches that distribute load over a larger area, allowing the robot to cross loose surfaces and small obstacles. Tracks have higher friction (good for grip, bad for energy).
 
 ## A real example
 
@@ -57,7 +59,9 @@ A robot vacuum has two driven wheels, which is enough for a flat floor. NASA's M
 
 ## Why it matters for robotics
 
-Choosing the right locomotion is one of the first design decisions every robotics team makes. Wrong choice and the robot can't move; right choice and the rest of the design becomes simpler.
+**Start with wheels.** They are cheap, quiet and easy to repair, and they are enough for floors, roads and short grass. **Choose tracks** when the ground is soft, broken or has stairs. You pay with more weight, more wear and a shorter battery life. Tracks also scrape the floor when they turn.
+
+A third choice is legs. They step over things, but they cost far more and are harder to control. See [quadruped robot](/atlas/concept/quadruped-robot).
 
 ## See also
 

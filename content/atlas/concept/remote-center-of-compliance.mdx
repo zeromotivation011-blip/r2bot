@@ -18,12 +18,12 @@ seeAlso:
   - series-elastic-actuator
   - end-effector
   - force-control
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Remote center compliance (Wikipedia)'
+  - title: 'Wikipedia: Remote center compliance'
     url: 'https://en.wikipedia.org/wiki/Remote_center_compliance'
-  - title: 'Whitney & Nevins — RCC device'
-    url: 'https://en.wikipedia.org/wiki/Remote_center_compliance'
+  - title: 'Lynch and Park: Modern Robotics (free textbook)'
+    url: 'https://modernrobotics.northwestern.edu/'
 laymanExplanation: >-
   A remote center of compliance is a springy wrist device that lets the part a robot is holding tilt
   and slide right at its tip. When a peg touches the edge of a hole, it automatically pivots into
@@ -66,7 +66,7 @@ So the contact forces of insertion automatically guide the peg straight in.
 ## Why it's remarkable
 
 - **No sensors, no computer.** It's purely mechanical, so it works instantly and cheaply — a favorite in high-speed assembly automation.
-- **Fast.** Passive give reacts at the speed of physics, faster than any control loop.
+- **Fast.** Springs give way at once. There is no computer that has to react first.
 - **Robust.** Tolerates the small misalignments that otherwise jam insertion.
 
 The trade-off: it's **fixed and task-specific** — designed for a particular part and clearance, not adjustable like active [compliant assembly](/atlas/concept/compliant-assembly) via force control. Modern robots often use active compliance for flexibility, but the RCC remains ideal for dedicated, high-volume insertion.

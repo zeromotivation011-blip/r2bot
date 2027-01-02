@@ -1,15 +1,19 @@
 ---
 title: Cleaning Robots
 summary: >-
-  Cleaning robots autonomously sweep, mop, scrub, or vacuum floors at home and
-  in commercial spaces. The largest category of consumer robotics by units sold.
+  Cleaning robots vacuum, mop or scrub floors by themselves. They are the most
+  common robots in people's homes.
 category: applications
 bucket: robot-types
 difficulty: beginner
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Robot'
-    url: 'https://en.wikipedia.org/wiki/Robot'
+  - title: 'BigGo Finance, with IDC figures: robot vacuums sold in 2026'
+    url: 'https://finance.biggo.com/news/004d477b-83b6-4fc1-b699-50707049ee23'
+  - title: 'Wikipedia: iRobot'
+    url: 'https://en.wikipedia.org/wiki/IRobot'
+  - title: 'Wikipedia: Robotic vacuum cleaner'
+    url: 'https://en.wikipedia.org/wiki/Robotic_vacuum_cleaner'
 tags:
   - cleaning
   - consumer
@@ -29,10 +33,8 @@ seeAlso:
   - window-cleaning-robot
 youtubeSearchQuery: cleaning robot how it works
 laymanExplanation: >-
-  Cleaning robots autonomously sweep, mop, scrub, or vacuum surfaces without a
-  human operator. The category ranges from $200 home robot vacuums (Roomba,
-  Roborock) to $40,000 industrial floor scrubbers (Avidbots Neo, Brain Corp
-  BrainOS platforms).
+  A robot vacuum is a small round robot that cleans the floor while you do
+  something else. Bigger ones scrub the floors of airports and shops.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -46,73 +48,49 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Cleaning robots autonomously sweep, mop, scrub, or vacuum floors at home and
-  in commercial spaces. The largest category of consumer robotics by units sold.
+  Cleaning robots vacuum, mop or scrub floors by themselves. They are the most
+  common robots in people's homes.
 slug: cleaning-robot
 ---
 
-# Cleaning Robots
+## What is it?
 
-## What is Cleaning Robots?
+A cleaning robot does one dull job again and again: the floor. There are two big groups.
 
-Cleaning robots autonomously sweep, mop, scrub, or vacuum surfaces without a human operator. The category ranges from $200 home robot vacuums (Roomba, Roborock) to $40,000 industrial floor scrubbers (Avidbots Neo, Brain Corp BrainOS platforms).
+- **At home:** small, round robots that vacuum and mop.
+- **In shops, airports and hospitals:** machines the size of a shopping trolley that scrub wide floors, often at night.
 
-## How It Works
+More than 21 million robot vacuums were shipped in the first nine months of 2026 alone.
 
-Modern cleaning robots use LIDAR or vSLAM to map their environment, dock-detection for self-charging, and a wet/dry cleaning module sized for the floor type. Commercial scrubbers detect spills, avoid customers in malls, and automatically refill water and empty waste. Software platforms like BrainOS run on hundreds of different cleaning robot OEMs as a shared brain.
+## How it works
 
-## A real example
+1. **Find the way.** Simple ones turn when they bump into something. Better ones build a map with a small spinning laser or a camera. See [lidar SLAM](/atlas/concept/lidar-slam).
+2. **Do not fall.** Sensors under the edge look down. If the floor disappears, it stops. That is why it does not fall down the stairs.
+3. **Clean in rows,** so that no spot is missed.
+4. **Go home.** When the battery is low, it drives back to its base. Some bases also empty the dust and wash the mop.
 
-Home robot vacuums are the best-known cleaning robots. Airports, malls and hospitals use larger machines that scrub wide floors, often at night when there are fewer people to avoid.
+## A short story about Roomba
 
-## Why It Matters for Robotics
+The American company iRobot started selling Roomba in 2002 and made robot vacuums famous. Later, companies from China such as Roborock and Ecovacs offered more for less money. iRobot went bankrupt in December 2025 and now belongs to Picea, the Chinese company that built its robots. Roomba still exists.
 
-Cleaning is the single largest commercial robotics category by units deployed.
+**The lesson:** being first is not enough.
 
+## With it and without it
+
+**With one**, the floor gets a light clean every day. **Without one**, you do it less often but more thoroughly: in corners, on stairs and under low furniture a person is still better.
+
+## Before you buy one
+
+- **Cables, socks and pet mess** are its enemies. Tidy the floor first.
+- **Does it work without internet?** If the company's computers are down, some robots lose their app, or more.
+- **It may have a camera in your home.** Look at what it stores and where.
 
 ## Quick Quiz
 
 ```quiz
 [
-  {
-    "q": "A modern home robot vacuum typically uses which mapping tech?",
-    "options": [
-      "GPS",
-      "LIDAR or visual SLAM",
-      "Radio direction finding",
-      "A compass only"
-    ],
-    "answer": 1,
-    "explain": "High-end home vacuums use LIDAR; cheaper ones use vSLAM via top-mounted cameras."
-  },
-  {
-    "q": "Avidbots Neo is a:",
-    "options": [
-      "Phone",
-      "Commercial floor-scrubbing robot used in Indian airports",
-      "Smart watch",
-      "TV brand"
-    ],
-    "answer": 1,
-    "explain": "Avidbots Neo is widely deployed in Indian airport terminals for floor cleaning."
-  },
-  {
-    "q": "Roomba's key innovation when launched in 2002 was:",
-    "options": [
-      "Being the most expensive robot",
-      "First mass-market autonomous home cleaning robot",
-      "Doing taxes",
-      "Cooking food"
-    ],
-    "answer": 1,
-    "explain": "Roomba defined the home-robot vacuum category — selling 40M+ units since."
-  }
+  {"q": "How does a robot vacuum know that there are stairs?", "options": ["It asks you", "Sensors underneath look down and see that the floor is gone", "It reads a sign", "It remembers last year"], "answer": 1, "explain": "They are called cliff sensors."},
+  {"q": "What does the spinning laser on top do?", "options": ["Kills germs", "Measures distances to build a map", "Lights the room", "Scares pets"], "answer": 1, "explain": "With a map the robot can clean in rows and find its way home."},
+  {"q": "What happened to iRobot, the maker of Roomba?", "options": ["It went to the Moon", "It went bankrupt in December 2025 and was taken over by its supplier", "It never existed", "It stopped making robots in 2002"], "answer": 1, "explain": "Roomba still exists, now under Chinese owners."}
 ]
 ```
-
-## Further Reading
-
-- [Autonomous Mobile Robot](/atlas/concept/autonomous-mobile-robot)
-- [Service Robot](/atlas/concept/service-robot)
-- [Slam](/atlas/concept/slam)
-- [Differential Drive](/atlas/concept/differential-drive)

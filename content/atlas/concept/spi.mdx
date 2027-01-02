@@ -17,12 +17,12 @@ seeAlso:
   - microcontroller
   - rotary-encoder
   - pcb
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Serial Peripheral Interface (Wikipedia)'
+  - title: 'Wikipedia: Serial Peripheral Interface'
     url: 'https://en.wikipedia.org/wiki/Serial_Peripheral_Interface'
-  - title: 'SPI bus basics'
-    url: 'https://www.analog.com/'
+  - title: 'Arduino: SPI library'
+    url: 'https://docs.arduino.cc/language-reference/en/functions/communication/SPI/'
 laymanExplanation: >-
   SPI is a fast way for a robot's main chip to talk to another chip — like a high-rate sensor, a screen,
   or an SD card. It uses more wires than I2C but moves data much quicker.
@@ -48,7 +48,7 @@ When a robot needs to move data *fast* between chips — refreshing a display, r
 
 SPI (**Serial Peripheral Interface**) is a **four-wire synchronous** bus:
 
-- **SCLK** — clock (from the controller).
+- **SCLK** — clock (from the controller). 
 - **MOSI** — Controller Out, Peripheral In (data to the device).
 - **MISO** — Controller In, Peripheral Out (data back).
 - **CS / SS** — chip-select, one per device, to pick which peripheral is active.
@@ -74,7 +74,9 @@ High-rate [IMUs](/atlas/concept/imu) and ADCs, displays (TFT/OLED), SD cards for
 
 ## Why it matters
 
-SPI is one of the three essential serial buses ([I2C](/atlas/concept/i2c), SPI, [UART](/atlas/concept/uart)) that connect a robot's electronics. Knowing when to reach for SPI's speed versus I2C's simplicity is a basic, everyday design decision in building robot hardware.
+SPI is one of the three essential serial buses ([I2C](/atlas/concept/i2c), SPI, [UART](/atlas/concept/uart)) that connect a robot's electronics. Knowing when to reach for SPI's speed versus I2C's simplicity is an everyday decision when you build robot electronics.
+
+If an SPI device does not answer, check three things: is its chip-select line pulled low, is the clock speed not too high for long wires, and is the **mode** right? There are four modes, and the device's datasheet says which one it needs.
 
 ## Related
 

@@ -17,12 +17,12 @@ seeAlso:
   - nonholonomic-constraint
   - ackermann-steering
   - state-lattice-planner
-lastReviewed: 2026-07-10T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Dolgov et al. — Practical Search Techniques (Hybrid A*)'
+  - title: 'Dolgov, Thrun and others: path planning for self-driving cars (2008)'
     url: 'https://ai.stanford.edu/~ddolgov/papers/dolgov_gpp_stair08.pdf'
-  - title: 'Hybrid A* (Nav2 Smac)'
-    url: 'https://docs.nav2.org/'
+  - title: 'Nav2 source code: the Smac planner'
+    url: 'https://github.com/ros-navigation/navigation2/tree/main/nav2_smac_planner'
 laymanExplanation: >-
   Hybrid A* plans routes for cars that can't turn on the spot. Instead of hopping between grid squares, it
   searches using realistic little driving moves, so the path it finds is one the car can actually steer —
@@ -47,7 +47,7 @@ Plain [A*](/atlas/concept/a-star-algorithm) plans on a grid, hopping cell to cel
 
 ## The problem with grid A* for cars
 
-A car is [nonholonomic](/atlas/concept/nonholonomic-constraint) ([Ackermann steering](/atlas/concept/ackermann-steering)): it has a minimum turning radius and can't move laterally. A grid-A* path is a chain of cell-to-cell steps that ignores this — it might command a sharp turn or a sideways jump no car could follow. You'd get an "optimal" path that's physically undrivable.
+A car is [nonholonomic](/atlas/concept/nonholonomic-constraint) ([Ackermann steering](/atlas/concept/ackermann-steering)): it has a minimum turning radius and can't move laterally. A grid-A* path is a chain of cell-to-cell steps that ignores this — it might command a sharp turn or a sideways jump no car could follow. You would get a short path that the car cannot drive.
 
 ## The hybrid trick
 
@@ -77,7 +77,7 @@ A related approach, the **[state lattice planner](/atlas/concept/state-lattice-p
 
 ## Why it matters
 
-Hybrid A* solved a core practical problem: planning **optimal-ish paths that a real vehicle can actually drive**. It bridges A*'s efficient search with the kinematic reality of cars, making it foundational to self-driving navigation and parking.
+Hybrid A* solved a core practical problem: planning **optimal-ish paths that a real vehicle can actually drive**. It bridges A*'s efficient search with the kinematic reality of cars, which is why it is so often used for parking.
 
 ## Related
 

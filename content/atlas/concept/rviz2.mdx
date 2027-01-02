@@ -1,15 +1,17 @@
 ---
 title: RViz2
 summary: >-
-  RViz2 is the ROS2 3D visualisation tool. It shows your robot, sensor data,
-  planned paths, and tf frames in real time — the daily window into your robot.
+  RViz2 is a window into a ROS 2 robot. It draws the robot, what its sensors
+  see, its map and its planned path, live and in 3D.
 category: control
 bucket: ros2-ecosystem
 difficulty: beginner
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'ROS 2 documentation: RViz'
-    url: 'https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/RViz-Main.html'
+  - title: 'ROS 2: RViz user guide'
+    url: 'https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/RViz-User-Guide/RViz-User-Guide.html'
+  - title: 'RViz source code'
+    url: 'https://github.com/ros2/rviz'
 tags:
   - rviz2
   - visualisation
@@ -32,8 +34,7 @@ youtubeSearchQuery: ROS2 RViz2 tutorial
 laymanExplanation: >-
   RViz2 is the official 3D visualisation tool for ROS2. It subscribes to ROS2
   topics and renders the robot model, sensor readings, planned paths, tf
-  transforms, costmaps, and any other custom display in real time. It is the
-  daily debug window for every ROS2 engineer.
+  transforms, costmaps, and any other custom display in real time. It is the first place to look when a robot does something odd.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -47,8 +48,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  RViz2 is the ROS2 3D visualisation tool. It shows your robot, sensor data,
-  planned paths, and tf frames in real time — the daily window into your robot.
+  RViz2 is a window into a ROS 2 robot. It draws the robot, what its sensors
+  see, its map and its planned path, live and in 3D.
 slug: rviz2
 ---
 
@@ -56,7 +57,7 @@ slug: rviz2
 
 ## What is RViz2?
 
-RViz2 is the official 3D visualisation tool for ROS2. It subscribes to ROS2 topics and renders the robot model, sensor readings, planned paths, tf transforms, costmaps, and any other custom display in real time. It is the daily debug window for every ROS2 engineer.
+RViz2 is the official 3D visualisation tool for ROS2. It subscribes to ROS2 topics and renders the robot model, sensor readings, planned paths, tf transforms, costmaps, and any other custom display in real time. It is the first place to look when a robot does something odd.
 
 ## How It Works
 
@@ -68,7 +69,9 @@ When a robot stops for no clear reason, RViz often shows why. You might see a gh
 
 ## Why It Matters for Robotics
 
-Debugging a robot without RViz2 is like flying blind. Mastering RViz2 — adding displays, tuning, building custom plugins — is a daily ROS2 skill. Many production deployments add custom RViz2 panels for operators.
+**With RViz**, you see what the robot believes: where it thinks it is, and what it thinks is in the way. **Without it**, you have to guess from rows of numbers.
+
+RViz is not a simulator. It only draws the data it receives. To test a robot that does not exist yet, use a simulator such as [Gazebo](/atlas/concept/gazebo-simulator), and watch it in RViz.
 
 
 ## Quick Quiz

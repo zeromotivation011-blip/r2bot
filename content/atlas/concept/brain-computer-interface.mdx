@@ -1,15 +1,20 @@
 ---
 title: Brain-Computer Interface (BCI) in Robotics
 summary: >-
-  Brain-Computer Interfaces let people control robots and prosthetics with
-  thoughts. Pioneered by Neuralink, BrainGate, and Indian university labs.
+  A brain-computer interface reads signals from the brain and turns them into
+  commands, for example to move a cursor or a robot arm. It is still being
+  tested.
 category: ai-and-perception
 bucket: human-robot-interaction
 difficulty: advanced
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Brain–computer interface'
-    url: 'https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface'
+  - title: 'Hochberg and others: reach and grasp by people with tetraplegia (Nature, 2012)'
+    url: 'https://www.nature.com/articles/nature11076'
+  - title: 'Wikipedia: Neuralink'
+    url: 'https://en.wikipedia.org/wiki/Neuralink'
+  - title: 'RoboFutur: Neuralink''s robot arm trial (2026)'
+    url: 'https://robofutur.com/en/articles/neuralink-robot-arm-convoy-2026/'
 tags:
   - bci
   - neural
@@ -26,10 +31,9 @@ seeAlso:
   - rehabilitation-robot
 youtubeSearchQuery: brain computer interface BCI robotics
 laymanExplanation: >-
-  A Brain-Computer Interface (BCI) reads neural signals from a person's brain
-  and translates them into commands for an external device — like a prosthetic
-  arm or a robotic cursor. Invasive BCIs use implanted electrode arrays;
-  non-invasive BCIs use EEG caps.
+  Some people cannot move their hands at all. This technology listens to the
+  brain directly, so that thinking about a movement can move a cursor or a
+  robot arm.
 realRobotsThatUseThis: []
 indianExample: ''
 prerequisiteTerms: []
@@ -43,72 +47,53 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  Brain-Computer Interfaces let people control robots and prosthetics with
-  thoughts. Pioneered by Neuralink, BrainGate, and Indian university labs.
+  A brain-computer interface reads signals from the brain and turns them into
+  commands, for example to move a cursor or a robot arm. It is still being
+  tested.
 slug: brain-computer-interface
 ---
 
-# Brain-Computer Interface (BCI) in Robotics
+## What is it?
 
-## What is Brain-Computer Interface (BCI) in Robotics?
+When you want to move your hand, cells in your brain send small electric signals. After some injuries the signals are still there, but they no longer reach the hand.
 
-A Brain-Computer Interface (BCI) reads neural signals from a person's brain and translates them into commands for an external device — like a prosthetic arm or a robotic cursor. Invasive BCIs use implanted electrode arrays; non-invasive BCIs use EEG caps.
+A brain-computer interface, or BCI, picks up these signals and sends them to a machine.
 
-## How It Works
+## How it works
 
-Invasive BCIs (Neuralink, BrainGate, Synchron) place electrode arrays on or in the motor cortex. The electrodes record action potentials from individual neurons; ML decoders convert the firing patterns into intended movements. Non-invasive BCIs (Emotiv, OpenBCI) read scalp EEG — much lower signal quality but no surgery needed. Either way, decoders translate neural signals into discrete classes or continuous control signals.
+There are two main ways to listen:
 
-## A real example
+- **From outside.** A cap with sensors sits on the head. No operation is needed, but the skull blurs the signal. It is like listening to a football match from the car park.
+- **From inside.** A surgeon puts tiny electrodes in or on the brain. The signal is much clearer, but it is an operation, with real risks.
 
-In BrainGate research, people who could not move their arms controlled a robot arm with signals from a small implant; in a study published in 2012, one participant used it to drink coffee from a bottle. In 2024 Neuralink showed its first patient moving a cursor to play chess on a computer.
+Then a computer learns the person's signals. They are asked to imagine a movement many times, until the program can tell "left" from "right" and "close the hand".
 
-## Why It Matters for Robotics
+It does not read thoughts. It recognises a few trained patterns, mostly about movement.
 
-BCI is one of the most ambitious frontiers in robotics — restoring autonomy to paralysed patients and creating new human-machine bandwidth.
+## Real examples
 
+- **BrainGate, USA.** In a study published in 2012, a woman who had not been able to use her arms for years guided a robot arm to a bottle and drank her coffee.
+- **Neuralink, USA.** Its first patient received an implant in January 2024 and used it to move a cursor and play chess. In November 2026 the company said that more than 30 people had one. A small trial with a robot arm is running.
+- **Synchron, USA,** puts its device in through a blood vessel, so the skull does not have to be opened.
+
+## With it and without it
+
+**With it**, a person who cannot move may write a message or pick up a cup without help. **Without it**, they can still use eye tracking or a mouth stick, which are cheaper and need no operation.
+
+## What is still hard
+
+- Implants can lose signal over the years.
+- The person often has to train the program again.
+- Who owns the brain data, and who repairs the implant if the company closes?
+
+These devices are used in trials, for people with serious paralysis. They are not something a healthy person can or should buy.
 
 ## Quick Quiz
 
 ```quiz
 [
-  {
-    "q": "An invasive BCI typically places electrodes:",
-    "options": [
-      "On your laptop",
-      "On or in the brain",
-      "In your shoe",
-      "In a battery"
-    ],
-    "answer": 1,
-    "explain": "Invasive BCIs implant electrodes; non-invasive uses surface EEG only."
-  },
-  {
-    "q": "Neuralink, BrainGate, Synchron are:",
-    "options": [
-      "BCI companies",
-      "Coffee brands",
-      "Cars",
-      "Shipping firms"
-    ],
-    "answer": 0,
-    "explain": "All three are major BCI players with active human trials."
-  },
-  {
-    "q": "A non-invasive BCI typically uses:",
-    "options": [
-      "Electrode arrays in the cortex",
-      "Scalp EEG",
-      "Sound waves",
-      "GPS"
-    ],
-    "answer": 1,
-    "explain": "Non-invasive BCIs read scalp EEG with surface electrodes — no surgery."
-  }
+  {"q": "Why does an implant give a clearer signal than a cap?", "options": ["It is more expensive", "The skull blurs the signal on the way out", "It uses more light", "It is heavier"], "answer": 1, "explain": "Electrodes inside are close to the cells. A cap listens through bone and skin."},
+  {"q": "Can a BCI read any thought?", "options": ["Yes, all of them", "No, it recognises a few trained patterns, mostly about movement", "Only at night", "Only dreams"], "answer": 1, "explain": "The program learns from one person's practice signals."},
+  {"q": "What did a BrainGate volunteer do in the 2012 study?", "options": ["Flew a plane", "Drank coffee with the help of a robot arm", "Wrote a book", "Ran a race"], "answer": 1, "explain": "She guided the arm to the bottle with signals from an implant."}
 ]
 ```
-
-## Further Reading
-
-- [Prosthetic Limb](/atlas/concept/prosthetic-limb)
-- [Human Robot Interaction](/atlas/concept/human-robot-interaction)
-- [Rehabilitation Robot](/atlas/concept/rehabilitation-robot)

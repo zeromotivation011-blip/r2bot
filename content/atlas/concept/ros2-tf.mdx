@@ -1,15 +1,17 @@
 ---
 title: ROS2 TF (tf2)
 summary: >-
-  tf2 in ROS2 tracks every coordinate frame on a robot and lets nodes transform
-  points and poses between them. The geometry backbone of robotics.
+  tf2 is the part of ROS 2 that remembers where every part of a robot is, and
+  can turn "one metre in front of the camera" into "here, from the arm".
 category: control
 bucket: programming-software
 difficulty: intermediate
-lastReviewed: 2026-05-21T00:00:00.000Z
+lastReviewed: 2027-01-02T00:00:00.000Z
 sources:
-  - title: 'Robot Operating System'
-    url: 'https://en.wikipedia.org/wiki/Robot_Operating_System'
+  - title: 'ROS 2: introducing tf2'
+    url: 'https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html'
+  - title: 'tf2 source code'
+    url: 'https://github.com/ros2/geometry2'
 tags:
   - ros2
   - tf2
@@ -49,8 +51,8 @@ mindBlowingFact: ''
 industryApplications: []
 difficultyLabel: Classroom
 technicalDefinition: >-
-  tf2 in ROS2 tracks every coordinate frame on a robot and lets nodes transform
-  points and poses between them. The geometry backbone of robotics.
+  tf2 is the part of ROS 2 that remembers where every part of a robot is, and
+  can turn "one metre in front of the camera" into "here, from the arm".
 slug: ros2-tf
 ---
 
@@ -70,7 +72,9 @@ A camera on a robot's head sees a cup one metre in front of the camera. To grab 
 
 ## Why It Matters for Robotics
 
-Coordinate frames are where 90% of robotics bugs happen. Mastering tf2 — broadcasters, listeners, static vs dynamic, time-interpolation — is non-negotiable.
+**With tf**, you ask one question and get the answer in the right frame. **Without it**, every program does its own sums, and one wrong sign sends the arm to the wrong side.
+
+Mistakes with frames are very common. If a robot reaches for the wrong spot, run `ros2 run tf2_tools view_frames`. It draws the tree, so you can see whether a link is missing.
 
 
 ## Quick Quiz
